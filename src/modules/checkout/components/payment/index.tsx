@@ -1,7 +1,8 @@
 "use client"
 
 import { RadioGroup } from "@headlessui/react"
-import { isStripeLike, paymentInfoMap } from "@lib/constants"
+import { isMollie, isStripeLike, paymentInfoMap } from "@lib/constants"
+import { mollieSessionData } from "@lib/util/payment-providers"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import { Button, Container, Heading, Text, clx } from "@medusajs/ui"
@@ -81,6 +82,9 @@ const Payment = ({
       if (!checkActiveSession) {
         await initiatePaymentSession(cart, {
           provider_id: selectedPaymentMethod,
+          ...(isMollie(selectedPaymentMethod)
+            ? { data: mollieSessionData(cart) }
+            : {}),
         })
       }
 
@@ -133,7 +137,17 @@ const Payment = ({
       </div>
       <div>
         <div className={isOpen ? "block" : "hidden"}>
-          {!paidByGiftcard && availablePaymentMethods?.length && (
+          {!paidByGiftcard && !availablePaymentMethods?.length && (
+            <Text
+              className="txt-medium text-ui-fg-subtle"
+              data-testid="no-payment-methods"
+            >
+              Online betalen is op dit moment nog niet beschikbaar. Bestellen
+              kan binnenkort; je winkelwagen blijft bewaard.
+            </Text>
+          )}
+
+          {!paidByGiftcard && availablePaymentMethods?.length > 0 && (
             <>
               <RadioGroup
                 value={selectedPaymentMethod}
