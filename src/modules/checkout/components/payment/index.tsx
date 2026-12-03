@@ -137,7 +137,17 @@ const Payment = ({
       </div>
       <div>
         <div className={isOpen ? "block" : "hidden"}>
-          {!paidByGiftcard && availablePaymentMethods?.length && (
+          {!paidByGiftcard && !availablePaymentMethods?.length && (
+            <Text
+              className="txt-medium text-ui-fg-subtle"
+              data-testid="no-payment-methods"
+            >
+              Online betalen is op dit moment nog niet beschikbaar. Bestellen
+              kan binnenkort; je winkelwagen blijft bewaard.
+            </Text>
+          )}
+
+          {!paidByGiftcard && availablePaymentMethods?.length > 0 && (
             <>
               <RadioGroup
                 value={selectedPaymentMethod}
