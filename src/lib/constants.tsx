@@ -30,6 +30,15 @@ export const paymentInfoMap: Record<
     title: "PayPal",
     icon: <PayPal />,
   },
+  // Mollie (eigen provider in rc-medusa): pp_mollie_<id uit medusa-config>
+  pp_mollie_ideal: {
+    title: "iDEAL",
+    icon: <Ideal />,
+  },
+  pp_mollie_bancontact: {
+    title: "Bancontact",
+    icon: <Bancontact />,
+  },
   pp_system_default: {
     title: "Handmatige betaling (test)",
     icon: <CreditCard />,
@@ -47,6 +56,10 @@ export const isStripeLike = (providerId?: string) => {
 export const isPaypal = (providerId?: string) => {
   return providerId?.startsWith("pp_paypal")
 }
+export const isMollie = (providerId?: string) => {
+  return providerId?.startsWith("pp_mollie_")
+}
+
 export const isManual = (providerId?: string) => {
   return providerId?.startsWith("pp_system_default")
 }

@@ -1,7 +1,8 @@
 "use client"
 
 import { RadioGroup } from "@headlessui/react"
-import { isStripeLike, paymentInfoMap } from "@lib/constants"
+import { isMollie, isStripeLike, paymentInfoMap } from "@lib/constants"
+import { mollieSessionData } from "@lib/util/payment-providers"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import { Button, Container, Heading, Text, clx } from "@medusajs/ui"
@@ -81,6 +82,9 @@ const Payment = ({
       if (!checkActiveSession) {
         await initiatePaymentSession(cart, {
           provider_id: selectedPaymentMethod,
+          ...(isMollie(selectedPaymentMethod)
+            ? { data: mollieSessionData(cart) }
+            : {}),
         })
       }
 
