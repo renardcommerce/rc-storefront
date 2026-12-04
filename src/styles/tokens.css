@@ -120,3 +120,12 @@ html:root {
   --rc-surface: 255 255 255;
   --rc-line: 228 226 221; /* #E4E2DD */
 }
+
+/* Medusa UI "primary"-knop (bg-ui-button-inverted) zet zelf geen tekstkleur:
+   altijd lichte tekst op de inkt-knop, ook zonder extra klassen. */
+.bg-ui-button-inverted {
+  color: rgb(var(--rc-paper));
+}
+.bg-ui-button-inverted:disabled {
+  color: rgb(var(--rc-muted));
+}
