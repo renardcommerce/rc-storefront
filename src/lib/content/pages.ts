@@ -16,8 +16,18 @@ export const COMPANY = {
   phone: "+31 6 488 260 71",
 }
 
-// Retouradres: nog te bevestigen door Renard. De invulplek blijft zichtbaar op het retourformulier.
-export const RETURN_ADDRESS = "[RETOURADRES nog te bevestigen]"
+// Retouradres = magazijn E-Freight (fulfilment). Enige bron: wijzig het adres
+// alleen hier. Wordt gebruikt op de retourpagina, FAQ, voorwaarden en het
+// printbare retourformulier (NL en BE).
+// Het correspondentieadres voor een herroeping per post blijft COMPANY.address.
+export const RETURN_ADDRESS_LINES = [
+  "RC CHOICE Retouren",
+  "p/a E-Freight",
+  "Vanadiumweg 13",
+  "3812 PX Amersfoort",
+  "Nederland",
+] as const
+export const RETURN_ADDRESS = RETURN_ADDRESS_LINES.join(", ")
 
 // Enige bron voor de levertijd: komt terug op verzending, FAQ en algemene voorwaarden (art. 7), NL en BE.
 // Wijzig de levertijd alleen hier.
@@ -64,7 +74,7 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
       { type: "h", text: "Hoe kan ik betalen?" },
       { type: "p", text: "Je kunt betalen met iDEAL en andere gangbare methoden. Welke methoden beschikbaar zijn, zie je bij het afrekenen." },
       { type: "h", text: "Kan ik mijn bestelling retourneren?" },
-      { type: "p", text: "Ja. Je hebt 14 dagen bedenktijd vanaf ontvangst van je bestelling. De kosten van het terugsturen zijn voor jouw rekening. Op de pagina Retourneren & herroeping lees je precies hoe het werkt." },
+      { type: "p", text: `Ja. Je hebt 14 dagen bedenktijd vanaf ontvangst van je bestelling. De kosten van het terugsturen zijn voor jouw rekening. Op de pagina Retourneren & herroeping lees je precies hoe het werkt. Het retouradres is ${RETURN_ADDRESS}.` },
       { type: "h", text: "Wat als mijn product defect is?" },
       { type: "p", text: "Neem contact met ons op, het liefst met je bestelnummer en een foto. Je hebt volgens het Nederlandse recht wettelijke garantie: een product moet werken zoals je redelijkerwijs mag verwachten." },
     ],
@@ -103,10 +113,12 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
       { type: "ul", items: [
         `Laat ons binnen de bedenktijd ondubbelzinnig weten dat je de overeenkomst herroept, bijvoorbeeld per e-mail naar ${COMPANY.email} of per post naar ${COMPANY.address}. Je mag hiervoor het modelformulier hieronder gebruiken, maar dat hoeft niet.`,
         "Vermeld je bestelnummer en het product (of de producten) waarom het gaat.",
-        "Stuur het product binnen 14 dagen na je herroeping terug naar het adres dat wij je in antwoord op je melding doorgeven.",
+        `Stuur het product binnen 14 dagen na je herroeping terug naar ons retouradres: ${RETURN_ADDRESS}. Vermeld je bestelnummer of retournummer in of op het pakket.`,
       ] },
+      { type: "h", text: "Retouradres" },
+      { type: "p", text: `Stuur retouren (vanuit Nederland en België) naar: ${RETURN_ADDRESS}. Stuur retouren niet naar ons correspondentieadres in Fochteloo.` },
       { type: "h", text: "Kosten van het retourneren" },
-      { type: "p", text: "De kosten van het terugsturen zijn voor jouw rekening." },
+      { type: "p", text: "De kosten van het terugsturen zijn voor jouw rekening. Verstuur je pakket bij voorkeur met track & trace en bewaar het verzendbewijs." },
       { type: "h", text: "Terugbetaling" },
       { type: "p", text: "Na je herroeping betalen we het aankoopbedrag, inclusief de kosten voor standaardverzending, binnen 14 dagen terug, via dezelfde betaalmethode als waarmee je hebt betaald. We mogen wachten met terugbetalen tot we het product hebben ontvangen of je hebt aangetoond dat je het hebt teruggestuurd, wat eerder is. Heb je gekozen voor een andere verzendwijze dan de goedkoopste standaardverzending die wij aanbieden, dan betalen we de extra kosten daarvan niet terug." },
       { type: "h", text: "Staat van het product" },
@@ -147,7 +159,7 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
       { type: "h", text: "7. Levering" },
       { type: "p", text: `We leveren aan consumenten in Nederland en België, op het adres dat je bij je bestelling opgeeft. De levertijd is ${LEVERTIJD}. Kunnen we niet binnen de afgesproken of wettelijke termijn leveren, dan laten we dat weten. Het risico van beschadiging of verlies gaat op jou over op het moment dat je het product ontvangt.` },
       { type: "h", text: "8. Herroepingsrecht" },
-      { type: "p", text: "Je kunt je aankoop binnen 14 dagen na ontvangst zonder opgave van reden herroepen. De kosten van het terugsturen zijn voor jouw rekening. De werkwijze en het modelformulier staan op de pagina Retourneren & herroeping." },
+      { type: "p", text: `Je kunt je aankoop binnen 14 dagen na ontvangst zonder opgave van reden herroepen. De kosten van het terugsturen zijn voor jouw rekening. Retouren stuur je naar ${RETURN_ADDRESS}. De werkwijze en het modelformulier staan op de pagina Retourneren & herroeping.` },
       { type: "h", text: "9. Garantie" },
       { type: "p", text: "Onze producten voldoen aan de overeenkomst en aan wat je redelijkerwijs mag verwachten. Je wettelijke garantie volgens het Nederlandse recht blijft altijd van kracht." },
       { type: "h", text: "10. Klachten" },
