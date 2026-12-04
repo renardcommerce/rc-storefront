@@ -1,9 +1,12 @@
 import { listProductsWithSort } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { PRODUCTS_PER_PAGE } from "@lib/util/pagination"
+import { Facets, hasFilters, ProductFilters } from "@lib/util/product-filters"
 import { retryOnce } from "@lib/util/retry-once"
 import ProductPreview from "@modules/products/components/product-preview"
 import RetryButton from "@modules/store/components/retry-button"
+import ProductFilterBar from "@modules/store/components/product-filters"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Pagination } from "@modules/store/components/pagination"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
@@ -26,6 +29,7 @@ export default async function PaginatedProducts({
   productsIds,
   q,
   countryCode,
+  filters,
 }: {
   sortBy?: SortOptions
   page: number
@@ -34,6 +38,8 @@ export default async function PaginatedProducts({
   productsIds?: string[]
   q?: string
   countryCode: string
+  /** Alleen meegeven waar filters horen (winkelpagina); toont dan de filterbalk. */
+  filters?: ProductFilters
 }) {
   const queryParams: PaginatedProductsParams = {
     limit: PRODUCTS_PER_PAGE,
@@ -58,6 +64,7 @@ export default async function PaginatedProducts({
   let region
   let products
   let count
+  let facets: Facets | undefined
 
   try {
     // één nieuwe poging bij 502/503/504 of netwerkfout
@@ -69,11 +76,13 @@ export default async function PaginatedProducts({
 
     const {
       response: { products: list, count: total },
+      facets: f,
     } = await retryOnce(() =>
-      listProductsWithSort({ page, queryParams, sortBy, countryCode })
+      listProductsWithSort({ page, queryParams, sortBy, countryCode, filters })
     )
     products = list
     count = total
+    facets = f
   } catch (error) {
     console.error("Producten ophalen mislukt na 2 pogingen:", error)
     return (
@@ -103,8 +112,26 @@ export default async function PaginatedProducts({
     )
   }
 
+  const filterBar =
+    facets && filters ? <ProductFilterBar facets={facets} filters={filters} /> : null
+
+  if (filters && hasFilters(filters) && !products.length) {
+    return (
+      <>
+        {filterBar}
+        <p className="text-grey-60" data-testid="no-filter-results">
+          Geen producten met deze filters.{" "}
+          <LocalizedClientLink href="/store" className="text-ink underline underline-offset-4">
+            Alle producten bekijken
+          </LocalizedClientLink>
+        </p>
+      </>
+    )
+  }
+
   return (
     <>
+      {filterBar}
       <p className="mb-6 text-sm text-grey-60" data-testid="product-count">
         {count} {count === 1 ? "product" : "producten"}
       </p>

@@ -180,11 +180,12 @@ export default async function ProductPage(props: Props) {
     queryParams: { handle: params.handle },
   }).then(({ response }) => response.products[0])
 
-  const images = getImagesForVariant(pricedProduct, selectedVariantId) ?? []
-
+  // eerst de 404-check: een onbekende handle gaf hier een 500 (images van undefined)
   if (!pricedProduct) {
     notFound()
   }
+
+  const images = getImagesForVariant(pricedProduct, selectedVariantId) ?? []
 
   return (
     <>

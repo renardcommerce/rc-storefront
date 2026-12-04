@@ -3,6 +3,7 @@
 import { sdk } from "@lib/config"
 import { fetchAllUnique, paginate } from "@lib/util/fetch-all"
 import { sortProducts } from "@lib/util/sort-products"
+import { applyFilters, buildFacets, Facets, hasFilters, ProductFilters } from "@lib/util/product-filters"
 import { HttpTypes } from "@medusajs/types"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
@@ -107,15 +108,19 @@ export const listProductsWithSort = async ({
   queryParams,
   sortBy = "created_at",
   countryCode,
+  filters,
 }: {
   page?: number
   queryParams?: HttpTypes.FindParams & HttpTypes.StoreProductParams
   sortBy?: SortOptions
   countryCode: string
+  /** Winkelfilters (categorie/lengte/aansluiting); facetten komen dan mee terug. */
+  filters?: ProductFilters
 }): Promise<{
   response: { products: HttpTypes.StoreProduct[]; count: number }
   nextPage: number | null
   queryParams?: HttpTypes.FindParams & HttpTypes.StoreProductParams
+  facets?: Facets
 }> => {
   const limit = queryParams?.limit || 12
   const safePage = Math.max(page, 1)
@@ -139,15 +144,20 @@ export const listProductsWithSort = async ({
     )
   }
 
-  const sorted = sortProducts(products, sortBy)
+  const facets = filters ? buildFacets(products, filters) : undefined
+  const filtered = filters ? applyFilters(products, filters) : products
+  // Met actieve filters telt de gefilterde lijst; anders het totaal van de API.
+  const total = filters && hasFilters(filters) ? filtered.length : count
+  const sorted = sortProducts(filtered, sortBy)
   const start = (safePage - 1) * limit
 
   return {
     response: {
       products: paginate(sorted, safePage, limit),
-      count,
+      count: total,
     },
-    nextPage: count > start + limit ? safePage + 1 : null,
+    nextPage: total > start + limit ? safePage + 1 : null,
     queryParams,
+    facets,
   }
 }

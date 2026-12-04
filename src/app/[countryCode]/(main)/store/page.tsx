@@ -2,6 +2,7 @@ import { Metadata } from "next"
 
 import { resolvePageOrRedirect } from "@lib/data/pagination-redirect"
 import { breadcrumbJsonLd, canonicalPath, seoPage, seoTitle, withSeo } from "@lib/seo"
+import { hasFilters, parseFilters } from "@lib/util/product-filters"
 import JsonLd from "@modules/seo/json-ld"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import StoreTemplate from "@modules/store/templates"
@@ -12,6 +13,9 @@ type Params = {
     sortBy?: SortOptions
     page?: string
     q?: string
+    categorie?: string
+    lengte?: string
+    aansluiting?: string
   }>
   params: Promise<{
     countryCode: string
@@ -30,14 +34,16 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   return withSeo(BASE_METADATA, () => {
     const q = searchParams.q?.trim().slice(0, 100)
     const page = seoPage(searchParams.page)
+    const filtered = hasFilters(parseFilters(searchParams))
     return {
       title: seoTitle(q ? `Zoekresultaten voor “${q}”` : "Alle producten", page),
       description: q
         ? `Zoekresultaten voor “${q}” bij RC Choice.`
         : "Bekijk alle RC Choice producten: kabels, adapters en accessoires.",
-      // sortering en zoekterm horen niet in de canonical; zoekresultaten niet indexeren
-      alternates: { canonical: canonicalPath(`/${countryCode}/store`, q ? 1 : page) },
-      ...(q ? { robots: { index: false, follow: true } } : {}),
+      // sortering, filters en zoekterm horen niet in de canonical; zoek- en
+      // filterresultaten niet indexeren (dunne/dubbele pagina's)
+      alternates: { canonical: canonicalPath(`/${countryCode}/store`, q || filtered ? 1 : page) },
+      ...(q || filtered ? { robots: { index: false, follow: true } } : {}),
     }
   })
 }
@@ -47,12 +53,15 @@ export default async function StorePage(props: Params) {
   const searchParams = await props.searchParams;
   const { sortBy } = searchParams
   const q = searchParams.q?.trim().slice(0, 100) || undefined
+  const filters = parseFilters(searchParams)
 
   const page = await resolvePageOrRedirect({
     searchParams,
     basePath: `/${params.countryCode}/store`,
     countryCode: params.countryCode,
     filters: { q },
+    // met winkelfilters klopt het API-totaal niet; de lijst toont dan zelf een lege staat
+    skipCountCheck: hasFilters(filters),
   })
 
   return (
@@ -68,6 +77,7 @@ export default async function StorePage(props: Params) {
         page={String(page)}
         q={q}
         countryCode={params.countryCode}
+        filters={filters}
       />
     </>
   )

@@ -1,5 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
-import { formatStatus } from "@lib/util/order-status"
+import { formatStatus, orderStatusLabel } from "@lib/util/order-status"
 import { Text } from "@medusajs/ui"
 
 type OrderDetailsProps = {
@@ -36,7 +36,7 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
             <Text>
               Bestelstatus:{" "}
               <span className="text-ui-fg-subtle " data-testid="order-status">
-                {formatStatus(order.fulfillment_status)}
+                {orderStatusLabel(order)}
               </span>
             </Text>
             <Text>
