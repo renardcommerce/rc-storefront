@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import TierDiscount from "../tier-discount"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
+import { Check } from "lucide-react"
 import AddedToCartToast, {
   AddToCartStatus,
 } from "../added-to-cart-toast"
@@ -126,16 +127,6 @@ export default function ProductActions({
     return false
   }, [selectedVariant])
 
-  // EAN: alleen tonen als de (gekozen of enige) variant een barcode heeft.
-  const eanVariant =
-    selectedVariant ??
-    (product.variants?.length === 1 ? product.variants[0] : undefined)
-  const ean = eanVariant?.barcode || undefined
-  const brand =
-    (product.metadata?.brand as string | undefined) ||
-    (product.metadata?.merk as string | undefined) ||
-    "RC Choice"
-
   const actionsRef = useRef<HTMLDivElement>(null)
 
   const inView = useIntersection(actionsRef, "0px")
@@ -171,44 +162,45 @@ export default function ProductActions({
   return (
     <>
       <div
-        className="flex flex-col gap-y-2 rounded-large bg-white p-5 small:p-6 shadow-card"
+        className="flex flex-col gap-y-4 rounded-card bg-surface p-4 ring-1 ring-inset ring-line small:p-6"
         ref={actionsRef}
       >
-        <div>
-          {(product.variants?.length ?? 0) > 1 && (
-            <div className="flex flex-col gap-y-4">
-              {(product.options || []).map((option) => {
-                return (
-                  <div key={option.id}>
-                    <OptionSelect
-                      option={option}
-                      current={options[option.id]}
-                      updateOption={setOptionValue}
-                      title={option.title ?? ""}
-                      data-testid="product-options"
-                      disabled={!!disabled || isAdding}
-                    />
-                  </div>
-                )
-              })}
-              <Divider />
-            </div>
-          )}
-        </div>
+        {(product.variants?.length ?? 0) > 1 && (
+          <div className="flex flex-col gap-y-4">
+            {(product.options || []).map((option) => {
+              return (
+                <div key={option.id}>
+                  <OptionSelect
+                    option={option}
+                    current={options[option.id]}
+                    updateOption={setOptionValue}
+                    title={option.title ?? ""}
+                    data-testid="product-options"
+                    disabled={!!disabled || isAdding}
+                  />
+                </div>
+              )
+            })}
+            <Divider />
+          </div>
+        )}
 
-        <ProductPrice product={product} variant={selectedVariant} />
+        <div className="flex items-end justify-between gap-3">
+          <ProductPrice product={product} variant={selectedVariant} />
+          <span className="pb-1 text-small text-muted">incl. btw</span>
+        </div>
 
         <TierDiscount />
 
-        <div className="flex items-center gap-x-3 mt-2">
+        <div className="flex items-stretch gap-x-3">
           <div
-            className="flex items-center rounded-circle border border-bone bg-paper"
+            className="flex items-center rounded-full bg-paper ring-1 ring-inset ring-line"
             role="group"
             aria-label="Aantal"
           >
             <button
               type="button"
-              className="h-10 w-10 text-lg disabled:opacity-40"
+              className="flex h-[3.25rem] w-11 items-center justify-center rounded-l-full text-lg text-ink hover:bg-bone disabled:opacity-40"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={!!disabled || isAdding || quantity <= 1}
               aria-label="Minder"
@@ -230,12 +222,12 @@ export default function ProductActions({
               }}
               disabled={!!disabled || isAdding}
               aria-label="Aantal"
-              className="h-10 w-12 text-center bg-transparent [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="h-[3.25rem] w-9 bg-transparent text-center text-body font-semibold text-ink [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               data-testid="quantity-input"
             />
             <button
               type="button"
-              className="h-10 w-10 text-lg disabled:opacity-40"
+              className="flex h-[3.25rem] w-11 items-center justify-center rounded-r-full text-lg text-ink hover:bg-bone disabled:opacity-40"
               onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
               disabled={!!disabled || isAdding || quantity >= MAX_QUANTITY}
               aria-label="Meer"
@@ -254,7 +246,7 @@ export default function ProductActions({
               !isValidVariant
             }
             variant="primary"
-            className="flex-1 h-10 !rounded-circle !bg-ink !text-paper hover:!bg-grey-80 !shadow-none !border-0"
+            className="h-[3.25rem] flex-1 !rounded-full text-body font-semibold"
             isLoading={isAdding}
             data-testid="add-product-button"
           >
@@ -266,21 +258,10 @@ export default function ProductActions({
           </Button>
         </div>
 
-        <ul
-          className="mt-4 flex flex-col gap-y-2 text-sm text-grey-70"
-          data-testid="product-usps"
-        >
-          <li><span aria-hidden="true">✓</span> {FREE_SHIPPING_TEXT}</li>
-          <li><span aria-hidden="true">✓</span> 14 dagen bedenktijd</li>
-          <li className="pt-2 mt-1 border-t border-bone">
-            Merk: <span className="text-ui-fg-base">{brand}</span>
-          </li>
-          {ean && (
-            <li>
-              EAN: <span className="text-ui-fg-base">{ean}</span>
-            </li>
-          )}
-        </ul>
+        <p className="flex items-center gap-2 text-small text-muted" data-testid="product-usps">
+          <Check size={16} className="shrink-0 text-success" aria-hidden="true" />
+          {FREE_SHIPPING_TEXT}
+        </p>
         <AddedToCartToast
           status={status}
           productTitle={product.title}

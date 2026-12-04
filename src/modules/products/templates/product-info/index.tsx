@@ -1,40 +1,38 @@
 import { HttpTypes } from "@medusajs/types"
-import { Heading } from "@medusajs/ui"
-import { sanitizeDescription } from "@lib/util/sanitize-description"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type ProductInfoProps = {
   product: HttpTypes.StoreProduct
 }
 
+/** Kop van de productpagina: categorie/collectie + productnaam. */
 const ProductInfo = ({ product }: ProductInfoProps) => {
+  const category = product.categories?.[0]
   return (
-    <div id="product-info">
-      <div className="flex flex-col gap-y-4 lg:max-w-[500px] mx-auto">
-        {product.collection && (
+    <div id="product-info" className="flex flex-col gap-y-3">
+      {category ? (
+        <LocalizedClientLink
+          href={`/categories/${category.handle}`}
+          className="eyebrow self-start hover:text-ink"
+        >
+          {category.name}
+        </LocalizedClientLink>
+      ) : (
+        product.collection && (
           <LocalizedClientLink
             href={`/collections/${product.collection.handle}`}
-            className="eyebrow hover:text-ink"
+            className="eyebrow self-start hover:text-ink"
           >
             {product.collection.title}
           </LocalizedClientLink>
-        )}
-        <Heading
-          level="h1"
-          className="text-2xl small:text-3xl font-semibold leading-tight tracking-tight text-ink"
-          data-testid="product-title"
-        >
-          {product.title}
-        </Heading>
-
-        <div
-          className="product-description text-base text-grey-70"
-          data-testid="product-description"
-          dangerouslySetInnerHTML={{
-            __html: sanitizeDescription(product.description),
-          }}
-        />
-      </div>
+        )
+      )}
+      <h1
+        className="text-[1.375rem] font-semibold leading-[1.25] tracking-[-0.01em] text-ink small:text-[1.75rem]"
+        data-testid="product-title"
+      >
+        {product.title}
+      </h1>
     </div>
   )
 }
