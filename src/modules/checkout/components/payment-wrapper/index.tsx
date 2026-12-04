@@ -1,6 +1,8 @@
 "use client"
 
-import { loadStripe } from "@stripe/stripe-js"
+// "/pure": Stripe.js wordt pas geladen als loadStripe() echt wordt aangeroepen
+// (alleen met een Stripe-key). Zonder: geen request naar js.stripe.com.
+import { loadStripe } from "@stripe/stripe-js/pure"
 import React from "react"
 import StripeWrapper from "./stripe-wrapper"
 import { HttpTypes } from "@medusajs/types"
