@@ -9,8 +9,11 @@ export const listCartPaymentMethods = async (regionId: string) => {
     ...(await getAuthHeaders()),
   }
 
+  // Korte cache (5 min): een wijziging van de betaalproviders in de regio
+  // (Medusa-admin) is zo binnen enkele minuten zichtbaar in de checkout.
   const next = {
     ...(await getCacheOptions("payment_providers")),
+    revalidate: 300,
   }
 
   return sdk.client
@@ -21,7 +24,6 @@ export const listCartPaymentMethods = async (regionId: string) => {
         query: { region_id: regionId },
         headers,
         next,
-        cache: "force-cache",
       }
     )
     .then(({ payment_providers }) =>
