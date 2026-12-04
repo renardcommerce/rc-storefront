@@ -35,11 +35,11 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   return (
     <>
       <div
-        className="content-container pt-4 pb-10 small:pt-10 small:pb-16"
+        className="content-container pt-3 pb-10 small:pt-10 small:pb-16"
         data-testid="product-container"
       >
         {/* Mobiel: foto's → titel → koopblok → levering. Desktop: galerij links, koopkolom rechts (sticky). */}
-        <div className="grid grid-cols-1 gap-y-6 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:gap-x-12 medium:gap-x-16">
+        <div className="grid grid-cols-1 gap-y-5 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:gap-x-12 medium:gap-x-16">
           <div className="min-w-0 small:sticky small:top-28 small:self-start">
             <ImageGallery images={images} productTitle={product.title} />
           </div>

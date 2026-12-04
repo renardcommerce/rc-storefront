@@ -121,7 +121,7 @@ const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
 
       {visible.length > 1 && (
         <ul
-          className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1"
+          className="no-scrollbar mt-3 hidden gap-2 overflow-x-auto pb-1 small:flex"
           aria-label="Kies een afbeelding"
         >
           {visible.map((image, index) => (
