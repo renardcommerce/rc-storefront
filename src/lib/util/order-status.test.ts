@@ -24,3 +24,10 @@ test("namen van Object-eigenschappen geven geen interne waarde terug", () => {
   assert.equal(formatStatus("constructor"), "Constructor")
   assert.equal(formatStatus("toString"), "ToString")
 })
+
+test("geannuleerde order toont 'Geannuleerd', anders de bezorgstatus", async () => {
+  const { orderStatusLabel } = await import("./order-status")
+  assert.equal(orderStatusLabel({ status: "canceled", fulfillment_status: "not_fulfilled" }), "Geannuleerd")
+  assert.equal(orderStatusLabel({ status: "pending", fulfillment_status: "shipped" }), "Verzonden")
+  assert.equal(orderStatusLabel({}), UNKNOWN_STATUS_LABEL)
+})

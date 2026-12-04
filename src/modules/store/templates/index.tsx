@@ -4,6 +4,7 @@ import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-g
 import RefinementList from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
+import { ProductFilters } from "@lib/util/product-filters"
 import PageHeader from "@modules/store/components/page-header"
 import PaginatedProducts from "./paginated-products"
 
@@ -12,11 +13,13 @@ const StoreTemplate = ({
   page,
   q,
   countryCode,
+  filters,
 }: {
   sortBy?: SortOptions
   page?: string
   q?: string
   countryCode: string
+  filters?: ProductFilters
 }) => {
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
@@ -35,6 +38,7 @@ const StoreTemplate = ({
           page={pageNumber}
           q={q}
           countryCode={countryCode}
+          filters={filters ?? {}}
         />
       </Suspense>
     </div>

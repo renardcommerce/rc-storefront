@@ -22,11 +22,14 @@ export async function resolvePageOrRedirect({
   basePath,
   countryCode,
   filters,
+  skipCountCheck = false,
 }: {
   searchParams: SearchParamsInput
   basePath: string
   countryCode: string
   filters: { collection_id?: string[]; category_id?: string[]; q?: string }
+  /** Alleen de ongeldige-waarde-check; geen redirect naar de laatste pagina. */
+  skipCountCheck?: boolean
 }): Promise<number> {
   const parsed = parsePageParam(searchParams.page)
 
@@ -34,7 +37,7 @@ export async function resolvePageOrRedirect({
     redirect(buildPageUrl(basePath, searchParams, 1))
   }
 
-  if (parsed.page === 1) return 1
+  if (parsed.page === 1 || skipCountCheck) return parsed.page
 
   let target: number | null = null
   try {
