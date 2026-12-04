@@ -1,10 +1,15 @@
 "use client"
 
-import { isManual, isStripeLike } from "@lib/constants"
-import { placeOrder } from "@lib/data/cart"
+import { isManual, isMollie, isStripeLike } from "@lib/constants"
+import { initiatePaymentSession, placeOrder } from "@lib/data/cart"
+import {
+  getMollieCheckoutUrl,
+  mollieSessionData,
+} from "@lib/util/payment-providers"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@medusajs/ui"
 import { useElements, useStripe } from "@stripe/react-stripe-js"
+import { useSearchParams } from "next/navigation"
 import React, { useState } from "react"
 import ErrorMessage from "../error-message"
 
@@ -32,6 +37,15 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
         <StripePaymentButton
           notReady={notReady}
           cart={cart}
+          data-testid={dataTestId}
+        />
+      )
+    case isMollie(paymentSession?.provider_id):
+      return (
+        <MolliePaymentButton
+          notReady={notReady}
+          cart={cart}
+          providerId={paymentSession!.provider_id}
           data-testid={dataTestId}
         />
       )
@@ -146,6 +160,71 @@ const StripePaymentButton = ({
       <ErrorMessage
         error={errorMessage}
         data-testid="stripe-payment-error-message"
+      />
+    </>
+  )
+}
+
+// Mollie: verse betaalsessie aanmaken (actueel bedrag, niet verlopen) en
+// doorsturen naar de Mollie-betaalpagina. Na betalen komt de klant terug op
+// /[landcode]/checkout/mollie, waar de bestelling wordt afgerond.
+const MolliePaymentButton = ({
+  cart,
+  notReady,
+  providerId,
+  "data-testid": dataTestId,
+}: {
+  cart: HttpTypes.StoreCart
+  notReady: boolean
+  providerId: string
+  "data-testid"?: string
+}) => {
+  const searchParams = useSearchParams()
+  const [submitting, setSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(
+    searchParams.get("betaling") === "mislukt"
+      ? "Je betaling is niet gelukt of nog niet bevestigd. Probeer het opnieuw of kies een andere betaalmethode. Is er toch geld afgeschreven? Neem dan contact met ons op."
+      : null
+  )
+
+  const handlePayment = async () => {
+    setSubmitting(true)
+    setErrorMessage(null)
+    try {
+      const resp = await initiatePaymentSession(cart, {
+        provider_id: providerId,
+        data: mollieSessionData(cart),
+      })
+      const url = getMollieCheckoutUrl(
+        resp?.payment_collection as any,
+        providerId
+      )
+      if (!url) {
+        throw new Error(
+          "Betalen is nu niet mogelijk. Probeer het over een paar minuten opnieuw."
+        )
+      }
+      window.location.assign(url)
+    } catch (err: any) {
+      setErrorMessage(err?.message ?? "Er ging iets mis bij het starten van de betaling.")
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <>
+      <Button
+        disabled={notReady}
+        isLoading={submitting}
+        onClick={handlePayment}
+        size="large"
+        data-testid={dataTestId ?? "submit-order-button"}
+      >
+        Betalen en bestelling plaatsen
+      </Button>
+      <ErrorMessage
+        error={errorMessage}
+        data-testid="mollie-payment-error-message"
       />
     </>
   )
