@@ -2,6 +2,27 @@
 @import "tailwindcss/base";
 @import "tailwindcss/components";
 @import "tailwindcss/utilities";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  /* Eén zichtbare focusstijl voor toetsenbordgebruikers (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid rgb(var(--rc-ink));
+    outline-offset: 2px;
+  }
+  .bg-ink :focus-visible,
+  .bg-ink:focus-visible {
+    outline-color: rgb(var(--rc-gold));
+  }
+  ::selection {
+    background: rgb(var(--rc-gold) / 0.35);
+  }
+}
 
 @layer utilities {
   /* Chrome, Safari and Opera */
@@ -20,7 +41,8 @@
 
   input:focus ~ label,
   input:not(:placeholder-shown) ~ label {
-    @apply -translate-y-2 text-xsmall-regular;
+    /* Zwevend label boven de ingevulde waarde (geen overlap) */
+    @apply -translate-y-2.5 text-[11px] leading-4 font-medium;
   }
 
   input:focus ~ label {
@@ -36,9 +58,9 @@
   select:-webkit-autofill,
   select:-webkit-autofill:hover,
   select:-webkit-autofill:focus {
-    border: 1px solid #212121;
-    -webkit-text-fill-color: #212121;
-    -webkit-box-shadow: 0 0 0px 1000px #fff inset;
+    border: 1px solid rgb(var(--rc-line));
+    -webkit-text-fill-color: rgb(var(--rc-ink));
+    -webkit-box-shadow: 0 0 0px 1000px rgb(var(--rc-surface)) inset;
     transition: background-color 5000s ease-in-out 0s;
   }
 
@@ -52,7 +74,7 @@
 
 @layer components {
   .content-container {
-    @apply max-w-[1440px] w-full mx-auto px-6;
+    @apply max-w-[1440px] w-full mx-auto px-gutter;
   }
 
   .contrast-btn {
@@ -122,7 +144,7 @@
 .product-description h2,
 .product-description h3,
 .product-description h4 {
-  color: var(--tw-prose-headings, #111827);
+  color: rgb(var(--rc-ink));
   font-weight: 600;
   line-height: 1.3;
   margin-top: 1.25rem;
@@ -152,7 +174,7 @@
 .product-description strong,
 .product-description b {
   font-weight: 600;
-  color: #111827;
+  color: rgb(var(--rc-ink));
 }
 .product-description a {
   text-decoration: underline;
@@ -161,7 +183,7 @@
 @layer components {
   /* Klein hoofdletter-label boven koppen */
   .eyebrow {
-    @apply text-xs font-semibold uppercase tracking-[0.18em] text-grey-60;
+    @apply text-eyebrow uppercase text-muted;
   }
 }
 

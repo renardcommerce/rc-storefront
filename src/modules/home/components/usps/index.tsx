@@ -32,8 +32,8 @@ const Usps = () => {
                 <Icon size={22} className="text-ink" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-semibold text-ink">{title}</p>
-                <p className="mt-1 text-sm text-grey-20">{text}</p>
+                <p className="font-semibold text-paper">{title}</p>
+                <p className="mt-1 text-sm text-paper/75">{text}</p>
               </div>
             </li>
           ))}
