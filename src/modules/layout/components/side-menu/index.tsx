@@ -1,164 +1,210 @@
 "use client"
 
-import { Popover, PopoverPanel, Transition } from "@headlessui/react"
-import { ArrowRightMini, XMark } from "@medusajs/icons"
-import { Text, clx, useToggleState } from "@medusajs/ui"
-import { Fragment } from "react"
+import {
+  Dialog,
+  DialogBackdrop,
+  DialogPanel,
+  DialogTitle,
+} from "@headlessui/react"
+import { ChevronRight, Menu, X } from "lucide-react"
+import { useParams, usePathname } from "next/navigation"
+import { useEffect, useState, useTransition } from "react"
+import ReactCountryFlag from "react-country-flag"
 
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import CountrySelect from "../country-select"
-import LanguageSelect from "../language-select"
+import { updateRegion } from "@lib/data/cart"
+import { CHECKOUT_COUNTRIES, FREE_SHIPPING_TEXT } from "@lib/util/shipping"
 import { HttpTypes } from "@medusajs/types"
-import { Locale } from "@lib/data/locales"
-
-const SideMenuItems = {
-  Home: "/",
-  "Alle producten": "/store",
-  Account: "/account",
-  Winkelwagen: "/cart",
-}
+import { clx } from "@medusajs/ui"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { navIconClass } from "@modules/layout/components/nav-styles"
 
 type MenuCategory = { id: string; name: string; handle: string }
 
 type SideMenuProps = {
   categories?: MenuCategory[]
   regions: HttpTypes.StoreRegion[] | null
-  locales: Locale[] | null
-  currentLocale: string | null
 }
 
-const SideMenu = ({
-  regions,
-  locales,
-  currentLocale,
-  categories = [],
-}: SideMenuProps) => {
-  const countryToggleState = useToggleState()
-  const languageToggleState = useToggleState()
+const shopLinks = [{ name: "Alle producten", href: "/store" }]
+
+const serviceLinks = [
+  { name: "Mijn account", href: "/account" },
+  { name: "Winkelwagen", href: "/cart" },
+  { name: "Veelgestelde vragen", href: "/content/faq" },
+  { name: "Verzending & levering", href: "/content/verzending" },
+  { name: "Retourneren", href: "/content/retourneren" },
+  { name: "Contact", href: "/content/contact" },
+]
+
+const rowClass =
+  "flex min-h-[3.25rem] items-center justify-between gap-3 rounded-field px-3 -mx-3 " +
+  "text-body font-medium text-ink hover:bg-bone focus-visible:outline-none focus-visible:shadow-focus"
+
+// Mobiel menu: schuift van rechts in, focus blijft binnen het paneel en
+// Escape of een tik naast het paneel sluit het.
+const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
+  const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+
+  // Na navigeren het menu sluiten (ook bij terug-knop).
+  useEffect(() => setOpen(false), [pathname])
+
+  const close = () => setOpen(false)
 
   return (
-    <div className="h-full">
-      <div className="flex items-center h-full">
-        <Popover className="h-full flex">
-          {({ open, close }) => (
-            <>
-              <div className="relative flex h-full">
-                <Popover.Button
-                  data-testid="nav-menu-button"
-                  className="relative h-full flex items-center transition-all ease-out duration-200 focus:outline-none hover:text-ui-fg-base"
-                >
-                  Menu
-                </Popover.Button>
-              </div>
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={navIconClass}
+        aria-expanded={open}
+        aria-haspopup="dialog"
+        data-testid="nav-menu-button"
+      >
+        <Menu size={24} strokeWidth={1.75} aria-hidden="true" />
+        <span className="sr-only">Menu</span>
+      </button>
 
-              {open && (
-                <div
-                  className="fixed inset-0 z-[50] bg-black/0 pointer-events-auto"
-                  onClick={close}
-                  data-testid="side-menu-backdrop"
-                />
-              )}
-
-              <Transition
-                show={open}
-                as={Fragment}
-                enter="transition ease-out duration-150"
-                enterFrom="opacity-0"
-                enterTo="opacity-100 backdrop-blur-2xl"
-                leave="transition ease-in duration-150"
-                leaveFrom="opacity-100 backdrop-blur-2xl"
-                leaveTo="opacity-0"
+      <Dialog open={open} onClose={close} className="relative z-[80]">
+        <DialogBackdrop
+          transition
+          className="fixed inset-0 bg-ink/40 transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:transition-none"
+        />
+        <div className="fixed inset-0 flex justify-end">
+          <DialogPanel
+            transition
+            className="flex h-full w-[min(22rem,88vw)] flex-col bg-surface shadow-card-hover transition-transform duration-200 ease-out data-[closed]:translate-x-full motion-reduce:transition-none"
+            data-testid="nav-menu-popup"
+          >
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-line pl-gutter pr-2.5">
+              <DialogTitle className="text-small font-semibold uppercase tracking-[0.18em] text-muted">
+                Menu
+              </DialogTitle>
+              <button
+                type="button"
+                onClick={close}
+                className={navIconClass}
+                data-testid="close-menu-button"
               >
-                <PopoverPanel className="flex flex-col absolute w-full pr-4 sm:pr-0 sm:w-1/3 2xl:w-1/4 sm:min-w-min h-[calc(100vh-1rem)] z-[51] inset-x-0 text-sm text-ui-fg-on-color m-2 backdrop-blur-2xl">
-                  <div
-                    data-testid="nav-menu-popup"
-                    className="flex flex-col h-full bg-ink/95 rounded-rounded justify-between p-6"
-                  >
-                    <div className="flex justify-end" id="xmark">
-                      <button data-testid="close-menu-button" onClick={close}>
-                        <XMark />
-                      </button>
-                    </div>
-                    <ul className="flex flex-col gap-6 items-start justify-start">
-                      {Object.entries(SideMenuItems).map(([name, href]) => {
-                        return (
-                          <li key={name}>
-                            <LocalizedClientLink
-                              href={href}
-                              className="text-3xl leading-10 hover:text-ui-fg-disabled"
-                              onClick={close}
-                              data-testid={`${name.toLowerCase()}-link`}
-                            >
-                              {name}
-                            </LocalizedClientLink>
-                          </li>
-                        )
-                      })}
-                      {/* Categorieën staan op desktop al in de header; hier alleen op mobiel. */}
-                      {categories.map((c) => (
-                        <li key={c.id} className="small:hidden">
-                          <LocalizedClientLink
-                            href={`/categories/${c.handle}`}
-                            className="text-3xl leading-10 hover:text-ui-fg-disabled"
-                            onClick={close}
-                            data-testid="menu-category-link"
-                          >
-                            {c.name}
-                          </LocalizedClientLink>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-col gap-y-6">
-                      {!!locales?.length && (
-                        <div
-                          className="flex justify-between"
-                          onMouseEnter={languageToggleState.open}
-                          onMouseLeave={languageToggleState.close}
-                        >
-                          <LanguageSelect
-                            toggleState={languageToggleState}
-                            locales={locales}
-                            currentLocale={currentLocale}
-                          />
-                          <ArrowRightMini
-                            className={clx(
-                              "transition-transform duration-150",
-                              languageToggleState.state ? "-rotate-90" : ""
-                            )}
-                          />
-                        </div>
-                      )}
-                      <div
-                        className="flex justify-between"
-                        onMouseEnter={countryToggleState.open}
-                        onMouseLeave={countryToggleState.close}
-                      >
-                        {regions && (
-                          <CountrySelect
-                            toggleState={countryToggleState}
-                            regions={regions}
-                          />
-                        )}
-                        <ArrowRightMini
-                          className={clx(
-                            "transition-transform duration-150",
-                            countryToggleState.state ? "-rotate-90" : ""
-                          )}
-                        />
-                      </div>
-                      <Text className="flex justify-between txt-compact-small">
-                        © {new Date().getFullYear()} RC Choice. Alle rechten
-                        voorbehouden.
-                      </Text>
-                    </div>
-                  </div>
-                </PopoverPanel>
-              </Transition>
-            </>
-          )}
-        </Popover>
+                <X size={24} strokeWidth={1.75} aria-hidden="true" />
+                <span className="sr-only">Menu sluiten</span>
+              </button>
+            </div>
+
+            <nav
+              aria-label="Hoofdmenu"
+              className="flex-1 overflow-y-auto px-gutter pb-6 pt-4"
+            >
+              <p className="eyebrow mb-1">Winkel</p>
+              <ul>
+                {[
+                  ...shopLinks,
+                  ...categories.map((c) => ({
+                    name: c.name,
+                    href: `/categories/${c.handle}`,
+                  })),
+                ].map((l) => (
+                  <li key={l.href}>
+                    <LocalizedClientLink
+                      href={l.href}
+                      className={rowClass}
+                      onClick={close}
+                      data-testid="menu-category-link"
+                    >
+                      {l.name}
+                      <ChevronRight
+                        size={18}
+                        className="shrink-0 text-muted"
+                        aria-hidden="true"
+                      />
+                    </LocalizedClientLink>
+                  </li>
+                ))}
+              </ul>
+
+              <p className="eyebrow mb-1 mt-7">Service</p>
+              <ul>
+                {serviceLinks.map((l) => (
+                  <li key={l.href}>
+                    <LocalizedClientLink
+                      href={l.href}
+                      className={clx(rowClass, "font-normal")}
+                      onClick={close}
+                    >
+                      {l.name}
+                    </LocalizedClientLink>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <div className="shrink-0 border-t border-line bg-paper px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              {regions && <CountryChoice regions={regions} />}
+              <p className="mt-3 text-small text-muted">{FREE_SHIPPING_TEXT}</p>
+            </div>
+          </DialogPanel>
+        </div>
+      </Dialog>
+    </>
+  )
+}
+
+// Land kiezen (bepaalt verzendland en prijzen); twee knoppen i.p.v. een
+// hover-dropdown, zodat het op touch gewoon werkt.
+const CountryChoice = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
+  const { countryCode } = useParams<{ countryCode?: string }>()
+  const pathname = usePathname()
+  const [pending, startTransition] = useTransition()
+
+  const countries = regions
+    .flatMap((r) => r.countries ?? [])
+    .map((c) => c.iso_2)
+    .filter((c): c is string => !!c)
+    .sort((a, b) =>
+      (CHECKOUT_COUNTRIES[a] ?? a).localeCompare(CHECKOUT_COUNTRIES[b] ?? b)
+    )
+
+  if (countries.length < 2) return null
+
+  const currentPath = countryCode
+    ? pathname.split(`/${countryCode}`)[1] ?? ""
+    : ""
+
+  return (
+    <fieldset>
+      <legend className="mb-2 text-small text-muted">Verzenden naar</legend>
+      <div className="flex gap-2" data-testid="menu-country-choice">
+        {countries.map((c) => {
+          const active = c === countryCode
+          return (
+            <button
+              key={c}
+              type="button"
+              disabled={pending}
+              aria-pressed={active}
+              onClick={() =>
+                !active && startTransition(() => updateRegion(c, currentPath))
+              }
+              className={clx(
+                "inline-flex min-h-tap flex-1 items-center justify-center gap-2 rounded-full px-3 text-small font-medium ring-1 ring-inset transition-colors focus-visible:outline-none focus-visible:shadow-focus disabled:opacity-60",
+                active
+                  ? "bg-ink text-paper ring-ink"
+                  : "bg-surface text-ink ring-line hover:ring-ink"
+              )}
+            >
+              {/* @ts-ignore */}
+              <ReactCountryFlag
+                svg
+                countryCode={c.toUpperCase()}
+                style={{ width: "16px", height: "16px" }}
+                aria-hidden="true"
+              />
+              {CHECKOUT_COUNTRIES[c] ?? c.toUpperCase()}
+            </button>
+          )
+        })}
       </div>
-    </div>
+    </fieldset>
   )
 }
 

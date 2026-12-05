@@ -1,20 +1,17 @@
 "use client"
 
-import {
-  Popover,
-  PopoverButton,
-  PopoverPanel,
-  Transition,
-} from "@headlessui/react"
+import { Popover, PopoverPanel, Transition } from "@headlessui/react"
+import { ShoppingBag } from "lucide-react"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
-import { Button } from "@medusajs/ui"
 import FreeShippingNotice from "@modules/common/components/free-shipping-notice"
 import DeleteButton from "@modules/common/components/delete-button"
 import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Thumbnail from "@modules/products/components/thumbnail"
+import { buttonClass } from "@modules/common/components/ui/styles"
+import { navIconClass } from "@modules/layout/components/nav-styles"
 import { usePathname } from "next/navigation"
 import { Fragment, useEffect, useRef, useState } from "react"
 
@@ -23,9 +20,9 @@ const CartDropdown = ({
 }: {
   cart?: HttpTypes.StoreCart | null
 }) => {
-  const [activeTimer, setActiveTimer] = useState<ReturnType<typeof setTimeout> | undefined>(
-    undefined
-  )
+  const [activeTimer, setActiveTimer] = useState<
+    ReturnType<typeof setTimeout> | undefined
+  >(undefined)
   const [cartDropdownOpen, setCartDropdownOpen] = useState(false)
 
   const open = () => setCartDropdownOpen(true)
@@ -75,19 +72,35 @@ const CartDropdown = ({
   }, [totalItems, itemRef.current])
 
   return (
-    <div
-      className="h-full z-50"
-      onMouseEnter={openAndCancel}
-      onMouseLeave={close}
-    >
-      <Popover className="relative h-full">
-        <PopoverButton className="h-full">
-          <LocalizedClientLink
-            className="hover:text-ui-fg-base"
-            href="/cart"
-            data-testid="nav-cart-link"
-          >{`Winkelwagen (${totalItems})`}</LocalizedClientLink>
-        </PopoverButton>
+    <div className="z-50" onMouseEnter={openAndCancel} onMouseLeave={close}>
+      <Popover className="relative">
+        {/* Gewone link (geen link-in-knop); het mini-mandje opent op hover (desktop). */}
+        <LocalizedClientLink
+          className={navIconClass}
+          href="/cart"
+          data-testid="nav-cart-link"
+          aria-label={
+            totalItems
+              ? `Winkelwagen, ${totalItems} ${
+                  totalItems === 1 ? "artikel" : "artikelen"
+                }`
+              : "Winkelwagen, leeg"
+          }
+        >
+          <ShoppingBag size={22} strokeWidth={1.75} aria-hidden="true" />
+          <span className="hidden small:inline" aria-hidden="true">
+            Winkelwagen
+          </span>
+          {totalItems > 0 && (
+            <span
+              className="absolute right-0.5 top-0.5 inline-flex h-[1.125rem] min-w-[1.125rem] items-center justify-center rounded-full bg-ink px-1 text-[0.6875rem] font-semibold leading-none text-paper small:static small:h-5 small:min-w-5"
+              aria-hidden="true"
+              data-testid="nav-cart-count"
+            >
+              {totalItems > 99 ? "99+" : totalItems}
+            </span>
+          )}
+        </LocalizedClientLink>
         <Transition
           show={cartDropdownOpen}
           as={Fragment}
@@ -100,7 +113,7 @@ const CartDropdown = ({
         >
           <PopoverPanel
             static
-            className="hidden small:block absolute top-[calc(100%+1px)] right-0 w-[420px] rounded-large bg-white text-ink shadow-card-hover"
+            className="hidden small:block absolute top-[calc(100%+1px)] right-0 w-[420px] rounded-card bg-surface text-ink shadow-card-hover ring-1 ring-line"
             data-testid="nav-cart-dropdown"
           >
             <div className="px-5 pt-5 pb-3">
@@ -182,9 +195,8 @@ const CartDropdown = ({
                     currencyCode={cartState.currency_code}
                   />
                   <div className="flex items-center justify-between">
-                    <span className="text-ui-fg-base font-semibold">
-                      Subtotaal{" "}
-                      <span className="font-normal">(incl. btw)</span>
+                    <span className="font-semibold">
+                      Subtotaal <span className="font-normal">(incl. btw)</span>
                     </span>
                     <span
                       className="text-lg font-semibold"
@@ -197,14 +209,12 @@ const CartDropdown = ({
                       })}
                     </span>
                   </div>
-                  <LocalizedClientLink href="/cart" passHref>
-                    <Button
-                      className="w-full !rounded-circle !bg-ink !text-paper hover:!bg-grey-80 !shadow-none !border-0"
-                      size="large"
-                      data-testid="go-to-cart-button"
-                    >
-                      Naar winkelwagen
-                    </Button>
+                  <LocalizedClientLink
+                    href="/cart"
+                    className={buttonClass("primary", "lg", "w-full")}
+                    data-testid="go-to-cart-button"
+                  >
+                    Naar winkelwagen
                   </LocalizedClientLink>
                 </div>
               </>
@@ -213,15 +223,12 @@ const CartDropdown = ({
                 <div className="flex py-16 flex-col gap-y-4 items-center justify-center">
                   <span className="font-semibold">Je winkelwagen is leeg</span>
                   <div>
-                    <LocalizedClientLink href="/store">
-                      <>
-                                                <Button
-                          onClick={close}
-                          className="!rounded-circle !bg-ink !text-paper hover:!bg-grey-80 !shadow-none !border-0"
-                        >
-                          Bekijk alle producten
-                        </Button>
-                      </>
+                    <LocalizedClientLink
+                      href="/store"
+                      onClick={close}
+                      className={buttonClass("primary")}
+                    >
+                      Bekijk alle producten
                     </LocalizedClientLink>
                   </div>
                 </div>
