@@ -1,6 +1,7 @@
 import { COMPANY } from "@lib/content/pages"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
 import { listCategories } from "@lib/data/categories"
+import Image from "next/image"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -75,9 +76,18 @@ export default async function Footer() {
           <div className="flex max-w-xs flex-col gap-y-3">
             <LocalizedClientLink
               href="/"
-              className="self-start rounded-field text-lg font-semibold uppercase tracking-[0.2em] text-ink focus-visible:outline-none focus-visible:shadow-focus"
+              className="-mx-1 self-start rounded-field px-1 focus-visible:outline-none focus-visible:shadow-focus"
+              data-testid="footer-logo"
             >
-              RC <span className="text-gold-ink">Choice</span>
+              {/* Origineel logo, onbewerkt (zelfde bestand als de header) */}
+              <Image
+                src="/rc-choice-logo.png"
+                alt="RC Choice"
+                width={1877}
+                height={1967}
+                sizes="54px"
+                className="h-14 w-auto"
+              />
             </LocalizedClientLink>
             <p className="text-small text-muted">
               Kabels en adapters voor thuis en kantoor. {FREE_SHIPPING_TEXT}.

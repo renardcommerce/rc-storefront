@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
@@ -22,10 +24,19 @@ export default function CheckoutLayout({
           </LocalizedClientLink>
           <LocalizedClientLink
             href="/"
-            className="text-lg font-semibold uppercase tracking-[0.2em] text-ink"
+            className="rounded-field px-1 focus-visible:outline-none focus-visible:shadow-focus"
             data-testid="store-link"
           >
-            RC <span className="text-gold-ink">Choice</span>
+            {/* Origineel logo, onbewerkt (zelfde bestand als de header) */}
+            <Image
+              src="/rc-choice-logo.png"
+              alt="RC Choice"
+              width={1877}
+              height={1967}
+              priority
+              sizes="42px"
+              className="h-11 w-auto"
+            />
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>
