@@ -25,9 +25,8 @@ test("kaart en veld gebruiken tokens, geen losse hexwaarden", () => {
 })
 
 // WCAG-contrast van de token-paren, gelezen uit tokens.css
-function rgb(css: string, name: string, scope = ":root") {
-  const block = css.slice(css.indexOf(scope))
-  const m = block.match(new RegExp(`--rc-${name}:\\s*(\\d+) (\\d+) (\\d+)`))
+function rgb(css: string, name: string) {
+  const m = css.match(new RegExp(`--rc-${name}:\\s*(\\d+) (\\d+) (\\d+)`))
   assert.ok(m, `token ${name} ontbreekt`)
   return [m[1], m[2], m[3]].map(Number)
 }
@@ -45,21 +44,17 @@ function ratio(a: number[], b: number[]) {
 
 test("tekst-tokens halen WCAG AA (4,5:1) op paper en bone", () => {
   const css = readFileSync(join(__dirname, "../../../../styles/tokens.css"), "utf8")
-  for (const scope of [":root", '[data-rc-style="wit"]']) {
-    const bg = (n: string) => {
-      try {
-        return rgb(css, n, scope)
-      } catch {
-        return rgb(css, n)
-      }
+  for (const fg of ["ink", "muted", "gold-ink"]) {
+    for (const b of ["paper", "bone", "surface"]) {
+      const r = ratio(rgb(css, fg), rgb(css, b))
+      assert.ok(r >= 4.5, `${fg} op ${b} = ${r.toFixed(2)}`)
     }
-    for (const fg of ["ink", "muted", "gold-ink"]) {
-      for (const b of ["paper", "bone", "surface"]) {
-        const r = ratio(rgb(css, fg), bg(b))
-        assert.ok(r >= 4.5, `${fg} op ${b} (${scope}) = ${r.toFixed(2)}`)
-      }
-    }
-    // goud als tekst alleen op ink
-    assert.ok(ratio(rgb(css, "gold"), rgb(css, "ink")) >= 4.5)
   }
+  // goud als tekst alleen op ink
+  assert.ok(ratio(rgb(css, "gold"), rgb(css, "ink")) >= 4.5)
+})
+
+test("er is één kleurvariant: geen data-rc-style-blokken meer", () => {
+  const css = readFileSync(join(__dirname, "../../../../styles/tokens.css"), "utf8")
+  assert.doesNotMatch(css, /data-rc-style/)
 })
