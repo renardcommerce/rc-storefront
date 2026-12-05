@@ -23,16 +23,18 @@ const SearchBar = ({ className }: { className?: string }) => {
         <Search
           size={18}
           aria-hidden="true"
-          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-grey-50"
+          className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
         />
         <input
           id="nav-search"
           type="search"
           name="q"
+          enterKeyHint="search"
           defaultValue={searchParams.get("q") ?? ""}
           placeholder="Zoek kabels, adapters…"
           autoComplete="off"
-          className="h-11 w-full rounded-circle border border-bone bg-paper pl-11 pr-4 text-sm text-ink placeholder:text-grey-50 focus:border-ink focus:bg-white focus:outline-none"
+          // 16 px op mobiel: iOS zoomt anders in bij focus
+          className="h-11 w-full rounded-full border border-line bg-bone/60 pl-11 pr-4 text-base text-ink transition-colors placeholder:text-muted hover:border-ink/30 focus:border-ink focus:bg-surface focus:outline-none small:text-small"
           data-testid="nav-search-input"
         />
       </div>
