@@ -33,6 +33,7 @@ const serviceLinks = [
   { name: "Veelgestelde vragen", href: "/content/faq" },
   { name: "Verzending & levering", href: "/content/verzending" },
   { name: "Retourneren", href: "/content/retourneren" },
+  { name: "Bestelling ontbinden", href: "/herroepen" },
   { name: "Contact", href: "/content/contact" },
 ]
 

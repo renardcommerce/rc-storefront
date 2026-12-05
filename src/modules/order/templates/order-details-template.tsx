@@ -8,6 +8,7 @@ import Items from "@modules/order/components/items"
 import OrderDetails from "@modules/order/components/order-details"
 import OrderSummary from "@modules/order/components/order-summary"
 import ShippingDetails from "@modules/order/components/shipping-details"
+import { buttonClass } from "@modules/common/components/ui/styles"
 import React from "react"
 
 type OrderDetailsTemplateProps = {
@@ -37,19 +38,32 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
         data-testid="order-details-container"
       >
         <OrderDetails order={order} showStatus />
-        {returnEligible && (
-          <LocalizedClientLink
-            href={`/account/orders/details/${order.id}/retour`}
-            className="inline-flex h-12 w-fit items-center rounded-circle bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-grey-80"
-            data-testid="return-button"
-          >
-            Retour aanmelden
-          </LocalizedClientLink>
+        {order.status !== "canceled" && (
+          <div className="flex flex-col gap-3 small:flex-row small:flex-wrap">
+            {/* Ontbindingsknop (herroepingsrecht): altijd zichtbaar, de 14 dagen
+                controleert de klantenservice bij ontvangst. */}
+            <LocalizedClientLink
+              href={`/herroepen?order=${encodeURIComponent(String(order.display_id))}`}
+              className={buttonClass("primary", "md", "w-full small:w-fit")}
+              data-testid="withdrawal-button"
+            >
+              Hier de overeenkomst ontbinden
+            </LocalizedClientLink>
+            {returnEligible && (
+              <LocalizedClientLink
+                href={`/account/orders/details/${order.id}/retour`}
+                className={buttonClass("secondary", "md", "w-full small:w-fit")}
+                data-testid="return-button"
+              >
+                Retour aanmelden
+              </LocalizedClientLink>
+            )}
+          </div>
         )}
         <Items order={order} />
         <ShippingDetails order={order} />
         <OrderSummary order={order} />
-        <Help />
+        <Help orderNumber={order.display_id} />
       </div>
     </div>
   )

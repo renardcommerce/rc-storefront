@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
+import { clx } from "@medusajs/ui"
 import { ChevronDown } from "lucide-react"
 
 import {
@@ -11,6 +12,7 @@ import {
 } from "@lib/content/pages"
 import { withSeo } from "@lib/seo"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import PrintButton from "@modules/common/components/print-button"
 import { badgeClass, buttonClass } from "@modules/common/components/ui/styles"
 
 type Props = {
@@ -36,14 +38,14 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 // E-mailadressen in lopende tekst klikbaar maken.
-const EMAIL_RE = /([w.+-]+@[w-]+.[w.]+)/g
+const EMAIL_RE = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)/g
 const withLinks = (text: string) =>
   text.split(EMAIL_RE).map((part, i) =>
     i % 2 === 1 ? (
       <a
         key={i}
         href={`mailto:${part}`}
-        className="break-all font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
+        className="break-words font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
       >
         {part}
       </a>
@@ -53,6 +55,8 @@ const withLinks = (text: string) =>
   )
 
 const SERVICE = ["faq", "contact", "verzending", "retourneren"]
+// Pagina die als formulier geprint kan worden (zonder header, footer en knoppen).
+const PRINTABLE = "modelformulier-herroeping"
 
 type Section = { q: string; body: ContentBlock[] }
 
@@ -81,11 +85,18 @@ const Block = ({ block }: { block: ContentBlock }) => {
       </ul>
     )
   }
+  if (block.type === "print") {
+    return <PrintButton text={block.text} />
+  }
   if (block.type === "link") {
     return (
       <LocalizedClientLink
         href={block.href}
-        className={buttonClass("primary", "lg", "w-fit")}
+        className={buttonClass(
+          block.variant ?? "primary",
+          block.variant === "secondary" ? "md" : "lg",
+          "w-full small:w-fit print:hidden"
+        )}
         data-testid="content-link"
       >
         {block.text}
@@ -111,7 +122,12 @@ export default async function ContentPage(props: Props) {
       className="content-container py-8 small:py-16"
       data-testid="content-page"
     >
-      <div className="mx-auto flex max-w-2xl flex-col gap-y-4 text-body text-ink/90">
+      <div
+        className={clx(
+          "mx-auto flex max-w-2xl flex-col gap-y-4 text-body text-ink/90",
+          slug === PRINTABLE && "print-sheet"
+        )}
+      >
         {SHOW_CONCEPT_LABEL && (
           <p
             className={badgeClass("gold", "w-fit")}
@@ -156,7 +172,7 @@ export default async function ContentPage(props: Props) {
         )}
         <nav
           aria-label="Klantenservice en juridisch"
-          className="mt-10 border-t border-line pt-6"
+          className="mt-10 border-t border-line pt-6 print:hidden"
         >
           <p className="eyebrow mb-3">Meer informatie</p>
           <ul className="flex flex-wrap gap-2">
@@ -171,6 +187,14 @@ export default async function ContentPage(props: Props) {
                 </LocalizedClientLink>
               </li>
             ))}
+            <li>
+              <LocalizedClientLink
+                href="/herroepen"
+                className="inline-flex min-h-tap items-center rounded-full bg-bone px-4 text-small font-medium text-ink transition-colors hover:bg-line focus-visible:outline-none focus-visible:shadow-focus"
+              >
+                Bestelling ontbinden
+              </LocalizedClientLink>
+            </li>
           </ul>
         </nav>
       </div>

@@ -44,7 +44,7 @@ export default async function OrderCompletedTemplate({
           <CartTotals totals={order} />
           <ShippingDetails order={order} />
           <PaymentDetails order={order} />
-          <Help />
+          <Help orderNumber={order.display_id} />
         </div>
       </div>
     </div>
