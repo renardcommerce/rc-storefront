@@ -1,11 +1,16 @@
 import { listProductsWithSort } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { PRODUCTS_PER_PAGE } from "@lib/util/pagination"
-import { Facets, hasFilters, ProductFilters } from "@lib/util/product-filters"
+import {
+  Facets,
+  FilterKey,
+  hasFilters,
+  ProductFilters,
+} from "@lib/util/product-filters"
 import { retryOnce } from "@lib/util/retry-once"
 import ProductPreview from "@modules/products/components/product-preview"
 import RetryButton from "@modules/store/components/retry-button"
-import ProductFilterBar from "@modules/store/components/product-filters"
+import ProductToolbar from "@modules/store/components/product-toolbar"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Pagination } from "@modules/store/components/pagination"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
@@ -30,6 +35,7 @@ export default async function PaginatedProducts({
   q,
   countryCode,
   filters,
+  hideFilters,
 }: {
   sortBy?: SortOptions
   page: number
@@ -38,8 +44,10 @@ export default async function PaginatedProducts({
   productsIds?: string[]
   q?: string
   countryCode: string
-  /** Alleen meegeven waar filters horen (winkelpagina); toont dan de filterbalk. */
+  /** Alleen meegeven waar filters horen (winkel, categorie); toont dan de filters. */
   filters?: ProductFilters
+  /** Filters die op deze pagina geen zin hebben (bv. categorie op een categoriepagina). */
+  hideFilters?: FilterKey[]
 }) {
   const queryParams: PaginatedProductsParams = {
     limit: PRODUCTS_PER_PAGE,
@@ -87,14 +95,14 @@ export default async function PaginatedProducts({
     console.error("Producten ophalen mislukt na 2 pogingen:", error)
     return (
       <div
-        className="rounded-large border border-grey-20 p-6 small:p-8"
+        className="rounded-card bg-surface p-6 ring-1 ring-inset ring-line small:p-8"
         role="alert"
         data-testid="products-error"
       >
         <p className="font-semibold text-ink">
           De producten konden niet worden geladen.
         </p>
-        <p className="mt-1 text-grey-60">
+        <p className="mt-1 text-muted">
           Er is tijdelijk een storing. Probeer het zo nog eens.
         </p>
         <RetryButton />
@@ -104,26 +112,48 @@ export default async function PaginatedProducts({
 
   const totalPages = Math.ceil(count / PRODUCT_LIMIT)
 
+  const toolbar = (
+    <ProductToolbar
+      sortBy={sortBy ?? "created_at"}
+      facets={filters ? facets : undefined}
+      filters={filters}
+      hide={hideFilters}
+      count={count}
+    />
+  )
+
   if (q && !products.length) {
     return (
-      <p className="text-grey-60" data-testid="no-results">
-        Geen producten gevonden voor “{q}”. Probeer een andere zoekterm.
-      </p>
+      <div
+        className="rounded-card bg-bone p-6 small:p-8"
+        data-testid="no-results"
+      >
+        <p className="font-semibold text-ink">
+          Geen producten gevonden voor “{q}”.
+        </p>
+        <p className="mt-1 text-muted">
+          Controleer de spelling of zoek op een algemener woord, zoals “HDMI” of
+          “USB-C”.
+        </p>
+        <LocalizedClientLink
+          href="/store"
+          className="mt-4 inline-flex min-h-tap items-center text-small font-semibold text-ink underline underline-offset-4"
+        >
+          Bekijk alle producten
+        </LocalizedClientLink>
+      </div>
     )
   }
-
-  const filterBar =
-    facets && filters ? <ProductFilterBar facets={facets} filters={filters} /> : null
 
   if (filters && hasFilters(filters) && !products.length) {
     return (
       <>
-        {filterBar}
-        <p className="text-grey-60" data-testid="no-filter-results">
-          Geen producten met deze filters.{" "}
-          <LocalizedClientLink href="/store" className="text-ink underline underline-offset-4">
-            Alle producten bekijken
-          </LocalizedClientLink>
+        {toolbar}
+        <p
+          className="rounded-card bg-bone p-6 text-muted"
+          data-testid="no-filter-results"
+        >
+          Geen producten met deze filters. Kies “Wissen” om alles te zien.
         </p>
       </>
     )
@@ -131,12 +161,9 @@ export default async function PaginatedProducts({
 
   return (
     <>
-      {filterBar}
-      <p className="mb-6 text-sm text-grey-60" data-testid="product-count">
-        {count} {count === 1 ? "product" : "producten"}
-      </p>
+      {toolbar}
       <ul
-        className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-4 small:gap-x-6 gap-y-10"
+        className="grid w-full grid-cols-2 gap-x-4 gap-y-8 small:grid-cols-3 small:gap-x-6 small:gap-y-10 medium:grid-cols-4"
         data-testid="products-list"
       >
         {products.map((p) => {

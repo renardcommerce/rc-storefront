@@ -10,15 +10,15 @@ export default async function PreviewPrice({ price }: { price: VariantPrice }) {
     <>
       {price.price_type === "sale" && (
         <span
-          className="text-sm line-through text-grey-50"
+          className="text-small text-muted line-through"
           data-testid="original-price"
         >
           {price.original_price}
         </span>
       )}
       <span
-        className={clx("text-base font-semibold text-ink", {
-          "text-ui-fg-interactive": price.price_type === "sale",
+        className={clx("text-body font-semibold text-ink", {
+          "text-danger": price.price_type === "sale",
         })}
         data-testid="price"
       >
