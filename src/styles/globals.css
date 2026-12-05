@@ -134,6 +134,13 @@
   }
 }
 
+/* Sticky koopbalk (productpagina, mobiel): ruimte zodat de footer vrij blijft */
+@media (max-width: 1023.98px) {
+  body.has-buy-bar {
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Productbeschrijving (gesaniteerde HTML) */
 .product-description > * + * {
   margin-top: 0.75rem;

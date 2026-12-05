@@ -4,8 +4,9 @@ import ImageGallery from "@modules/products/components/image-gallery"
 import ProductActions from "@modules/products/components/product-actions"
 import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
 import DeliveryBlock from "@modules/products/components/delivery-block"
-import SpecsBlock from "@modules/products/components/specs-block"
-import ProductTabs from "@modules/products/components/product-tabs"
+import ProductDescription from "@modules/products/components/product-description"
+import ProductDetails from "@modules/products/components/product-details"
+import { sanitizeDescription } from "@lib/util/sanitize-description"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
 import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
@@ -34,40 +35,47 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   return (
     <>
       <div
-        className="content-container flex flex-col small:flex-row small:items-start gap-y-8 small:gap-x-10 py-8 small:py-12 relative"
+        className="content-container pt-3 pb-10 small:pt-10 small:pb-16"
         data-testid="product-container"
       >
-        {/* Mobiel: titel → afbeeldingen → koopblok → productinfo. Desktop: 3 kolommen. */}
-        <div className="contents small:flex small:flex-col small:sticky small:top-48 small:max-w-[300px] small:w-full small:gap-y-6">
-          <div className="order-1 small:order-none">
+        {/* Mobiel: foto's → titel → koopblok → levering. Desktop: galerij links, koopkolom rechts (sticky). */}
+        <div className="grid grid-cols-1 gap-y-5 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:gap-x-12 medium:gap-x-16">
+          <div className="min-w-0 small:sticky small:top-28 small:self-start">
+            <ImageGallery images={images} productTitle={product.title} />
+          </div>
+          <div className="flex flex-col gap-y-5 small:sticky small:top-28 small:self-start">
             <ProductInfo product={product} />
-          </div>
-          <div className="order-4 small:order-none">
-            <ProductTabs product={product} />
+            <ProductOnboardingCta />
+            <Suspense
+              fallback={
+                <ProductActions
+                  disabled={true}
+                  product={product}
+                  region={region}
+                />
+              }
+            >
+              <ProductActionsWrapper id={product.id} region={region} />
+            </Suspense>
+            <DeliveryBlock />
           </div>
         </div>
-        <div className="order-2 small:order-none block w-full min-w-0 relative">
-          <ImageGallery images={images} productTitle={product.title} />
-        </div>
-        <div className="order-3 small:order-none flex flex-col small:sticky small:top-24 small:max-w-[320px] w-full gap-y-6 self-start">
-          <ProductOnboardingCta />
-          <Suspense
-            fallback={
-              <ProductActions
-                disabled={true}
-                product={product}
-                region={region}
-              />
-            }
-          >
-            <ProductActionsWrapper id={product.id} region={region} />
-          </Suspense>
-          <SpecsBlock product={product} />
-          <DeliveryBlock />
+
+        {/* Omschrijving + specificaties */}
+        <div className="mt-12 grid grid-cols-1 gap-y-10 border-t border-line pt-10 small:mt-20 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:gap-x-12 small:pt-14 medium:gap-x-16">
+          <section aria-labelledby="omschrijving-title" className="min-w-0">
+            <h2 id="omschrijving-title" className="text-h3 text-ink">
+              Over dit product
+            </h2>
+            <div className="mt-4 max-w-[68ch]">
+              <ProductDescription html={sanitizeDescription(product.description)} />
+            </div>
+          </section>
+          <ProductDetails product={product} />
         </div>
       </div>
       <div
-        className="content-container my-16 small:my-24"
+        className="content-container mb-16 small:mb-24"
         data-testid="related-products-container"
       >
         <Suspense fallback={<SkeletonRelatedProducts />}>
