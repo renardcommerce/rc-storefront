@@ -166,10 +166,11 @@ export default async function PaginatedProducts({
         className="grid w-full grid-cols-2 gap-x-4 gap-y-8 small:grid-cols-3 small:gap-x-6 small:gap-y-10 medium:grid-cols-4"
         data-testid="products-list"
       >
-        {products.map((p) => {
+        {products.map((p, i) => {
           return (
             <li key={p.id}>
-              <ProductPreview product={p} region={region} />
+              {/* eerste rij (2 mobiel, 4 desktop) direct laden: snellere LCP */}
+              <ProductPreview product={p} region={region} priority={i < 4} />
             </li>
           )
         })}
