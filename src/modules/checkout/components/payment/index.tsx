@@ -108,26 +108,26 @@ const Payment = ({
   }, [isOpen])
 
   return (
-    <div className="rounded-large bg-white p-5 small:p-8 shadow-card">
+    <div className="rounded-card bg-surface p-5 ring-1 ring-inset ring-line small:p-8">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-xl font-semibold text-ink gap-x-2 items-baseline",
+            "flex flex-row items-baseline gap-x-2 text-h3 text-ink",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && !paymentReady,
             }
           )}
         >
-          <span className="mr-2 text-grey-50">3.</span>Betaling
+          <span className="mr-1 text-muted">3.</span>Betaling
           {!isOpen && paymentReady && <CheckCircleSolid />}
         </Heading>
         {!isOpen && paymentReady && (
           <Text>
             <button
               onClick={handleEdit}
-              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-grey-60"
+              className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
               data-testid="edit-payment-button"
             >
               Wijzigen
@@ -198,7 +198,7 @@ const Payment = ({
 
           <Button
             size="large"
-            className="mt-6"
+            className="mt-6 w-full !rounded-full small:w-auto"
             onClick={handleSubmit}
             isLoading={isLoading}
             disabled={
@@ -264,7 +264,7 @@ const Payment = ({
           ) : null}
         </div>
       </div>
-          </div>
+    </div>
   )
 }
 

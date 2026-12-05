@@ -1,12 +1,17 @@
 "use client"
 
-import { Button, Heading } from "@medusajs/ui"
+import { useRef } from "react"
 
+import { HttpTypes } from "@medusajs/types"
+import { useIntersection } from "@lib/hooks/use-in-view"
+import { convertToLocale } from "@lib/util/money"
+import { getShippingLine } from "@lib/util/shipping"
 import CartTotals from "@modules/common/components/cart-totals"
 import DiscountCode from "@modules/checkout/components/discount-code"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import FreeShippingNotice from "@modules/common/components/free-shipping-notice"
-import { HttpTypes } from "@medusajs/types"
+import { buttonClass } from "@modules/common/components/ui/styles"
+import CheckoutBar from "@modules/cart/components/checkout-bar"
 
 type SummaryProps = {
   cart: HttpTypes.StoreCart & {
@@ -25,29 +30,40 @@ function getCheckoutStep(cart: HttpTypes.StoreCart) {
 }
 
 const Summary = ({ cart }: SummaryProps) => {
-  const step = getCheckoutStep(cart)
+  const href = "/checkout?step=" + getCheckoutStep(cart)
+  const buttonRef = useRef<HTMLDivElement>(null)
+  const inView = useIntersection(buttonRef, "0px")
+  const shippingPending =
+    getShippingLine(!!cart.shipping_methods?.length, cart.item_total, 0)
+      .kind === "pending"
 
   return (
     <div className="flex flex-col gap-y-5">
-      <Heading level="h2" className="text-xl font-semibold text-ink">
-        Overzicht
-      </Heading>
-      <DiscountCode cart={cart} />
+      <h2 className="text-h3 text-ink">Overzicht</h2>
       <FreeShippingNotice
         itemTotal={cart.item_total}
         currencyCode={cart.currency_code}
       />
+      <DiscountCode cart={cart} />
       <CartTotals totals={cart} />
-      <LocalizedClientLink
-        href={"/checkout?step=" + step}
-        data-testid="checkout-button"
-      >
-        <Button
-          className="w-full h-12 !rounded-circle !bg-ink !text-paper hover:!bg-grey-80 !shadow-none !border-0"
+      <div ref={buttonRef}>
+        <LocalizedClientLink
+          href={href}
+          className={buttonClass("primary", "lg", "w-full")}
+          data-testid="checkout-button"
         >
           Naar afrekenen
-        </Button>
-      </LocalizedClientLink>
+        </LocalizedClientLink>
+      </div>
+      <CheckoutBar
+        show={inView === false}
+        href={href}
+        label={shippingPending ? "Totaal excl. verzending" : "Totaal"}
+        total={convertToLocale({
+          amount: cart.total ?? 0,
+          currency_code: cart.currency_code,
+        })}
+      />
     </div>
   )
 }

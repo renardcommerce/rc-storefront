@@ -11,25 +11,30 @@ const CartTemplate = ({
   cart: HttpTypes.StoreCart | null
   customer: HttpTypes.StoreCustomer | null
 }) => {
+  const count = cart?.items?.reduce((n, i) => n + i.quantity, 0) ?? 0
+
   return (
-    <div className="py-8 small:py-12">
+    <div className="py-6 small:py-12">
       <div className="content-container" data-testid="cart-container">
         {cart?.items?.length ? (
           <>
-            <p className="eyebrow mb-2">Bestelling</p>
-            <h1 className="mb-6 text-2xl small:text-4xl font-semibold tracking-tight text-ink small:mb-10">
-              Winkelwagen
-            </h1>
-            <div className="grid grid-cols-1 small:grid-cols-[minmax(0,1fr)_380px] gap-6 small:gap-10 items-start">
-              <div className="flex min-w-0 flex-col gap-y-4">
-                {!customer && <SignInPrompt />}
-                <div className="rounded-large bg-white p-5 small:p-8 shadow-card">
-                  <ItemsTemplate cart={cart} />
-                </div>
+            <div className="mb-5 small:mb-8">
+              <p className="eyebrow mb-2">Bestelling</p>
+              <h1 className="text-h1 text-ink">Winkelwagen</h1>
+              <p className="mt-1 text-small text-muted">
+                {count} {count === 1 ? "artikel" : "artikelen"}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 items-start gap-6 small:grid-cols-[minmax(0,1fr)_380px] small:gap-10">
+              <div className="rounded-card bg-surface p-4 ring-1 ring-inset ring-line small:p-8">
+                <ItemsTemplate cart={cart} />
               </div>
               {cart.region && (
-                <div className="rounded-large bg-white p-5 small:p-8 shadow-card small:sticky small:top-40">
-                  <Summary cart={cart as any} />
+                <div className="flex flex-col gap-y-4 small:sticky small:top-40">
+                  <div className="rounded-card bg-surface p-5 ring-1 ring-inset ring-line small:p-8">
+                    <Summary cart={cart as any} />
+                  </div>
+                  {!customer && <SignInPrompt />}
                 </div>
               )}
             </div>

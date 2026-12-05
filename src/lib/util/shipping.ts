@@ -75,3 +75,27 @@ export function getDisplayTotals(t: TotalsInput) {
     total,
   }
 }
+
+export type ShippingLine =
+  | { kind: "amount"; amount: number }
+  | { kind: "free" }
+  | { kind: "pending" }
+
+/**
+ * Wat de verzendregel toont. Zolang er nog geen verzendmethode gekozen is
+ * (winkelwagen, begin checkout) zit verzending niet in het totaal: dan
+ * "Gratis" als de drempel gehaald is, anders "bij afrekenen" in plaats van
+ * een misleidende € 0,00.
+ */
+export function getShippingLine(
+  hasMethod: boolean,
+  itemTotal: number | null | undefined,
+  shipping: number
+): ShippingLine {
+  if (!hasMethod) {
+    return getFreeShippingStatus(itemTotal).isFree
+      ? { kind: "free" }
+      : { kind: "pending" }
+  }
+  return shipping > 0 ? { kind: "amount", amount: shipping } : { kind: "free" }
+}

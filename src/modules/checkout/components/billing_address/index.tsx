@@ -29,7 +29,7 @@ const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-3 small:gap-4">
         <Input
           label="Voornaam"
           name="billing_address.first_name"
@@ -48,27 +48,22 @@ const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
           required
           data-testid="billing-last-name-input"
         />
-        <Input
-          label="Adres"
-          name="billing_address.address_1"
-          autoComplete="address-line1"
-          value={formData["billing_address.address_1"]}
-          onChange={handleChange}
-          required
-          data-testid="billing-address-input"
-        />
-        <Input
-          label="Bedrijf"
-          name="billing_address.company"
-          value={formData["billing_address.company"]}
-          onChange={handleChange}
-          autoComplete="organization"
-          data-testid="billing-company-input"
-        />
+        <div className="col-span-2">
+          <Input
+            label="Straat en huisnummer"
+            name="billing_address.address_1"
+            autoComplete="address-line1"
+            value={formData["billing_address.address_1"]}
+            onChange={handleChange}
+            required
+            data-testid="billing-address-input"
+          />
+        </div>
         <Input
           label="Postcode"
           name="billing_address.postal_code"
           autoComplete="postal-code"
+          autoCapitalize="characters"
           value={formData["billing_address.postal_code"]}
           onChange={handleChange}
           required
@@ -80,32 +75,47 @@ const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
           autoComplete="address-level2"
           value={formData["billing_address.city"]}
           onChange={handleChange}
-        />
-        <CountrySelect
-          name="billing_address.country_code"
-          autoComplete="country"
-          region={cart?.region}
-          value={formData["billing_address.country_code"]}
-          onChange={handleChange}
           required
-          data-testid="billing-country-select"
+          data-testid="billing-city-input"
         />
-        <Input
-          label="Provincie"
+        <div className="col-span-2">
+          <CountrySelect
+            name="billing_address.country_code"
+            autoComplete="country"
+            region={cart?.region}
+            value={formData["billing_address.country_code"]}
+            onChange={handleChange}
+            required
+            data-testid="billing-country-select"
+          />
+        </div>
+        <div className="col-span-2">
+          <Input
+            label="Bedrijfsnaam (optioneel)"
+            name="billing_address.company"
+            autoComplete="organization"
+            value={formData["billing_address.company"]}
+            onChange={handleChange}
+            data-testid="billing-company-input"
+          />
+        </div>
+        {/* NL/BE kennen geen provincie in het adres; veld blijft leeg meegaan. */}
+        <input
+          type="hidden"
           name="billing_address.province"
-          autoComplete="address-level1"
-          value={formData["billing_address.province"]}
-          onChange={handleChange}
-          data-testid="billing-province-input"
+          value={formData["billing_address.province"] ?? ""}
         />
-        <Input
-          label="Telefoon"
-          name="billing_address.phone"
-          autoComplete="tel"
-          value={formData["billing_address.phone"]}
-          onChange={handleChange}
-          data-testid="billing-phone-input"
-        />
+        <div className="col-span-2">
+          <Input
+            label="Telefoon (optioneel)"
+            name="billing_address.phone"
+            type="tel"
+            autoComplete="tel"
+            value={formData["billing_address.phone"]}
+            onChange={handleChange}
+            data-testid="billing-phone-input"
+          />
+        </div>
       </div>
     </>
   )
