@@ -1,7 +1,7 @@
 "use client"
 
 import { convertToLocale } from "@lib/util/money"
-import { getDisplayTotals } from "@lib/util/shipping"
+import { getDisplayTotals, getShippingLine } from "@lib/util/shipping"
 import React from "react"
 
 type CartTotalsProps = {
@@ -15,67 +15,87 @@ type CartTotalsProps = {
     item_total?: number | null
     shipping_total?: number | null
     discount_total?: number | null
+    /** Alleen bij een winkelwagen: leeg = nog geen verzendmethode gekozen. */
+    shipping_methods?: unknown[] | null
   }
+  /** Tekst bij verzending zolang die nog niet gekozen is. */
+  pendingShippingText?: string
 }
 
-const CartTotals: React.FC<CartTotalsProps> = ({ totals }) => {
+const CartTotals: React.FC<CartTotalsProps> = ({
+  totals,
+  pendingShippingText = "Bij afrekenen",
+}) => {
   const { currency_code, total, tax_total } = totals
 
   // Alles incl. btw en onderling sluitend (zie getDisplayTotals).
   const display = getDisplayTotals(totals)
-  const subtotalInclTax = display.subtotal
-  const shipping_total = display.shipping
-  const discount_total = display.discount
+  const hasMethod = totals.shipping_methods
+    ? totals.shipping_methods.length > 0
+    : true
+  const shipping = getShippingLine(
+    hasMethod,
+    totals.item_total,
+    display.shipping
+  )
+  const money = (amount: number) => convertToLocale({ amount, currency_code })
 
   return (
     <div>
-      <div className="flex flex-col gap-y-2 text-sm text-grey-70">
+      <dl className="flex flex-col gap-y-2 text-small text-muted">
         <div className="flex items-center justify-between">
-          <span>Subtotaal (incl. btw)</span>
-          <span data-testid="cart-subtotal" data-value={subtotalInclTax}>
-            {convertToLocale({ amount: subtotalInclTax, currency_code })}
-          </span>
+          <dt>Subtotaal</dt>
+          <dd data-testid="cart-subtotal" data-value={display.subtotal}>
+            {money(display.subtotal)}
+          </dd>
         </div>
-        <div className="flex items-center justify-between">
-          <span>Verzending (incl. btw)</span>
-          <span data-testid="cart-shipping" data-value={shipping_total || 0}>
-            {convertToLocale({ amount: shipping_total ?? 0, currency_code })}
-          </span>
-        </div>
-        {!!discount_total && (
+        {!!display.discount && (
           <div className="flex items-center justify-between">
-            <span>Korting</span>
-            <span
-              className="text-ink"
+            <dt>Korting</dt>
+            <dd
+              className="text-success"
               data-testid="cart-discount"
-              data-value={discount_total || 0}
+              data-value={display.discount}
             >
-              -{" "}
-              {convertToLocale({
-                amount: discount_total ?? 0,
-                currency_code,
-              })}
-            </span>
+              − {money(display.discount)}
+            </dd>
           </div>
         )}
-        <div className="flex justify-between">
-          <span className="flex gap-x-1 items-center ">Waarvan btw</span>
-          <span data-testid="cart-taxes" data-value={tax_total || 0}>
-            {convertToLocale({ amount: tax_total ?? 0, currency_code })}
-          </span>
+        <div className="flex items-center justify-between">
+          <dt>Verzending</dt>
+          <dd
+            className={shipping.kind === "free" ? "text-success" : undefined}
+            data-testid="cart-shipping"
+            data-value={shipping.kind === "amount" ? shipping.amount : 0}
+          >
+            {shipping.kind === "amount"
+              ? money(shipping.amount)
+              : shipping.kind === "free"
+              ? "Gratis"
+              : pendingShippingText}
+          </dd>
         </div>
-      </div>
-      <div className="my-4 h-px w-full bg-bone" />
-      <div className="flex items-center justify-between text-ink">
-        <span className="font-semibold">Totaal (incl. btw)</span>
+      </dl>
+      <div className="my-4 h-px w-full bg-line" />
+      <div className="flex items-baseline justify-between text-ink">
+        <span className="font-semibold">
+          {shipping.kind === "pending" ? "Totaal excl. verzending" : "Totaal"}
+        </span>
         <span
-          className="text-xl font-semibold"
+          className="text-h3 font-semibold"
           data-testid="cart-total"
           data-value={total || 0}
         >
-          {convertToLocale({ amount: total ?? 0, currency_code })}
+          {money(total ?? 0)}
         </span>
       </div>
+      <p
+        className="mt-1 text-right text-small text-muted"
+        data-testid="cart-taxes"
+        data-value={tax_total || 0}
+      >
+        {tax_total ? `Inclusief ${money(tax_total)} btw` : "Inclusief btw"}
+      </p>
     </div>
   )
 }

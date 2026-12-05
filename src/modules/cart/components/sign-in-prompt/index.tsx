@@ -1,22 +1,19 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
+// Compacte regel onder het overzicht: geen blok vóór de artikelen.
 const SignInPrompt = () => {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 rounded-large bg-bone p-5 small:px-8">
-      <div>
-        <p className="font-semibold text-ink">Heb je al een account?</p>
-        <p className="mt-0.5 text-sm text-grey-70">
-          Log in voor een snellere checkout.
-        </p>
-      </div>
+    <p className="px-1 text-small text-muted">
+      Heb je een account?{" "}
       <LocalizedClientLink
         href="/account"
-        className="inline-flex h-10 items-center rounded-circle bg-white px-5 text-sm font-semibold text-ink shadow-card hover:shadow-card-hover"
+        className="inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
         data-testid="sign-in-button"
       >
-        Inloggen
-      </LocalizedClientLink>
-    </div>
+        Log in
+      </LocalizedClientLink>{" "}
+      voor een snellere checkout.
+    </p>
   )
 }
 

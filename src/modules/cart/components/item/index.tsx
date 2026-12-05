@@ -69,32 +69,36 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         <div className="flex items-start justify-between gap-x-3">
           <div className="min-w-0">
             <p
-              className="break-words text-sm font-medium text-ink"
+              className="line-clamp-2 break-words text-small font-medium text-ink"
               data-testid="product-title"
             >
               {item.product_title}
             </p>
-            {item.variant?.title && item.variant.title !== "Default" && (
-              <p
-                className="mt-0.5 text-xs text-grey-60"
-                data-testid="product-variant"
-              >
-                Variant: {item.variant.title}
-              </p>
-            )}
-            {isFull && (
-              <div className="mt-1 text-xs text-grey-60">
+            {item.variant?.title &&
+              !["default", "standaard", "default variant"].includes(
+                item.variant.title.toLowerCase()
+              ) && (
+                <p
+                  className="mt-0.5 text-small text-muted"
+                  data-testid="product-variant"
+                >
+                  Variant: {item.variant.title}
+                </p>
+              )}
+            {isFull && item.quantity > 1 && (
+              <div className="mt-1 flex items-baseline gap-1 text-small text-muted [&_span]:!text-small">
                 <LineItemUnitPrice
                   item={item}
                   style="tight"
                   currencyCode={currencyCode}
                 />
+                <span>per stuk</span>
               </div>
             )}
           </div>
-          <div className="shrink-0 whitespace-nowrap text-sm font-semibold text-ink">
+          <div className="shrink-0 whitespace-nowrap text-small font-semibold text-ink">
             {!isFull && (
-              <p className="text-right text-xs font-normal text-grey-60">
+              <p className="text-right text-small font-normal text-muted">
                 {item.quantity}×
               </p>
             )}
@@ -116,7 +120,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
               value={item.quantity}
               onChange={(e) => changeQuantity(parseInt(e.target.value))}
               disabled={updating || deleting}
-              className="h-10 rounded-circle border border-bone bg-paper px-4 text-sm text-ink"
+              className="min-h-tap rounded-full bg-surface pl-4 pr-8 text-body text-ink ring-1 ring-inset ring-line hover:ring-ink focus:outline-none focus-visible:shadow-focus"
               data-testid="product-select-button"
             >
               {Array.from(
@@ -132,7 +136,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
               type="button"
               onClick={handleDelete}
               disabled={deleting}
-              className="inline-flex items-center gap-x-1.5 text-sm text-grey-60 hover:text-ink"
+              className="inline-flex min-h-tap items-center gap-x-1.5 px-1 text-small text-muted hover:text-ink focus-visible:outline-none focus-visible:shadow-focus rounded-field"
               data-testid="product-delete-button"
             >
               {deleting ? <Spinner /> : <Trash size={16} aria-hidden="true" />}

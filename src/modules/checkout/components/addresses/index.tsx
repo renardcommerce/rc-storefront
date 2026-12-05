@@ -39,20 +39,20 @@ const Addresses = ({
   const [message, formAction] = useActionState(setAddresses, null)
 
   return (
-    <div className="rounded-large bg-white p-5 small:p-8 shadow-card">
+    <div className="rounded-card bg-surface p-5 ring-1 ring-inset ring-line small:p-8">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
-          className="flex flex-row text-xl font-semibold text-ink gap-x-2 items-baseline"
+          className="flex flex-row items-baseline gap-x-2 text-h3 text-ink"
         >
-          <span className="mr-2 text-grey-50">1.</span>Verzendadres
+          <span className="mr-1 text-muted">1.</span>Verzendadres
           {!isOpen && <CheckCircleSolid />}
         </Heading>
         {!isOpen && cart?.shipping_address && (
           <Text>
             <button
               onClick={handleEdit}
-              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-grey-60"
+              className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
               data-testid="edit-address-button"
             >
               Wijzigen
@@ -62,7 +62,7 @@ const Addresses = ({
       </div>
       {isOpen ? (
         <form action={formAction}>
-          <div className="pb-8">
+          <div>
             <ShippingAddress
               customer={customer}
               checked={sameAsBilling}
@@ -82,7 +82,10 @@ const Addresses = ({
                 <BillingAddress cart={cart} />
               </div>
             )}
-            <SubmitButton className="mt-6" data-testid="submit-address-button">
+            <SubmitButton
+              className="mt-6 w-full !rounded-full small:w-auto"
+              data-testid="submit-address-button"
+            >
               Verder naar verzending
             </SubmitButton>
             <ErrorMessage error={message} data-testid="address-error-message" />
@@ -175,7 +178,7 @@ const Addresses = ({
           </div>
         </div>
       )}
-          </div>
+    </div>
   )
 }
 
