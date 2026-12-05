@@ -8,9 +8,12 @@ import PreviewPrice from "./price"
 export default async function ProductPreview({
   product,
   isFeatured,
+  priority,
 }: {
   product: HttpTypes.StoreProduct
   isFeatured?: boolean
+  /** Eerste rij van een raster: afbeelding direct laden. */
+  priority?: boolean
   region: HttpTypes.StoreRegion
 }) {
   const { cheapestPrice } = getProductPrice({
@@ -28,6 +31,7 @@ export default async function ProductPreview({
           images={product.images}
           size="square"
           isFeatured={isFeatured}
+          priority={priority}
           hoverImage={getHoverPhoto(product)}
         />
         <div className="mt-3 px-0.5 small:mt-4">

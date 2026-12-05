@@ -10,6 +10,8 @@ type ThumbnailProps = {
   images?: any[] | null
   size?: "small" | "medium" | "large" | "full" | "square"
   isFeatured?: boolean
+  /** Bovenaan de pagina (eerste rij): direct laden voor een snellere LCP. */
+  priority?: boolean
   // Tweede foto, alleen zichtbaar bij hover op desktop.
   hoverImage?: string | null
   className?: string
@@ -21,6 +23,7 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
   images,
   size = "small",
   isFeatured,
+  priority,
   hoverImage,
   className,
   "data-testid": dataTestid,
@@ -44,7 +47,11 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
       )}
       data-testid={dataTestid}
     >
-      <ImageOrPlaceholder image={initialImage} size={size} />
+      <ImageOrPlaceholder
+        image={initialImage}
+        size={size}
+        priority={priority}
+      />
       {initialImage && hoverImage && (
         <div className="absolute inset-0 hidden bg-bone opacity-0 transition-opacity duration-300 small:block [@media(hover:hover)]:group-hover:opacity-100">
           <Image
@@ -66,7 +73,8 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
 const ImageOrPlaceholder = ({
   image,
   size,
-}: Pick<ThumbnailProps, "size"> & { image?: string }) => {
+  priority,
+}: Pick<ThumbnailProps, "size" | "priority"> & { image?: string }) => {
   return image ? (
     <Image
       src={image}
@@ -74,7 +82,8 @@ const ImageOrPlaceholder = ({
       className="absolute inset-0 object-contain object-center p-4 mix-blend-multiply"
       draggable={false}
       quality={50}
-      sizes="(max-width: 576px) 280px, (max-width: 768px) 360px, (max-width: 992px) 480px, 800px"
+      sizes="(min-width: 1280px) 320px, (min-width: 1024px) 33vw, 50vw"
+      priority={priority}
       fill
     />
   ) : (

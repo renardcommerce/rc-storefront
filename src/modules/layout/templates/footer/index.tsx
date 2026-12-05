@@ -74,7 +74,7 @@ export default async function Footer() {
               href="/"
               className="self-start rounded-field text-lg font-semibold uppercase tracking-[0.2em] text-ink focus-visible:outline-none focus-visible:shadow-focus"
             >
-              RC <span className="text-gold">Choice</span>
+              RC <span className="text-gold-ink">Choice</span>
             </LocalizedClientLink>
             <p className="text-small text-muted">
               Kabels en adapters voor thuis en kantoor. {FREE_SHIPPING_TEXT}.

@@ -25,7 +25,7 @@ export default function CheckoutLayout({
             className="text-lg font-semibold uppercase tracking-[0.2em] text-ink"
             data-testid="store-link"
           >
-            RC <span className="text-gold">Choice</span>
+            RC <span className="text-gold-ink">Choice</span>
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>

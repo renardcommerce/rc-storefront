@@ -1,60 +1,39 @@
-import { Table } from "@medusajs/ui"
-
 import repeat from "@lib/util/repeat"
-import SkeletonCartItem from "@modules/skeletons/components/skeleton-cart-item"
-import SkeletonCodeForm from "@modules/skeletons/components/skeleton-code-form"
-import SkeletonOrderSummary from "@modules/skeletons/components/skeleton-order-summary"
 
+// Laadstaat winkelwagen: zelfde opbouw als CartTemplate.
 const SkeletonCartPage = () => {
   return (
-    <div className="py-12">
-      <div className="content-container">
-        <div className="grid grid-cols-1 small:grid-cols-[1fr_360px] gap-x-40">
-          <div className="flex flex-col bg-white p-6 gap-y-6">
-            <div className="bg-white flex items-start justify-between">
-              <div className="flex flex-col gap-y-2">
-                <div className="w-60 h-8 bg-gray-200 animate-pulse" />
-                <div className="w-48 h-6 bg-gray-200 animate-pulse" />
+    <div className="py-6 small:py-12" aria-busy="true">
+      <span className="sr-only" role="status">
+        Winkelwagen laden…
+      </span>
+      <div
+        className="content-container motion-safe:animate-pulse"
+        aria-hidden="true"
+      >
+        <div className="mb-5 small:mb-8">
+          <div className="mb-3 h-3 w-20 rounded bg-bone" />
+          <div className="h-9 w-48 rounded bg-bone small:h-11" />
+        </div>
+        <div className="grid grid-cols-1 items-start gap-6 small:grid-cols-[minmax(0,1fr)_380px] small:gap-10">
+          <div className="flex flex-col gap-y-6 rounded-card p-4 ring-1 ring-inset ring-line small:p-8">
+            {repeat(2).map((i) => (
+              <div key={i} className="flex gap-x-4">
+                <div className="h-20 w-20 shrink-0 rounded-large bg-bone small:h-24 small:w-24" />
+                <div className="flex flex-1 flex-col gap-y-2">
+                  <div className="h-4 w-full rounded bg-bone" />
+                  <div className="h-4 w-1/2 rounded bg-bone" />
+                  <div className="mt-2 h-11 w-24 rounded-full bg-bone" />
+                </div>
               </div>
-              <div>
-                <div className="w-14 h-8 bg-gray-200 animate-pulse" />
-              </div>
-            </div>
-            <div>
-              <div className="pb-3 flex items-center">
-                <div className="w-20 h-12 bg-gray-200 animate-pulse" />
-              </div>
-              <Table>
-                <Table.Header className="border-t-0">
-                  <Table.Row>
-                    <Table.HeaderCell className="!pl-0">
-                      <div className="w-10 h-6 bg-gray-200 animate-pulse" />
-                    </Table.HeaderCell>
-                    <Table.HeaderCell></Table.HeaderCell>
-                    <Table.HeaderCell>
-                      <div className="w-16 h-6 bg-gray-200 animate-pulse" />
-                    </Table.HeaderCell>
-                    <Table.HeaderCell>
-                      <div className="w-12 h-6 bg-gray-200 animate-pulse" />
-                    </Table.HeaderCell>
-                    <Table.HeaderCell className="!pr-0">
-                      <div className="flex justify-end">
-                        <div className="w-12 h-6 bg-gray-200 animate-pulse" />
-                      </div>
-                    </Table.HeaderCell>
-                  </Table.Row>
-                </Table.Header>
-                <Table.Body>
-                  {repeat(4).map((index) => (
-                    <SkeletonCartItem key={index} />
-                  ))}
-                </Table.Body>
-              </Table>
-            </div>
+            ))}
           </div>
-          <div className="flex flex-col gap-y-8">
-            <SkeletonOrderSummary />
-            <SkeletonCodeForm />
+          <div className="flex flex-col gap-y-4 rounded-card p-5 ring-1 ring-inset ring-line small:p-8">
+            <div className="h-6 w-32 rounded bg-bone" />
+            <div className="h-14 w-full rounded-field bg-bone" />
+            <div className="h-4 w-full rounded bg-bone" />
+            <div className="h-4 w-full rounded bg-bone" />
+            <div className="mt-2 h-[3.25rem] w-full rounded-full bg-bone" />
           </div>
         </div>
       </div>

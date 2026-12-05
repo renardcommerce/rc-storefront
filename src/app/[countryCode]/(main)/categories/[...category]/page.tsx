@@ -78,7 +78,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const title = titleWithBrand(name)
 
     const description =
-      productCategory.description ?? `Bekijk ${name} van RC Choice.`
+      productCategory.description ||
+      `${name} kopen bij RC Choice. Gratis verzending vanaf € 20 (NL & BE).`
 
     const filtered = hasFilters(categoryFilters(searchParams))
     const seoPageNr = filtered ? 1 : seoPage(searchParams.page)
@@ -101,7 +102,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       ...(filtered ? { robots: { index: false, follow: true } } : {}),
       description: metaText(
         productCategory.description,
-        `Bekijk ${name} van RC Choice.`
+        `${name} kopen bij RC Choice. Gratis verzending vanaf € 20 (NL & BE).`
       ),
       alternates: {
         canonical: canonicalPath(
