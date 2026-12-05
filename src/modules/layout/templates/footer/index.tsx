@@ -1,3 +1,4 @@
+import { COMPANY } from "@lib/content/pages"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
 import { listCategories } from "@lib/data/categories"
 
@@ -8,12 +9,14 @@ const serviceLinks = [
   { name: "Contact", href: "/content/contact" },
   { name: "Verzending & levering", href: "/content/verzending" },
   { name: "Retourneren & herroeping", href: "/content/retourneren" },
+  { name: "Bestelling ontbinden", href: "/herroepen", testId: "footer-withdrawal-link" },
   { name: "Mijn account", href: "/account", testId: "footer-account-link" },
 ]
 
 const legalLinks = [
   { name: "Algemene voorwaarden", href: "/content/algemene-voorwaarden" },
   { name: "Privacybeleid", href: "/content/privacybeleid" },
+  { name: "Modelformulier herroeping", href: "/content/modelformulier-herroeping" },
 ]
 
 // Links in de footer: op mobiel 44 px hoog (tikdoel), op desktop compact.
@@ -90,12 +93,23 @@ export default async function Footer() {
             <LinkColumn title="Over RC Choice" links={legalLinks} />
           </div>
         </div>
-        <div className="flex w-full flex-col gap-2 border-t border-line py-6 text-[0.75rem] text-muted small:flex-row small:justify-between">
+        <div className="flex w-full flex-col gap-1 border-t border-line py-6 text-[0.75rem] text-muted">
           <p>
-            © {new Date().getFullYear()} RC Choice, een merk van Renard
-            Commerce. Alle rechten voorbehouden.
+            © {new Date().getFullYear()} RC Choice, een merk van{" "}
+            {COMPANY.legalName}. Alle prijzen incl. btw.
           </p>
-          <p>Alle prijzen incl. btw.</p>
+          {/* Bedrijfsgegevens: enige bron is COMPANY in lib/content/pages.ts */}
+          <address className="not-italic" data-testid="footer-company">
+            {[
+              COMPANY.address,
+              COMPANY.email,
+              COMPANY.phone,
+              `KvK ${COMPANY.kvk}`,
+              `Btw ${COMPANY.vat}`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </address>
         </div>
       </div>
     </footer>

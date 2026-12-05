@@ -1,23 +1,39 @@
-import { Heading } from "@medusajs/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import React from "react"
 
-const Help = () => {
+const linkClass =
+  "inline-flex min-h-tap items-center rounded-field font-medium text-ink underline underline-offset-4 hover:text-gold-ink focus-visible:outline-none focus-visible:shadow-focus small:min-h-0 small:py-1"
+
+/** Hulp-links onder een bestelling (accountdetail en bevestigingspagina). */
+const Help = ({ orderNumber }: { orderNumber?: string | number }) => {
+  const withdrawHref = orderNumber
+    ? `/herroepen?order=${encodeURIComponent(String(orderNumber))}`
+    : "/herroepen"
+
   return (
-    <div className="mt-6">
-      <Heading className="text-base-semi">Hulp nodig?</Heading>
-      <div className="text-base-regular my-2">
-        <ul className="gap-y-2 flex flex-col">
-          <li>
-            <LocalizedClientLink href="/content/contact">Contact</LocalizedClientLink>
-          </li>
-          <li>
-            <LocalizedClientLink href="/content/retourneren">
-              Retourneren & herroeping
-            </LocalizedClientLink>
-          </li>
-        </ul>
-      </div>
+    <div className="mt-6 border-t border-line pt-6">
+      <h2 className="text-h3 text-ink">Hulp nodig?</h2>
+      <ul className="mt-2 flex flex-col text-body">
+        <li>
+          <LocalizedClientLink href="/content/contact" className={linkClass}>
+            Contact
+          </LocalizedClientLink>
+        </li>
+        <li>
+          <LocalizedClientLink href="/content/retourneren" className={linkClass}>
+            Retourneren &amp; herroeping
+          </LocalizedClientLink>
+        </li>
+        <li>
+          <LocalizedClientLink
+            href={withdrawHref}
+            className={linkClass}
+            data-testid="help-withdrawal-link"
+          >
+            Bestelling ontbinden (binnen 14 dagen)
+          </LocalizedClientLink>
+        </li>
+      </ul>
     </div>
   )
 }

@@ -2,7 +2,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { CONTENT_PAGES, LEVERTIJD, RETURN_ADDRESS } from "./pages"
+import { COMPANY, CONTENT_PAGES, LEVERTIJD, RETURN_ADDRESS } from "./pages"
 
 const pageText = (slug: string) =>
   CONTENT_PAGES[slug].blocks
@@ -37,5 +37,48 @@ test("geen placeholder of 'adres dat wij je doorgeven' meer", () => {
     const t = pageText(slug)
     assert.ok(!t.includes("[RETOURADRES"), `${slug}: placeholder zichtbaar`)
     assert.ok(!t.includes("adres dat wij je"), `${slug}: vaag retouradres`)
+  }
+})
+
+const hrefs = (slug: string) =>
+  CONTENT_PAGES[slug].blocks.flatMap((b) => (b.type === "link" ? [b.href] : []))
+
+test("bedrijfsgegevens uit COMPANY staan op contact, voorwaarden en privacy", () => {
+  for (const key of ["legalName", "address", "email", "kvk", "vat"] as const) {
+    assert.ok(COMPANY[key].trim(), `COMPANY.${key} is leeg`)
+  }
+  for (const slug of ["contact", "algemene-voorwaarden", "privacybeleid"]) {
+    const t = pageText(slug)
+    for (const v of [COMPANY.address, COMPANY.email, COMPANY.kvk, COMPANY.vat]) {
+      assert.ok(t.includes(v), `${slug}: ${v} ontbreekt`)
+    }
+  }
+})
+
+test("herroeping: ontbindingsknop gelinkt vanaf retour en contact", () => {
+  assert.ok(hrefs("retourneren").includes("/herroepen"))
+  assert.ok(hrefs("contact").includes("/herroepen"))
+  assert.ok(hrefs("retourneren").includes("/content/modelformulier-herroeping"))
+})
+
+test("herroeping volgens modelinstructie: 14 dagen, kosten retour, terugbetaling incl. standaardverzending", () => {
+  const t = pageText("retourneren")
+  assert.match(t, /binnen 14 dagen zonder opgave van reden/)
+  assert.match(t, /kosten van het terugsturen zijn voor jouw rekening/)
+  assert.match(t, /inclusief de kosten voor standaardverzending/)
+  assert.match(t, /uiterlijk 14 dagen nadat we je herroeping hebben ontvangen/)
+})
+
+test("modelformulier: wettelijke tekst voor goederen", () => {
+  const t = pageText("modelformulier-herroeping")
+  assert.match(t, /verkoop van de volgende goederen herroep\/herroepen/)
+  assert.match(t, /Doorhalen wat niet van toepassing is/)
+  assert.ok(t.includes(COMPANY.email))
+})
+
+test("privacy: verwerkers, bewaartermijnen, rechten en cookies", () => {
+  const t = pageText("privacybeleid")
+  for (const w of ["Medusa", "Mollie", "Resend", "E-Freight", "vervoerder", "7 jaar", "binnen een maand", "Autoriteit Persoonsgegevens", "_medusa_cart_id", "geen tracking"]) {
+    assert.ok(t.includes(w), `privacy: "${w}" ontbreekt`)
   }
 })
