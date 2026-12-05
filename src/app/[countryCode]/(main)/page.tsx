@@ -10,8 +10,7 @@ import { withSeo } from "@lib/seo"
 
 const BASE_METADATA: Metadata = {
   title: "RC Choice | Kabels & Accessoires",
-  description:
-    "Betrouwbare kabels, adapters en accessoires van RC Choice.",
+  description: "Betrouwbare kabels, adapters en accessoires van RC Choice.",
 }
 
 export async function generateMetadata(props: {
@@ -36,16 +35,17 @@ export default async function Home(props: {
     return null
   }
 
-  const { products } = await listHomeProducts(region).catch(() => ({
-    products: [],
+  const { products, curated } = await listHomeProducts(region).catch(() => ({
+    products: [] as Awaited<ReturnType<typeof listHomeProducts>>["products"],
+    curated: false,
   }))
 
   return (
     <>
       <Hero product={products[0]} />
-      <Categories region={region} />
-      <Popular products={products.slice(1)} region={region} />
       <Usps />
+      <Categories region={region} />
+      <Popular products={products.slice(1)} region={region} curated={curated} />
     </>
   )
 }
