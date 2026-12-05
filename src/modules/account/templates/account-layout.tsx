@@ -1,38 +1,53 @@
 import React from "react"
+import { clx } from "@medusajs/ui"
 
-import UnderlineLink from "@modules/common/components/interactive-link"
+import { HttpTypes } from "@medusajs/types"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 import AccountNav from "../components/account-nav"
-import { HttpTypes } from "@medusajs/types"
 
 interface AccountLayoutProps {
   customer: HttpTypes.StoreCustomer | null
   children: React.ReactNode
 }
 
+const linkClass =
+  "inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
+
 const AccountLayout: React.FC<AccountLayoutProps> = ({
   customer,
   children,
 }) => {
   return (
-    <div className="flex-1 small:py-12" data-testid="account-page">
-      <div className="flex-1 content-container h-full max-w-5xl mx-auto bg-white flex flex-col">
-        <div className="grid grid-cols-1  small:grid-cols-[240px_1fr] py-12">
-          <div>{customer && <AccountNav customer={customer} />}</div>
-          <div className="flex-1">{children}</div>
+    <div className="flex-1" data-testid="account-page">
+      <div className="content-container mx-auto flex h-full max-w-5xl flex-1 flex-col">
+        <div
+          className={clx(
+            "grid grid-cols-1 gap-y-6 py-6 small:gap-x-10 small:py-12",
+            customer && "small:grid-cols-[220px_1fr]"
+          )}
+        >
+          {customer && (
+            <div>
+              <AccountNav customer={customer} />
+            </div>
+          )}
+          <div className="min-w-0 flex-1">{children}</div>
         </div>
-        <div className="flex flex-col small:flex-row items-end justify-between small:border-t border-gray-200 py-12 gap-8">
-          <div>
-            <h3 className="text-xl-semi mb-4">Vragen?</h3>
-            <span className="txt-medium">
-              Antwoorden op veelgestelde vragen vind je op onze
-              pagina met veelgestelde vragen.
+        <div className="mb-10 flex flex-col gap-1 rounded-card bg-bone px-5 py-4 small:flex-row small:items-center small:justify-between small:px-8">
+          <p className="text-small text-ink">
+            <span className="font-semibold">Vragen?</span>{" "}
+            <span className="text-muted">
+              Over bestellen, verzending of retourneren.
             </span>
-          </div>
-          <div>
-            <UnderlineLink href="/content/faq">
+          </p>
+          <div className="flex gap-x-5 text-small">
+            <LocalizedClientLink href="/content/faq" className={linkClass}>
               Veelgestelde vragen
-            </UnderlineLink>
+            </LocalizedClientLink>
+            <LocalizedClientLink href="/content/contact" className={linkClass}>
+              Contact
+            </LocalizedClientLink>
           </div>
         </div>
       </div>

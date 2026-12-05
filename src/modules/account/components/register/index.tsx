@@ -20,19 +20,14 @@ const Register = ({ setCurrentView }: Props) => {
   const [message, formAction] = useActionState(signup, null)
 
   return (
-    <div
-      className="max-w-sm flex flex-col items-center"
-      data-testid="register-page"
-    >
-      <h1 className="text-large-semi uppercase mb-6">
-        Word RC Choice klant
-      </h1>
-      <p className="text-center text-base-regular text-ui-fg-base mb-4">
-        Maak je RC Choice klantprofiel aan en krijg toegang tot een prettigere
-        winkelervaring.
+    <div className="flex w-full flex-col" data-testid="register-page">
+      <p className="eyebrow mb-2">Account</p>
+      <h1 className="text-h1 text-ink">Account aanmaken</h1>
+      <p className="mb-6 mt-2 text-body text-muted">
+        Volg je bestellingen en reken de volgende keer sneller af.
       </p>
       <form className="w-full flex flex-col" action={formAction}>
-        <div className="flex flex-col w-full gap-y-2">
+        <div className="flex w-full flex-col gap-y-3">
           <Input
             label="Voornaam"
             name="first_name"
@@ -59,7 +54,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="email-input"
           />
           <Input
-            label="Telefoon"
+            label="Telefoon (optioneel)"
             name="phone"
             id="register-phone"
             type="tel"
@@ -80,7 +75,7 @@ const Register = ({ setCurrentView }: Props) => {
           error={typeof message === "string" ? message : null}
           data-testid="register-error"
         />
-        <span className="text-center text-ui-fg-base text-small-regular mt-6">
+        <p className="mt-5 text-small text-muted">
           Door een account aan te maken, ga je akkoord met het{" "}
           <LocalizedClientLink
             href="/content/privacybeleid"
@@ -96,21 +91,23 @@ const Register = ({ setCurrentView }: Props) => {
             Algemene voorwaarden
           </LocalizedClientLink>{" "}
           van RC Choice.
-        </span>
-        <SubmitButton className="w-full mt-6 min-h-[44px]" data-testid="register-button">
-          Word klant
+        </p>
+        <SubmitButton
+          className="mt-4 w-full min-h-[3.25rem]"
+          data-testid="register-button"
+        >
+          Account aanmaken
         </SubmitButton>
       </form>
-      <span className="text-center text-ui-fg-base text-small-regular mt-6">
+      <p className="mt-6 border-t border-line pt-5 text-center text-small text-muted">
         Al een account?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="underline inline-flex items-center min-h-[44px] -my-3"
+          className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink -my-3 inline-flex min-h-tap items-center"
         >
           Inloggen
         </button>
-        .
-      </span>
+      </p>
     </div>
   )
 }

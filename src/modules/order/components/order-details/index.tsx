@@ -35,14 +35,14 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
           <>
             <Text>
               Bestelstatus:{" "}
-              <span className="text-ui-fg-subtle " data-testid="order-status">
+              <span className="text-muted " data-testid="order-status">
                 {orderStatusLabel(order)}
               </span>
             </Text>
             <Text>
               Betaalstatus:{" "}
               <span
-                className="text-ui-fg-subtle "
+                className="text-muted "
                 data-testid="order-payment-status"
               >
                 {formatStatus(order.payment_status)}

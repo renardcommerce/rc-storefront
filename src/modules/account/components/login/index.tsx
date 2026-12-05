@@ -14,16 +14,14 @@ const Login = ({ setCurrentView }: Props) => {
   const [message, formAction] = useActionState(login, null)
 
   return (
-    <div
-      className="max-w-sm w-full flex flex-col items-center"
-      data-testid="login-page"
-    >
-      <h1 className="text-large-semi uppercase mb-6">Welkom terug</h1>
-      <p className="text-center text-base-regular text-ui-fg-base mb-8">
-        Log in voor een prettigere winkelervaring.
+    <div className="flex w-full flex-col" data-testid="login-page">
+      <p className="eyebrow mb-2">Account</p>
+      <h1 className="text-h1 text-ink">Inloggen</h1>
+      <p className="mb-6 mt-2 text-body text-muted">
+        Bekijk je bestellingen en reken sneller af.
       </p>
       <form className="w-full" action={formAction}>
-        <div className="flex flex-col w-full gap-y-2">
+        <div className="flex w-full flex-col gap-y-3">
           <Input
             label="E-mail"
             name="email"
@@ -46,27 +44,29 @@ const Login = ({ setCurrentView }: Props) => {
         </div>
         <LocalizedClientLink
           href="/wachtwoord-vergeten"
-          className="self-end inline-flex items-center min-h-[44px] text-small-regular underline"
+          className="mt-1 inline-flex min-h-tap items-center text-small text-ink underline underline-offset-4 hover:text-gold-ink"
           data-testid="forgot-password-link"
         >
           Wachtwoord vergeten?
         </LocalizedClientLink>
         <ErrorMessage error={message} data-testid="login-error-message" />
-        <SubmitButton data-testid="sign-in-button" className="w-full mt-6 min-h-[44px]">
+        <SubmitButton
+          data-testid="sign-in-button"
+          className="mt-4 w-full min-h-[3.25rem]"
+        >
           Inloggen
         </SubmitButton>
       </form>
-      <span className="text-center text-ui-fg-base text-small-regular mt-6">
+      <p className="mt-6 border-t border-line pt-5 text-center text-small text-muted">
         Nog geen account?{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
-          className="underline inline-flex items-center min-h-[44px] -my-3"
+          className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink -my-3 inline-flex min-h-tap items-center"
           data-testid="register-button"
         >
-          Word klant
+          Account aanmaken
         </button>
-        .
-      </span>
+      </p>
     </div>
   )
 }
