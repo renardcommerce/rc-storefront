@@ -275,7 +275,7 @@ export default function ProductActions({
           inStock={inStock}
           handleAddToCart={handleAddToCart}
           isAdding={isAdding}
-          show={!inView}
+          show={inView === false}
           optionsDisabled={!!disabled || isAdding}
         />
       </div>
