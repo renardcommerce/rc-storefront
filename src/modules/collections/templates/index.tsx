@@ -1,7 +1,6 @@
 import { Suspense } from "react"
 
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
-import RefinementList from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import PageHeader from "@modules/store/components/page-header"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
@@ -24,7 +23,6 @@ export default function CollectionTemplate({
   return (
     <div className="content-container py-8 small:py-12">
       <PageHeader eyebrow="Collectie" title={collection.title} />
-      <RefinementList sortBy={sort} />
       <Suspense
         fallback={
           <SkeletonProductGrid numberOfProducts={collection.products?.length} />

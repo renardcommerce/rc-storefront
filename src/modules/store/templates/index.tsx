@@ -1,7 +1,6 @@
 import { Suspense } from "react"
 
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
-import RefinementList from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
 import { ProductFilters } from "@lib/util/product-filters"
@@ -25,13 +24,15 @@ const StoreTemplate = ({
   const sort = sortBy || "created_at"
 
   return (
-    <div className="content-container py-8 small:py-12" data-testid="category-container">
+    <div
+      className="content-container py-8 small:py-12"
+      data-testid="category-container"
+    >
       <PageHeader
         eyebrow={q ? "Zoekresultaten" : "Assortiment"}
         title={q ? `Resultaten voor “${q}”` : "Alle producten"}
         titleTestId="store-page-title"
       />
-      <RefinementList sortBy={sort} />
       <Suspense fallback={<SkeletonProductGrid />}>
         <PaginatedProducts
           sortBy={sort}
