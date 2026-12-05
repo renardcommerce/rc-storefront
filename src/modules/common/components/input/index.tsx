@@ -44,17 +44,17 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             name={name}
             placeholder=" "
             required={required}
-            className="pt-4 pb-1 block w-full h-11 px-4 mt-0 bg-ui-bg-field border rounded-md appearance-none focus:outline-none focus:ring-0 focus:shadow-borders-interactive-with-active border-ui-border-base hover:bg-ui-bg-field-hover"
+            className="pt-5 pb-1 block w-full h-12 px-4 mt-0 bg-ui-bg-field border rounded-field appearance-none focus:outline-none focus:ring-0 focus:shadow-borders-interactive-with-active border-ui-border-base hover:border-ui-border-strong"
             {...props}
             ref={inputRef}
           />
           <label
             htmlFor={props.id ?? name}
             onClick={() => inputRef.current?.focus()}
-            className="flex items-center justify-center mx-3 px-1 transition-all absolute duration-300 top-3 -z-1 origin-0 text-ui-fg-subtle"
+            className="flex items-center justify-center mx-3 px-1 transition-all absolute duration-200 top-3.5 -z-1 origin-0 text-ui-fg-subtle"
           >
             {label}
-            {required && <span className="text-rose-500">*</span>}
+            {required && <span className="text-danger" aria-hidden="true">*</span>}
           </label>
           {type === "password" && (
             <button
@@ -62,7 +62,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               aria-label={showPassword ? "Wachtwoord verbergen" : "Wachtwoord tonen"}
               aria-pressed={showPassword}
               onClick={() => setShowPassword(!showPassword)}
-              className="text-ui-fg-subtle h-11 min-w-[44px] px-3 flex items-center justify-center focus:outline-none transition-all duration-150 outline-none focus:text-ui-fg-base absolute right-0 top-0"
+              className="text-ui-fg-subtle h-12 min-w-[44px] px-3 flex items-center justify-center focus:outline-none transition-all duration-150 outline-none focus:text-ui-fg-base absolute right-0 top-0"
             >
               {showPassword ? <Eye /> : <EyeOff />}
             </button>
