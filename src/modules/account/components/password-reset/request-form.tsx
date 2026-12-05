@@ -12,8 +12,8 @@ export default function RequestResetForm() {
 
   return (
     <div className="max-w-sm w-full" data-testid="password-forgot-page">
-      <h1 className="text-2xl font-semibold text-ink mb-3">Wachtwoord vergeten</h1>
-      <p className="text-base text-grey-70 mb-6">
+      <h1 className="mb-3 text-h1 text-ink">Wachtwoord vergeten</h1>
+      <p className="text-body text-muted mb-6">
         Vul je e-mailadres in. Je ontvangt een link om een nieuw wachtwoord in te stellen.
       </p>
       {state?.ok ? (
@@ -29,7 +29,7 @@ export default function RequestResetForm() {
           </SubmitButton>
         </form>
       )}
-      <LocalizedClientLink href="/account" className="inline-flex items-center min-h-[44px] mt-4 underline">
+      <LocalizedClientLink href="/account" className="mt-4 inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink">
         Terug naar inloggen
       </LocalizedClientLink>
     </div>

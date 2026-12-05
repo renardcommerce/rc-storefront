@@ -13,26 +13,26 @@ export default function ResetPasswordForm({ token, email }: { token: string; ema
 
   return (
     <div className="max-w-sm w-full" data-testid="password-reset-page">
-      <h1 className="text-2xl font-semibold text-ink mb-3">Nieuw wachtwoord instellen</h1>
+      <h1 className="mb-3 text-h1 text-ink">Nieuw wachtwoord instellen</h1>
       {state?.ok ? (
         <>
           <p className="text-base text-ink" role="status" data-testid="password-reset-success">
             {state.message}
           </p>
-          <LocalizedClientLink href="/account" className="inline-flex items-center min-h-[44px] mt-4 underline">
+          <LocalizedClientLink href="/account" className="mt-4 inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink">
             Naar inloggen
           </LocalizedClientLink>
         </>
       ) : !token ? (
         <>
           <ErrorMessage error="Deze link is ongeldig. Vraag een nieuwe link aan." data-testid="password-reset-error" />
-          <LocalizedClientLink href="/wachtwoord-vergeten" className="inline-flex items-center min-h-[44px] mt-4 underline">
+          <LocalizedClientLink href="/wachtwoord-vergeten" className="mt-4 inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink">
             Nieuwe link aanvragen
           </LocalizedClientLink>
         </>
       ) : (
         <form action={formAction} className="flex flex-col gap-y-2">
-          {email && <p className="text-base text-grey-70 mb-2">Voor {email}</p>}
+          {email && <p className="text-body text-muted mb-2">Voor {email}</p>}
           <input type="hidden" name="token" value={token} />
           <input type="hidden" name="email" value={email} />
           <Input label={`Nieuw wachtwoord (min. ${PASSWORD_MIN_LENGTH} tekens)`} name="password" type="password" autoComplete="new-password" required data-testid="password-input" />

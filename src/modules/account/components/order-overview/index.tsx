@@ -13,7 +13,7 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
         {orders.map((o) => (
           <div
             key={o.id}
-            className="border-b border-gray-200 pb-6 last:pb-0 last:border-none"
+            className="border-b border-line pb-6 last:pb-0 last:border-none"
           >
             <OrderCard order={o} />
           </div>
@@ -27,7 +27,7 @@ const OrderOverview = ({ orders }: { orders: HttpTypes.StoreOrder[] }) => {
       className="w-full flex flex-col items-center gap-y-4"
       data-testid="no-orders-container"
     >
-      <h2 className="text-large-semi">Nog geen bestellingen</h2>
+      <h2 className="text-h3 text-ink">Nog geen bestellingen</h2>
       <p className="text-base-regular">
         Je hebt nog niets besteld. Tijd om daar verandering in te brengen!
       </p>
