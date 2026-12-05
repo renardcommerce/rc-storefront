@@ -7,12 +7,12 @@ const usps: { icon: LucideIcon; title: string; text: string }[] = [
   {
     icon: Truck,
     title: `Gratis verzending vanaf € ${FREE_SHIPPING_THRESHOLD}`,
-    text: "Geldt voor bestellingen in Nederland en België.",
+    text: "Naar Nederland en België.",
   },
   {
     icon: RotateCcw,
     title: "14 dagen bedenktijd",
-    text: "Niet tevreden? Je kunt je bestelling binnen 14 dagen herroepen.",
+    text: "Niet tevreden? Herroep binnen 14 dagen.",
   },
   {
     icon: Headset,
@@ -21,24 +21,26 @@ const usps: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ]
 
+// Compacte strip direct onder de hero: op mobiel één regel per belofte.
 const Usps = () => {
   return (
-    <section className="bg-ink text-paper">
-      <div className="content-container py-10 small:py-14">
-        <ul className="grid grid-cols-1 gap-6 small:grid-cols-3 small:gap-8">
-          {usps.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-circle bg-gold">
-                <Icon size={22} className="text-ink" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="font-semibold text-paper">{title}</p>
-                <p className="mt-1 text-sm text-paper/75">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+    <section
+      aria-label="Onze beloftes"
+      className="border-b border-line bg-bone"
+    >
+      <ul className="content-container grid grid-cols-1 gap-y-3 py-5 small:grid-cols-3 small:gap-x-8 small:py-6">
+        {usps.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex items-center gap-3 small:items-start">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface ring-1 ring-inset ring-line">
+              <Icon size={18} className="text-gold-ink" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-small font-semibold text-ink">{title}</p>
+              <p className="hidden text-small text-muted small:block">{text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
