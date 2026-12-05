@@ -8,19 +8,19 @@
  * Kleuren als "R G B" zodat Tailwind-opaciteit werkt (bg-ink/80).
  *
  * Contrast (WCAG 2.1, gemeten):
- *   ink     op paper 17,5 · op bone 15,2  → alle tekst
- *   muted   op paper  6,9 · op bone  6,0  → secundaire tekst (AA)
- *   gold-ink op paper 5,6 · op bone  4,9  → gouden tekst/links op licht (AA)
+ *   ink     op paper 18,6 · op bone 16,6  → alle tekst
+ *   muted   op paper  7,3 · op bone  6,5  → secundaire tekst (AA)
+ *   gold-ink op paper 6,0 · op bone  5,3  → gouden tekst/links op licht (AA)
  *   gold    op ink    7,8                 → gouden tekst alléén op donker
- *   gold    op paper  2,3                 → NIET voor tekst; alleen accenten
+ *   gold    op paper  2,4                 → NIET voor tekst; alleen accenten
  */
 
 :root {
-  /* ── Kleur: variant "Warm" (standaard) ─────────────────────────────── */
-  --rc-paper: 250 248 243; /* #FAF8F3 paginagrond */
-  --rc-bone: 237 232 220; /* #EDE8DC vlakken, productfoto-achtergrond */
+  /* ── Kleur: witte basis met neutrale, koele vlakken ────────────────── */
+  --rc-paper: 255 255 255; /* #FFFFFF paginagrond */
+  --rc-bone: 243 242 239; /* #F3F2EF vlakken, productfoto-achtergrond */
   --rc-surface: 255 255 255; /* #FFFFFF kaarten, invoervelden */
-  --rc-line: 226 220 205; /* #E2DCCD randen, scheidingslijnen */
+  --rc-line: 228 226 221; /* #E4E2DD randen, scheidingslijnen */
   --rc-ink: 17 19 23; /* #111317 tekst, primaire knop, donkere banden */
   --rc-muted: 85 86 94; /* #55565E secundaire tekst */
   --rc-gold: 201 162 75; /* #C9A24B accent (decoratief / op donker) */
@@ -109,17 +109,6 @@ html:root {
   }
 }
 
-/*
- * Variant "Wit" (voorstel B): witte basis met neutrale, koele vlakken.
- * Zelfde merk-accenten (ink + goud); alleen de achtergronden verschillen.
- * Activeren: <html data-rc-style="wit">. Na Renards keuze blijft er één over.
- */
-[data-rc-style="wit"] {
-  --rc-paper: 255 255 255; /* #FFFFFF */
-  --rc-bone: 243 242 239; /* #F3F2EF */
-  --rc-surface: 255 255 255;
-  --rc-line: 228 226 221; /* #E4E2DD */
-}
 
 /* Medusa UI "primary"-knop (bg-ui-button-inverted) zet zelf geen tekstkleur:
    altijd lichte tekst op de inkt-knop, ook zonder extra klassen. */
