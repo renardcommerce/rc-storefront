@@ -40,10 +40,10 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
       >
         {/* Mobiel: foto's → titel → koopblok → levering. Desktop: galerij links, koopkolom rechts (sticky). */}
         <div className="grid grid-cols-1 gap-y-5 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:gap-x-12 medium:gap-x-16">
-          <div className="min-w-0 small:sticky small:top-28 small:self-start">
+          <div className="min-w-0 small:sticky small:top-36 small:self-start">
             <ImageGallery images={images} productTitle={product.title} />
           </div>
-          <div className="flex flex-col gap-y-5 small:sticky small:top-28 small:self-start">
+          <div className="flex flex-col gap-y-5 small:sticky small:top-36 small:self-start">
             <ProductInfo product={product} />
             <ProductOnboardingCta />
             <Suspense
