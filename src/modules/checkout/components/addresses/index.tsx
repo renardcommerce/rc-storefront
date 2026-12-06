@@ -12,6 +12,7 @@ import BillingAddress from "../billing_address"
 import ErrorMessage from "../error-message"
 import ShippingAddress from "../shipping-address"
 import { SubmitButton } from "../submit-button"
+import { hasFullShippingAddress } from "@lib/util/cart-address"
 
 const Addresses = ({
   cart,
@@ -48,7 +49,7 @@ const Addresses = ({
           <span className="mr-1 text-muted">1.</span>Verzendadres
           {!isOpen && <CheckCircleSolid />}
         </Heading>
-        {!isOpen && cart?.shipping_address && (
+        {!isOpen && hasFullShippingAddress(cart) && (
           <Text>
             <button
               onClick={handleEdit}
@@ -94,7 +95,7 @@ const Addresses = ({
       ) : (
         <div>
           <div className="text-small-regular">
-            {cart && cart.shipping_address ? (
+            {cart && cart.shipping_address && hasFullShippingAddress(cart) ? (
               <div className="flex items-start gap-x-8">
                 <div className="flex flex-col sm:flex-row items-start gap-y-4 sm:gap-y-0 gap-x-1 w-full min-w-0">
                   <div

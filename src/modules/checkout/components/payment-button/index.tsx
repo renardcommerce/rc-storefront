@@ -12,6 +12,7 @@ import { useElements, useStripe } from "@stripe/react-stripe-js"
 import { useSearchParams } from "next/navigation"
 import React, { useState } from "react"
 import ErrorMessage from "../error-message"
+import { hasFullShippingAddress } from "@lib/util/cart-address"
 
 type PaymentButtonProps = {
   cart: HttpTypes.StoreCart
@@ -24,7 +25,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
 }) => {
   const notReady =
     !cart ||
-    !cart.shipping_address ||
+    !hasFullShippingAddress(cart) ||
     !cart.billing_address ||
     !cart.email ||
     (cart.shipping_methods?.length ?? 0) < 1

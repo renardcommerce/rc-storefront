@@ -15,6 +15,7 @@ import {
 } from "./cookies"
 import { getRegion } from "./regions"
 import { getLocale } from "@lib/data/locale-actions"
+import { taxCountryUpdate } from "@lib/util/cart-address"
 
 /**
  * Retrieves a cart by its ID. If no ID is provided, it will use the cart ID from the cookies.
@@ -59,7 +60,10 @@ export async function getOrSetCart(countryCode: string) {
     throw new Error(`Geen regio gevonden voor landcode: ${countryCode}`)
   }
 
-  let cart = await retrieveCart(undefined, "id,region_id")
+  let cart = await retrieveCart(
+    undefined,
+    "id,region_id,shipping_address.country_code,shipping_address.address_1"
+  )
 
   const headers = {
     ...(await getAuthHeaders()),
@@ -67,8 +71,14 @@ export async function getOrSetCart(countryCode: string) {
 
   if (!cart) {
     const locale = await getLocale()
+    // Verzendland meteen meegeven: zonder land rekent Medusa geen btw uit.
+    const country = taxCountryUpdate(null, countryCode)
     const cartResp = await sdk.store.cart.create(
-      { region_id: region.id, locale: locale || undefined },
+      {
+        region_id: region.id,
+        locale: locale || undefined,
+        ...(country ? { shipping_address: { country_code: country } } : {}),
+      },
       {},
       headers
     )
@@ -78,10 +88,21 @@ export async function getOrSetCart(countryCode: string) {
 
     const cartCacheTag = await getCacheTag("carts")
     revalidateTag(cartCacheTag)
+    return cart
   }
 
-  if (cart && cart?.region_id !== region.id) {
-    await sdk.store.cart.update(cart.id, { region_id: region.id }, {}, headers)
+  const update: HttpTypes.StoreUpdateCart = {}
+  if (cart.region_id !== region.id) {
+    update.region_id = region.id
+  }
+  // Oudere carts zonder land (btw 0) alsnog een land geven; een door de
+  // klant ingevuld adres blijft staan.
+  const country = taxCountryUpdate(cart, countryCode)
+  if (country) {
+    update.shipping_address = { country_code: country }
+  }
+  if (Object.keys(update).length) {
+    await sdk.store.cart.update(cart.id, update, {}, headers)
     const cartCacheTag = await getCacheTag("carts")
     revalidateTag(cartCacheTag)
   }
@@ -439,7 +460,17 @@ export async function updateRegion(countryCode: string, currentPath: string) {
   }
 
   if (cartId) {
-    await updateCart({ region_id: region.id })
+    // Land wisselen (NL/BE) zet ook het verzendland voor de btw, zolang de
+    // klant nog geen adres heeft ingevuld.
+    const cart = await retrieveCart(
+      cartId,
+      "id,shipping_address.country_code,shipping_address.address_1"
+    )
+    const country = taxCountryUpdate(cart, countryCode)
+    await updateCart({
+      region_id: region.id,
+      ...(country ? { shipping_address: { country_code: country } } : {}),
+    })
     const cartCacheTag = await getCacheTag("carts")
     revalidateTag(cartCacheTag)
   }

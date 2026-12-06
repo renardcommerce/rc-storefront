@@ -12,6 +12,7 @@ import FreeShippingNotice from "@modules/common/components/free-shipping-notice"
 import MedusaRadio from "@modules/common/components/radio"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
+import { hasFullShippingAddress } from "@lib/util/cart-address"
 
 const PICKUP_OPTION_ON = "__PICKUP_ON"
 const PICKUP_OPTION_OFF = "__PICKUP_OFF"
@@ -181,7 +182,7 @@ const Shipping: React.FC<ShippingProps> = ({
           )}
         </Heading>
         {!isOpen &&
-          cart?.shipping_address &&
+          hasFullShippingAddress(cart) &&
           cart?.billing_address &&
           cart?.email && (
             <Text>
