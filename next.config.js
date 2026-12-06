@@ -1,4 +1,5 @@
 const checkEnvVariables = require("./check-env-variables")
+const { securityHeaders } = require("./src/lib/security-headers")
 
 checkEnvVariables()
 
@@ -13,6 +14,12 @@ const S3_PATHNAME = process.env.MEDUSA_CLOUD_S3_PATHNAME
  */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+
+  // Security-headers (CSP, HSTS, …): zie src/lib/security-headers.js
+  async headers() {
+    return securityHeaders()
+  },
 
   logging: {
     fetches: {
