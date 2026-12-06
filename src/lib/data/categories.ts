@@ -15,7 +15,8 @@ export const listCategories = async (query?: Record<string, any>) => {
       {
         query: {
           fields:
-            "*category_children, *products, *parent_category, *parent_category.parent_category",
+            // Geen *products: die maakten dit 4,5 MB (te groot voor de Next-cache).
+            "*category_children, *parent_category",
           limit,
           ...query,
         },
@@ -38,7 +39,8 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
       `/store/product-categories`,
       {
         query: {
-          fields: "*category_children, *products",
+          // Geen *products (100+ kB); de productlijst komt via listProducts.
+          fields: "*category_children, *parent_category, *parent_category.parent_category",
           handle,
         },
         next,
