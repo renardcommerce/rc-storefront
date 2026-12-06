@@ -31,7 +31,7 @@ export default async function OrderCompletedTemplate({
         >
           <Heading
             level="h1"
-            className="flex flex-col gap-y-3 text-ui-fg-base text-3xl mb-4"
+            className="flex flex-col gap-y-3 text-ink text-3xl mb-4"
           >
             <span>Bedankt!</span>
             <span>Je bestelling is geplaatst.</span>
@@ -44,7 +44,7 @@ export default async function OrderCompletedTemplate({
           <CartTotals totals={order} />
           <ShippingDetails order={order} />
           <PaymentDetails order={order} />
-          <Help />
+          <Help orderNumber={order.display_id} />
         </div>
       </div>
     </div>

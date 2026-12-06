@@ -1,6 +1,7 @@
+import { COMPANY } from "@lib/content/pages"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
 import { listCategories } from "@lib/data/categories"
-import { Text, clx } from "@medusajs/ui"
+import Image from "next/image"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -9,111 +10,116 @@ const serviceLinks = [
   { name: "Contact", href: "/content/contact" },
   { name: "Verzending & levering", href: "/content/verzending" },
   { name: "Retourneren & herroeping", href: "/content/retourneren" },
+  { name: "Bestelling ontbinden", href: "/herroepen", testId: "footer-withdrawal-link" },
+  { name: "Mijn account", href: "/account", testId: "footer-account-link" },
 ]
 
 const legalLinks = [
   { name: "Algemene voorwaarden", href: "/content/algemene-voorwaarden" },
   { name: "Privacybeleid", href: "/content/privacybeleid" },
+  { name: "Modelformulier herroeping", href: "/content/modelformulier-herroeping" },
 ]
 
+// Links in de footer: op mobiel 44 px hoog (tikdoel), op desktop compact.
+const linkClass =
+  "inline-flex min-h-tap items-center rounded-field text-small text-muted underline-offset-4 " +
+  "hover:text-ink hover:underline focus-visible:outline-none focus-visible:shadow-focus small:min-h-0 small:py-1"
+
+type FooterLink = { name: string; href: string; testId?: string }
+
+const LinkColumn = ({
+  title,
+  links,
+  testId,
+}: {
+  title: string
+  links: FooterLink[]
+  testId?: string
+}) => (
+  <div className="flex min-w-0 flex-col gap-y-2 small:gap-y-3">
+    <h2 className="eyebrow">{title}</h2>
+    <ul className="flex flex-col small:gap-y-1" data-testid={testId}>
+      {links.map((l) => (
+        <li key={l.href}>
+          <LocalizedClientLink
+            className={linkClass}
+            href={l.href}
+            data-testid={l.testId}
+          >
+            {l.name}
+          </LocalizedClientLink>
+        </li>
+      ))}
+    </ul>
+  </div>
+)
+
 export default async function Footer() {
-  const productCategories = await listCategories()
+  const productCategories = await listCategories().catch(() => null)
+
+  const categoryLinks: FooterLink[] = [
+    { name: "Alle producten", href: "/store" },
+    ...(productCategories ?? [])
+      .filter((c) => !c.parent_category)
+      .slice(0, 6)
+      .map((c) => ({
+        name: c.name,
+        href: `/categories/${c.handle}`,
+        testId: "category-link",
+      })),
+  ]
 
   return (
-    <footer className="w-full bg-bone mt-8">
-      <div className="content-container flex flex-col w-full">
-        <div className="flex flex-col gap-y-10 small:flex-row items-start justify-between py-14 small:py-20">
-          <div className="flex flex-col gap-y-3 max-w-xs">
+    <footer className="mt-8 w-full border-t border-line bg-bone">
+      <div className="content-container flex w-full flex-col">
+        <div className="grid grid-cols-1 gap-y-10 py-12 small:grid-cols-[minmax(0,1fr)_auto] small:gap-x-16 small:py-16">
+          <div className="flex max-w-xs flex-col gap-y-3">
             <LocalizedClientLink
               href="/"
-              className="text-lg font-semibold uppercase tracking-[0.2em] text-ink"
+              className="-mx-1 self-start rounded-field px-1 focus-visible:outline-none focus-visible:shadow-focus"
+              data-testid="footer-logo"
             >
-              RC <span className="text-gold">Choice</span>
+              {/* Origineel logo, onbewerkt (zelfde bestand als de header) */}
+              <Image
+                src="/rc-choice-logo.png"
+                alt="RC Choice"
+                width={1877}
+                height={1967}
+                sizes="54px"
+                className="h-14 w-auto"
+              />
             </LocalizedClientLink>
-            <Text className="text-sm text-grey-70">
+            <p className="text-small text-muted">
               Kabels en adapters voor thuis en kantoor. {FREE_SHIPPING_TEXT}.
-            </Text>
+            </p>
           </div>
-          <div className="gap-10 md:gap-x-16 grid grid-cols-2 xsmall:grid-cols-3 min-w-0">
-            {productCategories && productCategories?.length > 0 && (
-              <div className="flex flex-col gap-y-2">
-                <span className="eyebrow">
-                  Categorieën
-                </span>
-                <ul
-                  className="grid grid-cols-1 gap-2"
-                  data-testid="footer-categories"
-                >
-                  {productCategories
-                    ?.filter((c) => !c.parent_category)
-                    .slice(0, 6)
-                    .map((c) => (
-                      <li
-                        className="text-grey-70 text-sm"
-                        key={c.id}
-                      >
-                        <LocalizedClientLink
-                          className={clx("hover:text-ink hover:underline")}
-                          href={`/categories/${c.handle}`}
-                          data-testid="category-link"
-                        >
-                          {c.name}
-                        </LocalizedClientLink>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            )}
-            <div className="flex flex-col gap-y-2">
-              <span className="eyebrow">
-                Klantenservice
-              </span>
-              <ul className="grid grid-cols-1 gap-y-2 text-grey-70 text-sm">
-                {serviceLinks.map((l) => (
-                  <li key={l.href}>
-                    <LocalizedClientLink
-                      className="hover:text-ink hover:underline"
-                      href={l.href}
-                    >
-                      {l.name}
-                    </LocalizedClientLink>
-                  </li>
-                ))}
-                <li>
-                  <LocalizedClientLink
-                    className="inline-flex items-center min-h-[44px] hover:text-ink hover:underline"
-                    href="/account"
-                    data-testid="footer-account-link"
-                  >
-                    Mijn account
-                  </LocalizedClientLink>
-                </li>
-              </ul>
-            </div>
-            <div className="flex flex-col gap-y-2">
-              <span className="eyebrow">
-                Over RC Choice
-              </span>
-              <ul className="grid grid-cols-1 gap-y-2 text-grey-70 text-sm">
-                {legalLinks.map((l) => (
-                  <li key={l.href}>
-                    <LocalizedClientLink
-                      className="hover:text-ink hover:underline"
-                      href={l.href}
-                    >
-                      {l.name}
-                    </LocalizedClientLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 xsmall:grid-cols-3 small:gap-x-16">
+            <LinkColumn
+              title="Winkel"
+              links={categoryLinks}
+              testId="footer-categories"
+            />
+            <LinkColumn title="Klantenservice" links={serviceLinks} />
+            <LinkColumn title="Over RC Choice" links={legalLinks} />
           </div>
         </div>
-        <div className="flex w-full border-t border-grey-30 py-6 justify-between">
-          <Text className="text-xs text-grey-60">
-            © {new Date().getFullYear()} RC Choice, een merk van Renard
-            Commerce. Alle rechten voorbehouden.
-          </Text>
+        <div className="flex w-full flex-col gap-1 border-t border-line py-6 text-[0.75rem] text-muted">
+          <p>
+            © {new Date().getFullYear()} RC Choice, een merk van{" "}
+            {COMPANY.legalName}. Alle prijzen incl. btw.
+          </p>
+          {/* Bedrijfsgegevens: enige bron is COMPANY in lib/content/pages.ts */}
+          <address className="not-italic" data-testid="footer-company">
+            {[
+              COMPANY.address,
+              COMPANY.email,
+              COMPANY.phone,
+              `KvK ${COMPANY.kvk}`,
+              `Btw ${COMPANY.vat}`,
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+          </address>
         </div>
       </div>
     </footer>

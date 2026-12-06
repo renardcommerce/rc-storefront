@@ -1,4 +1,4 @@
-import { COMPANY, RETURN_ADDRESS } from "@lib/content/pages"
+import { COMPANY, RETURN_ADDRESS_LINES } from "@lib/content/pages"
 import { RETURN_COST_TEXT } from "@lib/content/returns"
 
 export type ReturnSheetItem = { title: string; quantity: number; reason: string }
@@ -35,7 +35,11 @@ const ReturnSheet = ({
       <div>
         <dt className="text-grey-60">Retouradres</dt>
         <dd className="font-semibold text-ink" data-testid="return-address">
-          {COMPANY.legalName}, {RETURN_ADDRESS}
+          {RETURN_ADDRESS_LINES.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
         </dd>
       </div>
     </dl>

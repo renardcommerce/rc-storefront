@@ -5,6 +5,7 @@ import { Heading, Text, clx } from "@medusajs/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import PaymentButton from "../payment-button"
 import { useSearchParams } from "next/navigation"
+import { hasFullShippingAddress } from "@lib/util/cart-address"
 
 const Review = ({ cart }: { cart: any }) => {
   const searchParams = useSearchParams()
@@ -15,23 +16,23 @@ const Review = ({ cart }: { cart: any }) => {
     cart?.gift_cards && cart?.gift_cards?.length > 0 && cart?.total === 0
 
   const previousStepsCompleted =
-    cart.shipping_address &&
+    hasFullShippingAddress(cart) &&
     cart.shipping_methods.length > 0 &&
     (cart.payment_collection || paidByGiftcard)
 
   return (
-    <div className="rounded-large bg-white p-5 small:p-8 shadow-card">
+    <div className="rounded-card bg-surface p-5 ring-1 ring-inset ring-line small:p-8">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-xl font-semibold text-ink gap-x-2 items-baseline",
+            "flex flex-row items-baseline gap-x-2 text-h3 text-ink",
             {
               "opacity-50 pointer-events-none select-none": !isOpen,
             }
           )}
         >
-          <span className="mr-2 text-grey-50">4.</span>Controleren
+          <span className="mr-1 text-muted">4.</span>Controleren
         </Heading>
       </div>
       {isOpen && previousStepsCompleted && (

@@ -21,12 +21,26 @@ module.exports = {
         padding: "padding-top padding-right padding-bottom padding-left",
       },
       colors: {
-        // RC CHOICE-palet (centraal; gebruik deze tokens, geen losse hexwaarden).
-        // gold alleen decoratief/op donkere vlakken: op paper te weinig contrast voor kleine tekst.
-        paper: "#FAF8F3",
-        bone: "#EDE8DC",
-        gold: "#C9A24B",
-        ink: "#111317",
+        // RC CHOICE-palet: waarden staan in src/styles/tokens.css (één bron).
+        // gold alleen decoratief/op donker; gold-ink voor gouden tekst op licht.
+        paper: "rgb(var(--rc-paper) / <alpha-value>)",
+        bone: "rgb(var(--rc-bone) / <alpha-value>)",
+        surface: "rgb(var(--rc-surface) / <alpha-value>)",
+        line: "rgb(var(--rc-line) / <alpha-value>)",
+        gold: {
+          DEFAULT: "rgb(var(--rc-gold) / <alpha-value>)",
+          ink: "rgb(var(--rc-gold-ink) / <alpha-value>)",
+        },
+        ink: "rgb(var(--rc-ink) / <alpha-value>)",
+        muted: "rgb(var(--rc-muted) / <alpha-value>)",
+        success: {
+          DEFAULT: "rgb(var(--rc-success) / <alpha-value>)",
+          bg: "rgb(var(--rc-success-bg) / <alpha-value>)",
+        },
+        danger: {
+          DEFAULT: "rgb(var(--rc-danger) / <alpha-value>)",
+          bg: "rgb(var(--rc-danger-bg) / <alpha-value>)",
+        },
         // Kleine tekst: grey-50/60/70 zijn donkerder gezet voor meer contrast.
         grey: {
           0: "#FFFFFF",
@@ -43,9 +57,9 @@ module.exports = {
         },
       },
       boxShadow: {
-        card: "0 1px 2px rgba(17,19,23,0.04), 0 4px 16px rgba(17,19,23,0.06)",
-        "card-hover":
-          "0 2px 4px rgba(17,19,23,0.06), 0 10px 28px rgba(17,19,23,0.10)",
+        card: "var(--rc-shadow-card)",
+        "card-hover": "var(--rc-shadow-card-hover)",
+        focus: "var(--rc-focus)",
       },
       borderRadius: {
         none: "0px",
@@ -53,6 +67,9 @@ module.exports = {
         base: "4px",
         rounded: "8px",
         large: "16px",
+        field: "var(--rc-radius-sm)",
+        card: "var(--rc-radius)",
+        panel: "var(--rc-radius-lg)",
         circle: "9999px",
       },
       maxWidth: {
@@ -69,6 +86,25 @@ module.exports = {
       },
       fontSize: {
         "3xl": "2rem",
+        // RC-typografie (tokens.css); koppen schalen vloeiend 375 → 1440 px
+        display: ["var(--rc-text-display)", { lineHeight: "1.05", letterSpacing: "-0.02em", fontWeight: "600" }],
+        h1: ["var(--rc-text-h1)", { lineHeight: "1.15", letterSpacing: "-0.015em", fontWeight: "600" }],
+        h2: ["var(--rc-text-h2)", { lineHeight: "1.2", letterSpacing: "-0.01em", fontWeight: "600" }],
+        h3: ["var(--rc-text-h3)", { lineHeight: "1.35", fontWeight: "600" }],
+        body: ["var(--rc-text-body)", { lineHeight: "1.6" }],
+        small: ["var(--rc-text-small)", { lineHeight: "1.5" }],
+        eyebrow: ["var(--rc-text-eyebrow)", { lineHeight: "1.4", letterSpacing: "0.18em", fontWeight: "600" }],
+      },
+      spacing: {
+        gutter: "var(--rc-gutter)",
+        section: "var(--rc-section)",
+        tap: "var(--rc-tap)",
+      },
+      minHeight: {
+        tap: "var(--rc-tap)",
+      },
+      minWidth: {
+        tap: "var(--rc-tap)",
       },
       fontFamily: {
         sans: [

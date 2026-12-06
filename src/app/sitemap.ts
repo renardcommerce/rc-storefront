@@ -4,7 +4,7 @@ import { CONTENT_PAGES } from "@lib/content/pages"
 import { listCategories } from "@lib/data/categories"
 import { listCollections } from "@lib/data/collections"
 import { listProducts } from "@lib/data/products"
-import { SEO_ENABLED } from "@lib/seo"
+import { SEO_ENABLED, withSitemapAlternates } from "@lib/seo"
 import { getBaseURL } from "@lib/util/env"
 
 // Sitemap staat pas aan bij livegang (NEXT_PUBLIC_SITE_INDEXABLE=true).
@@ -76,6 +76,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   } catch (e) {
     console.error("Sitemap: kon producten/categorieën niet ophalen", e)
+  }
+
+  // Met SEO aan: per URL de hreflang-varianten (nl-NL/nl-BE), zodat /be niet als
+  // dubbele content telt. De sitemap zelf blijft alleen /nl-URL's bevatten.
+  if (SEO_ENABLED) {
+    return entries.map((e) => withSitemapAlternates(e, base))
   }
 
   return entries

@@ -5,7 +5,8 @@ import { getRegion, listRegions } from "@lib/data/regions"
 import ProductTemplate from "@modules/products/templates"
 import { HttpTypes } from "@medusajs/types"
 import { getBaseURL } from "@lib/util/env"
-import { breadcrumbJsonLd, Crumb } from "@lib/seo"
+import { breadcrumbJsonLd, Crumb, withSeo } from "@lib/seo"
+import { productJsonLd } from "@lib/seo/product-jsonld"
 import JsonLd from "@modules/seo/json-ld"
 
 type Props = {
@@ -92,7 +93,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const description = metaDescription(product)
 
-  return {
+  // met SEO aan komen hreflang-varianten (nl-NL/nl-BE) mee via withSeo
+  return withSeo({
     title: `${product.title} | RC Choice`,
     description,
     alternates: {
@@ -103,7 +105,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       description,
       images: product.thumbnail ? [product.thumbnail] : [],
     },
-  }
+  }, () => ({}))
 }
 
 function metaDescription(product: HttpTypes.StoreProduct) {
@@ -117,35 +119,6 @@ function metaDescription(product: HttpTypes.StoreProduct) {
     .replace(/\s+/g, " ")
     .trim()
   return text.length > 155 ? `${text.slice(0, 152).trimEnd()}...` : text
-}
-
-function productJsonLd(product: HttpTypes.StoreProduct, countryCode: string) {
-  const variant = product.variants?.[0]
-  const price = variant?.calculated_price?.calculated_amount
-  const currency = variant?.calculated_price?.currency_code?.toUpperCase()
-  const ean = variant?.barcode || variant?.ean || undefined
-
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.title,
-    description: metaDescription(product),
-    image: (product.images || []).map((i) => i.url).slice(0, 5),
-    sku: variant?.sku || undefined,
-    gtin13: ean,
-    brand: { "@type": "Brand", name: "RC Choice" },
-    offers:
-      price != null && currency
-        ? {
-            "@type": "Offer",
-            url: `${getBaseURL()}/${countryCode}/products/${product.handle}`,
-            price: Number(price).toFixed(2),
-            priceCurrency: currency,
-            availability: "https://schema.org/InStock",
-            itemCondition: "https://schema.org/NewCondition",
-          }
-        : undefined,
-  }
 }
 
 function productCrumbs(product: HttpTypes.StoreProduct, countryCode: string): Crumb[] {
@@ -180,11 +153,12 @@ export default async function ProductPage(props: Props) {
     queryParams: { handle: params.handle },
   }).then(({ response }) => response.products[0])
 
-  const images = getImagesForVariant(pricedProduct, selectedVariantId) ?? []
-
+  // eerst de 404-check: een onbekende handle gaf hier een 500 (images van undefined)
   if (!pricedProduct) {
     notFound()
   }
+
+  const images = getImagesForVariant(pricedProduct, selectedVariantId) ?? []
 
   return (
     <>
@@ -192,7 +166,10 @@ export default async function ProductPage(props: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            productJsonLd(pricedProduct, params.countryCode)
+            productJsonLd(pricedProduct, {
+              url: `${getBaseURL()}/${params.countryCode}/products/${pricedProduct.handle}`,
+              description: metaDescription(pricedProduct),
+            })
           ).replace(/</g, "\\u003c"),
         }}
       />

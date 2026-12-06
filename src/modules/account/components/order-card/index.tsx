@@ -5,6 +5,7 @@ import Thumbnail from "@modules/products/components/thumbnail"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
+import { orderStatusLabel } from "@lib/util/order-status"
 
 type OrderCardProps = {
   order: HttpTypes.StoreOrder
@@ -25,10 +26,10 @@ const OrderCard = ({ order }: OrderCardProps) => {
 
   return (
     <div className="bg-white flex flex-col" data-testid="order-card">
-      <div className="uppercase text-large-semi mb-1">
+      <div className="uppercase text-h3 text-ink mb-1">
         #<span data-testid="order-display-id">{order.display_id}</span>
       </div>
-      <div className="flex items-center divide-x divide-gray-200 text-small-regular text-ui-fg-base">
+      <div className="flex items-center divide-x divide-gray-200 text-small-regular text-ink">
         <span className="pr-2" data-testid="order-created-at">
           {new Date(order.created_at).toLocaleDateString("nl-NL")}
         </span>
@@ -38,9 +39,12 @@ const OrderCard = ({ order }: OrderCardProps) => {
             currency_code: order.currency_code,
           })}
         </span>
-        <span className="pl-2">{`${numberOfLines} ${
+        <span className="px-2">{`${numberOfLines} ${
           numberOfLines > 1 ? "artikelen" : "artikel"
         }`}</span>
+        <span className="pl-2" data-testid="order-card-status">
+          {orderStatusLabel(order)}
+        </span>
       </div>
       <div className="grid grid-cols-2 small:grid-cols-4 gap-4 my-4">
         {order.items?.slice(0, 3).map((i) => {
@@ -51,9 +55,9 @@ const OrderCard = ({ order }: OrderCardProps) => {
               data-testid="order-item"
             >
               <Thumbnail thumbnail={i.thumbnail} images={[]} size="full" />
-              <div className="flex items-center text-small-regular text-ui-fg-base">
+              <div className="flex items-center text-small-regular text-ink">
                 <span
-                  className="text-ui-fg-base font-semibold"
+                  className="text-ink font-semibold"
                   data-testid="item-title"
                 >
                   {i.title}
@@ -64,12 +68,14 @@ const OrderCard = ({ order }: OrderCardProps) => {
             </div>
           )
         })}
-        {numberOfProducts > 4 && (
+        {numberOfProducts > 3 && (
           <div className="w-full h-full flex flex-col items-center justify-center">
-            <span className="text-small-regular text-ui-fg-base">
-              + {numberOfLines - 4}
+            <span className="text-small-regular text-ink">
+              + {numberOfProducts - 3}
             </span>
-            <span className="text-small-regular text-ui-fg-base">more</span>
+            <span className="text-small-regular text-ink">
+              {numberOfProducts - 3 === 1 ? "ander product" : "andere producten"}
+            </span>
           </div>
         )}
       </div>

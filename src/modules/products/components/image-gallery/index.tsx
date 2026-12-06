@@ -1,41 +1,156 @@
+"use client"
+
 import { HttpTypes } from "@medusajs/types"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 type ImageGalleryProps = {
   images: HttpTypes.StoreProductImage[]
   productTitle?: string
 }
 
-// Afbeeldingen (foto's én infographics) worden op natuurlijke verhouding
-// getoond: geen vaste aspect-ratio, dus geen lege witte vlakken.
+/**
+ * Productgalerij: één grote afbeelding tegelijk.
+ * Mobiel: swipen (scroll-snap, geen extra library) + teller.
+ * Desktop: pijlen + miniaturen. Alle afbeeldingen staan in de HTML (SEO),
+ * alleen de eerste laadt direct (LCP), de rest lazy.
+ */
 const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
   const visible = images.filter((image) => !!image.url)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+
+  const alt = (index: number) =>
+    productTitle
+      ? `${productTitle} – afbeelding ${index + 1} van ${visible.length}`
+      : `Productafbeelding ${index + 1} van ${visible.length}`
+
+  // Actieve dia volgen tijdens swipen/scrollen
+  useEffect(() => {
+    const track = trackRef.current
+    if (!track) return
+    const onScroll = () => {
+      const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth))
+      setActive((prev) => (prev === i ? prev : i))
+    }
+    track.addEventListener("scroll", onScroll, { passive: true })
+    return () => track.removeEventListener("scroll", onScroll)
+  }, [])
+
+  const goTo = useCallback(
+    (i: number) => {
+      const track = trackRef.current
+      if (!track) return
+      const next = Math.max(0, Math.min(visible.length - 1, i))
+      track.scrollTo({ left: next * track.clientWidth, behavior: "smooth" })
+      setActive(next)
+    },
+    [visible.length]
+  )
+
+  if (!visible.length) {
+    return <div className="aspect-square w-full rounded-panel bg-bone" />
+  }
 
   return (
-    <div className="flex flex-col w-full max-w-[720px] mx-auto gap-y-3 small:gap-y-4">
-      {visible.map((image, index) => (
+    <div className="w-full" data-testid="image-gallery">
+      <div className="relative">
         <div
-          key={image.id}
-          id={image.id}
-          className="w-full overflow-hidden rounded-large bg-bone shadow-card"
+          ref={trackRef}
+          className="no-scrollbar flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-panel bg-bone"
+          role="region"
+          aria-roledescription="carrousel"
+          aria-label={`Afbeeldingen van ${productTitle ?? "het product"}`}
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") goTo(active + 1)
+            if (e.key === "ArrowLeft") goTo(active - 1)
+          }}
         >
-          <Image
-            src={image.url}
-            alt={
-              productTitle
-                ? `${productTitle} – afbeelding ${index + 1} van ${visible.length}`
-                : `Productafbeelding ${index + 1} van ${visible.length}`
-            }
-            width={0}
-            height={0}
-            sizes="(max-width: 720px) 100vw, 720px"
-            className="block w-full h-auto mix-blend-multiply"
-            // Alleen de eerste afbeelding direct laden (LCP); de rest lazy.
-            priority={index === 0}
-            loading={index === 0 ? undefined : "lazy"}
-          />
+          {visible.map((image, index) => (
+            <div
+              key={image.id}
+              id={image.id}
+              className="relative aspect-square w-full shrink-0 snap-center"
+              aria-roledescription="dia"
+              aria-label={`${index + 1} van ${visible.length}`}
+            >
+              <Image
+                src={image.url}
+                alt={alt(index)}
+                fill
+                sizes="(max-width: 1023px) 100vw, (max-width: 1440px) 55vw, 760px"
+                className="object-contain mix-blend-multiply"
+                priority={index === 0}
+                loading={index === 0 ? undefined : "lazy"}
+              />
+            </div>
+          ))}
         </div>
-      ))}
+
+        {visible.length > 1 && (
+          <>
+            <span
+              className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/80 px-2.5 py-1 text-[0.75rem] font-semibold text-paper"
+              aria-live="polite"
+            >
+              {active + 1} / {visible.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => goTo(active - 1)}
+              disabled={active === 0}
+              aria-label="Vorige afbeelding"
+              className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-paper disabled:opacity-0 small:flex"
+            >
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => goTo(active + 1)}
+              disabled={active === visible.length - 1}
+              aria-label="Volgende afbeelding"
+              className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-paper disabled:opacity-0 small:flex"
+            >
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {visible.length > 1 && (
+        <ul
+          className="no-scrollbar mt-3 hidden gap-2 overflow-x-auto pb-1 small:flex"
+          aria-label="Kies een afbeelding"
+        >
+          {visible.map((image, index) => (
+            <li key={image.id} className="shrink-0">
+              <button
+                type="button"
+                onClick={() => goTo(index)}
+                aria-label={`Toon afbeelding ${index + 1}`}
+                aria-current={index === active ? "true" : undefined}
+                className={[
+                  "relative block h-14 w-14 overflow-hidden rounded-field bg-bone transition-shadow small:h-[4.5rem] small:w-[4.5rem]",
+                  index === active
+                    ? "ring-2 ring-ink"
+                    : "ring-1 ring-line hover:ring-muted",
+                ].join(" ")}
+              >
+                <Image
+                  src={image.url}
+                  alt=""
+                  fill
+                  sizes="72px"
+                  className="object-contain mix-blend-multiply"
+                  loading="lazy"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }

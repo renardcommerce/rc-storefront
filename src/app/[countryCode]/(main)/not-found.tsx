@@ -17,7 +17,7 @@ export default function NotFound() {
       code="404"
       eyebrow="Pagina niet gevonden"
       title="Deze pagina bestaat niet (meer)"
-      text="Het product is mogelijk verplaatst of de link klopt niet. Bekijk ons assortiment of ga terug naar de homepage."
+      text="De pagina is mogelijk verplaatst of de link klopt niet. Zoek bovenaan naar wat je nodig hebt, of bekijk ons assortiment."
       testId="not-found-page"
     >
       <LocalizedClientLink href="/store" className={primaryButtonClass}>

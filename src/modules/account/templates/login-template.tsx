@@ -28,12 +28,14 @@ const LoginTemplate = () => {
   }, [currentView])
 
   return (
-    <div className="w-full flex justify-start px-8 py-8">
-      {currentView === "sign-in" ? (
-        <Login setCurrentView={setCurrentView} />
-      ) : (
-        <Register setCurrentView={setCurrentView} />
-      )}
+    <div className="content-container flex justify-center py-8 small:py-16">
+      <div className="w-full max-w-md small:rounded-card small:bg-surface small:p-10 small:ring-1 small:ring-inset small:ring-line">
+        {currentView === "sign-in" ? (
+          <Login setCurrentView={setCurrentView} />
+        ) : (
+          <Register setCurrentView={setCurrentView} />
+        )}
+      </div>
     </div>
   )
 }

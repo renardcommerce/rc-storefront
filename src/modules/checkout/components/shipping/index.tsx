@@ -12,6 +12,7 @@ import FreeShippingNotice from "@modules/common/components/free-shipping-notice"
 import MedusaRadio from "@modules/common/components/radio"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useEffect, useState } from "react"
+import { hasFullShippingAddress } from "@lib/util/cart-address"
 
 const PICKUP_OPTION_ON = "__PICKUP_ON"
 const PICKUP_OPTION_OFF = "__PICKUP_OFF"
@@ -163,31 +164,31 @@ const Shipping: React.FC<ShippingProps> = ({
   }, [isOpen])
 
   return (
-    <div className="rounded-large bg-white p-5 small:p-8 shadow-card">
+    <div className="rounded-card bg-surface p-5 ring-1 ring-inset ring-line small:p-8">
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-xl font-semibold text-ink gap-x-2 items-baseline",
+            "flex flex-row items-baseline gap-x-2 text-h3 text-ink",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && cart.shipping_methods?.length === 0,
             }
           )}
         >
-          <span className="mr-2 text-grey-50">2.</span>Verzending
+          <span className="mr-1 text-muted">2.</span>Verzending
           {!isOpen && (cart.shipping_methods?.length ?? 0) > 0 && (
             <CheckCircleSolid />
           )}
         </Heading>
         {!isOpen &&
-          cart?.shipping_address &&
+          hasFullShippingAddress(cart) &&
           cart?.billing_address &&
           cart?.email && (
             <Text>
               <button
                 onClick={handleEdit}
-                className="text-sm font-medium text-ink underline underline-offset-4 hover:text-grey-60"
+                className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
                 data-testid="edit-delivery-button"
               >
                 Wijzigen
@@ -362,8 +363,9 @@ const Shipping: React.FC<ShippingProps> = ({
                               </span>
                               <span className="text-base-regular text-ui-fg-muted">
                                 {formatAddress(
-                                  (option as ShippingOptionWithZone).service_zone
-                                    ?.fulfillment_set?.location?.address as HttpTypes.StoreCartAddress
+                                  (option as ShippingOptionWithZone)
+                                    .service_zone?.fulfillment_set?.location
+                                    ?.address as HttpTypes.StoreCartAddress
                                 )}
                               </span>
                             </div>
@@ -390,7 +392,7 @@ const Shipping: React.FC<ShippingProps> = ({
             />
             <Button
               size="large"
-              className="mt"
+              className="mt-6 w-full !rounded-full small:w-auto"
               onClick={handleSubmit}
               isLoading={isLoading}
               disabled={!cart.shipping_methods?.[0]}
@@ -420,7 +422,7 @@ const Shipping: React.FC<ShippingProps> = ({
           </div>
         </div>
       )}
-          </div>
+    </div>
   )
 }
 

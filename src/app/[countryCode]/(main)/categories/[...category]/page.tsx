@@ -17,12 +17,28 @@ import JsonLd from "@modules/seo/json-ld"
 import { StoreRegion } from "@medusajs/types"
 import CategoryTemplate from "@modules/categories/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import {
+  hasFilters,
+  parseFilters,
+  ProductFilters,
+} from "@lib/util/product-filters"
+
+// Op een categoriepagina is "categorie" als filter zinloos; lengte en
+// aansluiting wel.
+const categoryFilters = (
+  sp: Record<string, string | undefined>
+): ProductFilters => {
+  const { categorie: _skip, ...rest } = parseFilters(sp)
+  return rest
+}
 
 type Props = {
   params: Promise<{ category: string[]; countryCode: string }>
   searchParams: Promise<{
     sortBy?: SortOptions
     page?: string
+    lengte?: string
+    aansluiting?: string
   }>
 }
 
@@ -62,30 +78,36 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const title = titleWithBrand(name)
 
     const description =
-      productCategory.description ?? `Bekijk ${name} van RC Choice.`
+      productCategory.description ||
+      `${name} kopen bij RC Choice. Gratis verzending vanaf € 20 (NL & BE).`
+
+    const filtered = hasFilters(categoryFilters(searchParams))
+    const seoPageNr = filtered ? 1 : seoPage(searchParams.page)
 
     const current: Metadata = {
       title,
       description,
+      ...(filtered ? { robots: { index: false, follow: true } } : {}),
       alternates: {
         // Volledig pad met landcode ("/nl/categories/usb-kabels"); eerder stond hier alleen de handle.
         canonical: canonicalPath(
           `/${params.countryCode}/categories/${params.category.join("/")}`,
-          seoPage(searchParams.page)
+          seoPageNr
         ),
       },
     }
 
     return withSeo(current, () => ({
       title: seoTitle(name, seoPage(searchParams.page)),
+      ...(filtered ? { robots: { index: false, follow: true } } : {}),
       description: metaText(
         productCategory.description,
-        `Bekijk ${name} van RC Choice.`
+        `${name} kopen bij RC Choice. Gratis verzending vanaf € 20 (NL & BE).`
       ),
       alternates: {
         canonical: canonicalPath(
           `/${params.countryCode}/categories/${params.category.join("/")}`,
-          seoPage(searchParams.page)
+          seoPageNr
         ),
       },
     }))
@@ -98,6 +120,7 @@ export default async function CategoryPage(props: Props) {
   const searchParams = await props.searchParams
   const params = await props.params
   const { sortBy } = searchParams
+  const filters = categoryFilters(searchParams)
 
   const productCategory = await getCategoryByHandle(params.category)
 
@@ -110,6 +133,8 @@ export default async function CategoryPage(props: Props) {
     basePath: `/${params.countryCode}/categories/${params.category.join("/")}`,
     countryCode: params.countryCode,
     filters: { category_id: [productCategory.id] },
+    // met filters klopt het API-totaal niet; de lijst toont dan zelf een lege staat
+    skipCountCheck: hasFilters(filters),
   })
 
   return (
@@ -119,7 +144,9 @@ export default async function CategoryPage(props: Props) {
           { name: "Home", path: `/${params.countryCode}` },
           {
             name: stripBrand(productCategory.name),
-            path: `/${params.countryCode}/categories/${params.category.join("/")}`,
+            path: `/${params.countryCode}/categories/${params.category.join(
+              "/"
+            )}`,
           },
         ])}
       />
@@ -128,6 +155,7 @@ export default async function CategoryPage(props: Props) {
         sortBy={sortBy}
         page={String(page)}
         countryCode={params.countryCode}
+        filters={filters}
       />
     </>
   )

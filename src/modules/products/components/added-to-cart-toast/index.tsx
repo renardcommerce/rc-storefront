@@ -24,11 +24,11 @@ const AddedToCartToast = ({
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-4 bottom-24 z-[60] small:inset-x-auto small:bottom-6 small:right-6 small:w-96"
+      className="pointer-events-none fixed inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[60] small:inset-x-auto small:bottom-6 small:right-6 small:top-auto small:w-96"
     >
       {status && (
         <div
-          className="pointer-events-auto flex items-start gap-x-3 rounded-large bg-ink p-4 text-paper shadow-card-hover"
+          className="pointer-events-auto flex items-start gap-x-3 rounded-card bg-ink p-4 text-paper shadow-card-hover motion-safe:animate-fade-in-top"
           data-testid="add-to-cart-toast"
         >
           <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-circle bg-paper text-ink">
@@ -47,7 +47,7 @@ const AddedToCartToast = ({
                 </p>
                 <LocalizedClientLink
                   href="/cart"
-                  className="mt-2 inline-block font-semibold underline underline-offset-4"
+                  className="mt-1 inline-flex min-h-tap items-center font-semibold underline underline-offset-4"
                   data-testid="toast-cart-link"
                 >
                   Bekijk winkelwagen
@@ -64,7 +64,7 @@ const AddedToCartToast = ({
             type="button"
             onClick={onClose}
             aria-label="Melding sluiten"
-            className="shrink-0 text-bone/80 hover:text-paper"
+            className="-m-2 flex h-tap w-tap shrink-0 items-center justify-center rounded-full text-bone/80 hover:text-paper focus-visible:outline-none focus-visible:shadow-focus"
           >
             <X size={16} aria-hidden="true" />
           </button>

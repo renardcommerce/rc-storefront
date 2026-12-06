@@ -56,17 +56,18 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
   }
 
   return (
-    <div className="w-full bg-white flex flex-col">
+    <div className="flex w-full flex-col">
       <div className="txt-medium">
-        <form action={(a) => addPromotionCode(a)} className="w-full mb-5">
-          <Label className="flex gap-x-1 my-2 items-center">
+        <form action={(a) => addPromotionCode(a)} className="w-full">
+          <Label className="flex items-center gap-x-1">
             <button
               onClick={() => setIsOpen(!isOpen)}
               type="button"
-              className="text-sm font-medium text-ink underline underline-offset-4 hover:text-grey-60"
+              aria-expanded={isOpen}
+              className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted focus-visible:outline-none focus-visible:shadow-focus"
               data-testid="add-discount-button"
             >
-              Kortingscode(s) toevoegen
+              Kortingscode toevoegen
             </button>
 
             {/* <Tooltip content="You can add multiple promotion codes">
@@ -76,7 +77,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
 
           {isOpen && (
             <>
-              <div className="flex w-full gap-x-2">
+              <div className="mt-2 flex w-full gap-x-2">
                 <Input
                   className="size-full"
                   id="promotion-input"

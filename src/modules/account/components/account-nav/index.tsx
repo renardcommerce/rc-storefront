@@ -1,16 +1,50 @@
 "use client"
 
 import { clx } from "@medusajs/ui"
-import { ArrowRightOnRectangle } from "@medusajs/icons"
+import {
+  ChevronLeft,
+  ChevronRight,
+  LayoutGrid,
+  LogOut,
+  MapPin,
+  Package,
+  User,
+} from "lucide-react"
 import { useParams, usePathname } from "next/navigation"
 
-import ChevronDown from "@modules/common/icons/chevron-down"
-import User from "@modules/common/icons/user"
-import MapPin from "@modules/common/icons/map-pin"
-import Package from "@modules/common/icons/package"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { HttpTypes } from "@medusajs/types"
 import { signout } from "@lib/data/customer"
+import { HttpTypes } from "@medusajs/types"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+
+const LINKS = [
+  {
+    href: "/account",
+    label: "Overzicht",
+    icon: LayoutGrid,
+    testId: "overview-link",
+  },
+  {
+    href: "/account/orders",
+    label: "Bestellingen",
+    icon: Package,
+    testId: "orders-link",
+  },
+  {
+    href: "/account/profile",
+    label: "Profiel",
+    icon: User,
+    testId: "profile-link",
+  },
+  {
+    href: "/account/addresses",
+    label: "Adressen",
+    icon: MapPin,
+    testId: "addresses-link",
+  },
+]
+
+const rowClass =
+  "flex min-h-[3.25rem] w-full items-center justify-between gap-3 px-4 text-body text-ink transition-colors hover:bg-bone focus-visible:outline-none focus-visible:shadow-focus"
 
 const AccountNav = ({
   customer,
@@ -19,6 +53,7 @@ const AccountNav = ({
 }) => {
   const route = usePathname()
   const { countryCode } = useParams() as { countryCode: string }
+  const current = route.split(`/${countryCode}`)[1] || "/"
 
   const handleLogout = async () => {
     await signout(countryCode)
@@ -26,173 +61,112 @@ const AccountNav = ({
 
   return (
     <div>
+      {/* Mobiel: op de overzichtspagina een lijst, elders een terug-link */}
       <div className="small:hidden" data-testid="mobile-account-nav">
-        {route !== `/${countryCode}/account` ? (
+        {current !== "/account" ? (
           <LocalizedClientLink
             href="/account"
-            className="flex items-center gap-x-2 text-small-regular py-2"
+            className="-ml-2 inline-flex min-h-tap items-center gap-x-1 rounded-full px-2 text-small font-medium text-muted hover:text-ink"
             data-testid="account-main-link"
           >
-            <>
-              <ChevronDown className="transform rotate-90" />
-              <span>Account</span>
-            </>
+            <ChevronLeft size={16} aria-hidden="true" />
+            Mijn account
           </LocalizedClientLink>
         ) : (
           <>
-            <div className="text-xl-semi mb-4 px-8">
+            <p className="eyebrow mb-2">Mijn account</p>
+            <p className="mb-4 text-h1 text-ink">
               Hallo {customer?.first_name}
-            </div>
-            <div className="text-base-regular">
-              <ul>
-                <li>
+            </p>
+            <ul className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-inset ring-line">
+              {LINKS.slice(1).map(({ href, label, icon: Icon, testId }) => (
+                <li key={href}>
                   <LocalizedClientLink
-                    href="/account/profile"
-                    className="flex items-center justify-between py-4 border-b border-gray-200 px-8"
-                    data-testid="profile-link"
+                    href={href}
+                    className={rowClass}
+                    data-testid={testId}
                   >
-                    <>
-                      <div className="flex items-center gap-x-2">
-                        <User size={20} />
-                        <span>Profiel</span>
-                      </div>
-                      <ChevronDown className="transform -rotate-90" />
-                    </>
+                    <span className="flex items-center gap-x-3">
+                      <Icon
+                        size={20}
+                        aria-hidden="true"
+                        className="text-muted"
+                      />
+                      {label}
+                    </span>
+                    <ChevronRight
+                      size={18}
+                      aria-hidden="true"
+                      className="text-muted"
+                    />
                   </LocalizedClientLink>
                 </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/addresses"
-                    className="flex items-center justify-between py-4 border-b border-gray-200 px-8"
-                    data-testid="addresses-link"
-                  >
-                    <>
-                      <div className="flex items-center gap-x-2">
-                        <MapPin size={20} />
-                        <span>Adressen</span>
-                      </div>
-                      <ChevronDown className="transform -rotate-90" />
-                    </>
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <LocalizedClientLink
-                    href="/account/orders"
-                    className="flex items-center justify-between py-4 border-b border-gray-200 px-8"
-                    data-testid="orders-link"
-                  >
-                    <div className="flex items-center gap-x-2">
-                      <Package size={20} />
-                      <span>Bestellingen</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </LocalizedClientLink>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="flex items-center justify-between py-4 border-b border-gray-200 px-8 w-full"
-                    onClick={handleLogout}
-                    data-testid="logout-button"
-                  >
-                    <div className="flex items-center gap-x-2">
-                      <ArrowRightOnRectangle />
-                      <span>Uitloggen</span>
-                    </div>
-                    <ChevronDown className="transform -rotate-90" />
-                  </button>
-                </li>
-              </ul>
-            </div>
-          </>
-        )}
-      </div>
-      <div className="hidden small:block" data-testid="account-nav">
-        <div>
-          <div className="pb-4">
-            <h3 className="text-base-semi">Account</h3>
-          </div>
-          <div className="text-base-regular">
-            <ul className="flex mb-0 justify-start items-start flex-col gap-y-4">
+              ))}
               <li>
-                <AccountNavLink
-                  href="/account"
-                  route={route!}
-                  data-testid="overview-link"
-                >
-                  Overzicht
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/profile"
-                  route={route!}
-                  data-testid="profile-link"
-                >
-                  Profiel
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/addresses"
-                  route={route!}
-                  data-testid="addresses-link"
-                >
-                  Adressen
-                </AccountNavLink>
-              </li>
-              <li>
-                <AccountNavLink
-                  href="/account/orders"
-                  route={route!}
-                  data-testid="orders-link"
-                >
-                  Bestellingen
-                </AccountNavLink>
-              </li>
-              <li className="text-grey-700">
                 <button
                   type="button"
+                  className={rowClass}
                   onClick={handleLogout}
                   data-testid="logout-button"
                 >
-                  Uitloggen
+                  <span className="flex items-center gap-x-3">
+                    <LogOut
+                      size={20}
+                      aria-hidden="true"
+                      className="text-muted"
+                    />
+                    Uitloggen
+                  </span>
                 </button>
               </li>
             </ul>
-          </div>
-        </div>
+          </>
+        )}
       </div>
+
+      {/* Desktop: vaste zijnavigatie */}
+      <nav
+        className="hidden small:block"
+        aria-label="Mijn account"
+        data-testid="account-nav"
+      >
+        <p className="eyebrow mb-3">Mijn account</p>
+        <ul className="flex flex-col gap-y-1">
+          {LINKS.map(({ href, label, icon: Icon, testId }) => {
+            const active = current === href
+            return (
+              <li key={href}>
+                <LocalizedClientLink
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={clx(
+                    "flex min-h-tap items-center gap-x-3 rounded-field px-3 text-small font-medium transition-colors focus-visible:outline-none focus-visible:shadow-focus",
+                    active
+                      ? "bg-bone text-ink"
+                      : "text-muted hover:bg-bone hover:text-ink"
+                  )}
+                  data-testid={testId}
+                >
+                  <Icon size={18} aria-hidden="true" />
+                  {label}
+                </LocalizedClientLink>
+              </li>
+            )
+          })}
+          <li className="mt-2 border-t border-line pt-2">
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="flex min-h-tap w-full items-center gap-x-3 rounded-field px-3 text-small font-medium text-muted transition-colors hover:bg-bone hover:text-ink focus-visible:outline-none focus-visible:shadow-focus"
+              data-testid="logout-button"
+            >
+              <LogOut size={18} aria-hidden="true" />
+              Uitloggen
+            </button>
+          </li>
+        </ul>
+      </nav>
     </div>
-  )
-}
-
-type AccountNavLinkProps = {
-  href: string
-  route: string
-  children: React.ReactNode
-  "data-testid"?: string
-}
-
-const AccountNavLink = ({
-  href,
-  route,
-  children,
-  "data-testid": dataTestId,
-}: AccountNavLinkProps) => {
-  const { countryCode }: { countryCode: string } = useParams()
-
-  const active = route.split(countryCode)[1] === href
-  return (
-    <LocalizedClientLink
-      href={href}
-      className={clx("text-ui-fg-subtle hover:text-ui-fg-base", {
-        "text-ui-fg-base font-semibold": active,
-      })}
-      data-testid={dataTestId}
-    >
-      {children}
-    </LocalizedClientLink>
   )
 }
 

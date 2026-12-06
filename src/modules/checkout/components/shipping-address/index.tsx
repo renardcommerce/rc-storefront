@@ -3,6 +3,8 @@ import { Container } from "@medusajs/ui"
 import Checkbox from "@modules/common/components/checkbox"
 import Input from "@modules/common/components/input"
 import { mapKeys } from "lodash"
+import { useParams } from "next/navigation"
+import { CHECKOUT_COUNTRIES } from "@lib/util/shipping"
 import React, { useEffect, useMemo, useState } from "react"
 import AddressSelect from "../address-select"
 import CountrySelect from "../country-select"
@@ -18,6 +20,10 @@ const ShippingAddress = ({
   checked: boolean
   onChange: () => void
 }) => {
+  const { countryCode } = useParams<{ countryCode?: string }>()
+  const defaultCountry =
+    countryCode && countryCode in CHECKOUT_COUNTRIES ? countryCode : ""
+
   const [formData, setFormData] = useState<Record<string, any>>({
     "shipping_address.first_name": cart?.shipping_address?.first_name || "",
     "shipping_address.last_name": cart?.shipping_address?.last_name || "",
@@ -25,7 +31,8 @@ const ShippingAddress = ({
     "shipping_address.company": cart?.shipping_address?.company || "",
     "shipping_address.postal_code": cart?.shipping_address?.postal_code || "",
     "shipping_address.city": cart?.shipping_address?.city || "",
-    "shipping_address.country_code": cart?.shipping_address?.country_code || "",
+    "shipping_address.country_code":
+      cart?.shipping_address?.country_code || defaultCountry,
     "shipping_address.province": cart?.shipping_address?.province || "",
     "shipping_address.phone": cart?.shipping_address?.phone || "",
     email: cart?.email || "",
@@ -110,7 +117,24 @@ const ShippingAddress = ({
           />
         </Container>
       )}
-      <div className="grid grid-cols-2 gap-4">
+      <div className="mb-4 flex flex-col gap-y-1">
+        <Input
+          label="E-mail"
+          name="email"
+          type="email"
+          inputMode="email"
+          title="Voer een geldig e-mailadres in."
+          autoComplete="email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+          data-testid="shipping-email-input"
+        />
+        <p className="px-1 text-small text-muted">
+          Hier sturen we je orderbevestiging en track &amp; trace naartoe.
+        </p>
+      </div>
+      <div className="grid grid-cols-2 gap-3 small:gap-4">
         <Input
           label="Voornaam"
           name="shipping_address.first_name"
@@ -129,27 +153,22 @@ const ShippingAddress = ({
           required
           data-testid="shipping-last-name-input"
         />
-        <Input
-          label="Adres"
-          name="shipping_address.address_1"
-          autoComplete="address-line1"
-          value={formData["shipping_address.address_1"]}
-          onChange={handleChange}
-          required
-          data-testid="shipping-address-input"
-        />
-        <Input
-          label="Bedrijf"
-          name="shipping_address.company"
-          value={formData["shipping_address.company"]}
-          onChange={handleChange}
-          autoComplete="organization"
-          data-testid="shipping-company-input"
-        />
+        <div className="col-span-2">
+          <Input
+            label="Straat en huisnummer"
+            name="shipping_address.address_1"
+            autoComplete="address-line1"
+            value={formData["shipping_address.address_1"]}
+            onChange={handleChange}
+            required
+            data-testid="shipping-address-input"
+          />
+        </div>
         <Input
           label="Postcode"
           name="shipping_address.postal_code"
           autoComplete="postal-code"
+          autoCapitalize="characters"
           value={formData["shipping_address.postal_code"]}
           onChange={handleChange}
           required
@@ -164,52 +183,52 @@ const ShippingAddress = ({
           required
           data-testid="shipping-city-input"
         />
-        <CountrySelect
-          name="shipping_address.country_code"
-          autoComplete="country"
-          region={cart?.region}
-          value={formData["shipping_address.country_code"]}
-          onChange={handleChange}
-          required
-          data-testid="shipping-country-select"
-        />
-        <Input
-          label="Provincie"
+        <div className="col-span-2">
+          <CountrySelect
+            name="shipping_address.country_code"
+            autoComplete="country"
+            region={cart?.region}
+            value={formData["shipping_address.country_code"]}
+            onChange={handleChange}
+            required
+            data-testid="shipping-country-select"
+          />
+        </div>
+        <div className="col-span-2">
+          <Input
+            label="Bedrijfsnaam (optioneel)"
+            name="shipping_address.company"
+            autoComplete="organization"
+            value={formData["shipping_address.company"]}
+            onChange={handleChange}
+            data-testid="shipping-company-input"
+          />
+        </div>
+        {/* NL/BE kennen geen provincie in het adres; veld blijft leeg meegaan. */}
+        <input
+          type="hidden"
           name="shipping_address.province"
-          autoComplete="address-level1"
-          value={formData["shipping_address.province"]}
-          onChange={handleChange}
-          data-testid="shipping-province-input"
+          value={formData["shipping_address.province"] ?? ""}
         />
+        <div className="col-span-2">
+          <Input
+            label="Telefoon (optioneel)"
+            name="shipping_address.phone"
+            type="tel"
+            autoComplete="tel"
+            value={formData["shipping_address.phone"]}
+            onChange={handleChange}
+            data-testid="shipping-phone-input"
+          />
+        </div>
       </div>
-      <div className="my-8">
+      <div className="mt-6">
         <Checkbox
           label="Factuuradres is hetzelfde als verzendadres"
           name="same_as_billing"
           checked={checked}
           onChange={onChange}
           data-testid="billing-address-checkbox"
-        />
-      </div>
-      <div className="grid grid-cols-2 gap-4 mb-4">
-        <Input
-          label="E-mail"
-          name="email"
-          type="email"
-          title="Voer een geldig e-mailadres in."
-          autoComplete="email"
-          value={formData.email}
-          onChange={handleChange}
-          required
-          data-testid="shipping-email-input"
-        />
-        <Input
-          label="Telefoon"
-          name="shipping_address.phone"
-          autoComplete="tel"
-          value={formData["shipping_address.phone"]}
-          onChange={handleChange}
-          data-testid="shipping-phone-input"
         />
       </div>
     </>

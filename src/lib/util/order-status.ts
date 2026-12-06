@@ -33,3 +33,15 @@ export function formatStatus(status: unknown): string {
   const formatted = status.trim().split("_").join(" ")
   return formatted.slice(0, 1).toUpperCase() + formatted.slice(1)
 }
+
+/**
+ * Bestelstatus voor de klant: een geannuleerde order toont "Geannuleerd"
+ * (de bezorgstatus blijft dan vaak "not_fulfilled" en zou misleiden).
+ */
+export function orderStatusLabel(order: {
+  status?: unknown
+  fulfillment_status?: unknown
+}): string {
+  if (order?.status === "canceled") return STATUS_LABELS.canceled
+  return formatStatus(order?.fulfillment_status)
+}

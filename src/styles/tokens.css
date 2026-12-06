@@ -1,0 +1,120 @@
+/*
+ * RC CHOICE design-tokens — de enige plek voor kleur, typografie, ruimte,
+ * radius, schaduw en focus. Tailwind (tailwind.config.js) en de Medusa UI-
+ * componenten lezen deze variabelen; gebruik in componenten dus de Tailwind-
+ * namen (bg-paper, text-ink, text-muted, border-line, text-gold-ink …),
+ * nooit losse hexwaarden.
+ *
+ * Kleuren als "R G B" zodat Tailwind-opaciteit werkt (bg-ink/80).
+ *
+ * Contrast (WCAG 2.1, gemeten):
+ *   ink     op paper 18,6 · op bone 16,6  → alle tekst
+ *   muted   op paper  7,3 · op bone  6,5  → secundaire tekst (AA)
+ *   gold-ink op paper 6,0 · op bone  5,3  → gouden tekst/links op licht (AA)
+ *   gold    op ink    7,8                 → gouden tekst alléén op donker
+ *   gold    op paper  2,4                 → NIET voor tekst; alleen accenten
+ */
+
+:root {
+  /* ── Kleur: witte basis met neutrale, koele vlakken ────────────────── */
+  --rc-paper: 255 255 255; /* #FFFFFF paginagrond */
+  --rc-bone: 243 242 239; /* #F3F2EF vlakken, productfoto-achtergrond */
+  --rc-surface: 255 255 255; /* #FFFFFF kaarten, invoervelden */
+  --rc-line: 228 226 221; /* #E4E2DD randen, scheidingslijnen */
+  --rc-ink: 17 19 23; /* #111317 tekst, primaire knop, donkere banden */
+  --rc-muted: 85 86 94; /* #55565E secundaire tekst */
+  --rc-gold: 201 162 75; /* #C9A24B accent (decoratief / op donker) */
+  --rc-gold-ink: 125 95 22; /* #7D5F16 goud als tekst op licht */
+  --rc-success: 22 101 52; /* #166534 */
+  --rc-success-bg: 220 239 225; /* #DCEFE1 */
+  --rc-danger: 159 18 57; /* #9F1239 */
+  --rc-danger-bg: 252 228 232; /* #FCE4E8 */
+
+  /* ── Typografie ─────────────────────────────────────────────────────── */
+  --rc-font: "Montserrat Variable", "Montserrat", -apple-system,
+    BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Vloeiende koppen: mobiel (375) → desktop (1440) */
+  --rc-text-display: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem); /* 34 → 56 */
+  --rc-text-h1: clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem); /* 28 → 40 */
+  --rc-text-h2: clamp(1.375rem, 1.25rem + 0.6vw, 1.875rem); /* 22 → 30 */
+  --rc-text-h3: 1.125rem; /* 18 */
+  --rc-text-body: 0.9375rem; /* 15 */
+  --rc-text-small: 0.8125rem; /* 13 */
+  --rc-text-eyebrow: 0.6875rem; /* 11, hoofdletters */
+
+  /* ── Ruimte & layout ───────────────────────────────────────────────── */
+  --rc-gutter: 1.25rem; /* 20 px zijmarge mobiel */
+  --rc-section: 3.5rem; /* 56 px tussen secties mobiel */
+  --rc-tap: 2.75rem; /* 44 px minimaal tikdoel */
+
+  /* ── Vorm ──────────────────────────────────────────────────────────── */
+  --rc-radius-sm: 0.5rem; /* 8  invoervelden, badges-groot */
+  --rc-radius: 0.875rem; /* 14 kaarten */
+  --rc-radius-lg: 1.25rem; /* 20 grote vlakken */
+  --rc-shadow-card: 0 1px 2px rgb(17 19 23 / 0.04),
+    0 4px 16px rgb(17 19 23 / 0.06);
+  --rc-shadow-card-hover: 0 2px 4px rgb(17 19 23 / 0.06),
+    0 12px 32px rgb(17 19 23 / 0.1);
+  --rc-focus: 0 0 0 2px rgb(var(--rc-paper)), 0 0 0 4px rgb(var(--rc-ink));
+}
+
+/* ── Medusa UI-componenten op RC-tokens zetten ─────────────────────────
+   Zo krijgen Button, Input, Select, Label enz. uit @medusajs/ui
+   automatisch de RC CHOICE-stijl in plaats van de starter-look.
+   "html:root" weegt zwaarder dan de ":root" van de Medusa-preset, ongeacht
+   de volgorde waarin de CSS geladen wordt. */
+html:root {
+  --bg-base: rgb(var(--rc-surface));
+  --bg-base-hover: rgb(var(--rc-paper));
+  --bg-subtle: rgb(var(--rc-paper));
+  --bg-subtle-hover: rgb(var(--rc-bone));
+  --bg-component: rgb(var(--rc-bone));
+  --bg-component-hover: rgb(var(--rc-line));
+  --bg-field: rgb(var(--rc-surface));
+  --bg-field-hover: rgb(var(--rc-paper));
+  --bg-interactive: rgb(var(--rc-ink));
+  --bg-highlight: rgb(var(--rc-bone));
+  --fg-base: rgb(var(--rc-ink));
+  --fg-subtle: rgb(var(--rc-muted));
+  --fg-muted: rgb(var(--rc-muted));
+  --fg-interactive: rgb(var(--rc-ink));
+  --fg-interactive-hover: rgb(var(--rc-gold-ink));
+  --fg-on-inverted: rgb(var(--rc-paper));
+  --fg-error: rgb(var(--rc-danger));
+  --border-base: rgb(var(--rc-line));
+  --border-strong: rgb(var(--rc-muted) / 0.45);
+  --border-interactive: rgb(var(--rc-ink));
+  --button-inverted: rgb(var(--rc-ink));
+  --button-inverted-hover: rgb(var(--rc-ink) / 0.88);
+  --button-inverted-pressed: rgb(var(--rc-ink) / 0.8);
+  --button-neutral: rgb(var(--rc-surface));
+  --button-neutral-hover: rgb(var(--rc-paper));
+  --button-neutral-pressed: rgb(var(--rc-bone));
+  --buttons-inverted: 0 0 0 1px rgb(var(--rc-ink));
+  --buttons-inverted-focus: var(--rc-focus);
+  --buttons-neutral: 0 0 0 1px rgb(var(--rc-line));
+  --buttons-neutral-focus: var(--rc-focus);
+  --borders-base: 0 0 0 1px rgb(var(--rc-line));
+  --borders-interactive-with-active: 0 0 0 1px rgb(var(--rc-ink)),
+    0 0 0 4px rgb(var(--rc-gold) / 0.35);
+  --borders-interactive-with-focus: 0 0 0 1px rgb(var(--rc-ink)),
+    0 0 0 4px rgb(var(--rc-gold) / 0.35);
+  --borders-focus: var(--rc-focus);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --rc-gutter: 2.5rem; /* 40 px */
+    --rc-section: 5.5rem; /* 88 px */
+  }
+}
+
+
+/* Medusa UI "primary"-knop (bg-ui-button-inverted) zet zelf geen tekstkleur:
+   altijd lichte tekst op de inkt-knop, ook zonder extra klassen. */
+.bg-ui-button-inverted {
+  color: rgb(var(--rc-paper));
+}
+.bg-ui-button-inverted:disabled {
+  color: rgb(var(--rc-muted));
+}

@@ -13,7 +13,30 @@ const BRAND = "RC Choice"
 
 /** Metadata-extra's alleen toepassen als de vlag aan staat; anders blijft `current` ongewijzigd. */
 export function withSeo(current: Metadata, extra: () => Metadata): Metadata {
-  return SEO_ENABLED ? { ...current, ...extra() } : current
+  return SEO_ENABLED ? withLanguageAlternates({ ...current, ...extra() }) : current
+}
+
+/** Landen van de shop met hun hreflang. Zelfde taal, ander land: zonder hreflang ziet Google /nl en /be als dubbele content. */
+export const SHOP_LOCALES: Record<string, string> = { nl: "nl-NL", be: "nl-BE" }
+export const DEFAULT_COUNTRY = "nl"
+
+/** hreflang-varianten voor een pad dat met /{land} begint; null als het pad geen shopland heeft. */
+export function languageAlternates(path: string): Record<string, string> | null {
+  const m = path.match(/^\/([a-z]{2})(\/.*)?$/)
+  if (!m || !SHOP_LOCALES[m[1]]) return null
+  const rest = m[2] ?? ""
+  const out: Record<string, string> = {}
+  for (const [cc, lang] of Object.entries(SHOP_LOCALES)) out[lang] = `/${cc}${rest}`
+  out["x-default"] = `/${DEFAULT_COUNTRY}${rest}`
+  return out
+}
+
+/** Voegt alternates.languages toe op basis van de canonical (als die er is en geen languages heeft). */
+export function withLanguageAlternates(meta: Metadata): Metadata {
+  const canonical = meta.alternates?.canonical
+  if (typeof canonical !== "string" || meta.alternates?.languages) return meta
+  const languages = languageAlternates(canonical)
+  return languages ? { ...meta, alternates: { ...meta.alternates, languages } } : meta
 }
 
 /** Titel met merknaam en (vanaf pagina 2) paginanummer. */
@@ -64,4 +87,18 @@ export function seoPage(raw: string | string[] | undefined): number {
   if (typeof raw !== "string" || !/^[0-9]+$/.test(raw)) return 1
   const n = Number(raw)
   return Number.isSafeInteger(n) && n > 1 ? n : 1
+}
+
+/** Sitemap-regel met absolute hreflang-URL's (alleen voor URL's onder `base`). */
+export function withSitemapAlternates<T extends { url: string }>(
+  entry: T,
+  base: string
+): T & { alternates?: { languages: Record<string, string> } } {
+  if (!entry.url.startsWith(base)) return entry
+  const langs = languageAlternates(entry.url.slice(base.length))
+  if (!langs) return entry
+  const languages = Object.fromEntries(
+    Object.entries(langs).map(([k, v]) => [k, `${base}${v}`])
+  )
+  return { ...entry, alternates: { languages } }
 }
