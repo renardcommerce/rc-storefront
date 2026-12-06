@@ -9,12 +9,12 @@ import {
 import { ChevronRight, Menu, X } from "lucide-react"
 import { useParams, usePathname } from "next/navigation"
 import { useEffect, useState, useTransition } from "react"
-import ReactCountryFlag from "react-country-flag"
 
 import { updateRegion } from "@lib/data/cart"
 import { CHECKOUT_COUNTRIES, FREE_SHIPPING_TEXT } from "@lib/util/shipping"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
+import CountryFlag from "@modules/common/components/country-flag"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { navIconClass } from "@modules/layout/components/nav-styles"
 
@@ -193,13 +193,7 @@ const CountryChoice = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
                   : "bg-surface text-ink ring-line hover:ring-ink"
               )}
             >
-              {/* @ts-ignore */}
-              <ReactCountryFlag
-                svg
-                countryCode={c.toUpperCase()}
-                style={{ width: "16px", height: "16px" }}
-                aria-hidden="true"
-              />
+              <CountryFlag countryCode={c} />
               {CHECKOUT_COUNTRIES[c] ?? c.toUpperCase()}
             </button>
           )

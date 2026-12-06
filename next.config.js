@@ -16,6 +16,12 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
 
+  // Barrel-imports (bv. `import { clx } from "@medusajs/ui"`) trokken heel
+  // @medusajs/ui (Radix) in de bundle: first-load JS home 341 -> 113 kB.
+  experimental: {
+    optimizePackageImports: ["@medusajs/ui", "lucide-react"],
+  },
+
   // Security-headers (CSP, HSTS, …): zie src/lib/security-headers.js
   async headers() {
     return securityHeaders()
