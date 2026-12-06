@@ -11,6 +11,8 @@ Een vinkje zetten we pas na een live-controle.
 - [x] Btw zichtbaar in de winkelwagen (#56)
 - [x] Categorieën licht opgehaald: 4,5 MB → 14 kB (#57)
 - [x] Security-headers: CSP, HSTS, nosniff, frame/referrer/permissions (#58)
+- [x] Kleinere JS-bundle (home 341 → 113 kB) en vlaggen zonder jsdelivr (#60)
+- [x] Lighthouse mobiel live (6-12): home 100, categorie 99, product 98–99; a11y en best practices 100
 - [x] `/api/health` voor de Coolify-healthcheck (#54)
 - [x] Geen tracking-cookies, dus geen cookiebanner nodig
 
