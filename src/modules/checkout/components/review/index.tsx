@@ -5,6 +5,7 @@ import { Heading, Text, clx } from "@medusajs/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import PaymentButton from "../payment-button"
 import { useSearchParams } from "next/navigation"
+import { hasFullShippingAddress } from "@lib/util/cart-address"
 
 const Review = ({ cart }: { cart: any }) => {
   const searchParams = useSearchParams()
@@ -15,7 +16,7 @@ const Review = ({ cart }: { cart: any }) => {
     cart?.gift_cards && cart?.gift_cards?.length > 0 && cart?.total === 0
 
   const previousStepsCompleted =
-    cart.shipping_address &&
+    hasFullShippingAddress(cart) &&
     cart.shipping_methods.length > 0 &&
     (cart.payment_collection || paidByGiftcard)
 
