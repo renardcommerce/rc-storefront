@@ -30,24 +30,58 @@ test("Mollie-sessiedata", () => {
   assert.deepEqual(mollieSessionData({ id: "cart_2" }), { cart_id: "cart_2", country_code: "nl" })
 })
 
-test("Apple Pay alleen waar het kan, vaste volgorde", () => {
+test("Apple Pay alleen waar het kan, volgorde per land", () => {
   const list = [
+    { id: "pp_mollie_paypal" },
     { id: "pp_mollie_applepay" },
+    { id: "pp_mollie_googlepay" },
     { id: "pp_mollie_creditcard" },
     { id: "pp_other" },
     { id: "pp_mollie_bancontact" },
     { id: "pp_mollie_ideal" },
   ]
+  const nl = [
+    "pp_mollie_ideal",
+    "pp_mollie_creditcard",
+    "pp_mollie_applepay",
+    "pp_mollie_googlepay",
+    "pp_mollie_paypal",
+    "pp_mollie_bancontact",
+    "pp_other",
+  ]
+  const be = [
+    "pp_mollie_bancontact",
+    "pp_mollie_creditcard",
+    "pp_mollie_applepay",
+    "pp_mollie_googlepay",
+    "pp_mollie_paypal",
+    "pp_mollie_ideal",
+    "pp_other",
+  ]
+  const ids = (xs: { id: string }[]) => xs.map((p) => p.id)
+  assert.deepEqual(ids(visiblePaymentProviders(list, true, "nl")), nl)
+  assert.deepEqual(ids(visiblePaymentProviders(list, true, "BE")), be)
+  assert.deepEqual(ids(visiblePaymentProviders(list, true)), nl, "zonder land: NL-volgorde")
   assert.deepEqual(
-    visiblePaymentProviders(list, false).map((p) => p.id),
-    ["pp_mollie_ideal", "pp_mollie_bancontact", "pp_mollie_creditcard", "pp_other"]
-  )
-  assert.deepEqual(
-    visiblePaymentProviders(list, true).map((p) => p.id),
-    ["pp_mollie_ideal", "pp_mollie_bancontact", "pp_mollie_creditcard", "pp_mollie_applepay", "pp_other"]
+    ids(visiblePaymentProviders(list, false, "nl")),
+    nl.filter((id) => id !== "pp_mollie_applepay")
   )
   assert.deepEqual(visiblePaymentProviders(null, true), [])
-  assert.equal(list[0].id, "pp_mollie_applepay", "invoer niet gemuteerd")
+  assert.equal(list[0].id, "pp_mollie_paypal", "invoer niet gemuteerd")
+})
+
+test("precies 6 Mollie-methodes met naam en logo, geen Klarna", async () => {
+  const { paymentInfoMap } = await import("../constants")
+  const mollie = Object.keys(paymentInfoMap).filter((k) => k.startsWith("pp_mollie_")).sort()
+  assert.deepEqual(mollie, [
+    "pp_mollie_applepay",
+    "pp_mollie_bancontact",
+    "pp_mollie_creditcard",
+    "pp_mollie_googlepay",
+    "pp_mollie_ideal",
+    "pp_mollie_paypal",
+  ])
+  assert.equal(Object.keys(paymentInfoMap).some((k) => /klarna/i.test(k)), false)
 })
 
 test("Apple Pay-detectie", () => {

@@ -1,10 +1,10 @@
 import React from "react"
 import { CreditCard } from "@medusajs/icons"
-import { Smartphone } from "lucide-react"
 
 import Ideal from "@modules/common/icons/ideal"
 import Bancontact from "@modules/common/icons/bancontact"
 import PayPal from "@modules/common/icons/paypal"
+import PaymentLogo from "@modules/common/icons/payment-logo"
 
 /* Map of payment provider_id to their title and icon. Add in any payment providers you want to use. */
 export const paymentInfoMap: Record<
@@ -31,22 +31,31 @@ export const paymentInfoMap: Record<
     title: "PayPal",
     icon: <PayPal />,
   },
-  // Mollie (eigen provider in rc-medusa): pp_mollie_<id uit medusa-config>
+  // Mollie (eigen provider in rc-medusa): pp_mollie_<id uit medusa-config>.
+  // Precies deze 6; Klarna bewust niet.
   pp_mollie_ideal: {
     title: "iDEAL",
-    icon: <Ideal />,
+    icon: <PaymentLogo name="ideal" />,
   },
   pp_mollie_bancontact: {
     title: "Bancontact",
-    icon: <Bancontact />,
+    icon: <PaymentLogo name="bancontact" />,
   },
   pp_mollie_creditcard: {
     title: "Creditcard",
-    icon: <CreditCard />,
+    icon: <PaymentLogo name="creditcard" />,
   },
   pp_mollie_applepay: {
     title: "Apple Pay",
-    icon: <Smartphone aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />,
+    icon: <PaymentLogo name="applepay" />,
+  },
+  pp_mollie_googlepay: {
+    title: "Google Pay",
+    icon: <PaymentLogo name="googlepay" />,
+  },
+  pp_mollie_paypal: {
+    title: "PayPal",
+    icon: <PaymentLogo name="paypal" />,
   },
   pp_system_default: {
     title: "Handmatige betaling (test)",

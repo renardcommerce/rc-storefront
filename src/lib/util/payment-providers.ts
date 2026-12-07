@@ -20,18 +20,31 @@ export function filterPaymentProviders<T extends { id: string }>(
 
 export const APPLE_PAY_PROVIDER = "pp_mollie_applepay"
 
-/** Vaste volgorde in de checkout; onbekende providers komen erachter. */
-const PROVIDER_ORDER = [
-  "pp_mollie_ideal",
-  "pp_mollie_bancontact",
+/**
+ * Volgorde in de checkout: de eigen bankmethode van het land eerst (NL iDEAL,
+ * BE Bancontact), dan kaart, wallets en PayPal, de bankmethode van het andere
+ * land als laatste. Onbekende providers komen erachter.
+ */
+const WALLETS_AND_CARDS = [
   "pp_mollie_creditcard",
   APPLE_PAY_PROVIDER,
+  "pp_mollie_googlepay",
+  "pp_mollie_paypal",
 ]
+const PROVIDER_ORDER: Record<"nl" | "be", string[]> = {
+  nl: ["pp_mollie_ideal", ...WALLETS_AND_CARDS, "pp_mollie_bancontact"],
+  be: ["pp_mollie_bancontact", ...WALLETS_AND_CARDS, "pp_mollie_ideal"],
+}
 
-export function sortPaymentProviders<T extends { id: string }>(providers: T[]): T[] {
+export function sortPaymentProviders<T extends { id: string }>(
+  providers: T[],
+  countryCode?: string | null
+): T[] {
+  const order =
+    countryCode?.toLowerCase() === "be" ? PROVIDER_ORDER.be : PROVIDER_ORDER.nl
   const rank = (id: string) => {
-    const i = PROVIDER_ORDER.indexOf(id)
-    return i === -1 ? PROVIDER_ORDER.length : i
+    const i = order.indexOf(id)
+    return i === -1 ? order.length : i
   }
   return [...providers].sort((a, b) => rank(a.id) - rank(b.id))
 }
@@ -50,13 +63,15 @@ export function canUseApplePay(win: unknown = typeof window !== "undefined" ? wi
   }
 }
 
-/** Verbergt Apple Pay waar het niet werkt en zet de rest in vaste volgorde. */
+/** Verbergt Apple Pay waar het niet werkt en zet de rest in volgorde per land. */
 export function visiblePaymentProviders<T extends { id: string }>(
   providers: T[] | null | undefined,
-  applePay: boolean
+  applePay: boolean,
+  countryCode?: string | null
 ): T[] {
   return sortPaymentProviders(
-    (providers ?? []).filter((p) => applePay || p.id !== APPLE_PAY_PROVIDER)
+    (providers ?? []).filter((p) => applePay || p.id !== APPLE_PAY_PROVIDER),
+    countryCode
   )
 }
 

@@ -43,7 +43,8 @@ const Payment = ({
   }, [])
   const paymentMethods = visiblePaymentProviders(
     availablePaymentMethods,
-    applePay
+    applePay,
+    cart?.shipping_address?.country_code
   )
 
   const searchParams = useSearchParams()
