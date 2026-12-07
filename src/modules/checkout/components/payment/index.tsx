@@ -2,7 +2,11 @@
 
 import { RadioGroup } from "@headlessui/react"
 import { isMollie, isStripeLike, paymentInfoMap } from "@lib/constants"
-import { mollieSessionData } from "@lib/util/payment-providers"
+import {
+  canUseApplePay,
+  mollieSessionData,
+  visiblePaymentProviders,
+} from "@lib/util/payment-providers"
 import { initiatePaymentSession } from "@lib/data/cart"
 import { CheckCircleSolid, CreditCard } from "@medusajs/icons"
 import { Button, Container, Heading, Text, clx } from "@medusajs/ui"
@@ -30,6 +34,16 @@ const Payment = ({
   const [cardComplete, setCardComplete] = useState(false)
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState(
     activeSession?.provider_id ?? ""
+  )
+
+  // Apple Pay alleen tonen waar de browser het kan (pas na mount bekend).
+  const [applePay, setApplePay] = useState(false)
+  useEffect(() => {
+    setApplePay(canUseApplePay())
+  }, [])
+  const paymentMethods = visiblePaymentProviders(
+    availablePaymentMethods,
+    applePay
   )
 
   const searchParams = useSearchParams()
@@ -137,7 +151,7 @@ const Payment = ({
       </div>
       <div>
         <div className={isOpen ? "block" : "hidden"}>
-          {!paidByGiftcard && !availablePaymentMethods?.length && (
+          {!paidByGiftcard && !paymentMethods.length && (
             <Text
               className="txt-medium text-ui-fg-subtle"
               data-testid="no-payment-methods"
@@ -147,13 +161,13 @@ const Payment = ({
             </Text>
           )}
 
-          {!paidByGiftcard && availablePaymentMethods?.length > 0 && (
+          {!paidByGiftcard && paymentMethods.length > 0 && (
             <>
               <RadioGroup
                 value={selectedPaymentMethod}
                 onChange={(value: string) => setPaymentMethod(value)}
               >
-                {availablePaymentMethods.map((paymentMethod) => (
+                {paymentMethods.map((paymentMethod) => (
                   <div key={paymentMethod.id}>
                     {isStripeLike(paymentMethod.id) ? (
                       <StripeCardContainer

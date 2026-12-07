@@ -1,5 +1,6 @@
 import React from "react"
 import { CreditCard } from "@medusajs/icons"
+import { Smartphone } from "lucide-react"
 
 import Ideal from "@modules/common/icons/ideal"
 import Bancontact from "@modules/common/icons/bancontact"
@@ -38,6 +39,14 @@ export const paymentInfoMap: Record<
   pp_mollie_bancontact: {
     title: "Bancontact",
     icon: <Bancontact />,
+  },
+  pp_mollie_creditcard: {
+    title: "Creditcard",
+    icon: <CreditCard />,
+  },
+  pp_mollie_applepay: {
+    title: "Apple Pay",
+    icon: <Smartphone aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />,
   },
   pp_system_default: {
     title: "Handmatige betaling (test)",

@@ -1,7 +1,9 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import {
+  canUseApplePay,
   filterPaymentProviders,
+  visiblePaymentProviders,
   getMollieCheckoutUrl,
   mollieSessionData,
   showTestPayment,
@@ -26,6 +28,37 @@ test("Mollie-sessiedata", () => {
     country_code: "be",
   })
   assert.deepEqual(mollieSessionData({ id: "cart_2" }), { cart_id: "cart_2", country_code: "nl" })
+})
+
+test("Apple Pay alleen waar het kan, vaste volgorde", () => {
+  const list = [
+    { id: "pp_mollie_applepay" },
+    { id: "pp_mollie_creditcard" },
+    { id: "pp_other" },
+    { id: "pp_mollie_bancontact" },
+    { id: "pp_mollie_ideal" },
+  ]
+  assert.deepEqual(
+    visiblePaymentProviders(list, false).map((p) => p.id),
+    ["pp_mollie_ideal", "pp_mollie_bancontact", "pp_mollie_creditcard", "pp_other"]
+  )
+  assert.deepEqual(
+    visiblePaymentProviders(list, true).map((p) => p.id),
+    ["pp_mollie_ideal", "pp_mollie_bancontact", "pp_mollie_creditcard", "pp_mollie_applepay", "pp_other"]
+  )
+  assert.deepEqual(visiblePaymentProviders(null, true), [])
+  assert.equal(list[0].id, "pp_mollie_applepay", "invoer niet gemuteerd")
+})
+
+test("Apple Pay-detectie", () => {
+  assert.equal(canUseApplePay(undefined), false)
+  assert.equal(canUseApplePay({}), false)
+  assert.equal(canUseApplePay({ ApplePaySession: { canMakePayments: () => true } }), true)
+  assert.equal(canUseApplePay({ ApplePaySession: { canMakePayments: () => false } }), false)
+  assert.equal(
+    canUseApplePay({ ApplePaySession: { canMakePayments: () => { throw new Error("insecure") } } }),
+    false
+  )
 })
 
 test("Mollie-checkout-URL alleen van mollie.com", () => {
