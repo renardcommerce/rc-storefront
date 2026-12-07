@@ -5,6 +5,7 @@ import React from "react"
 
 import { applyPromotions } from "@lib/data/cart"
 import { convertToLocale } from "@lib/util/money"
+import { promotionLabel } from "@lib/util/tier-discount"
 import { HttpTypes } from "@medusajs/types"
 import Trash from "@modules/common/icons/trash"
 import ErrorMessage from "../error-message"
@@ -22,8 +23,10 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
 
   const { promotions = [] } = cart
   const removePromotionCode = async (code: string) => {
+    // Automatische kortingen (staffels) zijn geen code: niet meesturen,
+    // Medusa past ze zelf toe.
     const validPromotions = promotions.filter(
-      (promotion) => promotion.code !== code
+      (promotion) => promotion.code !== code && !promotion.is_automatic
     )
 
     await applyPromotions(
@@ -40,7 +43,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
     }
     const input = document.getElementById("promotion-input") as HTMLInputElement
     const codes = promotions
-      .filter((p) => p.code !== undefined)
+      .filter((p) => p.code !== undefined && !p.is_automatic)
       .map((p) => p.code!)
     codes.push(code.toString())
 
@@ -106,7 +109,9 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
           <div className="w-full flex items-center">
             <div className="flex flex-col w-full">
               <Heading className="txt-medium mb-2">
-                Toegepaste kortingscode(s):
+                {promotions.some((p) => !p.is_automatic)
+                  ? "Toegepaste korting(en):"
+                  : "Toegepaste korting:"}
               </Heading>
 
               {promotions.map((promotion) => {
@@ -122,7 +127,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
                           color={promotion.is_automatic ? "green" : "grey"}
                           size="small"
                         >
-                          {promotion.code}
+                          {promotionLabel(promotion)}
                         </Badge>{" "}
                         (
                         {promotion.application_method?.value !== undefined &&
