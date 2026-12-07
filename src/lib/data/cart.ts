@@ -16,6 +16,7 @@ import {
 import { getRegion } from "./regions"
 import { getLocale } from "@lib/data/locale-actions"
 import { taxCountryUpdate } from "@lib/util/cart-address"
+import { isUsableCart } from "@lib/util/cart-state"
 
 /**
  * Retrieves a cart by its ID. If no ID is provided, it will use the cart ID from the cookies.
@@ -25,7 +26,7 @@ import { taxCountryUpdate } from "@lib/util/cart-address"
 export async function retrieveCart(cartId?: string, fields?: string) {
   const id = cartId || (await getCartId())
   fields ??=
-    "*items, *region, *items.product, *items.variant, *items.thumbnail, *items.metadata, +items.total, *promotions, +shipping_methods.name"
+    "*items, *region, *items.product, *items.variant, *items.thumbnail, *items.metadata, +items.total, *promotions, +shipping_methods.name, +completed_at"
 
   if (!id) {
     return null
@@ -49,7 +50,10 @@ export async function retrieveCart(cartId?: string, fields?: string) {
       next,
       cache: "force-cache",
     })
-    .then(({ cart }: { cart: HttpTypes.StoreCart }) => cart)
+    // Een afgeronde cart (al besteld) telt niet meer als winkelwagen.
+    .then(({ cart }: { cart: HttpTypes.StoreCart }) =>
+      isUsableCart(cart) ? cart : null
+    )
     .catch(() => null)
 }
 
@@ -62,7 +66,7 @@ export async function getOrSetCart(countryCode: string) {
 
   let cart = await retrieveCart(
     undefined,
-    "id,region_id,shipping_address.country_code,shipping_address.address_1"
+    "id,region_id,completed_at,shipping_address.country_code,shipping_address.address_1"
   )
 
   const headers = {
@@ -439,7 +443,9 @@ export async function placeOrder(cartId?: string) {
     const orderCacheTag = await getCacheTag("orders")
     revalidateTag(orderCacheTag)
 
-    removeCartId()
+    // Eerst de cookie echt weghalen: redirect() gooit meteen, en een niet
+    // afgewachte removeCartId() ging bij de Mollie-terugkeer verloren.
+    await removeCartId()
     redirect(`/${countryCode}/order/${cartRes?.order.id}/confirmed`)
   }
 
@@ -464,13 +470,17 @@ export async function updateRegion(countryCode: string, currentPath: string) {
     // klant nog geen adres heeft ingevuld.
     const cart = await retrieveCart(
       cartId,
-      "id,shipping_address.country_code,shipping_address.address_1"
+      "id,completed_at,shipping_address.country_code,shipping_address.address_1"
     )
-    const country = taxCountryUpdate(cart, countryCode)
-    await updateCart({
-      region_id: region.id,
-      ...(country ? { shipping_address: { country_code: country } } : {}),
-    })
+    if (cart) {
+      const country = taxCountryUpdate(cart, countryCode)
+      await updateCart({
+        region_id: region.id,
+        ...(country ? { shipping_address: { country_code: country } } : {}),
+      })
+    }
+    // Geen (bruikbare) cart: niets bijwerken. De volgende "in winkelwagen"
+    // maakt via getOrSetCart een nieuwe aan en overschrijft de cookie.
     const cartCacheTag = await getCacheTag("carts")
     revalidateTag(cartCacheTag)
   }

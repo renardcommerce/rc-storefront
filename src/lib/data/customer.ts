@@ -2,8 +2,8 @@
 
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
+import { backendErrorLogLine, isUsableCart } from "@lib/util/cart-state"
 import {
-  AUTH_MESSAGES,
   authErrorLogLine,
   loginErrorMessage,
   signupErrorMessage,
@@ -102,7 +102,8 @@ export async function signup(_currentState: unknown, formData: FormData) {
     const customerCacheTag = await getCacheTag("customers")
     revalidateTag(customerCacheTag)
 
-    await transferCart()
+    // Account staat; een mislukte overdracht mag registreren niet laten mislukken.
+    await transferCartSafely("signup-winkelwagen")
 
     return createdCustomer
   } catch (error: any) {
@@ -128,11 +129,17 @@ export async function login(_currentState: unknown, formData: FormData) {
     return loginErrorMessage(error)
   }
 
+  // Ingelogd is ingelogd: lukt het overzetten van de winkelwagen niet, dan
+  // opent het account toch (de winkelwagen blijft een gastwinkelwagen).
+  await transferCartSafely("login-winkelwagen")
+}
+
+/** transferCart zonder te gooien; fouten alleen in de serverlog. */
+async function transferCartSafely(action: string) {
   try {
     await transferCart()
-  } catch (error: any) {
-    console.error(authErrorLogLine("login-winkelwagen", error))
-    return AUTH_MESSAGES.cart_transfer
+  } catch (error: unknown) {
+    console.error(backendErrorLogLine(action, error))
   }
 }
 
@@ -160,6 +167,19 @@ export async function transferCart() {
   }
 
   const headers = await getAuthHeaders()
+
+  // Een al afgerekende cart (bv. na een Mollie-betaling) kan Medusa niet
+  // overzetten: cookie opruimen in plaats van een fout te tonen.
+  const current = await sdk.store.cart
+    .retrieve(cartId, { fields: "id,completed_at" }, headers)
+    .then(({ cart }) => cart)
+    .catch(() => null)
+  if (!isUsableCart(current)) {
+    await removeCartId()
+    const cartCacheTag = await getCacheTag("carts")
+    revalidateTag(cartCacheTag)
+    return
+  }
 
   await sdk.store.cart.transferCart(cartId, {}, headers)
 
