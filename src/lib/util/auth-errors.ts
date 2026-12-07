@@ -23,8 +23,6 @@ export const AUTH_MESSAGES = {
     "Er zijn te veel pogingen gedaan. Wacht even en probeer het daarna opnieuw.",
   login_other: "Inloggen is niet gelukt. Probeer het later opnieuw.",
   signup_other: "Registreren is niet gelukt. Probeer het later opnieuw.",
-  cart_transfer:
-    "Je bent ingelogd, maar je winkelwagen kon niet worden overgenomen. Ververs de pagina en probeer het opnieuw.",
 } as const
 
 function readError(error: unknown): { status?: number; message: string } {
