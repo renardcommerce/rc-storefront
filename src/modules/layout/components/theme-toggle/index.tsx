@@ -6,6 +6,14 @@ import { useEffect, useState } from "react"
 import { THEME_STORAGE_KEY, Theme, nextTheme, resolveTheme } from "@lib/util/theme"
 import { navIconClass } from "@modules/layout/components/nav-styles"
 
+function storedTheme(): string | null {
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY)
+  } catch {
+    return null
+  }
+}
+
 function currentTheme(): Theme {
   return document.documentElement.getAttribute("data-mode") === "dark" ? "dark" : "light"
 }
@@ -15,19 +23,18 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null)
 
   useEffect(() => {
-    setTheme(currentTheme())
-    // Zonder eigen keuze: meeschakelen als het apparaat wisselt.
     const mq = window.matchMedia?.("(prefers-color-scheme: dark)")
-    if (!mq) return
-    const onChange = () => {
-      let stored: string | null = null
-      try {
-        stored = localStorage.getItem(THEME_STORAGE_KEY)
-      } catch {}
-      const t = resolveTheme(stored, mq.matches)
+    const apply = () => {
+      const t = resolveTheme(storedTheme(), !!mq?.matches)
       document.documentElement.setAttribute("data-mode", t)
       setTheme(t)
     }
+    // Ook toepassen bij het laden: op foutpagina's die Next in de browser
+    // opbouwt (404 via notFound()) draait het inline-script in <head> niet.
+    apply()
+    if (!mq) return
+    // Zonder eigen keuze: meeschakelen als het apparaat wisselt.
+    const onChange = apply
     mq.addEventListener?.("change", onChange)
     return () => mq.removeEventListener?.("change", onChange)
   }, [])
