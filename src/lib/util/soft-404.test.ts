@@ -11,6 +11,7 @@ const ROUTES = [
   "src/app/[countryCode]/(main)/products/[handle]",
   "src/app/[countryCode]/(main)/categories/[...category]",
   "src/app/[countryCode]/(main)/content/[slug]",
+  "src/app/[countryCode]/(main)/[...onbekend]",
 ]
 
 test("routes met notFound() hebben geen loading.tsx (anders soft 404)", () => {

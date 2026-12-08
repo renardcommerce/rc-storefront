@@ -1,4 +1,4 @@
-import Image from "next/image"
+import RcLogo from "@modules/common/components/rc-logo"
 import { Suspense } from "react"
 import { ShoppingBag, UserRound } from "lucide-react"
 
@@ -28,21 +28,12 @@ export default async function Nav() {
       <header className="border-b border-line bg-paper/95 backdrop-blur">
         <div className="content-container grid grid-cols-[1fr_auto] items-center gap-x-4 small:grid-cols-[auto_minmax(0,1fr)_auto] small:gap-x-10">
           <div className="flex h-[3.75rem] items-center small:h-20">
-            {/* Origineel logo (gestapeld), onbewerkt; 44 px mobiel, 56 px desktop */}
             <LocalizedClientLink
               href="/"
               className="-mx-1 block rounded-field px-1 focus-visible:outline-none focus-visible:shadow-focus"
               data-testid="nav-store-link"
             >
-              <Image
-                src="/rc-choice-logo.png"
-                alt="RC Choice"
-                width={1877}
-                height={1967}
-                priority
-                sizes="(min-width: 1024px) 54px, 42px"
-                className="h-11 w-auto small:h-14"
-              />
+              <RcLogo priority />
             </LocalizedClientLink>
           </div>
 
