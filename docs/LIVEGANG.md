@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 8 december 2026, middag. Per punt: wie, wat, en hoe het terug kan.
+Stand: 9 december 2026. Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -8,9 +8,7 @@ Een vinkje zetten we pas na een live-controle.
 
 | Punt | Wie | Status |
 |---|---|---|
-| Redis aan | R in Coolify → C checkt | Bereikbaarheid OK; aanzetten nog niet bevestigd (B14) |
-| CORS: `AUTH_CORS` werkt nog niet | R in Coolify → C meet | Store en admin goed, auth nog op standaardwaarde (B6) |
-| Bestellijst: € 0,00 bij geannuleerde orders | R: "ja" → C merget | PR #68 klaar, wacht op akkoord |
+| CORS: `AUTH_CORS` | R zet hem in Coolify + redeploy → C meet | Store en admin goed; auth nog op standaardwaarde (B6) |
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
 | E-Freight / ChannelDock | R levert gegevens, C zet aan | Staat UIT (spoor C) |
@@ -18,6 +16,8 @@ Een vinkje zetten we pas na een live-controle.
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
 | Indexering aan | R (akkoord) → C | UIT, blijft uit tot akkoord (B11) |
 | Echte testorder via E-Freight | R | Na spoor C (B12) |
+
+Op de livegang-dag zelf: volg **E. Draaiboek livegang-dag** hieronder. Vóór en na elke deploy: `yarn smoke` (zie F).
 
 ## A. Klaar (live gecontroleerd)
 
@@ -38,7 +38,15 @@ Een vinkje zetten we pas na een live-controle.
 - [x] Orderbevestigingsmail met juiste regelbedragen, aantallen en btw (rc-medusa #19 + #20, getest met #6 op 8-12)
 - [x] Annuleren + terugbetalen per methode: #3 Creditcard, #4 PayPal, #5 Google Pay, #6 iDEAL staan op Refunded (8-12)
 - [x] Donkere modus, volgt standaard het apparaat; knop in de header (#67, live 8-12)
-- [x] Redis bereikbaar vanuit rc-medusa (ping vanuit de Coolify-terminal: OK, 8-12)
+- [x] Redis aan: `MEDUSA_REDIS_MODULES=true`; volgens R in de logs event-bus, cache, locking en workflow-engine verbonden (8-12)
+- [x] Mijn account: geannuleerde orders tonen het echte totaal, statuskolom, datum in NL-tijd (#68, live 9-12)
+- [x] Echte 404 (geen soft 404) voor onbekende producten/categorieën (#70, live 9-12)
+- [x] Toegankelijkheid: checkoutvelden, landkeuze en "wachtwoord vergeten" met gekoppelde labels; h1 op checkout (#71, live 9-12)
+- [x] Donkere modus ook op 404-pagina's (#72, #73, live 9-12)
+- [x] Smoke-test `yarn smoke` (#74), live groen 9-12
+- [x] QA-ronde 9-12: 19 pagina's × 375/1280 px × licht/donker (home, categorie, product, zoeken, winkelwagen, checkout tot verzendadres, account, alle servicepagina's, herroepen, 404). Geen horizontale scroll, geen kapotte afbeeldingen, geen console-fouten. Gevonden en opgelost: #70–#73
+- [x] Lighthouse mobiel live (9-12): performance 97–100, toegankelijkheid 100, best practices 100 op home, categorie, product, winkelwagen, FAQ. SEO 66–69 komt alléén door `is-crawlable` (indexering staat bewust uit)
+- [x] SEO-metadata klaar voor B11 (lokaal getest met `NEXT_PUBLIC_SEO_ENABLED=true`): canonical op home/categorie/product/servicepagina's, hreflang nl-NL/nl-BE/x-default, JSON-LD op productpagina's, zoekresultaten `noindex, follow`, titels met "| RC Choice"
 
 ### Testbetalingen (Mollie testmodus, read-only gecontroleerd in Medusa)
 
@@ -73,9 +81,9 @@ Nog niet getest: Apple Pay (alleen iPhone/Safari), Bancontact (wacht op Mollie).
 | B11 | Indexering aan | R (akkoord) → C | Storefront `NEXT_PUBLIC_SITE_INDEXABLE=true` en `NEXT_PUBLIC_SEO_ENABLED=true` + redeploy; daarna sitemap in Google Search Console | Beide `false` + redeploy |
 | B12 | Eén echte testorder via E-Freight | R | Na spoor C: eigen adres, echt betalen, laten verzenden, track & trace en verzendmail checken | Retour/annulering |
 | B13 | Betaalmethodes | R → C | iDEAL, Creditcard, PayPal, Google Pay getest, inclusief terugbetalen (zie A). Open: Apple Pay op iPhone; Bancontact na goedkeuring Mollie → admin → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` aanvinken → test-order met BE-adres | Provider uitvinken (geen deploy) |
-| B14 | Redis voor productie | R → C checkt | Zie hieronder | `MEDUSA_REDIS_MODULES=false` + redeploy |
+| B14 | ~~Redis voor productie~~ aan (zie A) | | | Noodgeval: `MEDUSA_REDIS_MODULES=false` + redeploy |
 | B15 | ~~Mail-fix orderbevestiging~~ klaar (rc-medusa #19, #20) | | | |
-| B16 | Bestellijst in Mijn account: echt totaal bij geannuleerde orders, statuskolom, datum in NL-tijd | R: "ja" → C merget | PR #68 | Revert-PR |
+| B16 | ~~Bestellijst in Mijn account~~ klaar (#68) | | | |
 
 ### B6: CORS-waarden (Coolify → rc-medusa → Environment Variables)
 
@@ -112,7 +120,7 @@ Lokale preview (`localhost:8000` tegen de live API) werkt zonder CORS: de storef
 
 De code staat klaar (opt-in in `medusa-config.ts`): event bus, cache, workflow-engine en locking via Redis. Events en workflows overleven dan een herstart en geplande jobs lopen niet dubbel.
 
-Stand 8-12: `REDIS_URL` bestaat en de ping vanuit de rc-medusa-container geeft OK. Of `MEDUSA_REDIS_MODULES=true` is gezet, is nog niet bevestigd.
+Stand 8-12: aan (zie A). De stappen hieronder blijven staan als naslag.
 
 1. Controleer of `REDIS_URL` bestaat in de Environment Variables van rc-medusa. Zo niet: Coolify → + New → Database → Redis op hetzelfde server/netwerk, interne URL overnemen als `REDIS_URL`.
 2. Zet `MEDUSA_REDIS_MODULES=true` en klik Redeploy.
@@ -137,3 +145,106 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
 - Foto's: volgens de store-API hebben alle 166 gepubliceerde producten een foto. Welke "10 ontbrekende" bedoeld zijn: R levert de lijst.
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
 - rc-medusa: de geplande GitHub-workflow "Update Medusa" (uit het starter-template) faalde op 7-12. Geen invloed op de shop; uitzetten of laten staan is een keuze van R.
+- rc-medusa open PR's: #4 (docs), #5 (Mollie), #6 (Redis), #10 (voorraad), #11 (afmetingen). Mollie en Redis staan inmiddels in master; #5 en #6 lijken daardoor ingehaald. Sluiten is een keuze van R. #10 en #11 horen bij spoor C.
+- 404 voor een niet-bestaand pad (`/nl/iets-onbekends`) toont de algemene 404-pagina zonder header en footer. Werkt (status 404, knop naar home), maar wijkt af van de 404 binnen de winkel. Aanpassen is visueel: alleen na akkoord.
+
+## E. Draaiboek livegang-dag
+
+Volgorde is bewust: eerst betalen en verzenden echt werkend, dan de teksten, en pas als laatste de deur open (redirect en indexering). Elke stap staat los en kan apart terug. Na elke stap: `yarn smoke` (zie F). Gaat een stap mis: rollback van díe stap, de rest blijft staan.
+
+**Wie:** R doet alles in Coolify, Mollie, ChannelDock, DNS en de admin. C merget PR's, meet en controleert live.
+
+### Vooraf (dag ervoor)
+
+| # | Wat | Wie | Klaar als |
+|---|---|---|---|
+| V1 | Juridische check AV en privacy (B9) | R (jurist) | Akkoord op de teksten. C zet de PR "CONCEPT-labels weg" klaar en toont hem live; R zegt "ja" |
+| V2 | Mollie live-profiel goedgekeurd; in **live**-modus actief: iDEAL, Creditcard, PayPal, Apple Pay, Google Pay, en Bancontact zodra goedgekeurd | R (Mollie-dashboard) | Methodes staan op "Actief" in live |
+| V3 | Spoor C: gegevens geleverd en door C geverifieerd (zie C) | R → C | C meldt "ChannelDock klaar om aan te zetten". Zonder dit gaan orders **niet** automatisch naar E-Freight; dan eerst beslissen: wachten, of tijdelijk handmatig verzenden |
+| V4 | Backup van de Medusa-database | R (Coolify → database van rc-medusa → Backups → Backup now) | Backup staat in de lijst. Controleren of backups in Coolify aanstaan: door C niet gezien |
+| V5 | Nulmeting | C | `yarn smoke` groen, Lighthouse mobiel ≥ 90, admin-login werkt (R) |
+
+### Op de dag
+
+**Stap 1: Mollie live-key** (±15 min)
+1. Coolify → rc-medusa → Environment Variables → noteer de huidige `MOLLIE_API_KEY` (rollback, niet in de chat plakken).
+2. Zet `MOLLIE_API_KEY=live_…` → Save → Redeploy → wacht op Finished.
+3. Logs van rc-medusa: geen Mollie- of startfouten.
+4. C: `yarn smoke`; de betaalstap toont dezelfde methodes als nu.
+- **Rollback:** testkey terug + Redeploy. Let op: live-betalingen die al gedaan zijn, terugbetalen in het Mollie-dashboard (Medusa praat dan met de testomgeving).
+
+**Stap 2: Bancontact** (±5 min, alleen als Mollie hem in live heeft goedgekeurd)
+1. Admin (`https://api.rcchoice.nl/app`) → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` aanvinken → Save. Geen deploy nodig.
+2. C: `yarn smoke --country be`; bij de betaalstap staat `bancontact` erbij.
+- **Rollback:** vinkje weg → Save.
+
+**Stap 3: ChannelDock / E-Freight aan** (±30 min, alleen na V3)
+1. Coolify → rc-medusa: `CHANNELDOCK_API_KEY`, `CHANNELDOCK_API_SECRET`, `CHANNELDOCK_WEBHOOK_SECRET` invullen; `CHANNELDOCK_ENABLED=true`; `CHANNELDOCK_STOCK_SYNC=false` → Save → Redeploy.
+2. In ChannelDock de webhook `https://api.rcchoice.nl/hooks/channeldock` met hetzelfde secret.
+3. Logs: geen ChannelDock-fouten bij het opstarten.
+- **Rollback:** `CHANNELDOCK_ENABLED=false` + Redeploy (zie `rc-medusa/docs/CHANNELDOCK.md`).
+
+**Stap 4: Eerste echte bestelling** (±10 min + verzendtijd)
+1. R bestelt één goedkoop product op de shop: eigen adres, iDEAL, echt geld.
+2. Controle:
+   - Mollie live-dashboard: betaald.
+   - Bevestigingsmail binnen, met de juiste bedragen.
+   - ChannelDock: precies één order met de juiste EAN en het juiste aantal (C kijkt read-only mee in Medusa).
+3. Na verzending door E-Freight: track & trace en verzendmail.
+4. Voorraadsync: eerst dry-run (`scripts/channeldock-voorraad.ts`), dan `CHANNELDOCK_STOCK_SYNC=true` + Redeploy.
+- **Rollback:** order annuleren in de admin (terugbetaling via Mollie, getest op 8-12); ChannelDock-order in ChannelDock annuleren.
+
+**Stap 5: CONCEPT-labels weg** (±10 min)
+1. C merget de PR van V1 → auto-deploy → C controleert alle servicepagina's live en draait `yarn smoke`.
+- **Rollback:** C revert de PR (één klik in GitHub) → auto-deploy.
+
+**Stap 6: Redirect `rcchoice.nl` → shop** (±15 min)
+1. Nu serveert `rcchoice.nl` (en `www.`) via nginx een pagina "Renard Commerce — Komt binnenkort". Waar die draait, weet R (door C niet gezien).
+2. Daar een **301** instellen voor `rcchoice.nl` en `www.rcchoice.nl` → `https://shop.rcchoice.nl/`, zowel op http als op https.
+3. C controleert met `curl -I` alle vier de varianten: 301 met `Location: https://shop.rcchoice.nl/`.
+- **Rollback:** de "Komt binnenkort"-configuratie terugzetten.
+
+**Stap 7: Indexering aan** (±20 min, als laatste, alleen na akkoord R)
+1. Coolify → rc-storefront → Environment Variables:
+   - `NEXT_PUBLIC_SITE_INDEXABLE=true`
+   - `NEXT_PUBLIC_SEO_ENABLED=true`
+   - controleer `NEXT_PUBLIC_BASE_URL=https://shop.rcchoice.nl`.
+   
+   Dit zijn `NEXT_PUBLIC_`-variabelen: Next bakt ze in bij het bouwen. Zet daarom "Build Variable" aan, als Coolify die optie toont.
+2. Klik Redeploy (nieuwe build).
+3. C: `yarn smoke --index aan`. Dan horen de volgende dingen te kloppen:
+   - `robots.txt` laat toe;
+   - de `X-Robots-Tag` is weg;
+   - `/sitemap.xml` bevat producten en categorieën;
+   - canonical en hreflang staan op de pagina's.
+4. R: Google Search Console → property `shop.rcchoice.nl` (verifiëren via DNS-TXT) → Sitemaps → `https://shop.rcchoice.nl/sitemap.xml` indienen.
+- **Rollback:** beide `false` + Redeploy. Is er al geïndexeerd, dan in Search Console via "Verwijderingen".
+
+### Na de livegang (eerste 24 uur)
+
+- R: Mollie (betalingen, mislukte webhooks), Resend (bezorging mails), ChannelDock (orders binnen?), Coolify-logs van rc-medusa en rc-storefront.
+- C: `yarn smoke --index aan` 's ochtends en 's middags, Lighthouse mobiel, en een read-only check of nieuwe orders betaald en doorgezet zijn.
+
+### Rollback in één oogopslag
+
+| Stap | Terug | Deploy nodig |
+|---|---|---|
+| 1 Mollie live | testkey terug; live-betalingen terugbetalen in Mollie | ja (rc-medusa) |
+| 2 Bancontact | vinkje weg in Regions | nee |
+| 3 ChannelDock | `CHANNELDOCK_ENABLED=false` | ja (rc-medusa) |
+| 4 Eerste order | annuleren in de admin + in ChannelDock | nee |
+| 5 CONCEPT-labels | revert-PR | auto |
+| 6 Redirect | "Komt binnenkort" terug | n.v.t. (nginx/DNS) |
+| 7 Indexering | beide vlaggen `false` | ja (rc-storefront) |
+
+## F. Smoke-test vóór en na elke deploy
+
+Vanuit `rc-storefront` (de publishable key komt uit `.env.local`):
+
+```
+yarn smoke                 # NL, indexering moet UIT staan
+yarn smoke --country be    # België
+yarn smoke --index aan     # na stap 7: indexering moet AAN staan
+```
+
+De test duurt ±15 s en doorloopt 16 stappen: health van shop en backend, home, indexering, regio, product, productpagina, categorie, zoeken, 404, 8 servicepagina's, winkelwagen met btw, verzendmethode, betaalmethodes en de checkoutpagina. Hij maakt één anonieme winkelwagen aan (alleen het land), zonder betaalsessie, bestelling of mail. Exitcode 1 = niet deployen, of terugdraaien.
