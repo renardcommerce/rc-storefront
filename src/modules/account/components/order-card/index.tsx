@@ -33,17 +33,17 @@ const OrderCard = ({ order }: OrderCardProps) => {
       <div className="uppercase text-h3 text-ink mb-1">
         #<span data-testid="order-display-id">{order.display_id}</span>
       </div>
-      <div className="flex items-center divide-x divide-gray-200 text-small-regular text-ink">
-        <span className="pr-2" data-testid="order-created-at">
+      <div className="flex flex-wrap items-center gap-y-1 divide-x divide-gray-200 text-small-regular text-ink">
+        <span className="pr-2 whitespace-nowrap" data-testid="order-created-at">
           {formatOrderDate(order.created_at)}
         </span>
-        <span className="px-2" data-testid="order-amount">
+        <span className="px-2 whitespace-nowrap" data-testid="order-amount">
           {convertToLocale({
             amount: orderDisplayTotal(order),
             currency_code: order.currency_code,
           })}
         </span>
-        <span className="px-2">{`${numberOfLines} ${
+        <span className="px-2 whitespace-nowrap">{`${numberOfLines} ${
           numberOfLines > 1 ? "artikelen" : "artikel"
         }`}</span>
         <span className="pl-2" data-testid="order-card-status">
