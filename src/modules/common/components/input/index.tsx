@@ -20,6 +20,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     const inputRef = React.useRef<HTMLInputElement>(null)
     const [showPassword, setShowPassword] = useState(false)
     const [inputType, setInputType] = useState(type)
+    // Label en veld altijd koppelen, ook als er geen id wordt meegegeven.
+    const autoId = React.useId()
+    const id = props.id ?? `${name}-${autoId}`
 
     useEffect(() => {
       if (type === "password" && showPassword) {
@@ -42,6 +45,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           <input
             type={inputType}
             name={name}
+            id={id}
             placeholder=" "
             required={required}
             className="pt-5 pb-1 block w-full h-12 px-4 mt-0 bg-ui-bg-field border rounded-field appearance-none focus:outline-none focus:ring-0 focus:shadow-borders-interactive-with-active border-ui-border-base hover:border-ui-border-strong"
@@ -49,7 +53,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             ref={inputRef}
           />
           <label
-            htmlFor={props.id ?? name}
+            htmlFor={id}
             onClick={() => inputRef.current?.focus()}
             className="flex items-center justify-center mx-3 px-1 transition-all absolute duration-200 top-3.5 -z-1 origin-0 text-ui-fg-subtle"
           >
