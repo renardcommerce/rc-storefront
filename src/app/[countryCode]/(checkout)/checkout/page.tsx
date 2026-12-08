@@ -21,6 +21,7 @@ export default async function Checkout() {
 
   return (
     <div className="grid grid-cols-1 small:grid-cols-[minmax(0,1fr)_400px] content-container gap-y-6 small:gap-x-10 py-8 small:py-12">
+      <h1 className="sr-only">Afrekenen</h1>
       <PaymentWrapper cart={cart}>
         <CheckoutForm cart={cart} customer={customer} />
       </PaymentWrapper>

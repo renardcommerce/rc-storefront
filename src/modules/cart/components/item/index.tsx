@@ -56,6 +56,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       <LocalizedClientLink
         href={`/products/${item.product_handle}`}
         className={clx("shrink-0", isFull ? "w-20 small:w-24" : "w-16")}
+        aria-label={item.product_title ?? "Bekijk product"}
       >
         <Thumbnail
           thumbnail={item.thumbnail}
