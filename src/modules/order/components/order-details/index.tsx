@@ -1,6 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { formatStatus, orderStatusLabel } from "@lib/util/order-status"
 import { Text } from "@medusajs/ui"
+import { formatOrderDate } from "@lib/util/order-display"
 
 type OrderDetailsProps = {
   order: HttpTypes.StoreOrder
@@ -23,7 +24,7 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
       <Text className="mt-2">
         Besteldatum:{" "}
         <span data-testid="order-date">
-          {new Date(order.created_at).toLocaleDateString("nl-NL")}
+          {formatOrderDate(order.created_at)}
         </span>
       </Text>
       <Text className="mt-2 text-ui-fg-interactive">

@@ -1,6 +1,7 @@
 import { convertToLocale } from "@lib/util/money"
 import { getDisplayTotals } from "@lib/util/shipping"
 import { HttpTypes } from "@medusajs/types"
+import { orderDisplayTotal } from "@lib/util/order-display"
 
 type OrderSummaryProps = {
   order: HttpTypes.StoreOrder
@@ -19,7 +20,8 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
   }
 
   // Incl. btw en onderling sluitend, zelfde berekening als cart-totals.
-  const display = getDisplayTotals(order)
+  // Geannuleerd: Medusa zet total op 0 (creditregel); toon het betaalde bedrag.
+  const display = getDisplayTotals({ ...order, total: orderDisplayTotal(order) })
 
   return (
     <div>
@@ -59,7 +61,7 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
         <div className="h-px w-full border-b border-line border-dashed my-4" />
         <div className="flex items-center justify-between text-base-regular text-ink mb-2">
           <span>Totaal</span>
-          <span>{getAmount(order.total)}</span>
+          <span>{getAmount(display.total)}</span>
         </div>
       </div>
     </div>
