@@ -58,6 +58,43 @@ html[data-mode="dark"] {
     0 12px 32px rgb(0 0 0 / 0.5);
 }
 
+/* Medusa UI-variabelen die in de lichte modus vast staan (wit op inkt,
+   lichtgrijs voor uitgeschakeld): in donker meekleuren. */
+html[data-mode="dark"]:root {
+  --contrast-fg-primary: rgb(var(--rc-paper));
+  --contrast-fg-secondary: rgb(var(--rc-paper) / 0.75);
+  --bg-disabled: rgb(var(--rc-bone));
+  --fg-disabled: rgb(var(--rc-muted) / 0.7);
+  --bg-overlay: rgb(0 0 0 / 0.6);
+  --bg-component-pressed: rgb(var(--rc-line));
+  --bg-switch-off: rgb(var(--rc-line));
+  --bg-switch-off-hover: rgb(var(--rc-muted) / 0.5);
+  --tag-neutral-bg: rgb(var(--rc-bone));
+  --tag-neutral-text: rgb(var(--rc-muted));
+  --tag-neutral-icon: rgb(var(--rc-muted));
+  --tag-neutral-border: rgb(var(--rc-line));
+  --tag-green-bg: rgb(var(--rc-success-bg));
+  --tag-green-text: rgb(var(--rc-success));
+  --tag-green-icon: rgb(var(--rc-success));
+  --tag-green-border: rgb(var(--rc-success) / 0.3);
+  --tag-red-bg: rgb(var(--rc-danger-bg));
+  --tag-red-text: rgb(var(--rc-danger));
+  --tag-red-icon: rgb(var(--rc-danger));
+  --tag-red-border: rgb(var(--rc-danger) / 0.3);
+  --tag-orange-bg: rgb(66 45 10);
+  --tag-orange-text: rgb(253 186 116);
+  --tag-orange-icon: rgb(253 186 116);
+  --tag-orange-border: rgb(253 186 116 / 0.3);
+  --tag-blue-bg: rgb(23 37 84);
+  --tag-blue-text: rgb(147 197 253);
+  --tag-blue-icon: rgb(147 197 253);
+  --tag-blue-border: rgb(147 197 253 / 0.3);
+  --tag-purple-bg: rgb(46 16 101);
+  --tag-purple-text: rgb(196 181 253);
+  --tag-purple-icon: rgb(196 181 253);
+  --tag-purple-border: rgb(196 181 253 / 0.3);
+}
+
 :root {
   /* ── Typografie ─────────────────────────────────────────────────────── */
   --rc-font: "Montserrat Variable", "Montserrat", -apple-system,

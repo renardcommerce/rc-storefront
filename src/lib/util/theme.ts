@@ -1,12 +1,13 @@
-// Licht/donker-modus. De keuze staat in localStorage; zonder keuze geldt
-// THEME_DEFAULT. Het script hieronder draait vóór de eerste paint (in <head>),
+// Licht/donker-modus. Zonder eigen keuze volgt de shop het apparaat
+// (prefers-color-scheme); de knop overschrijft dat en wordt onthouden
+// (localStorage). Het script hieronder draait vóór de eerste paint (in <head>),
 // zodat de pagina niet eerst licht flitst.
 
 export type Theme = "light" | "dark"
 
 export const THEME_STORAGE_KEY = "rc-theme"
-/** Standaard zonder eigen keuze: "light" = huidige look, "system" = volgt het apparaat. */
-export const THEME_DEFAULT: Theme | "system" = "light"
+/** Standaard zonder eigen keuze: "system" = volgt het apparaat, "light" = altijd licht. */
+export const THEME_DEFAULT: Theme | "system" = "system"
 
 export function resolveTheme(
   stored: unknown,

@@ -35,7 +35,8 @@ function runInit(stored: string | null, throws = false) {
 test("init-script zet data-mode vóór de eerste paint", () => {
   assert.equal(runInit("dark"), "dark")
   assert.equal(runInit("light"), "light")
-  assert.equal(runInit(null), resolveTheme(null, true))
+  // Geen keuze: volgt het apparaat (in deze test donker)
+  assert.equal(runInit(null), "dark")
   // localStorage geblokkeerd (privémodus): geen fout, attribuut blijft staan
   assert.equal(runInit(null, true), undefined)
 })

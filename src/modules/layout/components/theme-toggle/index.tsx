@@ -3,7 +3,7 @@
 import { Moon, Sun } from "lucide-react"
 import { useEffect, useState } from "react"
 
-import { THEME_STORAGE_KEY, Theme, nextTheme } from "@lib/util/theme"
+import { THEME_STORAGE_KEY, Theme, nextTheme, resolveTheme } from "@lib/util/theme"
 import { navIconClass } from "@modules/layout/components/nav-styles"
 
 function currentTheme(): Theme {
@@ -14,7 +14,23 @@ function currentTheme(): Theme {
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null)
 
-  useEffect(() => setTheme(currentTheme()), [])
+  useEffect(() => {
+    setTheme(currentTheme())
+    // Zonder eigen keuze: meeschakelen als het apparaat wisselt.
+    const mq = window.matchMedia?.("(prefers-color-scheme: dark)")
+    if (!mq) return
+    const onChange = () => {
+      let stored: string | null = null
+      try {
+        stored = localStorage.getItem(THEME_STORAGE_KEY)
+      } catch {}
+      const t = resolveTheme(stored, mq.matches)
+      document.documentElement.setAttribute("data-mode", t)
+      setTheme(t)
+    }
+    mq.addEventListener?.("change", onChange)
+    return () => mq.removeEventListener?.("change", onChange)
+  }, [])
 
   const toggle = () => {
     const next = nextTheme(currentTheme())
