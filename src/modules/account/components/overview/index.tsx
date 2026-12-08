@@ -4,6 +4,11 @@ import ChevronDown from "@modules/common/icons/chevron-down"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
+import {
+  formatOrderDate,
+  orderDisplayTotal,
+  orderListStatus,
+} from "@lib/util/order-display"
 
 type OverviewProps = {
   customer: HttpTypes.StoreCustomer | null
@@ -85,7 +90,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                           href={`/account/orders/details/${order.id}`}
                         >
                           <Container className="bg-bone flex justify-between items-center p-4">
-                            <div className="grid grid-cols-3 grid-rows-2 text-small-regular gap-x-4 flex-1">
+                            <div className="grid grid-cols-4 grid-rows-2 text-small-regular gap-x-4 flex-1">
                               <span className="font-semibold">Besteldatum</span>
                               <span className="font-semibold">
                                 Bestelnummer
@@ -93,8 +98,9 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                               <span className="font-semibold">
                                 Totaalbedrag
                               </span>
+                              <span className="font-semibold">Status</span>
                               <span data-testid="order-created-date">
-                                {new Date(order.created_at).toLocaleDateString("nl-NL")}
+                                {formatOrderDate(order.created_at)}
                               </span>
                               <span
                                 data-testid="order-id"
@@ -104,9 +110,12 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                               </span>
                               <span data-testid="order-amount">
                                 {convertToLocale({
-                                  amount: order.total,
+                                  amount: orderDisplayTotal(order),
                                   currency_code: order.currency_code,
                                 })}
+                              </span>
+                              <span data-testid="order-status">
+                                {orderListStatus(order)}
                               </span>
                             </div>
                             <button

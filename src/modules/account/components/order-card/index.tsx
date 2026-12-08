@@ -5,7 +5,11 @@ import Thumbnail from "@modules/products/components/thumbnail"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
-import { orderStatusLabel } from "@lib/util/order-status"
+import {
+  formatOrderDate,
+  orderDisplayTotal,
+  orderListStatus,
+} from "@lib/util/order-display"
 
 type OrderCardProps = {
   order: HttpTypes.StoreOrder
@@ -31,11 +35,11 @@ const OrderCard = ({ order }: OrderCardProps) => {
       </div>
       <div className="flex items-center divide-x divide-gray-200 text-small-regular text-ink">
         <span className="pr-2" data-testid="order-created-at">
-          {new Date(order.created_at).toLocaleDateString("nl-NL")}
+          {formatOrderDate(order.created_at)}
         </span>
         <span className="px-2" data-testid="order-amount">
           {convertToLocale({
-            amount: order.total,
+            amount: orderDisplayTotal(order),
             currency_code: order.currency_code,
           })}
         </span>
@@ -43,7 +47,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
           numberOfLines > 1 ? "artikelen" : "artikel"
         }`}</span>
         <span className="pl-2" data-testid="order-card-status">
-          {orderStatusLabel(order)}
+          {orderListStatus(order)}
         </span>
       </div>
       <div className="grid grid-cols-2 small:grid-cols-4 gap-4 my-4">
