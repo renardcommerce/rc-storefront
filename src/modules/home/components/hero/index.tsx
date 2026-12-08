@@ -16,7 +16,7 @@ const Hero = ({ product }: { product?: HttpTypes.StoreProduct }) => {
   const price = product ? getProductPrice({ product }).cheapestPrice : null
 
   return (
-    <section className="w-full overflow-hidden bg-ink text-paper">
+    <section className="rc-keep-light w-full overflow-hidden bg-ink text-paper">
       <div className="content-container grid items-center gap-8 py-10 small:grid-cols-[1.1fr_0.9fr] small:gap-16 small:py-20">
         <div className="max-w-2xl">
           <p className="text-eyebrow font-semibold uppercase tracking-[0.18em] text-gold">

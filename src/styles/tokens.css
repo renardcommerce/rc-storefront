@@ -15,7 +15,10 @@
  *   gold    op paper  2,4                 → NIET voor tekst; alleen accenten
  */
 
-:root {
+/* .rc-keep-light: blok dat in donkere modus licht blijft (bv. de hero). */
+:root,
+.rc-keep-light {
+  color-scheme: light;
   /* ── Kleur: witte basis met neutrale, koele vlakken ────────────────── */
   --rc-paper: 255 255 255; /* #FFFFFF paginagrond */
   --rc-bone: 243 242 239; /* #F3F2EF vlakken, productfoto-achtergrond */
@@ -29,7 +32,70 @@
   --rc-success-bg: 220 239 225; /* #DCEFE1 */
   --rc-danger: 159 18 57; /* #9F1239 */
   --rc-danger-bg: 252 228 232; /* #FCE4E8 */
+}
 
+/* ── Donkere modus (data-mode="dark" op <html>, zie lib/util/theme.ts) ──
+   Contrast (WCAG 2.1, gemeten):
+     ink     op paper 15,9 · op bone 14,1
+     muted   op paper  8,1 · op bone  7,1
+     gold-ink op paper 9,9 (goud als tekst op donker)            */
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --rc-paper: 15 17 20; /* #0F1114 */
+  --rc-bone: 26 29 34; /* #1A1D22 */
+  --rc-surface: 22 25 29; /* #16191D */
+  --rc-line: 48 52 59; /* #30343B */
+  --rc-ink: 237 236 232; /* #EDECE8 */
+  --rc-muted: 166 168 176; /* #A6A8B0 */
+  --rc-gold: 201 162 75; /* #C9A24B */
+  --rc-gold-ink: 217 182 102; /* #D9B666 */
+  --rc-success: 134 214 160; /* #86D6A0 */
+  --rc-success-bg: 20 54 33; /* #143621 */
+  --rc-danger: 251 146 168; /* #FB92A8 */
+  --rc-danger-bg: 70 20 33; /* #461421 */
+  --rc-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.35);
+  --rc-shadow-card-hover: 0 2px 4px rgb(0 0 0 / 0.45),
+    0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+/* Medusa UI-variabelen die in de lichte modus vast staan (wit op inkt,
+   lichtgrijs voor uitgeschakeld): in donker meekleuren. */
+html[data-mode="dark"]:root {
+  --contrast-fg-primary: rgb(var(--rc-paper));
+  --contrast-fg-secondary: rgb(var(--rc-paper) / 0.75);
+  --bg-disabled: rgb(var(--rc-bone));
+  --fg-disabled: rgb(var(--rc-muted) / 0.7);
+  --bg-overlay: rgb(0 0 0 / 0.6);
+  --bg-component-pressed: rgb(var(--rc-line));
+  --bg-switch-off: rgb(var(--rc-line));
+  --bg-switch-off-hover: rgb(var(--rc-muted) / 0.5);
+  --tag-neutral-bg: rgb(var(--rc-bone));
+  --tag-neutral-text: rgb(var(--rc-muted));
+  --tag-neutral-icon: rgb(var(--rc-muted));
+  --tag-neutral-border: rgb(var(--rc-line));
+  --tag-green-bg: rgb(var(--rc-success-bg));
+  --tag-green-text: rgb(var(--rc-success));
+  --tag-green-icon: rgb(var(--rc-success));
+  --tag-green-border: rgb(var(--rc-success) / 0.3);
+  --tag-red-bg: rgb(var(--rc-danger-bg));
+  --tag-red-text: rgb(var(--rc-danger));
+  --tag-red-icon: rgb(var(--rc-danger));
+  --tag-red-border: rgb(var(--rc-danger) / 0.3);
+  --tag-orange-bg: rgb(66 45 10);
+  --tag-orange-text: rgb(253 186 116);
+  --tag-orange-icon: rgb(253 186 116);
+  --tag-orange-border: rgb(253 186 116 / 0.3);
+  --tag-blue-bg: rgb(23 37 84);
+  --tag-blue-text: rgb(147 197 253);
+  --tag-blue-icon: rgb(147 197 253);
+  --tag-blue-border: rgb(147 197 253 / 0.3);
+  --tag-purple-bg: rgb(46 16 101);
+  --tag-purple-text: rgb(196 181 253);
+  --tag-purple-icon: rgb(196 181 253);
+  --tag-purple-border: rgb(196 181 253 / 0.3);
+}
+
+:root {
   /* ── Typografie ─────────────────────────────────────────────────────── */
   --rc-font: "Montserrat Variable", "Montserrat", -apple-system,
     BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;

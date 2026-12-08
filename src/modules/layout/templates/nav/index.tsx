@@ -10,6 +10,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import CartButton from "@modules/layout/components/cart-button"
 import SearchBar from "@modules/layout/components/search-bar"
 import SideMenu from "@modules/layout/components/side-menu"
+import ThemeToggle from "@modules/layout/components/theme-toggle"
 import { navIconClass } from "@modules/layout/components/nav-styles"
 
 export default async function Nav() {
@@ -50,6 +51,7 @@ export default async function Nav() {
           </div>
 
           <div className="-mr-2.5 flex items-center gap-x-0.5 justify-self-end small:col-start-3 small:row-start-1 small:gap-x-1">
+            <ThemeToggle />
             <LocalizedClientLink
               className={navIconClass}
               href="/account"

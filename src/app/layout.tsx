@@ -1,5 +1,6 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
+import { THEME_INIT_SCRIPT } from "@lib/util/theme"
 import "styles/globals.css"
 
 export const metadata: Metadata = {
@@ -25,7 +26,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
-    <html lang="nl" data-mode="light">
+    // data-mode wordt vóór de eerste paint gezet door THEME_INIT_SCRIPT;
+    // daarom mag het attribuut afwijken van de server-HTML.
+    <html lang="nl" data-mode="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="bg-paper text-ink">
         <main className="relative">{props.children}</main>
       </body>
