@@ -15,7 +15,8 @@
     "test:middleware": "npx --yes tsx --test src/middleware.test.ts",
     "typecheck": "tsc --noEmit",
     "test:specs": "npx --yes tsx --test 'src/lib/**/*.test.ts' 'src/modules/**/*.test.ts'",
-    "analyze": "ANALYZE=true next build"
+    "analyze": "ANALYZE=true next build",
+    "smoke": "node scripts/smoke.mjs"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.0",
