@@ -211,3 +211,34 @@
     border: 0;
   }
 }
+
+/* ── Donkere modus: vaste starter-kleuren en foto's ───────────────────
+   De meeste componenten gebruiken tokens en wisselen vanzelf. Hieronder
+   alleen wat nog een vaste kleur heeft. */
+html[data-mode="dark"] .bg-white { background-color: rgb(var(--rc-surface)); }
+html[data-mode="dark"] .bg-gray-50,
+html[data-mode="dark"] .bg-gray-100,
+html[data-mode="dark"] .bg-neutral-50 { background-color: rgb(var(--rc-bone)); }
+html[data-mode="dark"] .bg-gray-200 { background-color: rgb(var(--rc-line)); }
+html[data-mode="dark"] .text-grey-60,
+html[data-mode="dark"] .text-grey-70,
+html[data-mode="dark"] .text-neutral-500,
+html[data-mode="dark"] .text-neutral-600 { color: rgb(var(--rc-muted)); }
+html[data-mode="dark"] .text-neutral-950 { color: rgb(var(--rc-ink)); }
+html[data-mode="dark"] .border-grey-20,
+html[data-mode="dark"] .border-gray-200,
+html[data-mode="dark"] .border-gray-300 { border-color: rgb(var(--rc-line)); }
+html[data-mode="dark"] .hover:bg-grey-80:hover { background-color: rgb(var(--rc-ink) / 0.85); }
+
+/* Productfoto's (witte achtergrond, mix-blend-multiply) blijven op een
+   licht vlak; anders verdwijnt het product in het donker. */
+html[data-mode="dark"] :has(> img.mix-blend-multiply) {
+  background-color: rgb(243 242 239);
+}
+
+/* Origineel logo (zwart, transparant) onbewerkt op een witte tegel. */
+html[data-mode="dark"] img[src*="rc-choice-logo"] {
+  background-color: #fff;
+  border-radius: 0.5rem;
+  padding: 0.2rem;
+}
