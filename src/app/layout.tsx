@@ -1,6 +1,7 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
 import { THEME_INIT_SCRIPT } from "@lib/util/theme"
+import ThemeSync from "@modules/layout/components/theme-sync"
 import "styles/globals.css"
 
 export const metadata: Metadata = {
@@ -34,6 +35,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
       </head>
       <body className="bg-paper text-ink">
         <main className="relative">{props.children}</main>
+        <ThemeSync />
       </body>
     </html>
   )
