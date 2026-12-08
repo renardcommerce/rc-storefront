@@ -236,9 +236,7 @@ html[data-mode="dark"] :has(> img.mix-blend-multiply) {
   background-color: rgb(243 242 239);
 }
 
-/* Origineel logo (zwart, transparant) onbewerkt op een witte tegel. */
-html[data-mode="dark"] img[src*="rc-choice-logo"] {
-  background-color: #fff;
-  border-radius: 0.5rem;
-  padding: 0.2rem;
-}
+/* Logo: licht = zwart, donker = wit (zelfde vorm), geen tegel of achtergrond. */
+.rc-logo-dark { display: none; }
+html[data-mode="dark"] .rc-logo-light { display: none; }
+html[data-mode="dark"] .rc-logo-dark { display: block; }

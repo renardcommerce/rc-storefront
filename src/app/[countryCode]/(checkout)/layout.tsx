@@ -1,7 +1,6 @@
-import Image from "next/image"
-
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
+import RcLogo from "@modules/common/components/rc-logo"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
 
 export default function CheckoutLayout({
@@ -11,7 +10,7 @@ export default function CheckoutLayout({
 }) {
   return (
     <div className="w-full bg-paper relative small:min-h-screen">
-      <div className="h-16 border-b border-line bg-paper">
+      <div className="h-[3.75rem] border-b border-line bg-paper small:h-20">
         <nav className="flex h-full items-center content-container justify-between">
           <LocalizedClientLink
             href="/cart"
@@ -24,19 +23,10 @@ export default function CheckoutLayout({
           </LocalizedClientLink>
           <LocalizedClientLink
             href="/"
-            className="rounded-field px-1 focus-visible:outline-none focus-visible:shadow-focus"
+            className="block rounded-field px-1 focus-visible:outline-none focus-visible:shadow-focus"
             data-testid="store-link"
           >
-            {/* Origineel logo, onbewerkt (zelfde bestand als de header) */}
-            <Image
-              src="/rc-choice-logo.png"
-              alt="RC Choice"
-              width={1877}
-              height={1967}
-              priority
-              sizes="42px"
-              className="h-11 w-auto"
-            />
+            <RcLogo priority />
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>
