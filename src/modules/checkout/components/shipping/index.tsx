@@ -406,7 +406,10 @@ const Shipping: React.FC<ShippingProps> = ({
         <div>
           <div className="text-small-regular">
             {cart && (cart.shipping_methods?.length ?? 0) > 0 && (
-              <div className="flex flex-col w-1/3">
+              <div
+                className="flex flex-col w-full sm:w-1/3 min-w-0 break-words"
+                data-testid="shipping-method-summary"
+              >
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
                   Methode
                 </Text>
