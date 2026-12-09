@@ -30,7 +30,7 @@ Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na 
 | V2 | Resend-DPA (B7) | R | resend.com/legal/dpa → sectie 6 (SCC's) → getekende PDF bewaren | PDF bewaard; DPA noemt SCC's (zo niet: C past de privacytekst aan) | n.v.t. |
 | V3 | Healthcheck storefront (B2) | R → C | Coolify → rc-storefront → Configuration → Healthcheck: aan, `/api/health`, poort 8000 | Screenshot met status *healthy* | Healthcheck uit + Redeploy |
 | V4 | Databasebackup | R | Coolify → database van rc-medusa → Backups → schema aan + Backup now | Screenshot met geslaagde backup van vandaag | n.v.t. |
-| V5 | Geheimen rc-medusa | R | Coolify → rc-medusa → Environment Variables: `JWT_SECRET` en `COOKIE_SECRET` bestaan (waarden niet delen) | R meldt "ja, gezet" | n.v.t. |
+| V5 | ~~Geheimen rc-medusa~~ klaar 10-12 | R | Coolify → rc-medusa → Environment Variables: `JWT_SECRET` en `COOKIE_SECRET` bestaan (waarden niet delen) | R meldt "ja, gezet" | n.v.t. |
 | V6 | Mollie live-profiel | R | Mollie → Instellingen → Websiteprofielen → shop → Betaalmethoden: iDEAL, Creditcard, PayPal, Apple Pay, Google Pay actief in **live** (Bancontact na goedkeuring) | Methodes op "Actief" | Methode uitzetten |
 | V7 | Apple Pay testen (B13) | R | iPhone → Safari → shop → afrekenen → Apple Pay (testmodus) → daarna terugbetalen | Testbetaling betaald + terugbetaald | Provider uitvinken in Regions |
 | V8 | Nulmeting | C | `yarn smoke`, `yarn smoke --country be`, Lighthouse mobiel | Alles groen, Lighthouse ≥ 90 | n.v.t. |
