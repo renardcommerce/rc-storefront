@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 9 december 2026. Per punt: wie, wat, en hoe het terug kan.
+Stand: 9 december 2026 (middag). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -8,7 +8,8 @@ Een vinkje zetten we pas na een live-controle.
 
 | Punt | Wie | Status |
 |---|---|---|
-| CORS: `AUTH_CORS` | R zet hem in Coolify + redeploy → C meet | Store en admin goed; auth nog op standaardwaarde (B6) |
+| **Fix `/account` 500 + logo op retina** (PR #77) | R: "ja" → C merget, checkt live + smoke | CI/lokaal groen; live nu stuk (zie B17) |
+| CORS: `AUTH_CORS` | R controleert de variabele in Coolify → redeploy → C meet | 9-12 opnieuw gemeten: `/auth` nog op standaard `localhost:9000` (B6). Geen functionele impact |
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
 | E-Freight / ChannelDock | R levert gegevens, C zet aan | Staat UIT (spoor C) |
@@ -46,6 +47,7 @@ Op de livegang-dag zelf: volg **E. Draaiboek livegang-dag** hieronder. Vóór en
 - [x] Smoke-test `yarn smoke` (#74), live groen 9-12
 - [x] QA-ronde 9-12: 19 pagina's × 375/1280 px × licht/donker (home, categorie, product, zoeken, winkelwagen, checkout tot verzendadres, account, alle servicepagina's, herroepen, 404). Geen horizontale scroll, geen kapotte afbeeldingen, geen console-fouten. Gevonden en opgelost: #70–#73
 - [x] Lighthouse mobiel live (9-12): performance 97–100, toegankelijkheid 100, best practices 100 op home, categorie, product, winkelwagen, FAQ. SEO 66–69 komt alléén door `is-crawlable` (indexering staat bewust uit)
+- [x] Logo zonder witte tegel; in donker het witte logo (zelfde vorm), zelfde maat in header/footer/checkout (#76, live 9-12). Retina: zie B17
 - [x] SEO-metadata klaar voor B11 (lokaal getest met `NEXT_PUBLIC_SEO_ENABLED=true`): canonical op home/categorie/product/servicepagina's, hreflang nl-NL/nl-BE/x-default, JSON-LD op productpagina's, zoekresultaten `noindex, follow`, titels met "| RC Choice"
 
 ### Testbetalingen (Mollie testmodus, read-only gecontroleerd in Medusa)
@@ -84,6 +86,7 @@ Nog niet getest: Apple Pay (alleen iPhone/Safari), Bancontact (wacht op Mollie).
 | B14 | ~~Redis voor productie~~ aan (zie A) | | | Noodgeval: `MEDUSA_REDIS_MODULES=false` + redeploy |
 | B15 | ~~Mail-fix orderbevestiging~~ klaar (rc-medusa #19, #20) | | | |
 | B16 | ~~Bestellijst in Mijn account~~ klaar (#68) | | | |
+| B17 | PR #77 mergen: `/account` 500 + logo op retina | R (ja) → C | open | revert-PR van #77 |
 
 ### B6: CORS-waarden (Coolify → rc-medusa → Environment Variables)
 
@@ -113,6 +116,16 @@ Gemeten op 8-12 (na de wijziging; R: admin-login, klant-login en winkelwagen wer
 ✅ = krijgt `Access-Control-Allow-Origin`, – = geen header (zo bedoeld), ❌ = geen header terwijl dat wel de bedoeling is.
 
 `/auth` accepteert nog alleen `http://localhost:9000`: dat is de standaardwaarde uit `medusa-config.ts` als `AUTH_CORS` leeg is of ontbreekt. Functioneel merk je er niets van (admin draait op dezelfde origin, de shop logt server-side in), maar de instelling is nog niet zoals bedoeld. Controleren: naam precies `AUTH_CORS`, waarde zonder aanhalingstekens/spaties, als runtime-variabele (niet alleen build), daarna redeploy.
+
+Gemeten op 9-12 (R: `AUTH_CORS=https://api.rcchoice.nl,https://shop.rcchoice.nl` in het Production-blok, Redeploy = Finished). Preflight `OPTIONS` met `Access-Control-Request-Method: POST`:
+
+| Route | shop | api | localhost:9000 | localhost:8000 | vreemd domein |
+|---|---|---|---|---|---|
+| `/auth/customer/emailpass`, `/auth/user/emailpass` | ❌ | ❌ | ✅ (standaard) | – | – |
+| `/store/carts` | ✅ | – | – | – | – |
+| `/admin/users/me` | – | ✅ | – | – | – |
+
+Conclusie: `STORE_CORS` en `ADMIN_CORS` komen aan, `AUTH_CORS` niet. Bij een fout gespelde *waarde* (bijv. met aanhalingstekens) zou ook `localhost:9000` geweigerd worden; dat het die standaard krijgt, betekent dat de variabele in de container leeg is of ontbreekt. De Dockerfile bouwt en start in één `CMD`, dus de variabele moet als runtime-variabele beschikbaar zijn. Te controleren in Coolify: naam exact `AUTH_CORS` (geen spatie), staat in hetzelfde blok als `STORE_CORS`, "Available at Runtime" aan, daarna Redeploy (niet alleen Restart).
 
 Lokale preview (`localhost:8000` tegen de live API) werkt zonder CORS: de storefront roept de API alleen server-side aan.
 
@@ -146,7 +159,8 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
 - rc-medusa: de geplande GitHub-workflow "Update Medusa" (uit het starter-template) faalde op 7-12. Geen invloed op de shop; uitzetten of laten staan is een keuze van R.
 - rc-medusa open PR's: #4 (docs), #5 (Mollie), #6 (Redis), #10 (voorraad), #11 (afmetingen). Mollie en Redis staan inmiddels in master; #5 en #6 lijken daardoor ingehaald. Sluiten is een keuze van R. #10 en #11 horen bij spoor C.
-- 404 voor een niet-bestaand pad (`/nl/iets-onbekends`) toont de algemene 404-pagina zonder header en footer. Werkt (status 404, knop naar home), maar wijkt af van de 404 binnen de winkel. Aanpassen is visueel: alleen na akkoord.
+- 404 met header en footer voor een niet-bestaand pad: gemerged in #76 (akkoord R). De catch-all-route daarvan brak `/account` (500); #77 lost het op via de algemene 404 (zie B17).
+- Checkout tot en met de betaalkeuze kon C live niet zelf doorlopen: daarvoor moet een adres ingevuld worden, en dat doet C niet. De betaalmethodes zijn via de API gecontroleerd (smoke-test). Na #77 kan R inloggen met de testklant (opgeslagen adres); dan kan C zonder typen tot de betaalkeuze.
 
 ## E. Draaiboek livegang-dag
 
@@ -247,4 +261,4 @@ yarn smoke --country be    # België
 yarn smoke --index aan     # na stap 7: indexering moet AAN staan
 ```
 
-De test duurt ±15 s en doorloopt 16 stappen: health van shop en backend, home, indexering, regio, product, productpagina, categorie, zoeken, 404, 8 servicepagina's, winkelwagen met btw, verzendmethode, betaalmethodes en de checkoutpagina. Hij maakt één anonieme winkelwagen aan (alleen het land), zonder betaalsessie, bestelling of mail. Exitcode 1 = niet deployen, of terugdraaien.
+De test duurt ±15 s en doorloopt 18 stappen (vanaf #77): health van shop en backend, home, `/account` (200), onbekend pad (404 mét header), indexering, regio, product, productpagina, categorie, zoeken, 404, 8 servicepagina's, winkelwagen met btw, verzendmethode, betaalmethodes en de checkoutpagina. Hij maakt één anonieme winkelwagen aan (alleen het land), zonder betaalsessie, bestelling of mail. Exitcode 1 = niet deployen, of terugdraaien.
