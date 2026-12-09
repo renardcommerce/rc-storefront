@@ -8,7 +8,6 @@ Een vinkje zetten we pas na een live-controle.
 
 | Punt | Wie | Status |
 |---|---|---|
-| CORS: `AUTH_CORS` | R controleert de variabele in Coolify → redeploy → C meet | 9-12 opnieuw gemeten: `/auth` nog op standaard `localhost:9000` (B6). Geen functionele impact |
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
 | E-Freight / ChannelDock | R levert gegevens, C zet aan | Staat UIT (spoor C) |
@@ -48,6 +47,7 @@ Op de livegang-dag zelf: volg **E. Draaiboek livegang-dag** hieronder. Vóór en
 - [x] Lighthouse mobiel live (9-12): performance 97–100, toegankelijkheid 100, best practices 100 op home, categorie, product, winkelwagen, FAQ. SEO 66–69 komt alléén door `is-crawlable` (indexering staat bewust uit)
 - [x] Logo zonder witte tegel; in donker het witte logo (zelfde vorm), zelfde maat in header/footer/checkout (#76, live 9-12); op retina-schermen sinds #77 ook zichtbaar
 - [x] `/account` weer 200 (catch-all uit #76 gaf een 500); onbekende paden 404 mét header via de algemene 404; logo als vaste 3x-bestanden zonder image-optimizer (#77, live 9-12: account 200, logo OK op 2× en 3× in licht/donker, smoke NL/BE 18/18)
+- [x] CORS: `STORE_CORS`, `ADMIN_CORS` en `AUTH_CORS` live zoals bedoeld; `/auth` alleen shop + api, vreemde domeinen en `localhost` geweigerd (B6, gemeten 9-12)
 - [x] SEO-metadata klaar voor B11 (lokaal getest met `NEXT_PUBLIC_SEO_ENABLED=true`): canonical op home/categorie/product/servicepagina's, hreflang nl-NL/nl-BE/x-default, JSON-LD op productpagina's, zoekresultaten `noindex, follow`, titels met "| RC Choice"
 
 ### Testbetalingen (Mollie testmodus, read-only gecontroleerd in Medusa)
@@ -75,7 +75,7 @@ Nog niet getest: Apple Pay (alleen iPhone/Safari), Bancontact (wacht op Mollie).
 | B3 | ~~Terugbetalen per methode~~ klaar (zie A) | | | |
 | B4 | ~~Staffelkorting~~ klaar | | Uitzetten: promoties STAFFEL-2/4/8 inactief; strook verbergen met `NEXT_PUBLIC_SHOW_TIER_DISCOUNT=false` + redeploy | |
 | B5 | ~~Rate-limit inloggen~~ klaar | | Noodgeval: `AUTH_RATE_LIMIT=false` + redeploy | |
-| B6 | CORS opschonen (rc-medusa env) | R → C checkt | Zie hieronder | Oude waarden terug + redeploy |
+| B6 | ~~CORS opschonen (rc-medusa env)~~ klaar (9-12, zie hieronder) | | | Oude waarden terug + redeploy |
 | B7 | Resend: valt de doorgifte onder EU-VS DPF of SCC? | R | Resend-DPA nakijken; zo nodig privacytekst aanpassen (C) | n.v.t. |
 | B8 | Mollie live-key | R | Na B3: Coolify rc-medusa `MOLLIE_API_KEY=live_…` + redeploy; in Mollie live alle 6 methodes actief (Bancontact na goedkeuring). Eerste echte order klein houden en terugbetalen | Testkey terug + redeploy |
 | B9 | Juridische check AV en privacy | R (jurist) | Daarna haalt C de CONCEPT-labels weg (visueel, met akkoord) | Labels terug via revert |
@@ -126,6 +126,16 @@ Gemeten op 9-12 (R: `AUTH_CORS=https://api.rcchoice.nl,https://shop.rcchoice.nl`
 | `/admin/users/me` | – | ✅ | – | – | – |
 
 Conclusie: `STORE_CORS` en `ADMIN_CORS` komen aan, `AUTH_CORS` niet. Bij een fout gespelde *waarde* (bijv. met aanhalingstekens) zou ook `localhost:9000` geweigerd worden; dat het die standaard krijgt, betekent dat de variabele in de container leeg is of ontbreekt. De Dockerfile bouwt en start in één `CMD`, dus de variabele moet als runtime-variabele beschikbaar zijn. Te controleren in Coolify: naam exact `AUTH_CORS` (geen spatie), staat in hetzelfde blok als `STORE_CORS`, "Available at Runtime" aan, daarna Redeploy (niet alleen Restart).
+
+**Opgelost op 9-12** (R: `AUTH_CORS` opnieuw in het Production-blok gezet, Redeploy = Finished). Opnieuw gemeten, zelfde methode:
+
+| Route | shop | api | localhost:9000 | localhost:8000 | vreemd domein |
+|---|---|---|---|---|---|
+| `/auth/customer/emailpass`, `/auth/user/emailpass`, `/auth/session` | ✅ | ✅ | – | – | – |
+| `/store/carts` | ✅ | – | – | – | – |
+| `/admin/users/me` | – | ✅ | – | – | – |
+
+De standaardwaarde `localhost:9000` is weg, dus `AUTH_CORS` komt nu in de container aan. Daarna: admin `/app` en shop `/nl/account` 200, smoke-test groen. Echte logins heeft C niet getest (wachtwoorden): R controleert admin- en testklant-login.
 
 Lokale preview (`localhost:8000` tegen de live API) werkt zonder CORS: de storefront roept de API alleen server-side aan.
 
