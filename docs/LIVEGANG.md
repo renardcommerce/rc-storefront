@@ -8,7 +8,6 @@ Een vinkje zetten we pas na een live-controle.
 
 | Punt | Wie | Status |
 |---|---|---|
-| **Fix `/account` 500 + logo op retina** (PR #77) | R: "ja" → C merget, checkt live + smoke | CI/lokaal groen; live nu stuk (zie B17) |
 | CORS: `AUTH_CORS` | R controleert de variabele in Coolify → redeploy → C meet | 9-12 opnieuw gemeten: `/auth` nog op standaard `localhost:9000` (B6). Geen functionele impact |
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
@@ -47,7 +46,8 @@ Op de livegang-dag zelf: volg **E. Draaiboek livegang-dag** hieronder. Vóór en
 - [x] Smoke-test `yarn smoke` (#74), live groen 9-12
 - [x] QA-ronde 9-12: 19 pagina's × 375/1280 px × licht/donker (home, categorie, product, zoeken, winkelwagen, checkout tot verzendadres, account, alle servicepagina's, herroepen, 404). Geen horizontale scroll, geen kapotte afbeeldingen, geen console-fouten. Gevonden en opgelost: #70–#73
 - [x] Lighthouse mobiel live (9-12): performance 97–100, toegankelijkheid 100, best practices 100 op home, categorie, product, winkelwagen, FAQ. SEO 66–69 komt alléén door `is-crawlable` (indexering staat bewust uit)
-- [x] Logo zonder witte tegel; in donker het witte logo (zelfde vorm), zelfde maat in header/footer/checkout (#76, live 9-12). Retina: zie B17
+- [x] Logo zonder witte tegel; in donker het witte logo (zelfde vorm), zelfde maat in header/footer/checkout (#76, live 9-12); op retina-schermen sinds #77 ook zichtbaar
+- [x] `/account` weer 200 (catch-all uit #76 gaf een 500); onbekende paden 404 mét header via de algemene 404; logo als vaste 3x-bestanden zonder image-optimizer (#77, live 9-12: account 200, logo OK op 2× en 3× in licht/donker, smoke NL/BE 18/18)
 - [x] SEO-metadata klaar voor B11 (lokaal getest met `NEXT_PUBLIC_SEO_ENABLED=true`): canonical op home/categorie/product/servicepagina's, hreflang nl-NL/nl-BE/x-default, JSON-LD op productpagina's, zoekresultaten `noindex, follow`, titels met "| RC Choice"
 
 ### Testbetalingen (Mollie testmodus, read-only gecontroleerd in Medusa)
@@ -86,7 +86,7 @@ Nog niet getest: Apple Pay (alleen iPhone/Safari), Bancontact (wacht op Mollie).
 | B14 | ~~Redis voor productie~~ aan (zie A) | | | Noodgeval: `MEDUSA_REDIS_MODULES=false` + redeploy |
 | B15 | ~~Mail-fix orderbevestiging~~ klaar (rc-medusa #19, #20) | | | |
 | B16 | ~~Bestellijst in Mijn account~~ klaar (#68) | | | |
-| B17 | PR #77 mergen: `/account` 500 + logo op retina | R (ja) → C | open | revert-PR van #77 |
+| B17 | ~~PR #77: `/account` 500 + logo op retina~~ klaar (#77, live 9-12) | | | |
 
 ### B6: CORS-waarden (Coolify → rc-medusa → Environment Variables)
 
@@ -159,8 +159,8 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
 - rc-medusa: de geplande GitHub-workflow "Update Medusa" (uit het starter-template) faalde op 7-12. Geen invloed op de shop; uitzetten of laten staan is een keuze van R.
 - rc-medusa open PR's: #4 (docs), #5 (Mollie), #6 (Redis), #10 (voorraad), #11 (afmetingen). Mollie en Redis staan inmiddels in master; #5 en #6 lijken daardoor ingehaald. Sluiten is een keuze van R. #10 en #11 horen bij spoor C.
-- 404 met header en footer voor een niet-bestaand pad: gemerged in #76 (akkoord R). De catch-all-route daarvan brak `/account` (500); #77 lost het op via de algemene 404 (zie B17).
-- Checkout tot en met de betaalkeuze kon C live niet zelf doorlopen: daarvoor moet een adres ingevuld worden, en dat doet C niet. De betaalmethodes zijn via de API gecontroleerd (smoke-test). Na #77 kan R inloggen met de testklant (opgeslagen adres); dan kan C zonder typen tot de betaalkeuze.
+- 404 met header en footer voor een niet-bestaand pad: gemerged in #76 (akkoord R). De catch-all-route daarvan brak `/account` (500); #77 lost het op via de algemene 404 (live 9-12).
+- Checkout tot en met de betaalkeuze kon C live niet zelf doorlopen: daarvoor moet een adres ingevuld worden, en dat doet C niet. De betaalmethodes zijn via de API gecontroleerd (smoke-test). Nu #77 live staat, kan R inloggen met de testklant (opgeslagen adres); dan kan C zonder typen tot de betaalkeuze.
 
 ## E. Draaiboek livegang-dag
 
