@@ -1,6 +1,7 @@
 import { COMPANY } from "@lib/content/pages"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
-import { listCategories } from "@lib/data/categories"
+import { listCategories, listOrderableCategoryIds } from "@lib/data/categories"
+import { visibleTopCategories } from "@lib/util/menu-categories"
 import RcLogo from "@modules/common/components/rc-logo"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -55,12 +56,14 @@ const LinkColumn = ({
 )
 
 export default async function Footer() {
-  const productCategories = await listCategories().catch(() => null)
+  const [productCategories, orderable] = await Promise.all([
+    listCategories().catch(() => null),
+    listOrderableCategoryIds(),
+  ])
 
   const categoryLinks: FooterLink[] = [
     { name: "Alle producten", href: "/store" },
-    ...(productCategories ?? [])
-      .filter((c) => !c.parent_category)
+    ...visibleTopCategories(productCategories ?? [], orderable)
       .slice(0, 6)
       .map((c) => ({
         name: c.name,

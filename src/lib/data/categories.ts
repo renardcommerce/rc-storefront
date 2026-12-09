@@ -1,6 +1,8 @@
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
+import { fetchAllUnique } from "@lib/util/fetch-all"
+import { categoriesWithOrderable } from "@lib/util/menu-categories"
 
 export const listCategories = async (query?: Record<string, any>) => {
   const next = {
@@ -40,7 +42,8 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
       {
         query: {
           // Geen *products (100+ kB); de productlijst komt via listProducts.
-          fields: "*category_children, *parent_category, *parent_category.parent_category",
+          fields:
+            "*category_children, *parent_category, *parent_category.parent_category",
           handle,
         },
         next,
@@ -49,3 +52,48 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
     )
     .then(({ product_categories }) => product_categories[0])
 }
+
+/**
+ * Id's van categorieën met minstens één bestelbaar product (voor het menu).
+ * null als het ophalen mislukt: dan toont het menu alles.
+ */
+export const listOrderableCategoryIds =
+  async (): Promise<Set<string> | null> => {
+    const next = {
+      revalidate: 300,
+      ...(await getCacheOptions("products")),
+    }
+    try {
+      const [all, { products }] = await Promise.all([
+        listCategories(),
+        fetchAllUnique<{ id: string } & Record<string, any>>(
+          (offset, limit) =>
+            sdk.client.fetch<{ products: any[]; count: number }>(
+              `/store/products`,
+              {
+                query: {
+                  offset,
+                  limit,
+                  order: "-created_at",
+                  fields:
+                    "id,categories.id,+variants.manage_inventory,+variants.allow_backorder,+variants.inventory_quantity",
+                },
+                next,
+                cache: "force-cache",
+              }
+            ),
+          100
+        ),
+      ])
+      return categoriesWithOrderable(
+      all,
+      products as Parameters<typeof categoriesWithOrderable>[1]
+    )
+    } catch (e) {
+      console.warn(
+        "Menu: bestelbare categorieën ophalen mislukt",
+        (e as Error)?.message
+      )
+      return null
+    }
+  }
