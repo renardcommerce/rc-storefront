@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 9 december 2026 (avond). Per punt: wie, wat, en hoe het terug kan.
+Stand: 10 december 2026. Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -11,14 +11,40 @@ Een vinkje zetten we pas na een live-controle.
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
 | E-Freight / ChannelDock | R levert gegevens, C zet aan | Staat UIT (spoor C) |
-| Voorraad 14 EAN's | R draait het script, C controleert | CSV geleverd (9-12), dry-run gesimuleerd: 14/14 gevonden, 152 op 0. Wacht op "ja" voor #10 + echte dry-run (B18) |
+| Voorraad 14 EAN's | R draait het script, C controleert | #10 gemerged + Redeploy; dry-run in Coolify gedraaid (9-12, einde klopt). Wacht op "ja" voor apply (B18) |
 | Apple Pay testen | R (iPhone, Safari) | Open (B13) |
 | Juridische check + CONCEPT-labels weg | R (jurist) → C (visueel, met akkoord) | Open (B9) |
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
 | Indexering aan | R (akkoord) → C | UIT, blijft uit tot akkoord (B11) |
 | Echte testorder via E-Freight | R | Na spoor C (B12) |
 
-Op de livegang-dag zelf: volg **E. Draaiboek livegang-dag** hieronder. Vóór en na elke deploy: `yarn smoke` (zie F).
+## Checklist livegang (strak, in deze volgorde)
+
+Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na elke stap: `yarn smoke` (F).
+
+| # | Stap | Wie | Klikroute / commando | Klaar als | Rollback |
+|---|---|---|---|---|---|
+| **Vooraf** | | | | | |
+| V0 | Voorraad apply (B18) | R → C | Coolify → rc-medusa → Terminal: CSV opnieuw in `/tmp` (na elke herstart), dan `cd /app && npx medusa exec ./src/scripts/voorraad-efreight.ts csv=/tmp/voorraad.csv rest-op-nul apply` | C: `node scripts/voorraad-check.mjs --csv <pad>` groen (14 juist, rest 0, oververkoop geweigerd, bestelbaar eerst, smoke NL/BE) | Script opnieuw met de gewenste stand, of per variant "Manage inventory" uit in de admin |
+| V1 | Juridisch akkoord AV + privacy (B9) | R (jurist) | n.v.t. | Akkoord op de teksten; C zet de PR "CONCEPT-labels weg" klaar met preview | n.v.t. |
+| V2 | Resend-DPA (B7) | R | resend.com/legal/dpa → sectie 6 (SCC's) → getekende PDF bewaren | PDF bewaard; DPA noemt SCC's (zo niet: C past de privacytekst aan) | n.v.t. |
+| V3 | Healthcheck storefront (B2) | R → C | Coolify → rc-storefront → Configuration → Healthcheck: aan, `/api/health`, poort 8000 | Screenshot met status *healthy* | Healthcheck uit + Redeploy |
+| V4 | Databasebackup | R | Coolify → database van rc-medusa → Backups → schema aan + Backup now | Screenshot met geslaagde backup van vandaag | n.v.t. |
+| V5 | Geheimen rc-medusa | R | Coolify → rc-medusa → Environment Variables: `JWT_SECRET` en `COOKIE_SECRET` bestaan (waarden niet delen) | R meldt "ja, gezet" | n.v.t. |
+| V6 | Mollie live-profiel | R | Mollie → Instellingen → Websiteprofielen → shop → Betaalmethoden: iDEAL, Creditcard, PayPal, Apple Pay, Google Pay actief in **live** (Bancontact na goedkeuring) | Methodes op "Actief" | Methode uitzetten |
+| V7 | Apple Pay testen (B13) | R | iPhone → Safari → shop → afrekenen → Apple Pay (testmodus) → daarna terugbetalen | Testbetaling betaald + terugbetaald | Provider uitvinken in Regions |
+| V8 | Nulmeting | C | `yarn smoke`, `yarn smoke --country be`, Lighthouse mobiel | Alles groen, Lighthouse ≥ 90 | n.v.t. |
+| **Livegang-dag** | | | | | |
+| 1 | Mollie live-key | R → C | Coolify → rc-medusa → `MOLLIE_API_KEY=live_…` → Save → Redeploy | Geen fouten in de logs; smoke groen; betaalstap toont dezelfde methodes | Testkey terug + Redeploy; live-betalingen terugbetalen in Mollie |
+| 2 | Bancontact | R → C | Admin → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` → Save | `yarn smoke --country be` toont bancontact | Vinkje weg |
+| 3 | ChannelDock aan, voorraadsync UIT | R → C | Coolify → rc-medusa → `CHANNELDOCK_API_KEY`, `_API_SECRET`, `_WEBHOOK_SECRET`, `CHANNELDOCK_ENABLED=true`, `CHANNELDOCK_STOCK_SYNC=false` → Redeploy; webhook in ChannelDock | Geen ChannelDock-fouten in de logs | `CHANNELDOCK_ENABLED=false` + Redeploy |
+| 4 | Eerste echte order | R (C kijkt read-only mee) | Shop → 1 goedkoop product van de 14 → iDEAL → eigen adres | Mollie betaald, bevestigingsmail goed, precies 1 order in ChannelDock | Annuleren in de admin (terugbetaling) + in ChannelDock |
+| 5 | CONCEPT-labels weg | R "ja" → C | C merget de PR van V1 | Servicepagina's live zonder CONCEPT; smoke groen | Revert-PR |
+| 6 | Redirect rcchoice.nl | R → C | Server van "Komt binnenkort": 301 voor `rcchoice.nl` + `www.` (http en https) → `https://shop.rcchoice.nl/` | C: `curl -I` op alle 4 varianten geeft 301 naar de shop | Oude configuratie terug |
+| 7 | Indexering aan (als laatste) | R → C | Coolify → rc-storefront → `NEXT_PUBLIC_SITE_INDEXABLE=true`, `NEXT_PUBLIC_SEO_ENABLED=true` (Build Variable) → Redeploy | `yarn smoke --index aan` groen | Beide `false` + Redeploy |
+| 8 | Search Console | R | Search Console → property `shop.rcchoice.nl` (DNS-TXT) → Sitemaps → `/sitemap.xml` | Sitemap "Geslaagd" | Verwijderingen-tool |
+
+Op de livegang-dag zelf: volg daarnaast **E. Draaiboek livegang-dag** hieronder. Vóór en na elke deploy: `yarn smoke` (zie F).
 
 ## A. Klaar (live gecontroleerd)
 
@@ -232,7 +258,7 @@ Volgorde is bewust: eerst betalen en verzenden echt werkend, dan de teksten, en 
    ```
 2. Dry-run (wijzigt niets): `cd /app && npx medusa exec ./src/scripts/voorraad-efreight.ts csv=/tmp/voorraad.csv rest-op-nul`. Output naar C: locatie, 7 regels "ZOU ZETTEN", geen "SKU niet in Medusa", en "… en nog N varianten" op 0.
 3. Na akkoord: hetzelfde commando met `apply` erachter. Geen Redeploy nodig.
-4. C controleert live: de 7 producten zijn bestelbaar tot hun aantal, de rest toont "Niet op voorraad"; `yarn smoke`.
+4. C controleert live met `node scripts/voorraad-check.mjs --csv <pad naar de CSV>` (de CSV staat niet in de repo): de 14 hebben het juiste aantal, de rest 0, te veel bestellen wordt geweigerd, bestelbaar eerst op home, categorieën en zoeken, smoke NL en BE.
 - **Rollback:** script opnieuw met een CSV met de gewenste stand, of in de admin per variant "Manage inventory" uit.
 
 **Stap 4: Eerste echte bestelling** (±10 min + verzendtijd)
