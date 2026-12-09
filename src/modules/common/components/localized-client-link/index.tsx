@@ -1,8 +1,10 @@
 "use client"
 
 import Link from "next/link"
-import { useParams } from "next/navigation"
+import { useParams, usePathname } from "next/navigation"
 import React from "react"
+
+import { resolveCountryCode } from "@lib/util/country-code"
 
 /**
  * Use this component to create a Next.js `<Link />` that persists the current country code in the url,
@@ -20,7 +22,9 @@ const LocalizedClientLink = ({
   passHref?: true
   [x: string]: any
 }) => {
-  const { countryCode } = useParams()
+  const params = useParams()
+  const pathname = usePathname()
+  const countryCode = resolveCountryCode(params?.countryCode, pathname)
 
   return (
     <Link href={`/${countryCode}${href}`} {...props}>
