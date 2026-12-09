@@ -11,7 +11,7 @@ Een vinkje zetten we pas na een live-controle.
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
 | E-Freight / ChannelDock | R levert gegevens, C zet aan | Staat UIT (spoor C) |
-| Voorraad 7 EAN's | R levert CSV `sku;aantal`, R draait het script, C controleert | Script klaar (rc-medusa #10), storefront klaar (#82); wacht op CSV + akkoord (B18) |
+| Voorraad 14 EAN's | R draait het script, C controleert | CSV geleverd (9-12), dry-run gesimuleerd: 14/14 gevonden, 152 op 0. Wacht op "ja" voor #10 + echte dry-run (B18) |
 | Apple Pay testen | R (iPhone, Safari) | Open (B13) |
 | Juridische check + CONCEPT-labels weg | R (jurist) → C (visueel, met akkoord) | Open (B9) |
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
@@ -93,7 +93,7 @@ Nog niet getest: Apple Pay (alleen iPhone/Safari), Bancontact (wacht op Mollie).
 | B15 | ~~Mail-fix orderbevestiging~~ klaar (rc-medusa #19, #20) | | | |
 | B16 | ~~Bestellijst in Mijn account~~ klaar (#68) | | | |
 | B17 | ~~PR #77: `/account` 500 + logo op retina~~ klaar (#77, live 9-12) | | | |
-| B18 | Voorraad 7 EAN's (besluit 3-12: alles zichtbaar, alleen bestelbaar met vrije E-Freight-voorraad) | R → C | rc-medusa #10 mergen (na "ja") + Redeploy rc-medusa. Dan in de Coolify-terminal van rc-medusa: dry-run met de CSV, output naar C, daarna `apply rest-op-nul`. Zie E, stap 3b | Script opnieuw met de oude stand, of per variant `manage_inventory` uit in de admin |
+| B18 | Voorraad 14 EAN's (besluit R 9-12: alleen artikelen met ≥ 2 dozen FC-voorraad bij E-Freight; webshop krijgt precies 1 doos, minimaal 1 dichte doos blijft voor LVB. Bron: ChannelDock-export) | R → C | rc-medusa #10 mergen (na "ja") + Redeploy rc-medusa. Dan in de Coolify-terminal van rc-medusa: dry-run met de CSV, output naar C, daarna `apply rest-op-nul`. Zie E, stap 3b | Script opnieuw met de oude stand, of per variant `manage_inventory` uit in de admin |
 
 ### B6: CORS-waarden (Coolify → rc-medusa → Environment Variables)
 
@@ -172,6 +172,9 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
 
 ## D. Open punten zonder vaste eigenaar
 
+- Toekomstige wens (R, 9-12): melding bij minder dan 10 stuks webshopvoorraad per artikel. Voorstel C: dagelijkse job in rc-medusa die een mail naar service@ stuurt met de artikelen onder 10 (na de livegang).
+- Na `rest-op-nul` zijn 152 van de 166 producten niet bestelbaar. Productkaarten tonen dat nu niet; de klant ziet het pas op de productpagina. Voorstel C (visueel, met preview en akkoord): label op de kaart en bestelbare producten eerst in categorieën en zoekresultaten.
+
 - Foto's: volgens de store-API hebben alle 166 gepubliceerde producten een foto. Welke "10 ontbrekende" bedoeld zijn: R levert de lijst.
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
 - rc-medusa: de geplande GitHub-workflow "Update Medusa" (uit het starter-template) faalde op 7-12. Geen invloed op de shop; uitzetten of laten staan is een keuze van R.
@@ -219,7 +222,7 @@ Volgorde is bewust: eerst betalen en verzenden echt werkend, dan de teksten, en 
 3. Logs: geen ChannelDock-fouten bij het opstarten.
 - **Rollback:** `CHANNELDOCK_ENABLED=false` + Redeploy (zie `rc-medusa/docs/CHANNELDOCK.md`).
 
-**Stap 3b: Voorraad 7 EAN's** (±30 min, na B18-merge + Redeploy)
+**Stap 3b: Voorraad 14 EAN's** (±30 min, na B18-merge + Redeploy)
 1. Coolify → rc-medusa → Terminal. CSV in de container zetten (sku = EAN zoals in Medusa, aantal = vrije E-Freight-voorraad):
    ```
    cat > /tmp/voorraad.csv <<'CSV'
@@ -239,7 +242,7 @@ Volgorde is bewust: eerst betalen en verzenden echt werkend, dan de teksten, en 
    - Bevestigingsmail binnen, met de juiste bedragen.
    - ChannelDock: precies één order met de juiste EAN en het juiste aantal (C kijkt read-only mee in Medusa).
 3. Na verzending door E-Freight: track & trace en verzendmail.
-4. Voorraadsync: eerst dry-run (`scripts/channeldock-voorraad.ts`), dan `CHANNELDOCK_STOCK_SYNC=true` + Redeploy.
+4. Voorraadsync: **laten UIT** (`CHANNELDOCK_STOCK_SYNC=false`). De sync zet de webshopvoorraad op álle vrije E-Freight-voorraad (min een vaste buffer) en overschrijft daarmee de regel "1 doos per artikel". Eerst een maximum per artikel inbouwen (C, rc-medusa), pas daarna aanzetten. Tot die tijd vult R bij met het script uit stap 3b.
 - **Rollback:** order annuleren in de admin (terugbetaling via Mollie, getest op 8-12); ChannelDock-order in ChannelDock annuleren.
 
 **Stap 5: CONCEPT-labels weg** (±10 min)
