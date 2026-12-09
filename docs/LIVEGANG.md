@@ -11,7 +11,7 @@ Een vinkje zetten we pas na een live-controle.
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
 | E-Freight / ChannelDock | R levert gegevens, C zet aan | Staat UIT (spoor C) |
-| Voorraad 14 EAN's | R draait het script, C controleert | #10 gemerged + Redeploy; dry-run in Coolify gedraaid (9-12, einde klopt). Wacht op "ja" voor apply (B18) |
+| ~~Voorraad 14 EAN's~~ | | Klaar 10-12 (zie A) |
 | Apple Pay testen | R (iPhone, Safari) | Open (B13) |
 | Juridische check + CONCEPT-labels weg | R (jurist) → C (visueel, met akkoord) | Open (B9) |
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
@@ -25,7 +25,7 @@ Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na 
 | # | Stap | Wie | Klikroute / commando | Klaar als | Rollback |
 |---|---|---|---|---|---|
 | **Vooraf** | | | | | |
-| V0 | Voorraad apply (B18) | R → C | Coolify → rc-medusa → Terminal: CSV opnieuw in `/tmp` (na elke herstart), dan `cd /app && npx medusa exec ./src/scripts/voorraad-efreight.ts csv=/tmp/voorraad.csv rest-op-nul apply` | C: `node scripts/voorraad-check.mjs --csv <pad>` groen (14 juist, rest 0, oververkoop geweigerd, bestelbaar eerst, smoke NL/BE) | Script opnieuw met de gewenste stand, of per variant "Manage inventory" uit in de admin |
+| V0 | ~~Voorraad apply (B18)~~ klaar 10-12 | R → C | Coolify → rc-medusa → Terminal: CSV opnieuw in `/tmp` (na elke herstart), dan `cd /app && npx medusa exec ./src/scripts/voorraad-efreight.ts csv=/tmp/voorraad.csv rest-op-nul apply` | C: `node scripts/voorraad-check.mjs --csv <pad>` groen (14 juist, rest 0, oververkoop geweigerd, bestelbaar eerst, smoke NL/BE) | Script opnieuw met de gewenste stand, of per variant "Manage inventory" uit in de admin |
 | V1 | Juridisch akkoord AV + privacy (B9) | R (jurist) | n.v.t. | Akkoord op de teksten; C zet de PR "CONCEPT-labels weg" klaar met preview | n.v.t. |
 | V2 | Resend-DPA (B7) | R | resend.com/legal/dpa → sectie 6 (SCC's) → getekende PDF bewaren | PDF bewaard; DPA noemt SCC's (zo niet: C past de privacytekst aan) | n.v.t. |
 | V3 | Healthcheck storefront (B2) | R → C | Coolify → rc-storefront → Configuration → Healthcheck: aan, `/api/health`, poort 8000 | Screenshot met status *healthy* | Healthcheck uit + Redeploy |
@@ -80,6 +80,8 @@ Op de livegang-dag zelf: volg daarnaast **E. Draaiboek livegang-dag** hieronder.
 - [x] Checkout met de testklant tot en met de betaalkeuze (9-12, niet betaald): opgeslagen adres, verzending € 6,95 onder € 20 en gratis vanaf € 20, betaalmethodes iDEAL, Creditcard, Google Pay, PayPal (Apple Pay alleen in Safari; Bancontact wacht op Mollie)
 - [x] Keuzerondjes in de checkout: één rondje per optie, met naam voor schermlezers (#80, live 9-12)
 - [x] Checkout-samenvatting: e-mailadres breekt na de @, verzendmethode op 375 px op één regel (#81, live 9-12)
+- [x] Voorraadstap B18 uitgevoerd (10-12): 14 EAN's met 1 doos per artikel, overige 152 op 0, locatie "E-Freight". Live gecontroleerd met `scripts/voorraad-check.mjs`: aantallen exact, te veel bestellen geweigerd, bestelbaar eerst, smoke NL/BE groen
+- [x] Menu, footer en home-tegels tonen alleen categorieën met minstens één bestelbaar product; komt vanzelf terug bij voorraad (#86)
 - [x] Voorraad in de storefront: aantal begrensd op de vrije voorraad, regel "Er zijn er nog X op voorraad.", Nederlandse melding bij te weinig voorraad (#82, live 9-12). Werkt zodra producten voorraadbeheer hebben (B18)
 
 ### Testbetalingen (Mollie testmodus, read-only gecontroleerd in Medusa)
@@ -204,11 +206,11 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
 - Foto's: volgens de store-API hebben alle 166 gepubliceerde producten een foto. Welke "10 ontbrekende" bedoeld zijn: R levert de lijst.
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
 - rc-medusa: de geplande GitHub-workflow "Update Medusa" (uit het starter-template) faalde op 7-12. Geen invloed op de shop; uitzetten of laten staan is een keuze van R.
-- rc-medusa PR's (10-12): #4, #5 en #6 gesloten na controle; de branches blijven staan als archief.
+- rc-medusa PR's (10-12): #4, #5 en #6 gesloten na controle. Branches van #5 en #6 blijven staan; de branch van #4 is verwijderd (bevatte een beveiligingsnotitie). Inhoud van #4 staat lokaal bij R in een archiefmap, niet in een repo.
   - #5 (Mollie) en #6 (Redis): code staat (nieuwer) in master; `.env.template` verschilde alleen in commentaar.
-  - #4 (inventaris 1–3 december): vervangen door dit document. Nog geldig en hierheen overgenomen: EAN = SKU = barcode bij alle 166 varianten (1 variant per product); en de open vraag hieronder over CAT6 plat 2 m.
+  - #4 (inventaris 1–3 december): vervangen door dit document. Nog geldig en hierheen overgenomen: EAN = SKU = barcode bij alle 166 varianten (1 variant per product).
   - #11 (afmetingen en gewicht): open, laten staan tot R weet of E-Freight/ChannelDock gewicht of afmetingen nodig heeft.
-- Open vraag uit #4 (R): CAT6 plat 2 m (EAN 8721042980212, een van de 14) kost live € 14,95; in de overdracht stond € 10,95. Welke prijs klopt? (Prijzen wijzigt alleen R.)
+- CAT6 plat 2 m (EAN 8721042980212): € 14,95 is juist (besluit R 4-12). De € 10,95 uit de overdracht vervalt.
 - rc-storefront: geen open PR's.
 - 404 met header en footer voor een niet-bestaand pad: gemerged in #76 (akkoord R). De catch-all-route daarvan brak `/account` (500); #77 lost het op via de algemene 404 (live 9-12).
 
