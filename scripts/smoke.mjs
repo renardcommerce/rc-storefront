@@ -118,9 +118,11 @@ if (haveKey) {
   })
   if (region) {
     await step("Product met prijs", async () => {
-      const { products, count } = await store(`/store/products?limit=20&region_id=${region.id}&fields=id,handle,title,*variants.calculated_price`)
-      product = products.find((p) => p.variants?.[0]?.calculated_price?.calculated_amount > 0)
-      ok(product, "geen product met prijs")
+      // Bestelbaar product kiezen: na de voorraadstap (rest-op-nul) staan de meeste op 0.
+      const { products, count } = await store(`/store/products?limit=200&region_id=${region.id}&fields=id,handle,title,*variants.calculated_price,+variants.inventory_quantity,+variants.manage_inventory,+variants.allow_backorder`)
+      const orderable = (v) => v && (!v.manage_inventory || v.allow_backorder || (v.inventory_quantity ?? 0) > 0)
+      product = products.find((p) => p.variants?.[0]?.calculated_price?.calculated_amount > 0 && orderable(p.variants[0]))
+      ok(product, "geen bestelbaar product met prijs")
       return `${count} producten; test met "${product.title.slice(0, 40)}"`
     })
   }

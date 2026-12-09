@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 9 december 2026 (middag). Per punt: wie, wat, en hoe het terug kan.
+Stand: 9 december 2026 (avond). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -11,6 +11,8 @@ Een vinkje zetten we pas na een live-controle.
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
 | E-Freight / ChannelDock | R levert gegevens, C zet aan | Staat UIT (spoor C) |
+| Voorraad 7 EAN's | R levert CSV `sku;aantal`, R draait het script, C controleert | Script klaar (rc-medusa #10), storefront klaar (#82); wacht op CSV + akkoord (B18) |
+| Apple Pay testen | R (iPhone, Safari) | Open (B13) |
 | Juridische check + CONCEPT-labels weg | R (jurist) → C (visueel, met akkoord) | Open (B9) |
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
 | Indexering aan | R (akkoord) → C | UIT, blijft uit tot akkoord (B11) |
@@ -49,6 +51,10 @@ Op de livegang-dag zelf: volg **E. Draaiboek livegang-dag** hieronder. Vóór en
 - [x] `/account` weer 200 (catch-all uit #76 gaf een 500); onbekende paden 404 mét header via de algemene 404; logo als vaste 3x-bestanden zonder image-optimizer (#77, live 9-12: account 200, logo OK op 2× en 3× in licht/donker, smoke NL/BE 18/18)
 - [x] CORS: `STORE_CORS`, `ADMIN_CORS` en `AUTH_CORS` live zoals bedoeld; `/auth` alleen shop + api, vreemde domeinen en `localhost` geweigerd (B6, gemeten 9-12)
 - [x] SEO-metadata klaar voor B11 (lokaal getest met `NEXT_PUBLIC_SEO_ENABLED=true`): canonical op home/categorie/product/servicepagina's, hreflang nl-NL/nl-BE/x-default, JSON-LD op productpagina's, zoekresultaten `noindex, follow`, titels met "| RC Choice"
+- [x] Checkout met de testklant tot en met de betaalkeuze (9-12, niet betaald): opgeslagen adres, verzending € 6,95 onder € 20 en gratis vanaf € 20, betaalmethodes iDEAL, Creditcard, Google Pay, PayPal (Apple Pay alleen in Safari; Bancontact wacht op Mollie)
+- [x] Keuzerondjes in de checkout: één rondje per optie, met naam voor schermlezers (#80, live 9-12)
+- [x] Checkout-samenvatting: e-mailadres breekt na de @, verzendmethode op 375 px op één regel (#81, live 9-12)
+- [x] Voorraad in de storefront: aantal begrensd op de vrije voorraad, regel "Er zijn er nog X op voorraad.", Nederlandse melding bij te weinig voorraad (#82, live 9-12). Werkt zodra producten voorraadbeheer hebben (B18)
 
 ### Testbetalingen (Mollie testmodus, read-only gecontroleerd in Medusa)
 
@@ -76,17 +82,18 @@ Nog niet getest: Apple Pay (alleen iPhone/Safari), Bancontact (wacht op Mollie).
 | B4 | ~~Staffelkorting~~ klaar | | Uitzetten: promoties STAFFEL-2/4/8 inactief; strook verbergen met `NEXT_PUBLIC_SHOW_TIER_DISCOUNT=false` + redeploy | |
 | B5 | ~~Rate-limit inloggen~~ klaar | | Noodgeval: `AUTH_RATE_LIMIT=false` + redeploy | |
 | B6 | ~~CORS opschonen (rc-medusa env)~~ klaar (9-12, zie hieronder) | | | Oude waarden terug + redeploy |
-| B7 | Resend: valt de doorgifte onder EU-VS DPF of SCC? | R | Resend-DPA nakijken; zo nodig privacytekst aanpassen (C) | n.v.t. |
+| B7 | Resend: doorgifte naar de VS | R | De privacytekst noemt al de standaardcontractbepalingen (SCC's), en de Resend-DPA (resend.com/legal/dpa, sectie 6) gebruikt ook SCC's. R: DPA lezen en de getekende PDF bewaren. Noemt de DPA iets anders, dan past C de tekst aan (met preview) | n.v.t. |
 | B8 | Mollie live-key | R | Na B3: Coolify rc-medusa `MOLLIE_API_KEY=live_…` + redeploy; in Mollie live alle 6 methodes actief (Bancontact na goedkeuring). Eerste echte order klein houden en terugbetalen | Testkey terug + redeploy |
 | B9 | Juridische check AV en privacy | R (jurist) | Daarna haalt C de CONCEPT-labels weg (visueel, met akkoord) | Labels terug via revert |
 | B10 | Redirect `rcchoice.nl` → `https://shop.rcchoice.nl` | R | DNS/Coolify (Traefik redirect, 301) | Redirect weg |
 | B11 | Indexering aan | R (akkoord) → C | Storefront `NEXT_PUBLIC_SITE_INDEXABLE=true` en `NEXT_PUBLIC_SEO_ENABLED=true` + redeploy; daarna sitemap in Google Search Console | Beide `false` + redeploy |
 | B12 | Eén echte testorder via E-Freight | R | Na spoor C: eigen adres, echt betalen, laten verzenden, track & trace en verzendmail checken | Retour/annulering |
-| B13 | Betaalmethodes | R → C | iDEAL, Creditcard, PayPal, Google Pay getest, inclusief terugbetalen (zie A). Open: Apple Pay op iPhone; Bancontact na goedkeuring Mollie → admin → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` aanvinken → test-order met BE-adres | Provider uitvinken (geen deploy) |
+| B13 | Betaalmethodes | R → C | iDEAL, Creditcard, PayPal, Google Pay getest, inclusief terugbetalen (zie A). Open: Apple Pay op iPhone (Safari: product in winkelwagen → afrekenen → bij de betaalstap staat Apple Pay; in Mollie-testmodus afronden en terugbetalen); Bancontact na goedkeuring Mollie → admin → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` aanvinken → test-order met BE-adres | Provider uitvinken (geen deploy) |
 | B14 | ~~Redis voor productie~~ aan (zie A) | | | Noodgeval: `MEDUSA_REDIS_MODULES=false` + redeploy |
 | B15 | ~~Mail-fix orderbevestiging~~ klaar (rc-medusa #19, #20) | | | |
 | B16 | ~~Bestellijst in Mijn account~~ klaar (#68) | | | |
 | B17 | ~~PR #77: `/account` 500 + logo op retina~~ klaar (#77, live 9-12) | | | |
+| B18 | Voorraad 7 EAN's (besluit 3-12: alles zichtbaar, alleen bestelbaar met vrije E-Freight-voorraad) | R → C | rc-medusa #10 mergen (na "ja") + Redeploy rc-medusa. Dan in de Coolify-terminal van rc-medusa: dry-run met de CSV, output naar C, daarna `apply rest-op-nul`. Zie E, stap 3b | Script opnieuw met de oude stand, of per variant `manage_inventory` uit in de admin |
 
 ### B6: CORS-waarden (Coolify → rc-medusa → Environment Variables)
 
@@ -168,9 +175,13 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
 - Foto's: volgens de store-API hebben alle 166 gepubliceerde producten een foto. Welke "10 ontbrekende" bedoeld zijn: R levert de lijst.
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
 - rc-medusa: de geplande GitHub-workflow "Update Medusa" (uit het starter-template) faalde op 7-12. Geen invloed op de shop; uitzetten of laten staan is een keuze van R.
-- rc-medusa open PR's: #4 (docs), #5 (Mollie), #6 (Redis), #10 (voorraad), #11 (afmetingen). Mollie en Redis staan inmiddels in master; #5 en #6 lijken daardoor ingehaald. Sluiten is een keuze van R. #10 en #11 horen bij spoor C.
+- rc-medusa open PR's (9-12), advies van C, sluiten of mergen alleen na "ja" van R:
+  - #4 (inventaris 1-12 en 3-12): sluiten; verouderd, vervangen door dit document.
+  - #5 (Mollie) en #6 (Redis): sluiten; de code staat (nieuwer) in master.
+  - #10 (voorraadscript): mergen vlak vóór B18; bijgewerkt tot master, CI groen.
+  - #11 (afmetingen en gewicht): laten staan tot R weet of E-Freight/ChannelDock gewicht of afmetingen nodig heeft; anders sluiten.
+- rc-storefront: geen open PR's.
 - 404 met header en footer voor een niet-bestaand pad: gemerged in #76 (akkoord R). De catch-all-route daarvan brak `/account` (500); #77 lost het op via de algemene 404 (live 9-12).
-- Checkout tot en met de betaalkeuze kon C live niet zelf doorlopen: daarvoor moet een adres ingevuld worden, en dat doet C niet. De betaalmethodes zijn via de API gecontroleerd (smoke-test). Nu #77 live staat, kan R inloggen met de testklant (opgeslagen adres); dan kan C zonder typen tot de betaalkeuze.
 
 ## E. Draaiboek livegang-dag
 
@@ -207,6 +218,19 @@ Volgorde is bewust: eerst betalen en verzenden echt werkend, dan de teksten, en 
 2. In ChannelDock de webhook `https://api.rcchoice.nl/hooks/channeldock` met hetzelfde secret.
 3. Logs: geen ChannelDock-fouten bij het opstarten.
 - **Rollback:** `CHANNELDOCK_ENABLED=false` + Redeploy (zie `rc-medusa/docs/CHANNELDOCK.md`).
+
+**Stap 3b: Voorraad 7 EAN's** (±30 min, na B18-merge + Redeploy)
+1. Coolify → rc-medusa → Terminal. CSV in de container zetten (sku = EAN zoals in Medusa, aantal = vrije E-Freight-voorraad):
+   ```
+   cat > /tmp/voorraad.csv <<'CSV'
+   sku;aantal
+   8721042980526;10
+   CSV
+   ```
+2. Dry-run (wijzigt niets): `cd /app && npx medusa exec ./src/scripts/voorraad-efreight.ts csv=/tmp/voorraad.csv rest-op-nul`. Output naar C: locatie, 7 regels "ZOU ZETTEN", geen "SKU niet in Medusa", en "… en nog N varianten" op 0.
+3. Na akkoord: hetzelfde commando met `apply` erachter. Geen Redeploy nodig.
+4. C controleert live: de 7 producten zijn bestelbaar tot hun aantal, de rest toont "Niet op voorraad"; `yarn smoke`.
+- **Rollback:** script opnieuw met een CSV met de gewenste stand, of in de admin per variant "Manage inventory" uit.
 
 **Stap 4: Eerste echte bestelling** (±10 min + verzendtijd)
 1. R bestelt één goedkoop product op de shop: eigen adres, iDEAL, echt geld.
