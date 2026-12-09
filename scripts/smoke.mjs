@@ -83,6 +83,15 @@ await step("Homepage", async () => {
   ok(/<title>[^<]*RC Choice/.test(r.text), "titel zonder 'RC Choice'")
   ok(/<html[^>]*lang="nl"/.test(r.text), "geen lang=nl")
 })
+await step("Account (inlogpagina)", async () => {
+  const r = await http(`${SHOP}/${CC}/account`)
+  ok(r.status === 200, `status ${r.status}`)
+})
+await step("Onbekend pad: 404 mét header", async () => {
+  const r = await http(`${SHOP}/${CC}/smoke-bestaat-niet-${Date.now()}`)
+  ok(r.status === 404, `status ${r.status}`)
+  ok(r.text.includes('data-testid="nav-store-link"'), "404 zonder header")
+})
 await step(`Indexering staat ${EXPECT_INDEX ? "AAN" : "UIT"} (robots.txt + X-Robots-Tag)`, async () => {
   const robots = await http(`${SHOP}/robots.txt`)
   const home = await http(`${SHOP}/${CC}`)
