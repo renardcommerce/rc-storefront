@@ -1,7 +1,9 @@
 import Image from "next/image"
 import { ArrowRight, ChevronRight } from "lucide-react"
 
-import { listCategories } from "@lib/data/categories"
+import { listCategories, listOrderableCategoryIds } from "@lib/data/categories"
+import { visibleTopCategories } from "@lib/util/menu-categories"
+import { orderableFirst } from "@lib/util/stock"
 import { listProducts } from "@lib/data/products"
 import { getProductPhoto, hasProductPhoto } from "@lib/util/product-photo"
 import { HttpTypes } from "@medusajs/types"
@@ -21,8 +23,12 @@ export default async function Categories({
 }: {
   region: HttpTypes.StoreRegion
 }) {
-  const all = await listCategories()
-  const top = (all ?? []).filter((c) => !c.parent_category)
+  const [all, orderable] = await Promise.all([
+    listCategories(),
+    listOrderableCategoryIds(),
+  ])
+  // Alleen categorieën met minstens één bestelbaar product
+  const top = visibleTopCategories(all ?? [], orderable)
 
   if (!top.length) {
     return null
@@ -36,15 +42,19 @@ export default async function Categories({
         regionId: region.id,
         queryParams: {
           category_id: collectIds(c),
-          limit: 12,
+          limit: 100, // ruim, zodat er een bestelbaar product met foto tussen zit
           order: "-created_at",
-          fields: "id,title,thumbnail,*images",
+          fields:
+            "id,title,thumbnail,*images,+variants.manage_inventory,+variants.allow_backorder,+variants.inventory_quantity",
         },
       })
         .then(({ response }) => ({
           count: response.count as number | null,
           photo: (() => {
-            const withPhoto = response.products.find(hasProductPhoto)
+            // foto van een bestelbaar product als dat kan
+            const withPhoto = orderableFirst(response.products).find(
+              hasProductPhoto
+            )
             return withPhoto ? getProductPhoto(withPhoto) : null
           })(),
         }))
@@ -63,7 +73,14 @@ export default async function Categories({
           Shop op categorie
         </h2>
         {/* Mobiel: compacte rijen met kleine foto. Vanaf small: tegels. */}
-        <ul className="grid grid-cols-1 gap-3 xsmall:grid-cols-2 small:grid-cols-3 small:gap-6">
+        {/* Kolommen volgen het aantal zichtbare categorieën (max. 3): geen leeg vak */}
+        <ul
+          className={
+            top.length >= 3
+              ? "grid grid-cols-1 gap-3 xsmall:grid-cols-2 small:grid-cols-3 small:gap-6"
+              : "grid grid-cols-1 gap-3 xsmall:grid-cols-2 small:gap-6"
+          }
+        >
           {top.map((category, i) => {
             const { count, photo } = info[i]
             return (

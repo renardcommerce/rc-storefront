@@ -204,11 +204,11 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
 - Foto's: volgens de store-API hebben alle 166 gepubliceerde producten een foto. Welke "10 ontbrekende" bedoeld zijn: R levert de lijst.
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
 - rc-medusa: de geplande GitHub-workflow "Update Medusa" (uit het starter-template) faalde op 7-12. Geen invloed op de shop; uitzetten of laten staan is een keuze van R.
-- rc-medusa open PR's (9-12), advies van C, sluiten of mergen alleen na "ja" van R:
-  - #4 (inventaris 1-12 en 3-12): sluiten; verouderd, vervangen door dit document.
-  - #5 (Mollie) en #6 (Redis): sluiten; de code staat (nieuwer) in master.
-  - #10 (voorraadscript): mergen vlak vóór B18; bijgewerkt tot master, CI groen.
-  - #11 (afmetingen en gewicht): laten staan tot R weet of E-Freight/ChannelDock gewicht of afmetingen nodig heeft; anders sluiten.
+- rc-medusa PR's (10-12): #4, #5 en #6 gesloten na controle; de branches blijven staan als archief.
+  - #5 (Mollie) en #6 (Redis): code staat (nieuwer) in master; `.env.template` verschilde alleen in commentaar.
+  - #4 (inventaris 1–3 december): vervangen door dit document. Nog geldig en hierheen overgenomen: EAN = SKU = barcode bij alle 166 varianten (1 variant per product); en de open vraag hieronder over CAT6 plat 2 m.
+  - #11 (afmetingen en gewicht): open, laten staan tot R weet of E-Freight/ChannelDock gewicht of afmetingen nodig heeft.
+- Open vraag uit #4 (R): CAT6 plat 2 m (EAN 8721042980212, een van de 14) kost live € 14,95; in de overdracht stond € 10,95. Welke prijs klopt? (Prijzen wijzigt alleen R.)
 - rc-storefront: geen open PR's.
 - 404 met header en footer voor een niet-bestaand pad: gemerged in #76 (akkoord R). De catch-all-route daarvan brak `/account` (500); #77 lost het op via de algemene 404 (live 9-12).
 

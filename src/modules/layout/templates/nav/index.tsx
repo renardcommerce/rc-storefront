@@ -3,7 +3,8 @@ import { Suspense } from "react"
 import { ShoppingBag, UserRound } from "lucide-react"
 
 import { listRegions } from "@lib/data/regions"
-import { listCategories } from "@lib/data/categories"
+import { listCategories, listOrderableCategoryIds } from "@lib/data/categories"
+import { visibleTopCategories } from "@lib/util/menu-categories"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -14,13 +15,14 @@ import ThemeToggle from "@modules/layout/components/theme-toggle"
 import { navIconClass } from "@modules/layout/components/nav-styles"
 
 export default async function Nav() {
-  const [regions, allCategories] = await Promise.all([
+  const [regions, allCategories, orderable] = await Promise.all([
     listRegions().then((regions: StoreRegion[]) => regions),
     listCategories().catch(() => null),
+    listOrderableCategoryIds(),
   ])
 
-  const categories = (allCategories ?? [])
-    .filter((c) => !c.parent_category)
+  // Alleen categorieën met minstens één bestelbaar product (komt vanzelf terug)
+  const categories = visibleTopCategories(allCategories ?? [], orderable)
     .map((c) => ({ id: c.id, name: c.name, handle: c.handle }))
 
   return (
