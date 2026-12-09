@@ -82,7 +82,9 @@ function cards(page) {
   return pos.map((p, k) => {
     const before = page.slice(Math.max(0, p - 1500), p)
     const href = (before.match(/\/products\/([^"/?&]+)"[^"]*$/) || before.match(/.*\/products\/([^"/?&]+)/s) || [])[1]
-    const segment = page.slice(p, pos[k + 1] ?? p + 6000)
+    // tot het einde van de kaart (<li>); afbeeldings-URL's maken een kaart lang
+    const end = page.indexOf("</li>", p)
+    const segment = page.slice(p, Math.min(pos[k + 1] ?? Infinity, end === -1 ? Infinity : end))
     return { label: segment.includes('data-testid="product-out-of-stock"'), href }
   })
 }
