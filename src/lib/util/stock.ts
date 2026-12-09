@@ -45,3 +45,30 @@ export function cartErrorMessage(error: unknown): string {
     (error as any)?.response?.data?.message ?? (error as any)?.message ?? error
   return isStockError(message) ? STOCK_ERROR_MESSAGE : CART_UPDATE_FAILED
 }
+
+/**
+ * Bestelbaar volgens de productdata. Onbekend (voorraadveld niet opgehaald) telt als
+ * bestelbaar: liever geen label dan ten onrechte "Niet op voorraad".
+ */
+export function isVariantOrderable(variant: StockVariant): boolean {
+  if (!variant) return false
+  if (variant.manage_inventory !== true || variant.allow_backorder) return true
+  if (typeof variant.inventory_quantity !== "number") return true
+  return variant.inventory_quantity > 0
+}
+
+export function isProductOrderable(product: {
+  variants?: StockVariant[] | null
+}): boolean {
+  return (product.variants ?? []).some(isVariantOrderable)
+}
+
+/** Bestelbare producten eerst; binnen elke groep blijft de volgorde gelijk. */
+export function orderableFirst<T extends { variants?: StockVariant[] | null }>(
+  products: T[]
+): T[] {
+  const yes: T[] = []
+  const no: T[] = []
+  for (const p of products) (isProductOrderable(p) ? yes : no).push(p)
+  return [...yes, ...no]
+}

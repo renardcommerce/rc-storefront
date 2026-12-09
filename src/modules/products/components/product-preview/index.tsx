@@ -1,5 +1,6 @@
 import { getHoverPhoto } from "@lib/util/product-photo"
 import { getProductPrice } from "@lib/util/get-product-price"
+import { isProductOrderable } from "@lib/util/stock"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Thumbnail from "../thumbnail"
@@ -19,6 +20,7 @@ export default async function ProductPreview({
   const { cheapestPrice } = getProductPrice({
     product,
   })
+  const orderable = isProductOrderable(product)
 
   return (
     <LocalizedClientLink
@@ -44,6 +46,14 @@ export default async function ProductPreview({
           <div className="mt-1.5 flex items-center gap-x-2">
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
           </div>
+          {!orderable && (
+            <p
+              className="mt-1 text-small text-muted"
+              data-testid="product-out-of-stock"
+            >
+              Niet op voorraad
+            </p>
+          )}
         </div>
       </div>
     </LocalizedClientLink>
