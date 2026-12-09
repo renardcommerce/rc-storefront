@@ -11,6 +11,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Spinner from "@modules/common/icons/spinner"
 import Thumbnail from "@modules/products/components/thumbnail"
 import { useState } from "react"
+import { maxOrderable } from "@lib/util/stock"
 
 type ItemProps = {
   item: HttpTypes.StoreCartLineItem
@@ -33,8 +34,11 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       lineId: item.id,
       quantity,
     })
-      .catch((err) => {
-        setError(err.message)
+      .then((result) => {
+        if (result?.error) setError(result.error)
+      })
+      .catch(() => {
+        setError("Dat is niet gelukt. Probeer het opnieuw.")
       })
       .finally(() => {
         setUpdating(false)
@@ -125,7 +129,12 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
               data-testid="product-select-button"
             >
               {Array.from(
-                { length: Math.max(MAX_QUANTITY, item.quantity) },
+                {
+                  length: Math.max(
+                    maxOrderable(item.variant, MAX_QUANTITY),
+                    item.quantity
+                  ),
+                },
                 (_, i) => (
                   <option value={i + 1} key={i}>
                     {i + 1}
