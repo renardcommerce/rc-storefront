@@ -1,17 +1,19 @@
 import { listCollections } from "@lib/data/collections"
 import { listProducts } from "@lib/data/products"
 import { hasProductPhoto } from "@lib/util/product-photo"
+import { orderableFirst } from "@lib/util/stock"
 import { HttpTypes } from "@medusajs/types"
 
 const POPULAR_COLLECTION_HANDLE = "populair"
-const FIELDS = "*variants.calculated_price,*images"
+// inventory_quantity: nodig om bestelbare producten eerst te tonen
+const FIELDS = "*variants.calculated_price,+variants.inventory_quantity,*images"
 
 /**
  * Producten voor hero en Populair-rij. Alleen producten met foto.
  *
  * Er is geen verkoopdata in de shop. Daarom: staat er in Medusa een collectie
  * met handle "populair", dan komen die producten (handmatig gekozen). Anders
- * de nieuwste producten met foto.
+ * de nieuwste producten met foto. Bestelbare producten altijd eerst (ook de hero).
  */
 export async function listHomeProducts(
   region: HttpTypes.StoreRegion
@@ -27,13 +29,17 @@ export async function listHomeProducts(
     }).catch(() => ({ response: { products: [] as HttpTypes.StoreProduct[] } }))
     const curated = response.products.filter(hasProductPhoto)
     if (curated.length >= 4) {
-      return { products: curated, curated: true }
+      return { products: orderableFirst(curated), curated: true }
     }
   }
 
   const { response } = await listProducts({
     regionId: region.id,
-    queryParams: { limit: 24, order: "-created_at", fields: FIELDS },
+    // ruimer dan nodig: na de voorraadstap zijn de meeste producten niet bestelbaar
+    queryParams: { limit: 200, order: "-created_at", fields: FIELDS },
   })
-  return { products: response.products.filter(hasProductPhoto), curated: false }
+  return {
+    products: orderableFirst(response.products.filter(hasProductPhoto)),
+    curated: false,
+  }
 }

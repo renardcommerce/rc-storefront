@@ -1,5 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { orderableFirst } from "./stock"
 
 interface MinPricedProduct extends HttpTypes.StoreProduct {
   _minPrice?: number
@@ -54,5 +55,6 @@ export function sortProducts(
     sortedProducts.sort(tieBreak)
   }
 
-  return sortedProducts
+  // Niet-bestelbare producten (voorraad 0) achteraan, bij elke sortering.
+  return orderableFirst(sortedProducts)
 }

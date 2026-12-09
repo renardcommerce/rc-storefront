@@ -1,5 +1,6 @@
 import { listProducts } from "@lib/data/products"
 import { hasProductPhoto } from "@lib/util/product-photo"
+import { orderableFirst } from "@lib/util/stock"
 import { getRegion } from "@lib/data/regions"
 import { HttpTypes } from "@medusajs/types"
 import Product from "../product-preview"
@@ -34,9 +35,11 @@ export default async function RelatedProducts({
     },
     countryCode,
   }).then(({ response }) =>
-    response.products
-      .filter((p) => p.id !== product.id && hasProductPhoto(p))
-      .slice(0, 4)
+    orderableFirst(
+      response.products.filter(
+        (p) => p.id !== product.id && hasProductPhoto(p)
+      )
+    ).slice(0, 4)
   )
 
   if (!products.length) {
