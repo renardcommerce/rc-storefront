@@ -5,6 +5,7 @@ import compareAddresses from "@lib/util/compare-addresses"
 import { CheckCircleSolid } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import { Heading, Text, useToggleState } from "@medusajs/ui"
+import BreakableEmail from "@modules/common/components/breakable-email"
 import Spinner from "@modules/common/icons/spinner"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useActionState } from "react"
@@ -133,7 +134,7 @@ const Addresses = ({
                       {cart.shipping_address.phone}
                     </Text>
                     <Text className="txt-medium text-ui-fg-subtle">
-                      {cart.email}
+                      <BreakableEmail email={cart.email} />
                     </Text>
                   </div>
 
