@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import TierDiscount from "../tier-discount"
 import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
+import { maxOrderable } from "@lib/util/stock"
 import { Check } from "lucide-react"
 import AddedToCartToast, {
   AddToCartStatus,
@@ -127,6 +128,17 @@ export default function ProductActions({
     return false
   }, [selectedVariant])
 
+  // hoogste aantal dat te kiezen is (voorraad, als Medusa die beheert)
+  const maxQuantity = useMemo(
+    () => Math.max(1, maxOrderable(selectedVariant, MAX_QUANTITY)),
+    [selectedVariant]
+  )
+  const limitedByStock = inStock && maxQuantity < MAX_QUANTITY
+
+  useEffect(() => {
+    setQuantity((q) => Math.min(q, maxQuantity))
+  }, [maxQuantity])
+
   const actionsRef = useRef<HTMLDivElement>(null)
 
   const inView = useIntersection(actionsRef, "0px")
@@ -140,17 +152,18 @@ export default function ProductActions({
     clearTimeout(statusTimer.current)
 
     try {
-      await addToCart({
+      const result = await addToCart({
         variantId: selectedVariant.id,
         quantity,
         countryCode,
       })
-      setStatus({ type: "success", quantity })
-    } catch (e: any) {
-      setStatus({
-        type: "error",
-        message: e?.message || "Probeer het opnieuw.",
-      })
+      setStatus(
+        result?.error
+          ? { type: "error", message: result.error }
+          : { type: "success", quantity }
+      )
+    } catch {
+      setStatus({ type: "error", message: "Probeer het opnieuw." })
     } finally {
       setIsAdding(false)
       statusTimer.current = setTimeout(() => setStatus(null), 6000)
@@ -212,12 +225,12 @@ export default function ProductActions({
               type="number"
               inputMode="numeric"
               min={1}
-              max={MAX_QUANTITY}
+              max={maxQuantity}
               value={quantity}
               onChange={(e) => {
                 const n = parseInt(e.target.value, 10)
                 setQuantity(
-                  Number.isNaN(n) ? 1 : Math.min(MAX_QUANTITY, Math.max(1, n))
+                  Number.isNaN(n) ? 1 : Math.min(maxQuantity, Math.max(1, n))
                 )
               }}
               disabled={!!disabled || isAdding}
@@ -228,8 +241,8 @@ export default function ProductActions({
             <button
               type="button"
               className="flex h-[3.25rem] w-11 items-center justify-center rounded-r-full text-lg text-ink hover:bg-bone disabled:opacity-40"
-              onClick={() => setQuantity((q) => Math.min(MAX_QUANTITY, q + 1))}
-              disabled={!!disabled || isAdding || quantity >= MAX_QUANTITY}
+              onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
+              disabled={!!disabled || isAdding || quantity >= maxQuantity}
               aria-label="Meer"
               data-testid="quantity-increase"
             >
@@ -257,6 +270,14 @@ export default function ProductActions({
               : "In winkelwagen"}
           </Button>
         </div>
+
+        {limitedByStock && quantity >= maxQuantity && (
+          <p className="text-small text-muted" aria-live="polite" data-testid="stock-limit">
+            {maxQuantity === 1
+              ? "Er is er nog 1 op voorraad."
+              : `Er zijn er nog ${maxQuantity} op voorraad.`}
+          </p>
+        )}
 
         <p className="flex items-center gap-2 text-small text-muted" data-testid="product-usps">
           <Check size={16} className="shrink-0 text-success" aria-hidden="true" />

@@ -2,6 +2,7 @@
 
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
+import { cartErrorMessage } from "@lib/util/stock"
 import { HttpTypes } from "@medusajs/types"
 import { revalidateTag } from "next/cache"
 import { redirect } from "next/navigation"
@@ -139,6 +140,8 @@ export async function updateCart(data: HttpTypes.StoreUpdateCart) {
     .catch(medusaError)
 }
 
+export type CartActionResult = { error: string } | undefined
+
 export async function addToCart({
   variantId,
   quantity,
@@ -147,7 +150,7 @@ export async function addToCart({
   variantId: string
   quantity: number
   countryCode: string
-}) {
+}): Promise<CartActionResult> {
   if (!variantId) {
     throw new Error("Variant-ID ontbreekt bij het toevoegen aan de winkelwagen")
   }
@@ -162,7 +165,7 @@ export async function addToCart({
     ...(await getAuthHeaders()),
   }
 
-  await sdk.store.cart
+  return await sdk.store.cart
     .createLineItem(
       cart.id,
       {
@@ -179,7 +182,11 @@ export async function addToCart({
       const fulfillmentCacheTag = await getCacheTag("fulfillment")
       revalidateTag(fulfillmentCacheTag)
     })
-    .catch(medusaError)
+    .then(() => undefined)
+    .catch((error): CartActionResult => {
+      console.error("addToCart:", error?.message)
+      return { error: cartErrorMessage(error) }
+    })
 }
 
 export async function updateLineItem({
@@ -188,7 +195,7 @@ export async function updateLineItem({
 }: {
   lineId: string
   quantity: number
-}) {
+}): Promise<CartActionResult> {
   if (!lineId) {
     throw new Error("Regel-ID ontbreekt bij het bijwerken van de winkelwagenregel")
   }
@@ -203,7 +210,7 @@ export async function updateLineItem({
     ...(await getAuthHeaders()),
   }
 
-  await sdk.store.cart
+  return await sdk.store.cart
     .updateLineItem(cartId, lineId, { quantity }, {}, headers)
     .then(async () => {
       const cartCacheTag = await getCacheTag("carts")
@@ -212,7 +219,11 @@ export async function updateLineItem({
       const fulfillmentCacheTag = await getCacheTag("fulfillment")
       revalidateTag(fulfillmentCacheTag)
     })
-    .catch(medusaError)
+    .then(() => undefined)
+    .catch((error): CartActionResult => {
+      console.error("updateLineItem:", error?.message)
+      return { error: cartErrorMessage(error) }
+    })
 }
 
 export async function deleteLineItem(lineId: string) {
