@@ -10,7 +10,7 @@ Een vinkje zetten we pas na een live-controle.
 |---|---|---|
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
-| E-Freight / ChannelDock | R levert gegevens, C zet aan | Staat UIT (spoor C) |
+| E-Freight / ChannelDock | C: code-PR naar de API-docs → R: sleutels, webhook, doorstuurregel | Staat UIT; stappenplan in rc-medusa `docs/CHANNELDOCK-SESSIE.md` |
 | ~~Voorraad 14 EAN's~~ | | Klaar 10-12 (zie A) |
 | Apple Pay testen | R (iPhone, Safari) | Open (B13) |
 | Juridische check + CONCEPT-labels weg | R (jurist) → C (visueel, met akkoord) | Open (B9) |
@@ -19,6 +19,28 @@ Een vinkje zetten we pas na een live-controle.
 | Echte testorder via E-Freight | R | Na spoor C (B12) |
 
 ## Checklist livegang (strak, in deze volgorde)
+
+**Stand 11-12** (✅ klaar · ⏳ open · ⛔ geblokkeerd):
+
+| # | Stand | Wie is aan zet |
+|---|---|---|
+| V0 Voorraad | ✅ 10-12; ochtendcheck 11-12 groen (14 juist, 152 op 0, menu alleen Audio & Video + Netwerkkabels) | — |
+| V1 Juridisch akkoord | ⏳ | R (jurist) |
+| V2 Resend-DPA | ⏳ niet gemeld | R |
+| V3 Healthcheck storefront | ⏳ `/api/health` geeft 200; Coolify-screenshot nog niet ontvangen | R |
+| V4 Databasebackup | ⏳ screenshot nog niet ontvangen | R |
+| V5 Geheimen | ✅ 10-12; rc-medusa start niet meer zonder (rc-medusa #21, live na Redeploy 10-12) | — |
+| V6 Mollie live-profiel | ⏳ | R |
+| V7 Apple Pay testen | ⏳ | R |
+| V8 Nulmeting | ✅ 11-12: smoke NL/BE groen; Lighthouse mobiel home 99/100/100, /store 96/100/100 (prestaties/toegankelijkheid/best practices). SEO 66 alleen door indexering UIT (klopt) | — |
+| 1 Mollie live-key | ⏳ na V6 | R → C |
+| 2 Bancontact | ⏳ wacht op Mollie-goedkeuring | R → C |
+| 3 ChannelDock aan | ⛔ eerst code-PR: de API-docs wijken op 9 punten af van de koppeling (zie rc-medusa `docs/CHANNELDOCK-SESSIE.md`, PR #22) | C (code-PR) → R (sleutels) |
+| 4 Eerste echte order | ⏳ na 3 | R |
+| 5 CONCEPT-labels weg | ⏳ na V1 | R "ja" → C |
+| 6 Redirect rcchoice.nl | ⏳ | R → C |
+| 7 Indexering aan | ⏳ als laatste, na akkoord | R → C |
+| 8 Search Console | ⏳ na 7 | R |
 
 Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na elke stap: `yarn smoke` (F).
 
@@ -190,7 +212,7 @@ Stand 8-12: aan (zie A). De stappen hieronder blijven staan als naslag.
 R levert aan:
 - ChannelDock API-key en -secret (aparte key voor de webshop) → Coolify rc-medusa `CHANNELDOCK_API_KEY` / `CHANNELDOCK_API_SECRET`
 - Webhook-secret → `CHANNELDOCK_WEBHOOK_SECRET`; in ChannelDock de webhook-URL `https://api.rcchoice.nl/hooks/channeldock` instellen
-- Toegang tot of export van de ChannelDock Postman-docs (paden, veldnamen, handtekening), zodat C `client.ts` kan verifiëren
+- ~~Toegang tot de ChannelDock Postman-docs~~: publiek op docs.channeldock.com, nagekeken op 11-12 (rc-medusa PR #22)
 - Naam van de E-Freight-locatie zoals in ChannelDock
 - Voorraad-CSV per SKU (eerste stand, rc-medusa #10)
 - Afmetingen- en gewicht-CSV `sku;lengte_cm;breedte_cm;hoogte_cm;gewicht_g` (rc-medusa #11; nu hebben 166/166 producten geen afmetingen)
@@ -200,6 +222,7 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
 
 ## D. Open punten zonder vaste eigenaar
 
+- Klus na livegang (R, 11-12): Coolify-build van Nixpacks naar Railpack (rc-storefront en rc-medusa). Aanleiding: de deploy van #86 faalde op 10-12 bij het ophalen van het Nixpacks-basisimage (ghcr.io). Eerst op één app, met smoke vóór en na; rollback = buildpack terug op Nixpacks + Redeploy.
 - Toekomstige wens (R, 9-12): melding bij minder dan 10 stuks webshopvoorraad per artikel. Voorstel C: dagelijkse job in rc-medusa die een mail naar service@ stuurt met de artikelen onder 10 (na de livegang).
 - Na `rest-op-nul` zijn 152 van de 166 producten niet bestelbaar. Productkaarten tonen dat nu niet; de klant ziet het pas op de productpagina. Voorstel C (visueel, met preview en akkoord): label op de kaart en bestelbare producten eerst in categorieën en zoekresultaten.
 
@@ -211,7 +234,7 @@ Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `
   - #4 (inventaris 1–3 december): vervangen door dit document. Nog geldig en hierheen overgenomen: EAN = SKU = barcode bij alle 166 varianten (1 variant per product).
   - #11 (afmetingen en gewicht): open, laten staan tot R weet of E-Freight/ChannelDock gewicht of afmetingen nodig heeft.
 - CAT6 plat 2 m (EAN 8721042980212): € 14,95 is juist (besluit R 4-12). De € 10,95 uit de overdracht vervalt.
-- rc-storefront: geen open PR's.
+- rc-storefront: geen open PR's behalve deze.
 - 404 met header en footer voor een niet-bestaand pad: gemerged in #76 (akkoord R). De catch-all-route daarvan brak `/account` (500); #77 lost het op via de algemene 404 (live 9-12).
 
 ## E. Draaiboek livegang-dag
