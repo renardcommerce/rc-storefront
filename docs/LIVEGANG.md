@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 10 december 2026. Per punt: wie, wat, en hoe het terug kan.
+Stand: 10 december 2026, bijgewerkt na rc-medusa #24. Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -10,17 +10,17 @@ Een vinkje zetten we pas na een live-controle.
 |---|---|---|
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
-| E-Freight / ChannelDock | C: code-PR naar de API-docs → R: sleutels, webhook, doorstuurregel | Staat UIT; stappenplan in rc-medusa `docs/CHANNELDOCK-SESSIE.md` |
+| E-Freight / ChannelDock | R: webhook-secret, aanzetten, webhook WEBSHOP (G0–G2) | Code klaar en live (rc-medusa #23, #24); sleutels in Coolify, alleen-lezen testcall 200; staat UIT |
 | ~~Voorraad 14 EAN's~~ | | Klaar 10-12 (zie A) |
 | Apple Pay testen | R (iPhone, Safari) | Open (B13) |
 | Juridische check + CONCEPT-labels weg | R (jurist) → C (visueel, met akkoord) | Open (B9) |
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
 | Indexering aan | R (akkoord) → C | UIT, blijft uit tot akkoord (B11) |
-| Echte testorder via E-Freight | R | Na spoor C (B12) |
+| Echte testorder via E-Freight | R (C kijkt mee) | Testplan G: Mollie testmodus, echte verzending (B12) |
 
 ## Checklist livegang (strak, in deze volgorde)
 
-**Stand 11-12** (✅ klaar · ⏳ open · ⛔ geblokkeerd):
+**Stand na rc-medusa #24** (✅ klaar · ⏳ open · ⛔ geblokkeerd). Stap 3 en 4 mogen vóór stap 1: de testorder loopt in Mollie-testmodus.
 
 | # | Stand | Wie is aan zet |
 |---|---|---|
@@ -35,8 +35,8 @@ Een vinkje zetten we pas na een live-controle.
 | V8 Nulmeting | ✅ 11-12: smoke NL/BE groen; Lighthouse mobiel home 99/100/100, /store 96/100/100 (prestaties/toegankelijkheid/best practices). SEO 66 alleen door indexering UIT (klopt) | — |
 | 1 Mollie live-key | ⏳ na V6 | R → C |
 | 2 Bancontact | ⏳ wacht op Mollie-goedkeuring | R → C |
-| 3 ChannelDock aan | ⛔ eerst code-PR: de API-docs wijken op 9 punten af van de koppeling (zie rc-medusa `docs/CHANNELDOCK-SESSIE.md`, PR #22) | C (code-PR) → R (sleutels) |
-| 4 Eerste echte order | ⏳ na 3 | R |
+| 3 ChannelDock aan | ⏳ code live (rc-medusa #23, #24); sleutels en `CHANNELDOCK_STOCK_LOCATION` in Coolify, alleen-lezen testcall 200 (center "E-Freight Forwarding BV" klopt); `CHANNELDOCK_ENABLED=false`. Open: webhook-secret, aanzetten, webhook WEBSHOP (G0–G2) | R → C |
+| 4 Eerste echte order | ⏳ na 3, volgens testplan G (G3–G8) | R (C kijkt mee) |
 | 5 CONCEPT-labels weg | ⏳ na V1 | R "ja" → C |
 | 6 Redirect rcchoice.nl | ⏳ | R → C |
 | 7 Indexering aan | ⏳ als laatste, na akkoord | R → C |
@@ -59,8 +59,8 @@ Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na 
 | **Livegang-dag** | | | | | |
 | 1 | Mollie live-key | R → C | Coolify → rc-medusa → `MOLLIE_API_KEY=live_…` → Save → Redeploy | Geen fouten in de logs; smoke groen; betaalstap toont dezelfde methodes | Testkey terug + Redeploy; live-betalingen terugbetalen in Mollie |
 | 2 | Bancontact | R → C | Admin → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` → Save | `yarn smoke --country be` toont bancontact | Vinkje weg |
-| 3 | ChannelDock aan, voorraadsync UIT | R → C | Coolify → rc-medusa → `CHANNELDOCK_API_KEY`, `_API_SECRET`, `_WEBHOOK_SECRET`, `CHANNELDOCK_ENABLED=true`, `CHANNELDOCK_STOCK_SYNC=false` → Redeploy; webhook in ChannelDock | Geen ChannelDock-fouten in de logs | `CHANNELDOCK_ENABLED=false` + Redeploy |
-| 4 | Eerste echte order | R (C kijkt read-only mee) | Shop → 1 goedkoop product van de 14 → iDEAL → eigen adres | Mollie betaald, bevestigingsmail goed, precies 1 order in ChannelDock | Annuleren in de admin (terugbetaling) + in ChannelDock |
+| 3 | ChannelDock aan, voorraadsync UIT | R → C | Testplan G0–G2: Coolify → rc-medusa → `CHANNELDOCK_WEBHOOK_SECRET` + `CHANNELDOCK_ENABLED=true` (`CHANNELDOCK_STOCK_SYNC` en `LOW_STOCK_ALERT` blijven uit) → Redeploy; daarna pas webhook WEBSHOP in ChannelDock | C: webhook geeft 401 zonder handtekening (was 404); geen `[channeldock]`-fouten in de logs | `CHANNELDOCK_ENABLED=false` + Redeploy; webhook op inactief |
+| 4 | Eerste echte order | R (C kijkt mee) | Testplan G3–G8: testklant, 1 st van de 14, Mollie testmodus, eigen adres; R wijst toe aan E-Freight | Precies 1 order in ChannelDock, verzonden, track & trace in Medusa, verzendmail binnen | Per stap in G |
 | 5 | CONCEPT-labels weg | R "ja" → C | C merget de PR van V1 | Servicepagina's live zonder CONCEPT; smoke groen | Revert-PR |
 | 6 | Redirect rcchoice.nl | R → C | Server van "Komt binnenkort": 301 voor `rcchoice.nl` + `www.` (http en https) → `https://shop.rcchoice.nl/` | C: `curl -I` op alle 4 varianten geeft 301 naar de shop | Oude configuratie terug |
 | 7 | Indexering aan (als laatste) | R → C | Coolify → rc-storefront → `NEXT_PUBLIC_SITE_INDEXABLE=true`, `NEXT_PUBLIC_SEO_ENABLED=true` (Build Variable) → Redeploy | `yarn smoke --index aan` groen | Beide `false` + Redeploy |
@@ -137,7 +137,7 @@ Nog niet getest: Apple Pay (alleen iPhone/Safari), Bancontact (wacht op Mollie).
 | B9 | Juridische check AV en privacy | R (jurist) | Daarna haalt C de CONCEPT-labels weg (visueel, met akkoord) | Labels terug via revert |
 | B10 | Redirect `rcchoice.nl` → `https://shop.rcchoice.nl` | R | DNS/Coolify (Traefik redirect, 301) | Redirect weg |
 | B11 | Indexering aan | R (akkoord) → C | Storefront `NEXT_PUBLIC_SITE_INDEXABLE=true` en `NEXT_PUBLIC_SEO_ENABLED=true` + redeploy; daarna sitemap in Google Search Console | Beide `false` + redeploy |
-| B12 | Eén echte testorder via E-Freight | R | Na spoor C: eigen adres, echt betalen, laten verzenden, track & trace en verzendmail checken | Retour/annulering |
+| B12 | Eén echte testorder via E-Freight | R | Testplan G (Mollie testmodus, echte verzending). Na de live-key (B8) optioneel nog één kleine echte betaling + terugbetalen | Per stap in G |
 | B13 | Betaalmethodes | R → C | iDEAL, Creditcard, PayPal, Google Pay getest, inclusief terugbetalen (zie A). Open: Apple Pay op iPhone (Safari: product in winkelwagen → afrekenen → bij de betaalstap staat Apple Pay; in Mollie-testmodus afronden en terugbetalen); Bancontact na goedkeuring Mollie → admin → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` aanvinken → test-order met BE-adres | Provider uitvinken (geen deploy) |
 | B14 | ~~Redis voor productie~~ aan (zie A) | | | Noodgeval: `MEDUSA_REDIS_MODULES=false` + redeploy |
 | B15 | ~~Mail-fix orderbevestiging~~ klaar (rc-medusa #19, #20) | | | |
@@ -207,24 +207,25 @@ Stand 8-12: aan (zie A). De stappen hieronder blijven staan als naslag.
 3. Logs: `Connection to Redis in module 'event-bus-redis' established` en `[Workflow-engine-redis] Connection to Redis … established`. Daarna `/health` 200, admin-login, product in de winkelwagen (C checkt live).
 4. Rollback: `MEDUSA_REDIS_MODULES=false` + redeploy.
 
-## C. Spoor C: ChannelDock / E-Freight (rc-medusa #14, staat UIT)
+## C. Spoor C: ChannelDock / E-Freight (code live, staat UIT)
 
-R levert aan:
-- ChannelDock API-key en -secret (aparte key voor de webshop) → Coolify rc-medusa `CHANNELDOCK_API_KEY` / `CHANNELDOCK_API_SECRET`
-- Webhook-secret → `CHANNELDOCK_WEBHOOK_SECRET`; in ChannelDock de webhook-URL `https://api.rcchoice.nl/hooks/channeldock` instellen
-- ~~Toegang tot de ChannelDock Postman-docs~~: publiek op docs.channeldock.com, nagekeken op 11-12 (rc-medusa PR #22)
-- Naam van de E-Freight-locatie zoals in ChannelDock
-- Voorraad-CSV per SKU (eerste stand, rc-medusa #10)
-- Afmetingen- en gewicht-CSV `sku;lengte_cm;breedte_cm;hoogte_cm;gewicht_g` (rc-medusa #11; nu hebben 166/166 producten geen afmetingen)
-- Bevestiging dat E-Freight orders uit ChannelDock automatisch oppakt
+Code: rc-medusa #23 (volgens de publieke API-docs, voorraad alleen verlagen) en #24 (onbekende EAN → order on hold, toewijsmail per webshoporder). Stappenplan en risico's: rc-medusa `docs/CHANNELDOCK-SESSIE.md`.
 
-Aanzetplan en tests: `rc-medusa/docs/CHANNELDOCK.md`. #14 en #15 raken allebei `src/api/middlewares.ts`; het conflict lost C op.
+- [x] API-key "webshop" + secret in Coolify (`CHANNELDOCK_API_KEY`, `CHANNELDOCK_API_SECRET`); alleen-lezen testcall door R: HTTP 200, EAN gevonden
+- [x] `CHANNELDOCK_STOCK_LOCATION` = naam van E-Freight zoals in ChannelDock (klopt met de testcall)
+- [x] Koppeling matcht op EAN (SKU is leeg in ChannelDock)
+- [x] Besluit R: fase 1 = `auto_assign_orders` UIT, R wijst elke webshoporder met de hand toe; fase 2 (auto-assign voor de 14 EAN's) later, na check door regie
+- [x] Voorraadregel (besluit R): eenmalig 1 doos per artikel; de sync mag alleen verlagen. Sync staat UIT
+- [ ] Webhook-secret + aanzetten + webhook WEBSHOP (G0–G2)
+- [ ] Testorder end-to-end (G3–G8)
+- [ ] Vragen aan ChannelDock-support: telt `available_stock` open bol/LVB/Amazon-orders mee; maximum per kanaal voor Amazon; gaat track & trace van E-Freight automatisch naar Amazon; gaat een regel "do not forward" vóór `auto_assign_orders = 1` (nodig voor fase 2)
+- [ ] Afmetingen/gewicht (rc-medusa #11): alleen als E-Freight of ChannelDock ze nodig heeft
 
 ## D. Open punten zonder vaste eigenaar
 
 - Klus na livegang (R, 11-12): Coolify-build van Nixpacks naar Railpack (rc-storefront en rc-medusa). Aanleiding: de deploy van #86 faalde op 10-12 bij het ophalen van het Nixpacks-basisimage (ghcr.io). Eerst op één app, met smoke vóór en na; rollback = buildpack terug op Nixpacks + Redeploy.
-- Toekomstige wens (R, 9-12): melding bij minder dan 10 stuks webshopvoorraad per artikel. Voorstel C: dagelijkse job in rc-medusa die een mail naar service@ stuurt met de artikelen onder 10 (na de livegang).
-- Na `rest-op-nul` zijn 152 van de 166 producten niet bestelbaar. Productkaarten tonen dat nu niet; de klant ziet het pas op de productpagina. Voorstel C (visueel, met preview en akkoord): label op de kaart en bestelbare producten eerst in categorieën en zoekresultaten.
+- Melding bij minder dan 10 stuks webshopvoorraad: gebouwd als optie (rc-medusa #23, dagelijks 07:00 UTC mail naar service@). Staat UIT; aanzetten met `LOW_STOCK_ALERT=true` + Redeploy als R dat wil.
+- 152 van de 166 producten zijn niet bestelbaar. Bestelbare producten staan vooraan op home, winkel, zoeken en categorieën (controlescript), en het menu toont alleen categorieën met voorraad (#86). Open: of er een label "niet op voorraad" op de productkaart moet komen (visueel, met akkoord R).
 
 - Foto's: volgens de store-API hebben alle 166 gepubliceerde producten een foto. Welke "10 ontbrekende" bedoeld zijn: R levert de lijst.
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
@@ -249,7 +250,7 @@ Volgorde is bewust: eerst betalen en verzenden echt werkend, dan de teksten, en 
 |---|---|---|---|
 | V1 | Juridische check AV en privacy (B9) | R (jurist) | Akkoord op de teksten. C zet de PR "CONCEPT-labels weg" klaar en toont hem live; R zegt "ja" |
 | V2 | Mollie live-profiel goedgekeurd; in **live**-modus actief: iDEAL, Creditcard, PayPal, Apple Pay, Google Pay, en Bancontact zodra goedgekeurd | R (Mollie-dashboard) | Methodes staan op "Actief" in live |
-| V3 | Spoor C: gegevens geleverd en door C geverifieerd (zie C) | R → C | C meldt "ChannelDock klaar om aan te zetten". Zonder dit gaan orders **niet** automatisch naar E-Freight; dan eerst beslissen: wachten, of tijdelijk handmatig verzenden |
+| V3 | ChannelDock: code live en sleutels in Coolify (klaar); testplan G gedaan | R → C | G8 groen. Zonder G gaan orders **niet** naar E-Freight; dan eerst beslissen: wachten, of tijdelijk handmatig verzenden |
 | V4 | Backup van de Medusa-database | R (Coolify → database van rc-medusa → Backups → Backup now) | Backup staat in de lijst. Controleren of backups in Coolify aanstaan: door C niet gezien |
 | V5 | Nulmeting | C | `yarn smoke` groen, Lighthouse mobiel ≥ 90, admin-login werkt (R) |
 
@@ -267,13 +268,11 @@ Volgorde is bewust: eerst betalen en verzenden echt werkend, dan de teksten, en 
 2. C: `yarn smoke --country be`; bij de betaalstap staat `bancontact` erbij.
 - **Rollback:** vinkje weg → Save.
 
-**Stap 3: ChannelDock / E-Freight aan** (±30 min, alleen na V3)
-1. Coolify → rc-medusa: `CHANNELDOCK_API_KEY`, `CHANNELDOCK_API_SECRET`, `CHANNELDOCK_WEBHOOK_SECRET` invullen; `CHANNELDOCK_ENABLED=true`; `CHANNELDOCK_STOCK_SYNC=false` → Save → Redeploy.
-2. In ChannelDock de webhook `https://api.rcchoice.nl/hooks/channeldock` met hetzelfde secret.
-3. Logs: geen ChannelDock-fouten bij het opstarten.
-- **Rollback:** `CHANNELDOCK_ENABLED=false` + Redeploy (zie `rc-medusa/docs/CHANNELDOCK.md`).
+**Stap 3: ChannelDock / E-Freight aan** (±20 min; kan al vóór stap 1, in Mollie-testmodus)
+Volg testplan G, stap G0–G2. Kort: secret maken → Coolify `CHANNELDOCK_WEBHOOK_SECRET` + `CHANNELDOCK_ENABLED=true` → Redeploy → pas dan webhook WEBSHOP in ChannelDock.
+- **Rollback:** `CHANNELDOCK_ENABLED=false` + Redeploy; webhook in ChannelDock op inactief.
 
-**Stap 3b: Voorraad 14 EAN's** (±30 min, na B18-merge + Redeploy)
+**Stap 3b: Voorraad 14 EAN's** (gedaan 10-12; alleen opnieuw bij een nieuwe doos, besluit R)
 1. Coolify → rc-medusa → Terminal. CSV in de container zetten (sku = EAN zoals in Medusa, aantal = vrije E-Freight-voorraad):
    ```
    cat > /tmp/voorraad.csv <<'CSV'
@@ -286,15 +285,10 @@ Volgorde is bewust: eerst betalen en verzenden echt werkend, dan de teksten, en 
 4. C controleert live met `node scripts/voorraad-check.mjs --csv <pad naar de CSV>` (de CSV staat niet in de repo): de 14 hebben het juiste aantal, de rest 0, te veel bestellen wordt geweigerd, bestelbaar eerst op home, categorieën en zoeken, smoke NL en BE.
 - **Rollback:** script opnieuw met een CSV met de gewenste stand, of in de admin per variant "Manage inventory" uit.
 
-**Stap 4: Eerste echte bestelling** (±10 min + verzendtijd)
-1. R bestelt één goedkoop product op de shop: eigen adres, iDEAL, echt geld.
-2. Controle:
-   - Mollie live-dashboard: betaald.
-   - Bevestigingsmail binnen, met de juiste bedragen.
-   - ChannelDock: precies één order met de juiste EAN en het juiste aantal (C kijkt read-only mee in Medusa).
-3. Na verzending door E-Freight: track & trace en verzendmail.
-4. Voorraadsync: **laten UIT** (`CHANNELDOCK_STOCK_SYNC=false`). De sync zet de webshopvoorraad op álle vrije E-Freight-voorraad (min een vaste buffer) en overschrijft daarmee de regel "1 doos per artikel". Eerst een maximum per artikel inbouwen (C, rc-medusa), pas daarna aanzetten. Tot die tijd vult R bij met het script uit stap 3b.
-- **Rollback:** order annuleren in de admin (terugbetaling via Mollie, getest op 8-12); ChannelDock-order in ChannelDock annuleren.
+**Stap 4: Eerste echte bestelling** (±15 min + verzendtijd E-Freight)
+Volg testplan G, stap G3–G8 (Mollie-testmodus, echte verzending naar het adres van R). Na de live-key (stap 1) optioneel nog één kleine echte betaling, daarna terugbetalen.
+- Voorraadsync blijft **UIT** (`CHANNELDOCK_STOCK_SYNC=false`). De sync mag alleen verlagen (rc-medusa #23); aanzetten is een apart besluit van R.
+- **Rollback:** per stap in G.
 
 **Stap 5: CONCEPT-labels weg** (±10 min)
 1. C merget de PR van V1 → auto-deploy → C controleert alle servicepagina's live en draait `yarn smoke`.
@@ -350,3 +344,23 @@ yarn smoke --index aan     # na stap 7: indexering moet AAN staan
 ```
 
 De test duurt ±15 s en doorloopt 18 stappen (vanaf #77): health van shop en backend, home, `/account` (200), onbekend pad (404 mét header), indexering, regio, product, productpagina, categorie, zoeken, 404, 8 servicepagina's, winkelwagen met btw, verzendmethode, betaalmethodes en de checkoutpagina. Hij maakt één anonieme winkelwagen aan (alleen het land), zonder betaalsessie, bestelling of mail. Exitcode 1 = niet deployen, of terugdraaien.
+
+## G. Testplan eerste testorder end-to-end (ChannelDock → E-Freight)
+
+Doel: één order van de webshop gaat precies 1 keer naar ChannelDock, R wijst hem toe aan E-Freight, E-Freight verzendt echt, de track & trace komt terug in Medusa en de klant krijgt de verzendmail. Betaling in **Mollie-testmodus** (geen geld); de verzending door E-Freight is echt.
+
+Eén stap tegelijk. Klopt "Zien" niet: stoppen, melden aan C, rollback van díe stap.
+
+| # | Wie | Waar / klikken | Zien (klaar als) | Gaat het mis / terugdraaien |
+|---|---|---|---|---|
+| G0 Vooraf | R + C | **R:** Admin → Orders: alle orders van de laatste 7 dagen (testorders #1–#6) staan op *Canceled* of zijn niet betaald. ChannelDock: `auto_assign_orders` bij E-Freight = 0, geen doorstuurregel die handmatige orders doorstuurt. Mollie-key in Coolify begint met `test_`. **C:** health, controlescript, smoke | Alles klopt. Waarom de orders: na aanzetten stuurt de vangnet-job (elke 15 min) betaalde, niet-geannuleerde orders van de laatste 7 dagen naar ChannelDock | Betaalde open testorder: eerst annuleren in de admin |
+| G1 Aanzetten | R | Secret maken op je eigen pc (PowerShell, waarde niet delen): `$b=New-Object byte[] 32; [Security.Cryptography.RandomNumberGenerator]::Create().GetBytes($b); ($b\|%{$_.ToString('x2')}) -join ''`. Coolify → rc-medusa → Environment Variables (Production): `CHANNELDOCK_WEBHOOK_SECRET` = dat secret, `CHANNELDOCK_ENABLED=true`. `CHANNELDOCK_STOCK_SYNC` en `LOW_STOCK_ALERT` niet zetten of `false`. Save → Redeploy | Finished; logs zonder `[channeldock]`-fouten. **C:** webhook-URL geeft 401 zonder handtekening (was 404), smoke groen | `CHANNELDOCK_ENABLED=false` + Redeploy |
+| G2 Webhook | R | ChannelDock → Settings → API & Webhooks → webhook toevoegen: naam `WEBSHOP`, URL `https://api.rcchoice.nl/hooks/channeldock`, event alleen `shipment.created`, secret = hetzelfde als in G1 → opslaan, actief | Webhook actief. Bol-zendingen krijgen van ons ook 200 (genegeerd), dus de delivery log blijft groen | Webhook op inactief of verwijderen |
+| G3 Bestellen | R (testklant) | `shop.rcchoice.nl/nl` → inloggen als testklant → 1 st van de goedkoopste van de 14 → afrekenen → eigen adres → iDEAL → in het Mollie-testscherm *Paid* | Bedankpagina met ordernummer #N; bevestigingsmail binnen; Admin → Orders: #N betaald | Admin → order #N → Cancel (Mollie-testbetaling terug; de ChannelDock-order wordt verwijderd zolang hij niet is toegewezen) |
+| G4 In ChannelDock | automatisch (binnen ~1 min, vangnet elke 15 min) | ChannelDock → Orders → zoek `RC-<N>` | Precies 1 order, juiste EAN, 1 st, adres goed; niet *on hold* en niet *Shipping address check needed*. Toewijsmail op service@: "Toewijzen aan E-Freight Forwarding BV: webshoporder #N" | Geen order na 15 min: Coolify-logs van rc-medusa, regels met `[channeldock]` naar C. *On hold*: EAN onbekend in ChannelDock → C. Twee orders: één annuleren in ChannelDock, melden aan C |
+| G5 Toewijzen | R | ChannelDock → Orders → `RC-<N>` → *Assign to fulfillment center* → E-Freight Forwarding BV | Order staat bij E-Freight (status toegewezen/in behandeling) | Vóór het picken: toewijzing intrekken of order annuleren in ChannelDock (zo nodig E-Freight mailen), daarna Cancel in de admin |
+| G6 Verzenden | E-Freight | — (1–2 werkdagen) | ChannelDock-order op *shipment* met track & trace; pakket komt aan bij R | Pakket houden of retour; geen actie in de shop |
+| G7 Track & trace terug | automatisch (webhook) | ChannelDock → Settings → API & Webhooks → delivery log van WEBSHOP; Admin → order #N | Delivery log: `shipment.created` → 200. Order #N: fulfilment *Shipped* met trackingnummer. Coolify-log: `[channeldock] zending … {"action":"created"…}` | 401: secret verschilt → in beide opnieuw dezelfde waarde, Redeploy, levering opnieuw sturen (als de delivery log dat aanbiedt). 404: vlag of secret niet actief. Geen event: ChannelDock-support vragen of zendingen van het FC naar de seller-webhook gaan. Noodgreep: Admin → order → *Fulfill items* + *Mark as shipped* met het trackingnummer (zelfde verzendmail) |
+| G8 Verzendmail | automatisch | Mailbox testklant; **C:** Resend-log (alleen lezen) | Mail "verzonden" met track & trace-link, afgeleverd | Geen mail: C kijkt in Resend en de logs en zoekt de oorzaak; de klant krijgt de track & trace zo nodig met de hand |
+
+Na G8: stap 3 en 4 op ✅. De webshopvoorraad van dat artikel is 1 lager (de order); C past de verwachting van het controlescript aan (de CSV staat niet in de repo). Voorraadsync blijft UIT.
