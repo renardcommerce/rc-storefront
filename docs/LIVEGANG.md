@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 10 december 2026, bijgewerkt na rc-medusa #24. Per punt: wie, wat, en hoe het terug kan.
+Stand: 13 december 2026, bijgewerkt na testorder #7 en rc-medusa #25/#26. Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -10,13 +10,13 @@ Een vinkje zetten we pas na een live-controle.
 |---|---|---|
 | Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
 | Mollie live-key | R | Na B3 (B8) |
-| E-Freight / ChannelDock | R: webhook-secret, aanzetten, webhook WEBSHOP (G0–G2) | Code klaar en live (rc-medusa #23, #24); sleutels in Coolify, alleen-lezen testcall 200; staat UIT |
+| E-Freight / ChannelDock | R: pakket #7 ontvangen melden (G8) | Staat AAN sinds 11-12 (voorraadsync UIT). Testorder #7: G0–G7 groen; bugs gevonden en opgelost (rc-medusa #25, #26) |
 | ~~Voorraad 14 EAN's~~ | | Klaar 10-12 (zie A) |
 | Apple Pay testen | R (iPhone, Safari) | Open (B13) |
 | Juridische check + CONCEPT-labels weg | R (jurist) → C (visueel, met akkoord) | Open (B9) |
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
 | Indexering aan | R (akkoord) → C | UIT, blijft uit tot akkoord (B11) |
-| Echte testorder via E-Freight | R (C kijkt mee) | Testplan G: Mollie testmodus, echte verzending (B12) |
+| Echte testorder via E-Freight | R | #7 verzonden door E-Freight; G8 (pakket ontvangen) open (B12) |
 
 ## Checklist livegang (strak, in deze volgorde)
 
@@ -35,8 +35,8 @@ Een vinkje zetten we pas na een live-controle.
 | V8 Nulmeting | ✅ 11-12: smoke NL/BE groen; Lighthouse mobiel home 99/100/100, /store 96/100/100 (prestaties/toegankelijkheid/best practices). SEO 66 alleen door indexering UIT (klopt) | — |
 | 1 Mollie live-key | ⏳ na V6 | R → C |
 | 2 Bancontact | ⏳ wacht op Mollie-goedkeuring | R → C |
-| 3 ChannelDock aan | ⏳ code live (rc-medusa #23, #24); sleutels en `CHANNELDOCK_STOCK_LOCATION` in Coolify, alleen-lezen testcall 200 (center "E-Freight Forwarding BV" klopt); `CHANNELDOCK_ENABLED=false`. Open: webhook-secret, aanzetten, webhook WEBSHOP (G0–G2) | R → C |
-| 4 Eerste echte order | ⏳ na 3, volgens testplan G (G3–G8) | R (C kijkt mee) |
+| 3 ChannelDock aan | ✅ 11-12: `CHANNELDOCK_ENABLED=true`, webhook WEBSHOP actief (alleen `shipment.created`), webhook geeft 401 zonder handtekening; voorraadsync en lage-voorraadmelding UIT | — |
+| 4 Eerste echte order | ⏳ testorder #7: G0–G7 ✅ (11–13 december), G8 pakket ontvangen open. Zie "Uitkomst testorder #7" onder G | R |
 | 5 CONCEPT-labels weg | ⏳ na V1 | R "ja" → C |
 | 6 Redirect rcchoice.nl | ⏳ | R → C |
 | 7 Indexering aan | ⏳ als laatste, na akkoord | R → C |
@@ -216,8 +216,10 @@ Code: rc-medusa #23 (volgens de publieke API-docs, voorraad alleen verlagen) en 
 - [x] Koppeling matcht op EAN (SKU is leeg in ChannelDock)
 - [x] Besluit R: fase 1 = `auto_assign_orders` UIT, R wijst elke webshoporder met de hand toe; fase 2 (auto-assign voor de 14 EAN's) later, na check door regie
 - [x] Voorraadregel (besluit R): eenmalig 1 doos per artikel; de sync mag alleen verlagen. Sync staat UIT
-- [ ] Webhook-secret + aanzetten + webhook WEBSHOP (G0–G2)
-- [ ] Testorder end-to-end (G3–G8)
+- [x] Webhook-secret + aanzetten + webhook WEBSHOP (G0–G2, 11-12)
+- [x] Testorder #7 end-to-end G3–G7 (11–13 december); bugs opgelost in rc-medusa #25 en #26
+- [ ] G8: pakket #7 ontvangen (R)
+- [ ] Vraag aan E-Freight: waarom kreeg #7 eerst een label "GEEN VERZENDREGEL" (zonder vervoerder) en pas daarna via "Extra shipment" het echte label? Met #26 is dat onschuldig voor de shop, maar het kost E-Freight een extra handeling
 - [ ] Vragen aan ChannelDock-support: telt `available_stock` open bol/LVB/Amazon-orders mee; maximum per kanaal voor Amazon; gaat track & trace van E-Freight automatisch naar Amazon; gaat een regel "do not forward" vóór `auto_assign_orders = 1` (nodig voor fase 2)
 - [ ] Afmetingen/gewicht (rc-medusa #11): alleen als E-Freight of ChannelDock ze nodig heeft
 
@@ -363,4 +365,20 @@ Eén stap tegelijk. Klopt "Zien" niet: stoppen, melden aan C, rollback van díe 
 | G7 Track & trace terug | automatisch (webhook) | ChannelDock → Settings → API & Webhooks → delivery log van WEBSHOP; Admin → order #N | Delivery log: `shipment.created` → 200. Order #N: fulfilment *Shipped* met trackingnummer. Coolify-log: `[channeldock] zending … {"action":"created"…}` | 401: secret verschilt → in beide opnieuw dezelfde waarde, Redeploy, levering opnieuw sturen (als de delivery log dat aanbiedt). 404: vlag of secret niet actief. Geen event: ChannelDock-support vragen of zendingen van het FC naar de seller-webhook gaan. Noodgreep: Admin → order → *Fulfill items* + *Mark as shipped* met het trackingnummer (zelfde verzendmail) |
 | G8 Verzendmail | automatisch | Mailbox testklant; **C:** Resend-log (alleen lezen) | Mail "verzonden" met track & trace-link, afgeleverd | Geen mail: C kijkt in Resend en de logs en zoekt de oorzaak; de klant krijgt de track & trace zo nodig met de hand |
 
-Na G8: stap 3 en 4 op ✅. De webshopvoorraad van dat artikel is 1 lager (de order); C past de verwachting van het controlescript aan (de CSV staat niet in de repo). Voorraadsync blijft UIT.
+### Uitkomst testorder #7 (11–13 december)
+
+| Stap | Status | Toelichting |
+|---|---|---|
+| G0 Vooraf | ✅ 11-12 | #2–#6 geannuleerd en terugbetaald; #1 geannuleerd (betaalstatus "Partially captured", testrest). Code bevestigd: geannuleerde orders gaan nooit naar ChannelDock |
+| G1 Aanzetten | ✅ 11-12 | Webhook 401 zonder handtekening; niets naar ChannelDock gestuurd |
+| G2 Webhook | ✅ 11-12 | WEBSHOP actief, alleen `shipment.created` |
+| G3 Bestellen | ✅ 11-12 | #7: 1 st, € 18,90 incl. btw, Mollie testmodus; bevestigingsmail afgeleverd |
+| G4 In ChannelDock | ✅ 11-12 | Precies 1 order `RC-7`, juiste EAN, 1 st, adres goed gelezen, niet on hold; toewijsmail afgeleverd. **Bug:** ordertotaal in ChannelDock € 21,41 i.p.v. € 18,90 (btw dubbel geteld) → opgelost in rc-medusa #25 (geldt vanaf de volgende order) |
+| G5 Toewijzen | ✅ 11-12 | Met de hand toegewezen aan E-Freight Forwarding BV |
+| G6 Verzenden | ✅ 11-12 | E-Freight verzond met DHL eCommerce. Eerst een label "GEEN VERZENDREGEL" zonder vervoerder, daarna via "Extra shipment" het echte label |
+| G7 Track & trace terug | ✅ 13-12 | **Bug:** het label zonder vervoerder gaf een fulfilment en een verzendmail zónder track & trace; het echte label werd overgeslagen. Opgelost in rc-medusa #26 (zending zonder tracking wordt geparkeerd; latere tracking aan de fulfilment, dan pas de mail). #7 hersteld met `channeldock-tracking-herstel.ts` (`apply`, zonder mail): `tracking_added`, `mailed=false` |
+| G8 Pakket ontvangen | ⏳ | R meldt ontvangst. Voor #7 is de verzendmail mét track & trace bewust niet opnieuw gestuurd; de nieuwe werkwijze (#26) bewijzen we bij de eerstvolgende order |
+
+Resend (alleen gelezen, 13-12): na de herstelactie geen nieuwe mail.
+
+Na G8: stap 4 op ✅. De webshopvoorraad van dat artikel is 1 lager (de order); C past de verwachting van het controlescript aan (de CSV staat niet in de repo). Voorraadsync blijft UIT.
