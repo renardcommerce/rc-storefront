@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 14 december 2026, bijgewerkt na #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
+Stand: 15 december 2026, bijgewerkt met het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -8,8 +8,8 @@ Een vinkje zetten we pas na een live-controle.
 
 | Punt | Wie | Status |
 |---|---|---|
-| Bancontact | Mollie (goedkeuring) → R vinkt aan → testorder | Wacht op Mollie |
-| Mollie live-key | R | Na B3 (B8) |
+| Bancontact | R vinkt aan in Regions → testorder (H1–H2) | Mollie heeft hem ingeschakeld (14-12). Code klaar in rc-medusa en storefront; vinkje in de regio staat nog uit (live gelezen 15-12) |
+| Mollie live-key | R → C | Testplan H3–H5 (akkoord R 15-12) |
 | E-Freight / ChannelDock | R: pakket #7 ontvangen melden (G8) | Staat AAN sinds 11-12 (voorraadsync UIT). Testorder #7: G0–G7 groen; bugs gevonden en opgelost (rc-medusa #25, #26) |
 | ~~Voorraad 14 EAN's~~ | | Klaar 10-12 (zie A) |
 | Apple Pay testen | R (iPhone, Safari) | Open (B13) |
@@ -30,11 +30,11 @@ Een vinkje zetten we pas na een live-controle.
 | V3 Healthcheck storefront | ⏳ `/api/health` geeft 200; Coolify-screenshot nog niet ontvangen | R |
 | V4 Databasebackup | ✅ 14-12 (gemeld door R): dagelijks schema 03:00 UTC op de Medusa-database, 14 runs, laatste 14-12 03:00 UTC *Success* (~630 KB), externe S3-opslag bij Hetzner. Terugzettest nog niet gedaan (zie D) | — |
 | V5 Geheimen | ✅ 10-12; rc-medusa start niet meer zonder (rc-medusa #21, live na Redeploy 10-12) | — |
-| V6 Mollie live-profiel | ⏳ | R |
-| V7 Apple Pay testen | ⏳ | R |
+| V6 Mollie live-profiel | ✅ 14-12 (gemeld door R): iDEAL, kaarten, Apple Pay, Google Pay, PayPal en Bancontact actief in live | — |
+| V7 Apple Pay testen | ⏳ testmodus, zie H2 | R |
 | V8 Nulmeting | ✅ 11-12: smoke NL/BE groen; Lighthouse mobiel home 99/100/100, /store 96/100/100 (prestaties/toegankelijkheid/best practices). SEO 66 alleen door indexering UIT (klopt) | — |
-| 1 Mollie live-key | ⏳ na V6 | R → C |
-| 2 Bancontact | ⏳ wacht op Mollie-goedkeuring | R → C |
+| 1 Mollie live-key | ⏳ volgens testplan H (H3–H5), na H1–H2 | R → C |
+| 2 Bancontact | ⏳ R vinkt aan (H1); Mollie heeft hem ingeschakeld | R → C |
 | 3 ChannelDock aan | ✅ 11-12: `CHANNELDOCK_ENABLED=true`, webhook WEBSHOP actief (alleen `shipment.created`), webhook geeft 401 zonder handtekening; voorraadsync en lage-voorraadmelding UIT | — |
 | 4 Eerste echte order | ⏳ testorder #7: G0–G7 ✅ (11–13 december), G8 pakket ontvangen open. Zie "Uitkomst testorder #7" onder G | R |
 | 5 CONCEPT-labels weg | ✅ 14-12 (#92, live gecontroleerd: 8 pagina's NL en BE zonder label, smoke groen) | — |
@@ -383,3 +383,20 @@ Eén stap tegelijk. Klopt "Zien" niet: stoppen, melden aan C, rollback van díe 
 Resend (alleen gelezen, 13-12): na de herstelactie geen nieuwe mail.
 
 Na G8: stap 4 op ✅. De webshopvoorraad van dat artikel is 1 lager (de order); C past de verwachting van het controlescript aan (de CSV staat niet in de repo). Voorraadsync blijft UIT.
+
+## H. Testplan live-key (akkoord R 15-12)
+
+Volgorde: eerst Bancontact en Apple Pay in **testmodus** (H1–H2), dan pas de live-key (H3–H5). Eén stap tegelijk; klopt "C controleert" niet, dan alleen díe stap terug. Geen keys in de chat. C schrijft niet in ChannelDock (alleen lezen).
+
+Code (15-12 gecontroleerd): Bancontact zit al in rc-medusa (`pp_mollie_bancontact` in `medusa-config.ts`, behandeld als iDEAL) en in de storefront (naam, logo; BE bovenaan, NL onderaan). Annuleren in de admin verwijdert de ChannelDock-order zolang die niet is toegewezen (`cancelOrder` in rc-medusa).
+
+| # | R doet / ziet | C controleert | Terug |
+|---|---|---|---|
+| H0 Vooraf | Geen betaalde open testorders. Huidige test-key veilig bewaren (niet in de chat) | ✅ 15-12: smoke NL en BE groen; betaalmethodes: applepay, creditcard, googlepay, ideal, paypal | — |
+| H1 Bancontact aan | Admin → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` aanvinken → Save (geen deploy) | `yarn smoke --country be` toont bancontact; BE-checkout begint met Bancontact (375 px + desktop) | Vinkje weg → Save |
+| H2 Testmodus: Bancontact + Apple Pay (V7) | Als testklant: order met BE-adres via Bancontact; order op iPhone (Safari) via Apple Pay; Mollie-testscherm *Paid*. Daarna beide orders Cancel in de admin. **Niet** toewijzen in ChannelDock | Medusa *canceled* / *refunded*; ChannelDock-order RC-N weg (alleen lezen); bevestigingsmails afgeleverd (Resend) | Fout bij Bancontact: methode staat in Mollie niet aan in **test**modus |
+| H3 Live-key | Coolify → rc-medusa → `MOLLIE_API_KEY=live_…` → Save → Redeploy → *Finished* | `/health` 200; smoke NL en BE groen met dezelfde 6 methodes; geen Mollie-fouten in de logregels die R doorgeeft | Test-key terug + Redeploy |
+| H4 Echte betaling | Als testklant 1 st van het goedkoopste van de 14 (± € 23 incl. verzending), iDEAL eigen rekening; Mollie-pagina zonder test-melding; bedankpagina + mail. **Niet** toewijzen aan E-Freight; toewijsmail negeren | Precies 1 order RC-N in ChannelDock, totaal = Medusa-totaal (bewijs #25); mail afgeleverd | — |
+| H5 Annuleren + terugbetalen | Admin → order → Cancel; Mollie (live) → betaling → terugbetaald | Medusa *canceled* / *refunded*; ChannelDock-order weg; voorraad van het artikel weer als vóór de order | Lukt de refund via Medusa niet: terugbetalen in het Mollie-dashboard. ChannelDock-order blijft staan: R annuleert hem daar met de hand |
+
+**Stoppen bij:** 5xx, Mollie-fout in de logs, of twee orders in ChannelDock. Na een rollback naar de test-key ziet Medusa de live-betalingen niet meer: die terugbetalen in het Mollie-dashboard. Of Mollie een terugbetaling direct na de eerste live-betaling toestaat bij een laag saldo, is niet gecontroleerd: R ziet dat in Mollie.
