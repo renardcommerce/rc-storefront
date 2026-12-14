@@ -1,8 +1,8 @@
 // Content voor klantenservice- en juridische pagina's (route: /[countryCode]/content/[slug]).
-// CONCEPT — Renard controleert vóór livegang. Bedrijfsgegevens staan alleen in COMPANY.
+// Bedrijfsgegevens staan alleen in COMPANY.
 
-// Zet op false (of verwijder het label in content/[slug]/page.tsx) zodra de teksten juridisch zijn gecontroleerd.
-export const SHOW_CONCEPT_LABEL = true
+// CONCEPT-label uit sinds de juridische controle (V1). Weer op true zetten als teksten opnieuw ter controle liggen.
+export const SHOW_CONCEPT_LABEL = false
 export const CONCEPT_LABEL = "CONCEPT – nog juridisch te controleren"
 
 export const COMPANY = {
@@ -231,10 +231,11 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
       { type: "h", text: "Met wie we gegevens delen" },
       { type: "p", text: "We delen alleen de gegevens die nodig zijn, met partijen die ons helpen de webshop te laten werken. Met verwerkers hebben we afspraken gemaakt over beveiliging en geheimhouding." },
       { type: "ul", items: [
-        "Medusa: de webshopsoftware, die draait op onze eigen server bij onze hostingprovider",
+        "Hetzner Online GmbH (EU): hosting van de server waarop de webshop en je gegevens staan",
+        "Medusa: de webshopsoftware, die draait op onze eigen server bij Hetzner",
         "Mollie B.V. (Nederland): afhandelen van betalingen",
         "Resend: verzenden van e-mails, zoals je orderbevestiging en de ontvangstbevestiging van een herroeping",
-        "E-Freight (Amersfoort): opslag, verpakking, verzending en verwerking van retouren",
+        "Fulfilment: E-Freight Forwarding BV (opslag, inpakken, verzenden en verwerking van retouren), via het orderplatform ChannelDock: naam, adres, e-mailadres, telefoonnummer (als je dat invult) en bestelde producten",
         "De vervoerder die je pakket bezorgt: naam, adres en zo nodig e-mailadres voor track & trace",
       ] },
       { type: "p", text: "Resend is gevestigd in de Verenigde Staten. Gegevens die daar terechtkomen, worden alleen doorgegeven met passende waarborgen volgens de AVG, zoals de standaardcontractbepalingen van de Europese Commissie of het EU-VS Data Privacy Framework." },
