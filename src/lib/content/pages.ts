@@ -235,7 +235,7 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
         "Medusa: de webshopsoftware, die draait op onze eigen server bij Hetzner",
         "Mollie B.V. (Nederland): afhandelen van betalingen",
         "Resend: verzenden van e-mails, zoals je orderbevestiging en de ontvangstbevestiging van een herroeping",
-        "Fulfilment: E-Freight Forwarding BV (opslag, inpakken en verzenden), via het orderplatform ChannelDock: naam, adres, e-mailadres en bestelde producten",
+        "Fulfilment: E-Freight Forwarding BV (opslag, inpakken, verzenden en verwerking van retouren), via het orderplatform ChannelDock: naam, adres, e-mailadres, telefoonnummer (als je dat invult) en bestelde producten",
         "De vervoerder die je pakket bezorgt: naam, adres en zo nodig e-mailadres voor track & trace",
       ] },
       { type: "p", text: "Resend is gevestigd in de Verenigde Staten. Gegevens die daar terechtkomen, worden alleen doorgegeven met passende waarborgen volgens de AVG, zoals de standaardcontractbepalingen van de Europese Commissie of het EU-VS Data Privacy Framework." },
