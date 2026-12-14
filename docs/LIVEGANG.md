@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 13 december 2026, bijgewerkt na testorder #7 en rc-medusa #25/#26. Per punt: wie, wat, en hoe het terug kan.
+Stand: 14 december 2026, bijgewerkt na #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -13,7 +13,7 @@ Een vinkje zetten we pas na een live-controle.
 | E-Freight / ChannelDock | R: pakket #7 ontvangen melden (G8) | Staat AAN sinds 11-12 (voorraadsync UIT). Testorder #7: G0–G7 groen; bugs gevonden en opgelost (rc-medusa #25, #26) |
 | ~~Voorraad 14 EAN's~~ | | Klaar 10-12 (zie A) |
 | Apple Pay testen | R (iPhone, Safari) | Open (B13) |
-| Juridische check + CONCEPT-labels weg | R (jurist) → C (visueel, met akkoord) | Open (B9) |
+| ~~Juridische check + CONCEPT-labels weg~~ | | Labels weg 14-12 op verzoek van R (#92). Open: R bevestigt verwerkersovereenkomsten (ChannelDock/E-Freight, Hetzner) |
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
 | Indexering aan | R (akkoord) → C | UIT, blijft uit tot akkoord (B11) |
 | Echte testorder via E-Freight | R | #7 verzonden door E-Freight; G8 (pakket ontvangen) open (B12) |
@@ -25,10 +25,10 @@ Een vinkje zetten we pas na een live-controle.
 | # | Stand | Wie is aan zet |
 |---|---|---|
 | V0 Voorraad | ✅ 10-12; ochtendcheck 11-12 groen (14 juist, 152 op 0, menu alleen Audio & Video + Netwerkkabels) | — |
-| V1 Juridisch akkoord | ⏳ | R (jurist) |
-| V2 Resend-DPA | ⏳ niet gemeld | R |
+| V1 Juridisch akkoord | ✅ 14-12: CONCEPT-labels weg op verzoek van R (#92); privacybeleid noemt Hetzner Online GmbH (EU) en fulfilment door E-Freight via ChannelDock. Nog te bevestigen door R: verwerkersovereenkomsten met ChannelDock/E-Freight en Hetzner | R |
+| V2 Resend-DPA | ✅ 14-12: PDF opgeslagen in de administratie (gemeld door R; door C niet gezien). De DPA noemt de SCC's (§6.2) en het EU-VS Data Privacy Framework (§11.1), zoals het privacybeleid | — |
 | V3 Healthcheck storefront | ⏳ `/api/health` geeft 200; Coolify-screenshot nog niet ontvangen | R |
-| V4 Databasebackup | ⏳ screenshot nog niet ontvangen | R |
+| V4 Databasebackup | ✅ 14-12 (gemeld door R): dagelijks schema 03:00 UTC op de Medusa-database, 14 runs, laatste 14-12 03:00 UTC *Success* (~630 KB), externe S3-opslag bij Hetzner. Terugzettest nog niet gedaan (zie D) | — |
 | V5 Geheimen | ✅ 10-12; rc-medusa start niet meer zonder (rc-medusa #21, live na Redeploy 10-12) | — |
 | V6 Mollie live-profiel | ⏳ | R |
 | V7 Apple Pay testen | ⏳ | R |
@@ -37,7 +37,7 @@ Een vinkje zetten we pas na een live-controle.
 | 2 Bancontact | ⏳ wacht op Mollie-goedkeuring | R → C |
 | 3 ChannelDock aan | ✅ 11-12: `CHANNELDOCK_ENABLED=true`, webhook WEBSHOP actief (alleen `shipment.created`), webhook geeft 401 zonder handtekening; voorraadsync en lage-voorraadmelding UIT | — |
 | 4 Eerste echte order | ⏳ testorder #7: G0–G7 ✅ (11–13 december), G8 pakket ontvangen open. Zie "Uitkomst testorder #7" onder G | R |
-| 5 CONCEPT-labels weg | ⏳ na V1 | R "ja" → C |
+| 5 CONCEPT-labels weg | ✅ 14-12 (#92, live gecontroleerd: 8 pagina's NL en BE zonder label, smoke groen) | — |
 | 6 Redirect rcchoice.nl | ⏳ | R → C |
 | 7 Indexering aan | ⏳ als laatste, na akkoord | R → C |
 | 8 Search Console | ⏳ na 7 | R |
@@ -230,6 +230,7 @@ Code: rc-medusa #23 (volgens de publieke API-docs, voorraad alleen verlagen) en 
 - 152 van de 166 producten zijn niet bestelbaar. Bestelbare producten staan vooraan op home, winkel, zoeken en categorieën (controlescript), en het menu toont alleen categorieën met voorraad (#86). Open: of er een label "niet op voorraad" op de productkaart moet komen (visueel, met akkoord R).
 
 - Foto's: volgens de store-API hebben alle 166 gepubliceerde producten een foto. Welke "10 ontbrekende" bedoeld zijn: R levert de lijst.
+- Backup terugzetten (na livegang, R + C): één keer een backup terugzetten in een losse database om te bewijzen dat hij bruikbaar is. Coolify meldt alleen dat het bestand gemaakt is.
 - Healthcheck storefront (B2): of Coolify hem gebruikt, is van buitenaf niet te zien; `/api/health` geeft 200.
 - rc-medusa: de geplande GitHub-workflow "Update Medusa" (uit het starter-template) faalde op 7-12. Geen invloed op de shop; uitzetten of laten staan is een keuze van R.
 - rc-medusa PR's (10-12): #4, #5 en #6 gesloten na controle. Branches van #5 en #6 blijven staan; de branch van #4 is verwijderd (bevatte een beveiligingsnotitie). Inhoud van #4 staat lokaal bij R in een archiefmap, niet in een repo.
