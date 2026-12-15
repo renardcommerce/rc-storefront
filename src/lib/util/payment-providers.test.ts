@@ -5,6 +5,7 @@ import {
   filterPaymentProviders,
   visiblePaymentProviders,
   getMollieCheckoutUrl,
+  isAllowedMollieCheckoutUrl,
   mollieSessionData,
   showTestPayment,
 } from "./payment-providers"
@@ -108,4 +109,46 @@ test("Mollie-checkout-URL alleen van mollie.com", () => {
   assert.equal(getMollieCheckoutUrl(pc("https://www.mollie.com/x", "canceled"), "pp_mollie_ideal"), null)
   assert.equal(getMollieCheckoutUrl(pc("https://www.mollie.com/x"), "pp_mollie_bancontact"), null)
   assert.equal(getMollieCheckoutUrl(null, "pp_mollie_ideal"), null)
+})
+
+test("iDEAL 2.0 (live): link naar pay.ideal.nl wordt doorgegeven", () => {
+  const url = "https://pay.ideal.nl/transactions/abc123?x=1"
+  const pc = {
+    payment_sessions: [{ provider_id: "pp_mollie_ideal", status: "pending", data: { checkout_url: url } }],
+  }
+  assert.equal(getMollieCheckoutUrl(pc, "pp_mollie_ideal"), url)
+})
+
+test("allowlist betaallink: alleen https en exacte/toegestane hosts", () => {
+  const ok = [
+    "https://pay.ideal.nl/transactions/abc",
+    "https://www.mollie.com/checkout/select-method/abc",
+    "https://www.mollie.com/checkout/test-mode?method=ideal&token=x",
+    "https://PAY.IDEAL.NL/transactions/abc", // URL normaliseert naar kleine letters
+  ]
+  for (const u of ok) assert.equal(isAllowedMollieCheckoutUrl(u), true, u)
+
+  const nee = [
+    "https://evil.com/x",
+    "http://pay.ideal.nl/transactions/abc",
+    "http://www.mollie.com/x",
+    "https://pay.ideal.nl.evil.com/x",
+    "https://www.mollie.com.evil.com/x",
+    "https://evilmollie.com/x",
+    "https://mollie.com.evil.com/x",
+    "https://ideal.nl/x",
+    "https://evil.pay.ideal.nl/x",
+    "https://pay-ideal.nl/x",
+    "https://pay.ideal.nl:8443/x",
+    "https://user:pw@pay.ideal.nl/x",
+    "https://www.mollie.com@evil.com/x",
+    "javascript:alert(1)",
+    "//pay.ideal.nl/x",
+    "pay.ideal.nl/x",
+    "",
+    null,
+    undefined,
+    42,
+  ]
+  for (const u of nee) assert.equal(isAllowedMollieCheckoutUrl(u), false, String(u))
 })

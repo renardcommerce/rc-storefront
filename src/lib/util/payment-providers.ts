@@ -86,7 +86,32 @@ export function mollieSessionData(cart: {
   }
 }
 
-/** Haalt de Mollie-checkout-URL uit de payment collection (alleen https://www.mollie.com). */
+/**
+ * Domeinen waar Mollie de klant heen mag sturen (geen open redirect):
+ * - *.mollie.com: de Mollie-betaalpagina (testmodus en live).
+ * - pay.ideal.nl: iDEAL 2.0 in live; Mollie geeft dan direct de iDEAL-link
+ *   (gezien in het Mollie API-logboek, 15-12-2026).
+ * Alleen https, standaardpoort, geen gebruikersnaam/wachtwoord in de URL.
+ * Een nieuw domein komt er alleen bij als het bevestigd is.
+ */
+const MOLLIE_CHECKOUT_EXACT_HOSTS = new Set(["pay.ideal.nl"])
+
+export function isAllowedMollieCheckoutUrl(url: unknown): url is string {
+  if (typeof url !== "string") return false
+  let u: URL
+  try {
+    u = new URL(url)
+  } catch {
+    return false
+  }
+  if (u.protocol !== "https:" || u.port !== "" || u.username !== "" || u.password !== "") {
+    return false
+  }
+  const host = u.hostname
+  return host.endsWith(".mollie.com") || MOLLIE_CHECKOUT_EXACT_HOSTS.has(host)
+}
+
+/** Haalt de Mollie-checkout-URL uit de payment collection (alleen toegestane domeinen, zie hierboven). */
 export function getMollieCheckoutUrl(
   paymentCollection:
     | { payment_sessions?: { provider_id: string; status?: string; data?: Record<string, unknown> }[] }
@@ -99,12 +124,12 @@ export function getMollieCheckoutUrl(
   )
   const url = session?.data?.checkout_url
   if (typeof url !== "string") return null
+  if (isAllowedMollieCheckoutUrl(url)) return url
+  let host = "ongeldig"
   try {
-    const u = new URL(url)
-    return u.protocol === "https:" && (u.hostname === "www.mollie.com" || u.hostname.endsWith(".mollie.com"))
-      ? url
-      : null
-  } catch {
-    return null
-  }
+    host = new URL(url).host
+  } catch {}
+  // Alleen het domein loggen (geen pad/query), zodat een nieuw Mollie-domein snel te herkennen is.
+  console.warn(`[mollie] betaallink geweigerd, domein niet toegestaan: ${host}`)
+  return null
 }
