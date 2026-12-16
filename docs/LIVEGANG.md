@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 15 december 2026, bijgewerkt met het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
+Stand: 16 december 2026, bijgewerkt met de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -16,7 +16,7 @@ Een vinkje zetten we pas na een live-controle.
 | ~~Juridische check + CONCEPT-labels weg~~ | | Labels weg 14-12 op verzoek van R (#92). Open: R bevestigt verwerkersovereenkomsten (ChannelDock/E-Freight, Hetzner) |
 | Redirect `rcchoice.nl` → shop | R | Open (B10) |
 | Indexering aan | R (akkoord) → C | UIT, blijft uit tot akkoord (B11) |
-| Echte testorder via E-Freight | R | #7 verzonden door E-Freight; G8 (pakket ontvangen) open (B12) |
+| ~~Echte testorder via E-Freight~~ | | #7 bezorgd 12-12; G0–G8 groen |
 
 ## Checklist livegang (strak, in deze volgorde)
 
@@ -36,7 +36,7 @@ Een vinkje zetten we pas na een live-controle.
 | 1 Mollie live-key | ⏳ volgens testplan H (H3–H5), na H1–H2 | R → C |
 | 2 Bancontact | ⏳ R vinkt aan (H1); Mollie heeft hem ingeschakeld | R → C |
 | 3 ChannelDock aan | ✅ 11-12: `CHANNELDOCK_ENABLED=true`, webhook WEBSHOP actief (alleen `shipment.created`), webhook geeft 401 zonder handtekening; voorraadsync en lage-voorraadmelding UIT | — |
-| 4 Eerste echte order | ⏳ testorder #7: G0–G7 ✅ (11–13 december), G8 pakket ontvangen open. Zie "Uitkomst testorder #7" onder G | R |
+| 4 Eerste echte order | ✅ testorder #7: G0–G8 ✅ (11–13 december; pakket 12-12 bezorgd). Zie "Uitkomst testorder #7" onder G | — |
 | 5 CONCEPT-labels weg | ✅ 14-12 (#92, live gecontroleerd: 8 pagina's NL en BE zonder label, smoke groen) | — |
 | 6 Redirect rcchoice.nl | ⏳ | R → C |
 | 7 Indexering aan | ⏳ als laatste, na akkoord | R → C |
@@ -62,9 +62,9 @@ Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na 
 | 3 | ChannelDock aan, voorraadsync UIT | R → C | Testplan G0–G2: Coolify → rc-medusa → `CHANNELDOCK_WEBHOOK_SECRET` + `CHANNELDOCK_ENABLED=true` (`CHANNELDOCK_STOCK_SYNC` en `LOW_STOCK_ALERT` blijven uit) → Redeploy; daarna pas webhook WEBSHOP in ChannelDock | C: webhook geeft 401 zonder handtekening (was 404); geen `[channeldock]`-fouten in de logs | `CHANNELDOCK_ENABLED=false` + Redeploy; webhook op inactief |
 | 4 | Eerste echte order | R (C kijkt mee) | Testplan G3–G8: testklant, 1 st van de 14, Mollie testmodus, eigen adres; R wijst toe aan E-Freight | Precies 1 order in ChannelDock, verzonden, track & trace in Medusa, verzendmail binnen | Per stap in G |
 | 5 | CONCEPT-labels weg | R "ja" → C | C merget de PR van V1 | Servicepagina's live zonder CONCEPT; smoke groen | Revert-PR |
-| 6 | Redirect rcchoice.nl | R → C | Server van "Komt binnenkort": 301 voor `rcchoice.nl` + `www.` (http en https) → `https://shop.rcchoice.nl/` | C: `curl -I` op alle 4 varianten geeft 301 naar de shop | Oude configuratie terug |
-| 7 | Indexering aan (als laatste) | R → C | Coolify → rc-storefront → `NEXT_PUBLIC_SITE_INDEXABLE=true`, `NEXT_PUBLIC_SEO_ENABLED=true` (Build Variable) → Redeploy | `yarn smoke --index aan` groen | Beide `false` + Redeploy |
-| 8 | Search Console | R | Search Console → property `shop.rcchoice.nl` (DNS-TXT) → Sitemaps → `/sitemap.xml` | Sitemap "Geslaagd" | Verwijderingen-tool |
+| 6 | Redirect rcchoice.nl | R → C | Coolify → Servers → Proxy → Dynamic Configurations: [rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml); daarna app "Komt binnenkort" Stop. Zie I1 | C: `curl -I` op alle 4 varianten geeft 301 naar de shop | Oude configuratie terug |
+| 7 | Indexering aan (als laatste) | R → C | Coolify → rc-storefront → `NEXT_PUBLIC_SITE_INDEXABLE=true` (Build Variable) → Redeploy. Eén vlag sinds #96 | `yarn smoke --index aan` groen (NL en BE) | `false` + Redeploy |
+| 8 | Search Console | R | Domeinproperty `rcchoice.nl` (DNS-TXT bij Namecheap) → Sitemaps → `https://shop.rcchoice.nl/sitemap.xml`. Zie I2 | Sitemap "Geslaagd" | Verwijderingen-tool |
 
 Op de livegang-dag zelf: volg daarnaast **E. Draaiboek livegang-dag** hieronder. Vóór en na elke deploy: `yarn smoke` (zie F).
 
@@ -136,7 +136,7 @@ Nog niet getest: Apple Pay (alleen iPhone/Safari), Bancontact (wacht op Mollie).
 | B8 | Mollie live-key | R | Na B3: Coolify rc-medusa `MOLLIE_API_KEY=live_…` + redeploy; in Mollie live alle 6 methodes actief (Bancontact na goedkeuring). Eerste echte order klein houden en terugbetalen | Testkey terug + redeploy |
 | B9 | Juridische check AV en privacy | R (jurist) | Daarna haalt C de CONCEPT-labels weg (visueel, met akkoord) | Labels terug via revert |
 | B10 | Redirect `rcchoice.nl` → `https://shop.rcchoice.nl` | R | DNS/Coolify (Traefik redirect, 301) | Redirect weg |
-| B11 | Indexering aan | R (akkoord) → C | Storefront `NEXT_PUBLIC_SITE_INDEXABLE=true` en `NEXT_PUBLIC_SEO_ENABLED=true` + redeploy; daarna sitemap in Google Search Console | Beide `false` + redeploy |
+| B11 | Indexering aan | R (akkoord) → C | Storefront `NEXT_PUBLIC_SITE_INDEXABLE=true` + redeploy (één vlag sinds #96); daarna sitemap in Google Search Console | `false` + redeploy |
 | B12 | Eén echte testorder via E-Freight | R | Testplan G (Mollie testmodus, echte verzending). Na de live-key (B8) optioneel nog één kleine echte betaling + terugbetalen | Per stap in G |
 | B13 | Betaalmethodes | R → C | iDEAL, Creditcard, PayPal, Google Pay getest, inclusief terugbetalen (zie A). Open: Apple Pay op iPhone (Safari: product in winkelwagen → afrekenen → bij de betaalstap staat Apple Pay; in Mollie-testmodus afronden en terugbetalen); Bancontact na goedkeuring Mollie → admin → Settings → Regions → Netherlands → Edit → `pp_mollie_bancontact` aanvinken → test-order met BE-adres | Provider uitvinken (geen deploy) |
 | B14 | ~~Redis voor productie~~ aan (zie A) | | | Noodgeval: `MEDUSA_REDIS_MODULES=false` + redeploy |
@@ -298,26 +298,24 @@ Volg testplan G, stap G3–G8 (Mollie-testmodus, echte verzending naar het adres
 - **Rollback:** C revert de PR (één klik in GitHub) → auto-deploy.
 
 **Stap 6: Redirect `rcchoice.nl` → shop** (±15 min)
-1. Nu serveert `rcchoice.nl` (en `www.`) via nginx een pagina "Renard Commerce — Komt binnenkort". Waar die draait, weet R (door C niet gezien).
-2. Daar een **301** instellen voor `rcchoice.nl` en `www.rcchoice.nl` → `https://shop.rcchoice.nl/`, zowel op http als op https.
-3. C controleert met `curl -I` alle vier de varianten: 301 met `Location: https://shop.rcchoice.nl/`.
-- **Rollback:** de "Komt binnenkort"-configuratie terugzetten.
+Exacte klikroute: zie **I1**. Kort: Traefik-redirect als Dynamic Configuration in Coolify ([deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml)), daarna de app "Komt binnenkort" stoppen.
+- **Rollback:** het bestand in Dynamic Configurations verwijderen en de app "Komt binnenkort" weer starten.
 
-**Stap 7: Indexering aan** (±20 min, als laatste, alleen na akkoord R)
+**Stap 7: Indexering aan** (±20 min, als laatste, alleen na akkoord R). Sinds #96 is dit **één vlag**: `NEXT_PUBLIC_SITE_INDEXABLE=true` zet ook de SEO-uitvoer aan (canonical, hreflang, JSON-LD, titels).
 1. Coolify → rc-storefront → Environment Variables:
-   - `NEXT_PUBLIC_SITE_INDEXABLE=true`
-   - `NEXT_PUBLIC_SEO_ENABLED=true`
-   - controleer `NEXT_PUBLIC_BASE_URL=https://shop.rcchoice.nl`.
-   
-   Dit zijn `NEXT_PUBLIC_`-variabelen: Next bakt ze in bij het bouwen. Zet daarom "Build Variable" aan, als Coolify die optie toont.
+   - `NEXT_PUBLIC_SITE_INDEXABLE=true` (met "Build Variable" aan, als Coolify die optie toont);
+   - controleer `NEXT_PUBLIC_BASE_URL=https://shop.rcchoice.nl` (ook build-variabele);
+   - `NEXT_PUBLIC_SEO_ENABLED` mag blijven staan of weg; die is niet meer nodig.
+
+   Dit zijn `NEXT_PUBLIC_`-variabelen: Next bakt ze in bij het bouwen. Alleen Save is niet genoeg.
 2. Klik Redeploy (nieuwe build).
-3. C: `yarn smoke --index aan`. Dan horen de volgende dingen te kloppen:
-   - `robots.txt` laat toe;
+3. C: `yarn smoke --index aan` en `yarn smoke --index aan --country be`. Dan horen de volgende dingen te kloppen:
+   - `robots.txt` laat toe (alleen `/*/checkout`, `/*/cart`, `/*/account`, `/*/order` dicht) en verwijst naar `https://shop.rcchoice.nl/sitemap.xml`;
    - de `X-Robots-Tag` is weg;
-   - `/sitemap.xml` bevat producten en categorieën;
+   - `/sitemap.xml`: alleen bestelbare producten en categorieën met voorraad, voor NL én BE, met hreflang; alle URL's op `https://shop.rcchoice.nl` (preview 16-12: 60 URL's = 2 × (home, /store, 7 servicepagina's, 7 categorieën, 14 producten), alle 200);
    - canonical en hreflang staan op de pagina's.
-4. R: Google Search Console → property `shop.rcchoice.nl` (verifiëren via DNS-TXT) → Sitemaps → `https://shop.rcchoice.nl/sitemap.xml` indienen.
-- **Rollback:** beide `false` + Redeploy. Is er al geïndexeerd, dan in Search Console via "Verwijderingen".
+4. R: Search Console (stap 8, zie I2).
+- **Rollback:** `NEXT_PUBLIC_SITE_INDEXABLE=false` + Redeploy. Is er al geïndexeerd, dan in Search Console via "Verwijderingen".
 
 ### Na de livegang (eerste 24 uur)
 
@@ -333,8 +331,8 @@ Volg testplan G, stap G3–G8 (Mollie-testmodus, echte verzending naar het adres
 | 3 ChannelDock | `CHANNELDOCK_ENABLED=false` | ja (rc-medusa) |
 | 4 Eerste order | annuleren in de admin + in ChannelDock | nee |
 | 5 CONCEPT-labels | revert-PR | auto |
-| 6 Redirect | "Komt binnenkort" terug | n.v.t. (nginx/DNS) |
-| 7 Indexering | beide vlaggen `false` | ja (rc-storefront) |
+| 6 Redirect | YAML weg uit Dynamic Configurations + app "Komt binnenkort" starten | nee (Traefik leest het bestand direct) |
+| 7 Indexering | `NEXT_PUBLIC_SITE_INDEXABLE=false` | ja (rc-storefront) |
 
 ## F. Smoke-test vóór en na elke deploy
 
@@ -378,7 +376,7 @@ Eén stap tegelijk. Klopt "Zien" niet: stoppen, melden aan C, rollback van díe 
 | G5 Toewijzen | ✅ 11-12 | Met de hand toegewezen aan E-Freight Forwarding BV |
 | G6 Verzenden | ✅ 11-12 | E-Freight verzond met DHL eCommerce. Eerst een label "GEEN VERZENDREGEL" zonder vervoerder, daarna via "Extra shipment" het echte label |
 | G7 Track & trace terug | ✅ 13-12 | **Bug:** het label zonder vervoerder gaf een fulfilment en een verzendmail zónder track & trace; het echte label werd overgeslagen. Opgelost in rc-medusa #26 (zending zonder tracking wordt geparkeerd; latere tracking aan de fulfilment, dan pas de mail). #7 hersteld met `channeldock-tracking-herstel.ts` (`apply`, zonder mail): `tracking_added`, `mailed=false` |
-| G8 Pakket ontvangen | ⏳ | R meldt ontvangst. Voor #7 is de verzendmail mét track & trace bewust niet opnieuw gestuurd; de nieuwe werkwijze (#26) bewijzen we bij de eerstvolgende order |
+| G8 Pakket ontvangen | ✅ za 12-12 14:38 | DHL bezorgd in de brievenbus (gemeld door R 15-12). Voor #7 is de verzendmail mét track & trace bewust niet opnieuw gestuurd; de nieuwe werkwijze (#26) bewijzen we bij de eerstvolgende order |
 
 Resend (alleen gelezen, 13-12): na de herstelactie geen nieuwe mail.
 
@@ -400,3 +398,52 @@ Code (15-12 gecontroleerd): Bancontact zit al in rc-medusa (`pp_mollie_bancontac
 | H5 Annuleren + terugbetalen | Admin → order → Cancel; Mollie (live) → betaling → terugbetaald | Medusa *canceled* / *refunded*; ChannelDock-order weg; voorraad van het artikel weer als vóór de order | Lukt de refund via Medusa niet: terugbetalen in het Mollie-dashboard. ChannelDock-order blijft staan: R annuleert hem daar met de hand |
 
 **Stoppen bij:** 5xx, Mollie-fout in de logs, of twee orders in ChannelDock. Na een rollback naar de test-key ziet Medusa de live-betalingen niet meer: die terugbetalen in het Mollie-dashboard. Of Mollie een terugbetaling direct na de eerste live-betaling toestaat bij een laag saldo, is niet gecontroleerd: R ziet dat in Mollie.
+
+## I. Livedag: redirect, Search Console, eindcheck (voorbereid 16-12)
+
+Niets hiervan is uitgevoerd. Volgorde op de dag: H4/H5 groen → I1 redirect → stap 7 indexering (#96 gemerged + vlag) → I2 Search Console → I3 eindcheck.
+
+### I1. Redirect `rcchoice.nl` + `www.` → `https://shop.rcchoice.nl/` (301)
+
+Gemeten door C (16-12, alleen lezen): `rcchoice.nl`, `www.rcchoice.nl`, `shop.` en `api.` wijzen alle vier naar dezelfde server (94.130.150.162, de Coolify-server). `http://` geeft nu 307 naar `https://` (de proxy van Coolify), `https://` geeft 200 van nginx met de titel "Renard Commerce — Komt binnenkort". DNS staat bij Namecheap (`dns1/dns2.registrar-servers.com`). Conclusie: "Komt binnenkort" is een app in Coolify op die server; de naam van die app heeft C niet gezien. DNS hoeft niet te veranderen.
+
+| # | R doet (Coolify) | Klaar als |
+|---|---|---|
+| 1 | Zoek de app: Coolify → **Projects** → open de projecten tot je de resource ziet met **Domains** `https://rcchoice.nl` (en `https://www.rcchoice.nl`). Noteer naam en Domains-veld (rollback) | Je weet welke app het is |
+| 2 | Coolify → **Servers** → (de server) → **Proxy** → **Dynamic Configurations** → **+ Add** | Formulier voor een nieuw bestand |
+| 3 | Bestandsnaam `rcchoice-redirect.yaml`; inhoud = [deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml) (alles kopiëren) → **Save** | Bestand staat in de lijst; Traefik leest het direct, geen herstart nodig |
+| 4 | Terug naar de app uit stap 1 → rechtsboven **Stop** (niet Delete) | App op *Stopped* |
+| 5 | C: `curl -I` op `http://rcchoice.nl`, `https://rcchoice.nl`, `http://www.rcchoice.nl`, `https://www.rcchoice.nl` | Alle vier **301** met `Location: https://shop.rcchoice.nl/`; geen certificaatfout |
+
+- Aannames in de YAML (Coolify v4-standaard, door C niet gezien): entrypoints `http`/`https` en certresolver `letsencrypt`. Staat er in andere Dynamic Configurations of in de Traefik-configuratie (Servers → Proxy → Configuration) een andere naam, neem die over.
+- Geeft https een certificaatfout of 404: app weer **Start**, bestand verwijderen, en de melding naar C.
+- **Rollback:** Dynamic Configurations → `rcchoice-redirect.yaml` verwijderen → app **Start**.
+
+### I2. Google Search Console (R)
+
+Let op: op `rcchoice.nl` staat al een TXT-record `google-site-verification=…` (gezien 16-12). Waarschijnlijk is het domein al geverifieerd bij Google (bijvoorbeeld via Google Workspace); dan is stap 2–3 niet nodig. Niet weghalen.
+
+| # | R doet | Klaar als |
+|---|---|---|
+| 1 | search.google.com/search-console → property-kiezer linksboven → **Property toevoegen** → **Domein** → `rcchoice.nl` → **Doorgaan** | Google meldt "Eigendom automatisch geverifieerd" (klaar, ga naar 4) of toont een TXT-waarde |
+| 2 | Alleen als er een TXT-waarde staat: Namecheap → **Domain List** → `rcchoice.nl` → **Manage** → **Advanced DNS** → **Host Records** → **Add New Record** → type **TXT Record**, Host `@`, Value = de waarde van Google, TTL **Automatic** → vinkje (opslaan). Bestaande TXT-records (SPF, de oude verificatie) laten staan | Record staat in de lijst |
+| 3 | Terug in Search Console → **Verifiëren** (kan minuten tot uren duren; anders later opnieuw) | "Eigendom geverifieerd" |
+| 4 | **Pas na stap 7 (indexering aan):** property `rcchoice.nl` → **Sitemaps** → bij "Een nieuwe sitemap toevoegen" de volledige URL `https://shop.rcchoice.nl/sitemap.xml` → **Indienen** | Status **Geslaagd**, ±60 ontdekte pagina's |
+| 5 | Optioneel: bovenaan **URL-inspectie** → `https://shop.rcchoice.nl/nl` → **Indexering aanvragen** | "Indexering aangevraagd" |
+
+Vóór stap 7 geen sitemap indienen: hij is dan leeg en robots.txt blokkeert alles.
+
+### I3. Eindcheck livedag (C, na elke stap en aan het eind)
+
+| Onderdeel | Hoe | Groen als |
+|---|---|---|
+| Health | `api.rcchoice.nl/health`, `shop.rcchoice.nl/api/health` | Beide 200 |
+| Smoke | `yarn smoke --index aan` en `--country be` (vóór stap 7: zonder `--index aan`) | Alles groen, ook de sitemapstap |
+| Betaalmethodes | Smoke-stap "Betaalstap" + BE-checkout in de pane (375 px en desktop) | 6 methodes (Apple Pay alleen in Safari); NL begint met iDEAL, BE met Bancontact |
+| Live-betaling | H4/H5 | iDEAL live betaald, geannuleerd en terugbetaald; RC-order weg uit ChannelDock |
+| Mails | Resend (alleen lezen) | Bevestigingsmail en toewijsmail van de laatste order *delivered*; geen *bounced* |
+| ChannelDock | Alleen lezen: orders RC-…, webhook-log WEBSHOP | Elke betaalde order precies 1 keer; totaal = Medusa-totaal; webhook-log 200; voorraadsync UIT |
+| Voorraad | `node scripts/voorraad-check.mjs --csv <pad>` | 14 juist, rest 0, bestelbaar eerst |
+| Redirect | `curl -I` op de 4 varianten (I1) | 301 naar `https://shop.rcchoice.nl/` |
+| Indexering | robots.txt, X-Robots-Tag, sitemap (stap 7) | Allow, geen header, ±60 URL's op de shop |
+| Lighthouse | Mobiel: home, categorie, product | ≥ 90; SEO nu ook ≥ 90 (was 66 door noindex) |
