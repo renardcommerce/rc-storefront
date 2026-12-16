@@ -3,7 +3,7 @@
 #
 # priority: 10 → zolang rc-coming-soon draait, winnen de routers van die app (prioriteit = lengte
 # van hun regel, ruim boven 10). Dit bestand doet dus niets tot de app gestopt is.
-# Terugdraaien: rc-coming-soon weer Start (dit bestand mag blijven staan).
+# Terugdraaien: rc-coming-soon → Deploy in Coolify (niet Start); dit bestand mag blijven staan.
 #
 # tls.domains: één entry per host → per host een eigen certificaat ("Each domain & SAN will lead
 # to a certificate request", Traefik ACME-docs). De huidige certificaten van resolver letsencrypt
