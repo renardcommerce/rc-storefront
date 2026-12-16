@@ -62,7 +62,7 @@ Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na 
 | 3 | ChannelDock aan, voorraadsync UIT | R → C | Testplan G0–G2: Coolify → rc-medusa → `CHANNELDOCK_WEBHOOK_SECRET` + `CHANNELDOCK_ENABLED=true` (`CHANNELDOCK_STOCK_SYNC` en `LOW_STOCK_ALERT` blijven uit) → Redeploy; daarna pas webhook WEBSHOP in ChannelDock | C: webhook geeft 401 zonder handtekening (was 404); geen `[channeldock]`-fouten in de logs | `CHANNELDOCK_ENABLED=false` + Redeploy; webhook op inactief |
 | 4 | Eerste echte order | R (C kijkt mee) | Testplan G3–G8: testklant, 1 st van de 14, Mollie testmodus, eigen adres; R wijst toe aan E-Freight | Precies 1 order in ChannelDock, verzonden, track & trace in Medusa, verzendmail binnen | Per stap in G |
 | 5 | CONCEPT-labels weg | R "ja" → C | C merget de PR van V1 | Servicepagina's live zonder CONCEPT; smoke groen | Revert-PR |
-| 6 | Redirect rcchoice.nl | R → C | Coolify → Servers → Proxy → Dynamic Configurations: [rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml); daarna app "Komt binnenkort" Stop. Zie I1 | C: `curl -I` op alle 4 varianten geeft 301 naar de shop | Oude configuratie terug |
+| 6 | Redirect 8 domeinen (rcchoice/rc-choice .nl/.com, met en zonder www) | R → C | Coolify → Servers → Proxy → Dynamic Configurations: [rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml); als laatste app rc-coming-soon Stop. Zie I1 | C: `node scripts/redirect-check.mjs`: 16 varianten 301 naar de shop | rc-coming-soon Start |
 | 7 | Indexering aan (als laatste) | R → C | Coolify → rc-storefront → `NEXT_PUBLIC_SITE_INDEXABLE=true` (Build Variable) → Redeploy. Eén vlag sinds #96 | `yarn smoke --index aan` groen (NL en BE) | `false` + Redeploy |
 | 8 | Search Console | R | Domeinproperty `rcchoice.nl` (DNS-TXT bij Namecheap) → Sitemaps → `https://shop.rcchoice.nl/sitemap.xml`. Zie I2 | Sitemap "Geslaagd" | Verwijderingen-tool |
 
@@ -298,7 +298,7 @@ Volg testplan G, stap G3–G8 (Mollie-testmodus, echte verzending naar het adres
 - **Rollback:** C revert de PR (één klik in GitHub) → auto-deploy.
 
 **Stap 6: Redirect `rcchoice.nl` → shop** (±15 min)
-Exacte klikroute: zie **I1**. Kort: Traefik-redirect als Dynamic Configuration in Coolify ([deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml)), daarna de app "Komt binnenkort" stoppen.
+Exacte klikroute: zie **I1**. Kort: Traefik-redirect als Dynamic Configuration in Coolify ([deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml)), als laatste de app rc-coming-soon stoppen (8 domeinen).
 - **Rollback:** het bestand in Dynamic Configurations verwijderen en de app "Komt binnenkort" weer starten.
 
 **Stap 7: Indexering aan** (±20 min, als laatste, alleen na akkoord R). Sinds #96 is dit **één vlag**: `NEXT_PUBLIC_SITE_INDEXABLE=true` zet ook de SEO-uitvoer aan (canonical, hreflang, JSON-LD, titels).
@@ -403,21 +403,21 @@ Code (15-12 gecontroleerd): Bancontact zit al in rc-medusa (`pp_mollie_bancontac
 
 Niets hiervan is uitgevoerd. Volgorde op de dag: H4/H5 groen → I1 redirect → stap 7 indexering (#96 gemerged + vlag) → I2 Search Console → I3 eindcheck.
 
-### I1. Redirect `rcchoice.nl` + `www.` → `https://shop.rcchoice.nl/` (301)
+### I1. Redirect alle 8 domeinen van `rc-coming-soon` → `https://shop.rcchoice.nl/` (301)
 
-Gemeten door C (16-12, alleen lezen): `rcchoice.nl`, `www.rcchoice.nl`, `shop.` en `api.` wijzen alle vier naar dezelfde server (94.130.150.162, de Coolify-server). `http://` geeft nu 307 naar `https://` (de proxy van Coolify), `https://` geeft 200 van nginx met de titel "Renard Commerce — Komt binnenkort". DNS staat bij Namecheap (`dns1/dns2.registrar-servers.com`). Conclusie: "Komt binnenkort" is een app in Coolify op die server; de naam van die app heeft C niet gezien. DNS hoeft niet te veranderen.
+Gemeten door C (17-12, alleen lezen): de app **rc-coming-soon** (Coolify v4.7.11) heeft 8 domeinen: `rcchoice.nl`, `rcchoice.com`, `rc-choice.nl`, `rc-choice.com`, elk met en zonder `www.`. Alle 8 wijzen naar 94.130.150.162 (de Coolify-server); `http://` geeft 307 naar `https://`, `https://` geeft 200 van nginx ("Komt binnenkort"). Elke host heeft een eigen Let's Encrypt-certificaat, geldig tot 29-01-2027. DNS hoeft niet te veranderen.
+
+**Gekozen route: Traefik-bestand** ([deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml)). De ingebouwde redirect van Coolify kan alleen tussen www en zonder-www van hetzelfde domein ("No redirect / Redirect to www / Redirect to non-www", [Coolify-docs Domains](https://coolify.io/docs/knowledge-base/domains)), niet naar een ander domein. Het bestand heeft `priority: 10`: zolang rc-coming-soon draait winnen de routers van de app (prioriteit = lengte van de regel, [Traefik-docs](https://doc.traefik.io/traefik/reference/routing-configuration/http/routing/rules-and-priority/)), dus het bestand doet pas iets als de app gestopt is. `tls.domains` heeft één entry per host: elk een eigen certificaat; de bestaande certificaten worden hergebruikt.
 
 | # | R doet (Coolify) | Klaar als |
 |---|---|---|
-| 1 | Zoek de app: Coolify → **Projects** → open de projecten tot je de resource ziet met **Domains** `https://rcchoice.nl` (en `https://www.rcchoice.nl`). Noteer naam en Domains-veld (rollback) | Je weet welke app het is |
-| 2 | Coolify → **Servers** → (de server) → **Proxy** → **Dynamic Configurations** → **+ Add** | Formulier voor een nieuw bestand |
-| 3 | Bestandsnaam `rcchoice-redirect.yaml`; inhoud = [deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml) (alles kopiëren) → **Save** | Bestand staat in de lijst; Traefik leest het direct, geen herstart nodig |
-| 4 | Terug naar de app uit stap 1 → rechtsboven **Stop** (niet Delete) | App op *Stopped* |
-| 5 | C: `curl -I` op `http://rcchoice.nl`, `https://rcchoice.nl`, `http://www.rcchoice.nl`, `https://www.rcchoice.nl` | Alle vier **301** met `Location: https://shop.rcchoice.nl/`; geen certificaatfout |
+| 1 | **Servers** → (de server) → **Proxy** → tab **Configuration**: controleer dat `entrypoints.http.address=:80`, `entrypoints.https.address=:443` en `certificatesresolvers.letsencrypt` erin staan. Andere namen → stop en meld ze aan C | Namen kloppen |
+| 2 | Zelfde scherm → **Dynamic Configurations** → knop om een bestand toe te voegen → bestandsnaam `rcchoice-redirect.yaml`, inhoud = [deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml) (alles) → opslaan | Bestand in de lijst; de 8 domeinen tonen nog "Komt binnenkort" (verwacht) |
+| 3 | **Als laatste:** **Projects** → rc-coming-soon → rechtsboven **Stop** (niet Delete) | App op *Stopped* |
+| 4 | C: `node scripts/redirect-check.mjs` | Alle 16 varianten (8 hosts × http/https) **301** naar `https://shop.rcchoice.nl/`, geen certificaatfout |
 
-- Aannames in de YAML (Coolify v4-standaard, door C niet gezien): entrypoints `http`/`https` en certresolver `letsencrypt`. Staat er in andere Dynamic Configurations of in de Traefik-configuratie (Servers → Proxy → Configuration) een andere naam, neem die over.
-- Geeft https een certificaatfout of 404: app weer **Start**, bestand verwijderen, en de melding naar C.
-- **Rollback:** Dynamic Configurations → `rcchoice-redirect.yaml` verwijderen → app **Start**.
+- **Terugdraaien:** rc-coming-soon → **Start** (de app wint dan meteen weer; het bestand mag blijven staan).
+- Certificaatvernieuwing (rond 30-12-2026) gebeurt met de app gestopt. Na 30-12: C controleert de vervaldatum van de 8 certificaten.
 
 ### I2. Google Search Console (R)
 
@@ -444,6 +444,6 @@ Vóór stap 7 geen sitemap indienen: hij is dan leeg en robots.txt blokkeert all
 | Mails | Resend (alleen lezen) | Bevestigingsmail en toewijsmail van de laatste order *delivered*; geen *bounced* |
 | ChannelDock | Alleen lezen: orders RC-…, webhook-log WEBSHOP | Elke betaalde order precies 1 keer; totaal = Medusa-totaal; webhook-log 200; voorraadsync UIT |
 | Voorraad | `node scripts/voorraad-check.mjs --csv <pad>` | 14 juist, rest 0, bestelbaar eerst |
-| Redirect | `curl -I` op de 4 varianten (I1) | 301 naar `https://shop.rcchoice.nl/` |
+| Redirect | `node scripts/redirect-check.mjs` (16 varianten, I1) | 301 naar `https://shop.rcchoice.nl/` |
 | Indexering | robots.txt, X-Robots-Tag, sitemap (stap 7) | Allow, geen header, ±60 URL's op de shop |
 | Lighthouse | Mobiel: home, categorie, product | ≥ 90; SEO nu ook ≥ 90 (was 66 door noindex) |
