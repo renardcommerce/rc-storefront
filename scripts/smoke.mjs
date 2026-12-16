@@ -104,6 +104,23 @@ await step(`Indexering staat ${EXPECT_INDEX ? "AAN" : "UIT"} (robots.txt + X-Rob
   ok(disallowAll && /noindex/.test(xr), `laat indexeren toe (x-robots-tag="${xr}"); bewust? draai dan met --index aan`)
   return "noindex"
 })
+await step(`Sitemap ${EXPECT_INDEX ? "gevuld (NL + BE, canonical op de shop)" : "leeg"}`, async () => {
+  const r = await http(`${SHOP}/sitemap.xml`)
+  ok(r.status === 200, `status ${r.status}`)
+  const locs = [...r.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  if (!EXPECT_INDEX) {
+    ok(locs.length === 0, `${locs.length} URL's terwijl indexering UIT staat`)
+    return "leeg"
+  }
+  const robots = await http(`${SHOP}/robots.txt`)
+  ok(robots.text.includes(`Sitemap: ${SHOP}/sitemap.xml`), "robots.txt verwijst niet naar de sitemap op de shop")
+  ok(locs.length > 0 && locs.every((u) => u.startsWith(`${SHOP}/`)), "URL's niet allemaal op de shop (NEXT_PUBLIC_BASE_URL?)")
+  const n = (k) => locs.filter((u) => u.includes(k)).length
+  ok(n(`${SHOP}/nl/products/`) > 0 && n(`${SHOP}/nl/products/`) === n(`${SHOP}/be/products/`), "producten niet gelijk voor NL en BE")
+  ok(n("/categories/") > 0, "geen categorieën")
+  ok(/hreflang="nl-BE"/.test(r.text), "geen hreflang")
+  return `${locs.length} URL's, ${n("/nl/products/")} producten, ${n("/nl/categories/")} categorieën per land`
+})
 
 // 2. Catalogus
 

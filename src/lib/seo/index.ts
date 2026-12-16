@@ -4,10 +4,24 @@ import { getBaseURL } from "@lib/util/env"
 
 /**
  * SEO-basis (title/meta per pagina, canonicals, BreadcrumbList, uitgebreide sitemap).
- * Standaard UIT: met NEXT_PUBLIC_SEO_ENABLED niet op "true" is de uitvoer ongewijzigd.
- * Staat los van NEXT_PUBLIC_SITE_INDEXABLE: staging blijft noindex + robots Disallow.
+ * Standaard UIT. Aan met NEXT_PUBLIC_SEO_ENABLED=true (los testen, site blijft
+ * noindex), en automatisch aan zodra NEXT_PUBLIC_SITE_INDEXABLE=true: livegang = één vlag.
+ * De omgekeerde kant geldt niet: SEO aan zet indexering NIET aan.
  */
-export const SEO_ENABLED = process.env.NEXT_PUBLIC_SEO_ENABLED === "true"
+export function seoFlags(env: Record<string, string | undefined> = process.env) {
+  const indexable = env.NEXT_PUBLIC_SITE_INDEXABLE === "true"
+  return { indexable, seo: indexable || env.NEXT_PUBLIC_SEO_ENABLED === "true" }
+}
+
+// Letterlijk process.env.NEXT_PUBLIC_… lezen: alleen zo bakt Next de waarde in (ook client-side).
+const FLAGS = seoFlags({
+  NEXT_PUBLIC_SITE_INDEXABLE: process.env.NEXT_PUBLIC_SITE_INDEXABLE,
+  NEXT_PUBLIC_SEO_ENABLED: process.env.NEXT_PUBLIC_SEO_ENABLED,
+})
+
+/** Indexering aan (robots.txt Allow, geen X-Robots-Tag, gevulde sitemap). */
+export const SITE_INDEXABLE = FLAGS.indexable
+export const SEO_ENABLED = FLAGS.seo
 
 const BRAND = "RC Choice"
 
