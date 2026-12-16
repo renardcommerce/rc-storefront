@@ -1,28 +1,48 @@
 # Traefik dynamic configuration (Coolify → Servers → <server> → Proxy → Dynamic Configurations).
-# 301 van rcchoice.nl en www.rcchoice.nl (http én https) naar https://shop.rcchoice.nl/.
-# Rollback: dit bestand verwijderen en de app "Komt binnenkort" weer starten.
-# Aannames (Coolify v4-standaard): entrypoints "http"/"https", certresolver "letsencrypt".
+# 301 van alle 8 domeinen van de app rc-coming-soon (http én https) naar https://shop.rcchoice.nl/.
+#
+# priority: 10 → zolang rc-coming-soon draait, winnen de routers van die app (prioriteit = lengte
+# van hun regel, ruim boven 10). Dit bestand doet dus niets tot de app gestopt is.
+# Terugdraaien: rc-coming-soon weer Start (dit bestand mag blijven staan).
+#
+# tls.domains: één entry per host → per host een eigen certificaat ("Each domain & SAN will lead
+# to a certificate request", Traefik ACME-docs). De huidige certificaten van resolver letsencrypt
+# worden hergebruikt.
+# Aannames (Coolify v4-standaard, door R te controleren in Proxy → Configuration):
+# entrypoints "http"/"https", certresolver "letsencrypt".
 http:
   routers:
-    rcchoice-redirect-http:
-      rule: "Host(`rcchoice.nl`) || Host(`www.rcchoice.nl`)"
+    rc-domeinen-naar-shop-http:
+      rule: "Host(`rcchoice.nl`) || Host(`www.rcchoice.nl`) || Host(`rcchoice.com`) || Host(`www.rcchoice.com`) || Host(`rc-choice.nl`) || Host(`www.rc-choice.nl`) || Host(`rc-choice.com`) || Host(`www.rc-choice.com`)"
       entryPoints:
         - http
+      priority: 10
       middlewares:
-        - rcchoice-naar-shop
+        - rc-naar-shop
       service: noop@internal
-    rcchoice-redirect-https:
-      rule: "Host(`rcchoice.nl`) || Host(`www.rcchoice.nl`)"
+    rc-domeinen-naar-shop-https:
+      rule: "Host(`rcchoice.nl`) || Host(`www.rcchoice.nl`) || Host(`rcchoice.com`) || Host(`www.rcchoice.com`) || Host(`rc-choice.nl`) || Host(`www.rc-choice.nl`) || Host(`rc-choice.com`) || Host(`www.rc-choice.com`)"
       entryPoints:
         - https
+      priority: 10
       middlewares:
-        - rcchoice-naar-shop
+        - rc-naar-shop
       service: noop@internal
       tls:
         certResolver: letsencrypt
+        domains:
+          - main: rcchoice.nl
+          - main: www.rcchoice.nl
+          - main: rcchoice.com
+          - main: www.rcchoice.com
+          - main: rc-choice.nl
+          - main: www.rc-choice.nl
+          - main: rc-choice.com
+          - main: www.rc-choice.com
   middlewares:
-    rcchoice-naar-shop:
+    rc-naar-shop:
       redirectRegex:
-        regex: "^https?://(www\\.)?rcchoice\\.nl(/.*)?$"
+        # De routers hierboven laten alleen de 8 hosts door; elk pad gaat naar de homepage van de shop.
+        regex: "^https?://[^/]+(/.*)?$"
         replacement: "https://shop.rcchoice.nl/"
         permanent: true
