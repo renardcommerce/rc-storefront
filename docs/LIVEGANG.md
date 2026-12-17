@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 17 december 2026: **shop live**; domeinverhuizing naar `https://rcchoice.nl` gepland (J, akkoord R 17-12). Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
+Stand: 17 december 2026: **shop live op `https://rcchoice.nl`** (domeinverhuizing J klaar 17-12; shop.rcchoice.nl, www en de oude domeinen 301 met pad). Open: Search Console-sitemap en Mollie-websiteprofiel (R, J7). Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -423,7 +423,7 @@ Gemeten door C (17-12, alleen lezen): de app **rc-coming-soon** (Coolify v4.7.11
 | 3 | **Als laatste:** **Projects** → rc-coming-soon → rechtsboven **Stop** (niet Delete) | App op *Stopped* |
 | 4 | C: `node scripts/redirect-check.mjs` | Alle 16 varianten (8 hosts × http/https) **301** naar `https://shop.rcchoice.nl/`, geen certificaatfout |
 
-- **Terugdraaien:** rc-coming-soon → **Deploy** in Coolify (niet Start). De app wint dan meteen weer; het bestand mag blijven staan.
+- **Terugdraaien:** rc-coming-soon → **Deploy** in Coolify (niet Start). De app wint dan meteen weer; het bestand mag blijven staan. **Vervallen sinds J (17-12):** rcchoice.nl en www staan niet meer bij rc-coming-soon; de rollback van de redirect staat nu in J.
 - **Uitkomst 17-12:** R controleerde Proxy → Configuration (entrypoints `http` :80 en `https` :443, `certificatesresolvers.letsencrypt`, `providers.file.watch=true`), voegde het bestand toe en stopte rc-coming-soon (*Exited*). C: `redirect-check.mjs` 16/16 ✅; elke host houdt zijn eigen certificaat (geldig tot 29-01-2027). Een HEAD-verzoek (`curl -I`) krijgt 308 in plaats van 301: zo doet Traefik het voor andere methodes dan GET; GET (browsers, Google) krijgt 301.
 - Certificaatvernieuwing (rond 30-12-2026) gebeurt met de app gestopt. Na 30-12: C controleert de vervaldatum van de 8 certificaten.
 
@@ -497,3 +497,14 @@ Doel: de storefront draait op `https://rcchoice.nl`. `www.rcchoice.nl`, `shop.rc
 | 7 | R | Search Console: sitemap `https://rcchoice.nl/sitemap.xml` indienen; Mollie-websiteprofiel op rcchoice.nl; over 1–2 weken `https://shop.rcchoice.nl` uit `STORE_CORS`/`AUTH_CORS` (Redeploy) | Sitemap "Geslaagd" | — |
 
 **Stoppen bij** een rode check: niet door naar de volgende stap, eerst de rollback van díe stap.
+
+**Uitkomst 17-12 (alle checks groen):**
+- 1 ✅ R: `STORE_CORS` en `AUTH_CORS` + `https://rcchoice.nl`. 1c: preflight voor rcchoice.nl en shop (store en auth), vreemde origin geweigerd; smoke groen.
+- 2 ✅ R: rc-storefront Domains `https://shop.rcchoice.nl,https://rcchoice.nl` (www bewust niet; redirect-type Permanent), `NEXT_PUBLIC_BASE_URL=https://rcchoice.nl`. 2c: rcchoice.nl 200, http → 301 https; sitemap 60 URL's op rcchoice.nl, alle 200; canonical en hreflang op rcchoice.nl; smoke NL en BE groen.
+- 3 ✅ R: `STOREFRONT_URL=https://rcchoice.nl`. 3c (C, pane): anonieme winkelwagen op rcchoice.nl, iDEAL tot `pay.ideal.nl`, daar **Annuleer** → terug op `https://rcchoice.nl/nl/checkout?step=review&betaling=mislukt` met melding. Niets betaald, geen order.
+- 4 ✅ C (Coolify, akkoord R): `rcchoice-redirect.yaml` vervangen door v2 (back-up van v1 bewaard). Coolify slaat het bestand op zonder commentaar. 4c: 7 hosts 301 met pad en query naar rcchoice.nl; shop nog 200.
+- 5 ✅ C: `https://shop.rcchoice.nl` uit Domains van rc-storefront → Redeploy. **Let op:** het venster "Remove domain?" heeft standaard **"Also delete the DNS record created by Coolify" aangevinkt**: altijd uitvinken (gedaan; DNS ongewijzigd gecontroleerd).
+- Opruimen ✅ C: bij rc-coming-soon (Exited, niet gestart, niet verwijderd) `https://rcchoice.nl` en `https://www.rcchoice.nl` weg, DNS-vinkje uit. Overgebleven: rcchoice.com, rc-choice.nl, rc-choice.com (met www); die routeren niet zolang de app gestopt is.
+- 6 ✅ C: `redirect-check.mjs` 34/34 (8 hosts × http/https × 2 paden + rcchoice.nl); resetlink met token houdt de query; certificaten van alle 10 hosts geldig (rcchoice.nl en redirectdomeinen tot 29-01-2027, shop tot 05-02-2027, api tot 27-01-2027); CORS goed; robots en sitemap (60, alle 200, 0 op shop); canonical, hreflang en JSON-LD op rcchoice.nl; smoke NL en BE groen; voorraadcheck groen; checkout tot het betaalscherm in de pane: NL iDEAL eerst, BE Bancontact eerst, € 18,90, geen console-fouten; account 200 met noindex.
+- Niet aangeraakt: DNS, Mollie, Resend, ChannelDock, Restart Proxy. In Coolify stond bij de proxy al "Changes pending" (niet door C, niet toegepast).
+- J7 open (R): Search Console-sitemap `https://rcchoice.nl/sitemap.xml`, Mollie-websiteprofiel; over 1–2 weken shop uit `STORE_CORS`/`AUTH_CORS`.
