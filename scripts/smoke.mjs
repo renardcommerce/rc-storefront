@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// Smoke-test voor shop.rcchoice.nl: draai vóór (en na) elke deploy.
+// Smoke-test voor rcchoice.nl (tot de verhuizing: shop.rcchoice.nl, geef dan --shop mee): draai vóór (en na) elke deploy.
 //
 //   node scripts/smoke.mjs
-//   node scripts/smoke.mjs --shop https://shop.rcchoice.nl --api https://api.rcchoice.nl
+//   node scripts/smoke.mjs --shop https://rcchoice.nl --api https://api.rcchoice.nl
 //   node scripts/smoke.mjs --index aan     (na livegang: indexering moet AAN staan)
 //
 // Publishable key: env NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY, anders uit .env.local.
@@ -16,7 +16,7 @@ import { readFileSync, existsSync } from "node:fs"
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]]] : acc), [])
 )
-const SHOP = (args.shop || "https://shop.rcchoice.nl").replace(/\/$/, "")
+const SHOP = (args.shop || "https://rcchoice.nl").replace(/\/$/, "")
 const API = (args.api || "https://api.rcchoice.nl").replace(/\/$/, "")
 const CC = args.country || "nl"
 const EXPECT_INDEX = (args.index || "uit").toLowerCase() === "aan"

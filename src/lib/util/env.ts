@@ -17,7 +17,7 @@ export const getBaseURL = () => {
 
   if (process.env.NODE_ENV === "production") {
     throw new Error(
-      "NEXT_PUBLIC_BASE_URL ontbreekt. Zet bijvoorbeeld NEXT_PUBLIC_BASE_URL=https://shop.rcchoice.nl als build-variabele."
+      "NEXT_PUBLIC_BASE_URL ontbreekt. Zet bijvoorbeeld NEXT_PUBLIC_BASE_URL=https://rcchoice.nl als build-variabele."
     )
   }
 

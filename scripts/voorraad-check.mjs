@@ -22,7 +22,7 @@ import { execFileSync } from "node:child_process"
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]]] : acc), [])
 )
-const SHOP = (args.shop || "https://shop.rcchoice.nl").replace(/\/$/, "")
+const SHOP = (args.shop || "https://rcchoice.nl").replace(/\/$/, "")
 const API = (args.api || "https://api.rcchoice.nl").replace(/\/$/, "")
 if (!args.csv || !existsSync(args.csv)) {
   console.error("Gebruik: node scripts/voorraad-check.mjs --csv <pad naar sku;aantal>")

@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 17 december 2026: **shop live**. Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
+Stand: 17 december 2026: **shop live**; domeinverhuizing naar `https://rcchoice.nl` gepland (J, akkoord R 17-12). Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -473,3 +473,27 @@ Vóór stap 7 geen sitemap indienen: hij is dan leeg en robots.txt blokkeert all
 | Lighthouse | niet gedraaid op 17-12 |
 
 Na 30-12: C controleert dat de certificaten van de 8 redirectdomeinen vernieuwd zijn (rc-coming-soon staat dan gestopt).
+
+## J. Domeinverhuizing naar `https://rcchoice.nl` (akkoord R 17-12)
+
+Doel: de storefront draait op `https://rcchoice.nl`. `www.rcchoice.nl`, `shop.rcchoice.nl`, `rcchoice.com`, `rc-choice.nl` en `rc-choice.com` (met en zonder www) geven een 301 naar `https://rcchoice.nl` met hetzelfde pad en dezelfde query. `api.rcchoice.nl` blijft zoals hij is.
+
+**Inventaris (C, 17-12, alleen lezen)**
+- DNS: rcchoice.nl, www, shop en api wijzen alle vier naar 94.130.150.162; geen AAAA of CAA; MX naar Google. **Geen DNS-wijziging nodig.** Alle hosts hebben al een certificaat (worden hergebruikt).
+- Storefront: het domein zit alleen in `NEXT_PUBLIC_BASE_URL` (build-variabele): metadata, canonical, hreflang, sitemap, robots, JSON-LD en de Mollie-terugkeerroute. Geen code-wijziging nodig.
+- rc-medusa: `STORE_CORS` en `AUTH_CORS` (laten nu alleen shop toe), `STOREFRONT_URL` (Mollie-`redirectUrl`, links in bestel- en verzendmails, resetlink voor klanten). Mollie- en ChannelDock-webhooks gaan naar `api.rcchoice.nl`: niets te doen. Resend-afzender `noreply@rcchoice.nl`: niets te doen.
+- Cookies (cart, login) zijn host-only op shop.rcchoice.nl: na stap 5 moeten klanten opnieuw inloggen of de winkelwagen opnieuw vullen.
+- Search Console: domeinproperty `rcchoice.nl` (geverifieerd 17-12) dekt alle hosts.
+
+| # | Wie | Wat | Check (C) | Rollback |
+|---|---|---|---|---|
+| 0 | C | PR's klaarzetten, niet mergen: storefront (dit bestand, redirect v2, scripts) en rc-medusa (terugval-URL's) | CI groen | PR sluiten |
+| 1 | R | rc-medusa → Environment Variables: `STORE_CORS` en `AUTH_CORS` aanvullen met `,https://rcchoice.nl` → Redeploy | 1c: preflight met Origin `https://rcchoice.nl` geeft allow-origin; health 200; smoke op shop groen | Oude waarden terug + Redeploy |
+| 2 | R | rc-storefront → Domains: `https://rcchoice.nl` erbij (shop blijft); `NEXT_PUBLIC_BASE_URL=https://rcchoice.nl` (build) → Redeploy | 2c: smoke `--shop https://rcchoice.nl --index aan` NL en BE; sitemap en canonical op rcchoice.nl; shop werkt nog | Domein eruit, `NEXT_PUBLIC_BASE_URL=https://shop.rcchoice.nl`, Redeploy |
+| 3 | R | rc-medusa: `STOREFRONT_URL=https://rcchoice.nl` → Redeploy (pas na 2) | 3c: iDEAL starten op rcchoice.nl tot de Mollie-pagina; API-logboek: `redirectUrl` begint met `https://rcchoice.nl/`; op de Mollie-pagina terug → `rcchoice.nl/nl/checkout?…betaling=mislukt`. Niet betalen | `STOREFRONT_URL=https://shop.rcchoice.nl` + Redeploy |
+| 4 | R | Servers → Proxy → Dynamic Configurations → `rcchoice-redirect.yaml` vervangen door v2 ([deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml)) → opslaan | 4c: www en de 6 andere hosts 301 naar rcchoice.nl met pad; shop geeft nog 200 | v1 terugzetten (git `d00ceeb`) |
+| 5 | R | rc-storefront → Domains: alleen `https://rcchoice.nl` → Redeploy | 5c: `node scripts/redirect-check.mjs` (8 hosts × http/https × 2 paden + rcchoice.nl zelf); smoke NL en BE; checkout tot het betaalscherm in de pane; certificaten; api-health | `https://shop.rcchoice.nl` weer erbij + Redeploy |
+| 6 | C | PR's mergen (storefront: auto-deploy; rc-medusa: geen deploy nodig) en eindcheck | smoke NL en BE groen na de deploy | Revert-PR |
+| 7 | R | Search Console: sitemap `https://rcchoice.nl/sitemap.xml` indienen; Mollie-websiteprofiel op rcchoice.nl; over 1–2 weken `https://shop.rcchoice.nl` uit `STORE_CORS`/`AUTH_CORS` (Redeploy) | Sitemap "Geslaagd" | — |
+
+**Stoppen bij** een rode check: niet door naar de volgende stap, eerst de rollback van díe stap.
