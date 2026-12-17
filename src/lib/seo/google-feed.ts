@@ -1,4 +1,5 @@
 import { validGtin } from "./product-jsonld"
+import { LEVERING } from "../util/levering"
 
 // Productfeed voor Google Merchant Center (gratis vermeldingen), RSS 2.0 met g:-namespace.
 // Puur (geen fetch), zodat het testbaar is; de route staat in src/app/feeds/[file]/route.ts.
@@ -229,6 +230,8 @@ export function buildGoogleFeed(input: {
         tag("gtin", gtin!.value) +
         tag("brand", FEED_BRAND) +
         tag("condition", "new") +
+        tag("min_handling_time", String(LEVERING.verwerking.min)) +
+        tag("max_handling_time", String(LEVERING.verwerking.max)) +
         tag("product_type", productType) +
         (variants.length > 1 ? tag("item_group_id", p.id) : "") +
         "    </item>\n"

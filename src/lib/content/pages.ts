@@ -1,3 +1,5 @@
+import { levertijdTekst } from "../util/levering"
+
 // Content voor klantenservice- en juridische pagina's (route: /[countryCode]/content/[slug]).
 // Bedrijfsgegevens staan alleen in COMPANY.
 
@@ -29,9 +31,9 @@ export const RETURN_ADDRESS_LINES = [
 ] as const
 export const RETURN_ADDRESS = RETURN_ADDRESS_LINES.join(", ")
 
-// Enige bron voor de levertijd: komt terug op verzending, FAQ en algemene voorwaarden (art. 7), NL en BE.
-// Wijzig de levertijd alleen hier.
-export const LEVERTIJD = "2 tot 4 werkdagen"
+// Levertijd komt uit src/lib/util/levering.ts (enige plek, ook voor de Google-feed).
+// Komt terug op verzending, FAQ, algemene voorwaarden (art. 7) en de productpagina, NL en BE.
+export const LEVERTIJD = levertijdTekst()
 
 export type ContentBlock =
   | { type: "h"; text: string }

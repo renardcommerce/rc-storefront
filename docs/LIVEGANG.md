@@ -515,19 +515,20 @@ Doel: de storefront draait op `https://rcchoice.nl`. `www.rcchoice.nl`, `shop.rc
 - `https://rcchoice.nl/feeds/google-nl.xml` en `https://rcchoice.nl/feeds/google-be.xml`: RSS 2.0 met `g:`-namespace, links naar `/nl` resp. `/be`.
 - Alleen varianten met aantoonbare voorraad (strenger dan de sitemap: voorraad onbekend = niet in de feed). Zonder geldige GTIN, prijs of foto: niet in de feed, wel in de log ("Google-feed nl: … niet opgenomen").
 - Velden: id (SKU = EAN), title, description (platte tekst, max 5000), link, image_link + max 10 extra foto's, availability, price (incl. btw, "11.95 EUR"), gtin, brand RC Choice, condition new, product_type (hoofd- > subcategorie), item_group_id bij meerdere varianten.
-- **Geen g:shipping in de feed**: verzendkosten en levertijd staan in Merchant Center (accountniveau). Een prijs in de feed zou die per product overschrijven.
+- **Geen g:shipping in de feed**: verzendkosten en transporttijd staan in Merchant Center (accountniveau). Een prijs in de feed zou die per product overschrijven.
+- **Levertijd op één plek**: `src/lib/util/levering.ts` (verwerking 1 werkdag + transport 1–3 werkdagen = "2 tot 4 werkdagen", cut-off nog leeg). De site-tekst komt daaruit, en de feed zet `g:min_handling_time`/`g:max_handling_time` uit dezelfde config. Komt er een cut-off van E-Freight ("voor X uur besteld, morgen in huis"): `cutoff` en `verwerking` hier aanpassen, en in Merchant Center Transit time en Order cutoff time gelijkzetten.
 - Indexering uit: lege feed. Ophalen bij Medusa mislukt: **503** (geen lege feed; Merchant Center houdt dan de vorige versie).
 - Header `X-Robots-Tag: noindex`, cache 15 minuten.
 
 **Controle:** `node scripts/feed-check.mjs` (feed tegen sitemap, pagina, JSON-LD, zichtbare prijs en hoofdfoto, NL en BE). Uit een preview: `--feed http://localhost:8000`. De smoke-test heeft een stap "Google-feed" (aantal producten gelijk aan de sitemap).
 
-**Verzendgegevens staan op twee plekken:** Medusa (shipping option "Standaard verzending (NL & BE)", `src/lib/util/shipping.ts`) en Merchant Center. Wijzig je kosten, drempel of levertijd: beide aanpassen. Nu: € 6,95, gratis vanaf € 20 (incl. btw, na korting), levertijd 2 tot 4 werkdagen, NL en BE. Retour: 14 dagen, retourkosten voor de klant.
+**Verzendgegevens staan op twee plekken:** Medusa (shipping option "Standaard verzending (NL & BE)", `src/lib/util/shipping.ts`) en Merchant Center. Wijzig je kosten, drempel of transporttijd: beide aanpassen (de verwerkingstijd gaat via de feed mee). Nu: € 6,95, gratis vanaf € 20 (incl. btw, na korting), levertijd 2 tot 4 werkdagen, NL en BE. Retour: 14 dagen, retourkosten voor de klant.
 
 **Merchant Center (R, na de merge van de feed-PR):**
 1. Account op https://merchants.google.com met het Google-account van de Search Console-property `rcchoice.nl`.
 2. Settings → Business info → Edit online store → `https://rcchoice.nl` → Continue; verifiëren via Search Console, daarna claimen.
 3. Business info: adres en klantenservice (gelijk aan de contactpagina).
-4. Products & store → Shipping and returns → Shipping policies → Add shipping policy, voor Nederland en voor België: EUR, handling 0–1 dag, transit 1–3 dagen, Flat rate fee € 6,95, Free shipping over a certain amount € 20.
+4. Products & store → Shipping and returns → Shipping policies → Add shipping policy, voor Nederland en voor België: EUR, Handling time 1–1 dag, Transit time 1–3 dagen (samen 2–4 werkdagen), Flat rate fee € 6,95, Free shipping over a certain amount € 20.
 5. Shipping and returns → Return policies → Add return policy: NL en BE, 14 dagen, per post, kosten voor de klant, `https://rcchoice.nl/nl/content/retourneren`.
 6. Settings → Data sources → Add product source → Add products from a file → Enter a link to your file: `google-nl.xml` (Nederland, Nederlands) en `google-be.xml` (België, Nederlands), elke 24 uur.
 7. Products → Automations: automatische updates aan laten.

@@ -1,6 +1,7 @@
 // Draaien: npm run test:specs
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import { LEVERING } from "../util/levering"
 
 import {
   buildGoogleFeed,
@@ -67,6 +68,8 @@ test("feed: verplichte velden van een item, prijs incl. btw met valuta", () => {
   assert.deepEqual(field(it, "gtin"), ["8720648987908"])
   assert.deepEqual(field(it, "brand"), ["RC Choice"])
   assert.deepEqual(field(it, "condition"), ["new"])
+  assert.deepEqual(field(it, "min_handling_time"), [String(LEVERING.verwerking.min)])
+  assert.deepEqual(field(it, "max_handling_time"), [String(LEVERING.verwerking.max)])
   assert.deepEqual(field(it, "item_group_id"), [], "één variant: geen item_group_id")
   assert.ok(!xml.includes("<g:shipping>"), "verzending staat in Merchant Center, niet in de feed")
 })
