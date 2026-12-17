@@ -1,38 +1,45 @@
 # Traefik dynamic configuration (Coolify → Servers → <server> → Proxy → Dynamic Configurations).
-# 301 van alle 8 domeinen van de app rc-coming-soon (http én https) naar https://shop.rcchoice.nl/.
+# v2 (domeinverhuizing, LIVEGANG J): de shop draait op https://rcchoice.nl.
+# 301 van 8 hosts (http én https) naar https://rcchoice.nl met hetzelfde pad en dezelfde query:
+#   www.rcchoice.nl, shop.rcchoice.nl, rcchoice.com, www.rcchoice.com,
+#   rc-choice.nl, www.rc-choice.nl, rc-choice.com, www.rc-choice.com.
+# rcchoice.nl zelf staat hier NIET in: die host is van de app rc-storefront.
 #
-# priority: 10 → zolang rc-coming-soon draait, winnen de routers van die app (prioriteit = lengte
-# van hun regel, ruim boven 10). Dit bestand doet dus niets tot de app gestopt is.
-# Terugdraaien: rc-coming-soon weer Start (dit bestand mag blijven staan).
+# priority: 10 → heeft een app in Coolify dezelfde host als domein, dan wint de app (prioriteit =
+# lengte van de regel, ruim boven 10). Daardoor kan dit bestand al live staan terwijl
+# shop.rcchoice.nl nog domein van rc-storefront is; pas als shop daar weg is, neemt dit bestand het over.
 #
 # tls.domains: één entry per host → per host een eigen certificaat ("Each domain & SAN will lead
-# to a certificate request", Traefik ACME-docs). De huidige certificaten van resolver letsencrypt
+# to a certificate request", Traefik ACME-docs). De bestaande certificaten van resolver letsencrypt
 # worden hergebruikt.
-# Aannames (Coolify v4-standaard, door R te controleren in Proxy → Configuration):
-# entrypoints "http"/"https", certresolver "letsencrypt".
+# Coolify v4.7.11 (gecontroleerd 17-12): entrypoints "http" (:80) / "https" (:443),
+# certresolver "letsencrypt", providers.file.watch=true.
+#
+# Terugdraaien: v1 terugzetten (git d00ceeb, docs/deploy/rcchoice-redirect.yaml): alles naar
+# https://shop.rcchoice.nl/. v1 hoort bij de stand vóór de verhuizing.
 http:
   routers:
-    rc-domeinen-naar-shop-http:
-      rule: "Host(`rcchoice.nl`) || Host(`www.rcchoice.nl`) || Host(`rcchoice.com`) || Host(`www.rcchoice.com`) || Host(`rc-choice.nl`) || Host(`www.rc-choice.nl`) || Host(`rc-choice.com`) || Host(`www.rc-choice.com`)"
+    rc-hosts-naar-rcchoice-http:
+      rule: "Host(`www.rcchoice.nl`) || Host(`shop.rcchoice.nl`) || Host(`rcchoice.com`) || Host(`www.rcchoice.com`) || Host(`rc-choice.nl`) || Host(`www.rc-choice.nl`) || Host(`rc-choice.com`) || Host(`www.rc-choice.com`)"
       entryPoints:
         - http
       priority: 10
       middlewares:
-        - rc-naar-shop
+        - rc-naar-rcchoice
       service: noop@internal
-    rc-domeinen-naar-shop-https:
-      rule: "Host(`rcchoice.nl`) || Host(`www.rcchoice.nl`) || Host(`rcchoice.com`) || Host(`www.rcchoice.com`) || Host(`rc-choice.nl`) || Host(`www.rc-choice.nl`) || Host(`rc-choice.com`) || Host(`www.rc-choice.com`)"
+    rc-hosts-naar-rcchoice-https:
+      rule: "Host(`www.rcchoice.nl`) || Host(`shop.rcchoice.nl`) || Host(`rcchoice.com`) || Host(`www.rcchoice.com`) || Host(`rc-choice.nl`) || Host(`www.rc-choice.nl`) || Host(`rc-choice.com`) || Host(`www.rc-choice.com`)"
       entryPoints:
         - https
       priority: 10
       middlewares:
-        - rc-naar-shop
+        - rc-naar-rcchoice
       service: noop@internal
       tls:
         certResolver: letsencrypt
         domains:
-          - main: rcchoice.nl
           - main: www.rcchoice.nl
+          - main: shop.rcchoice.nl
           - main: rcchoice.com
           - main: www.rcchoice.com
           - main: rc-choice.nl
@@ -40,9 +47,9 @@ http:
           - main: rc-choice.com
           - main: www.rc-choice.com
   middlewares:
-    rc-naar-shop:
+    rc-naar-rcchoice:
       redirectRegex:
-        # De routers hierboven laten alleen de 8 hosts door; elk pad gaat naar de homepage van de shop.
-        regex: "^https?://[^/]+(/.*)?$"
-        replacement: "https://shop.rcchoice.nl/"
+        # Alleen de 8 hosts hierboven komen hier; pad + query gaan mee (ook resetlinks met token).
+        regex: "^https?://[^/]+(.*)$"
+        replacement: "https://rcchoice.nl${1}"
         permanent: true

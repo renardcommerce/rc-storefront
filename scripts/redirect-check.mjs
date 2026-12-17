@@ -1,13 +1,15 @@
 #!/usr/bin/env node
-// Controleert de redirect van de 8 oude domeinen naar de shop (LIVEGANG I1).
+// Controleert de domeinen na de verhuizing naar https://rcchoice.nl (LIVEGANG J).
 //   node scripts/redirect-check.mjs
-// Elke variant (8 hosts × http/https) moet 301 geven met Location https://shop.rcchoice.nl/
-// en over https een geldig certificaat hebben (anders faalt fetch).
+// - 8 hosts × http/https: 301 naar https://rcchoice.nl met hetzelfde pad en dezelfde query.
+// - http://rcchoice.nl: doorgestuurd naar https://rcchoice.nl/ (de proxy van Coolify).
+// - https://rcchoice.nl/: 200 (de shop zelf).
+// Over https faalt fetch bij een ongeldig certificaat; dat telt als fout.
 
-const DOEL = "https://shop.rcchoice.nl/"
+const DOEL = "https://rcchoice.nl"
 const HOSTS = [
-  "rcchoice.nl",
   "www.rcchoice.nl",
+  "shop.rcchoice.nl",
   "rcchoice.com",
   "www.rcchoice.com",
   "rc-choice.nl",
@@ -15,24 +17,36 @@ const HOSTS = [
   "rc-choice.com",
   "www.rc-choice.com",
 ]
+// Pad + query moeten mee (oude links in mails, ook de resetlink met token).
+const PADEN = ["/", "/nl/products/voorbeeld?x=1&y=2"]
 
 let fout = 0
+let n = 0
+async function check(url, verwacht) {
+  n++
+  let regel
+  try {
+    const res = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(15000) })
+    const loc = res.headers.get("location")
+    const ok = verwacht(res.status, loc)
+    if (!ok) fout++
+    regel = `${ok ? "✅" : "❌"} ${url} → ${res.status}${loc ? ` ${loc}` : ""}`
+  } catch (e) {
+    fout++
+    regel = `❌ ${url} → ${e.cause?.code ?? e.message}`
+  }
+  console.log(regel)
+}
+
 for (const host of HOSTS) {
   for (const proto of ["http", "https"]) {
-    const url = `${proto}://${host}/`
-    let regel
-    try {
-      const res = await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(15000) })
-      const loc = res.headers.get("location")
-      const ok = res.status === 301 && loc === DOEL
-      if (!ok) fout++
-      regel = `${ok ? "✅" : "❌"} ${url} → ${res.status}${loc ? ` ${loc}` : ""}`
-    } catch (e) {
-      fout++
-      regel = `❌ ${url} → ${e.cause?.code ?? e.message}`
+    for (const pad of PADEN) {
+      await check(`${proto}://${host}${pad}`, (s, loc) => s === 301 && loc === `${DOEL}${pad}`)
     }
-    console.log(regel)
   }
 }
-console.log(fout ? `\n❌ ${fout} van ${HOSTS.length * 2} niet goed` : `\n✅ Alle ${HOSTS.length * 2} varianten 301 naar ${DOEL}`)
+await check("http://rcchoice.nl/", (s, loc) => [301, 302, 307, 308].includes(s) && loc === `${DOEL}/`)
+await check(`${DOEL}/`, (s, loc) => s === 200 || (s === 307 && /^\/(nl|be)\/?$|^https:\/\/rcchoice\.nl\/(nl|be)\/?$/.test(loc ?? "")))
+
+console.log(fout ? `\n❌ ${fout} van ${n} niet goed` : `\n✅ Alle ${n} controles goed (8 hosts × http/https × ${PADEN.length} paden, plus rcchoice.nl zelf)`)
 process.exit(fout ? 1 : 0)

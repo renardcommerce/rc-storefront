@@ -29,7 +29,7 @@ const CSP = [
 
 const SECURITY_HEADERS = [
   { key: "Content-Security-Policy", value: CSP },
-  // 1 jaar, alleen shop.rcchoice.nl zelf (geen includeSubDomains/preload).
+  // 1 jaar, alleen de eigen host (rcchoice.nl) zelf (geen includeSubDomains/preload).
   { key: "Strict-Transport-Security", value: "max-age=31536000" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },

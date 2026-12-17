@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 16 december 2026, bijgewerkt met de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
+Stand: 17 december 2026: **shop live op `https://rcchoice.nl`** (domeinverhuizing J klaar 17-12; shop.rcchoice.nl, www en de oude domeinen 301 met pad). Open: Search Console-sitemap en Mollie-websiteprofiel (R, J7). Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -8,14 +8,14 @@ Een vinkje zetten we pas na een live-controle.
 
 | Punt | Wie | Status |
 |---|---|---|
-| Bancontact | R vinkt aan in Regions → testorder (H1–H2) | Mollie heeft hem ingeschakeld (14-12). Code klaar in rc-medusa en storefront; vinkje in de regio staat nog uit (live gelezen 15-12) |
-| Mollie live-key | R → C | Testplan H3–H5 (akkoord R 15-12) |
-| E-Freight / ChannelDock | R: pakket #7 ontvangen melden (G8) | Staat AAN sinds 11-12 (voorraadsync UIT). Testorder #7: G0–G7 groen; bugs gevonden en opgelost (rc-medusa #25, #26) |
+| ~~Bancontact~~ | | Aan sinds 15-12 (H1); testorder #8 groen (H2a) |
+| ~~Mollie live-key~~ | | Live sinds 15-12; echte iDEAL-betaling #9 betaald, geannuleerd en terugbetaald (H3–H5, 16-12) |
+| E-Freight / ChannelDock | — (G8 ✅ 12-12) | Staat AAN sinds 11-12 (voorraadsync UIT). Testorder #7: G0–G7 groen; bugs gevonden en opgelost (rc-medusa #25, #26) |
 | ~~Voorraad 14 EAN's~~ | | Klaar 10-12 (zie A) |
-| Apple Pay testen | R (iPhone, Safari) | Open (B13) |
+| ~~Apple Pay testen~~ | | Overgeslagen 16-12 (geen iPhone, besluit R). Blijft aangeboden; eerste echte Apple Pay-betaling volgen (B13) |
 | ~~Juridische check + CONCEPT-labels weg~~ | | Labels weg 14-12 op verzoek van R (#92). Open: R bevestigt verwerkersovereenkomsten (ChannelDock/E-Freight, Hetzner) |
-| Redirect `rcchoice.nl` → shop | R | Open (B10) |
-| Indexering aan | R (akkoord) → C | UIT, blijft uit tot akkoord (B11) |
+| ~~Redirect `rcchoice.nl` → shop~~ | | Live 17-12: 8 domeinen, 16 varianten 301 naar de shop (I1) |
+| ~~Indexering aan~~ | | Aan sinds 17-12 (stap 7). Open: Search Console (I2) |
 | ~~Echte testorder via E-Freight~~ | | #7 bezorgd 12-12; G0–G8 groen |
 
 ## Checklist livegang (strak, in deze volgorde)
@@ -31,15 +31,15 @@ Een vinkje zetten we pas na een live-controle.
 | V4 Databasebackup | ✅ 14-12 (gemeld door R): dagelijks schema 03:00 UTC op de Medusa-database, 14 runs, laatste 14-12 03:00 UTC *Success* (~630 KB), externe S3-opslag bij Hetzner. Terugzettest nog niet gedaan (zie D) | — |
 | V5 Geheimen | ✅ 10-12; rc-medusa start niet meer zonder (rc-medusa #21, live na Redeploy 10-12) | — |
 | V6 Mollie live-profiel | ✅ 14-12 (gemeld door R): iDEAL, kaarten, Apple Pay, Google Pay, PayPal en Bancontact actief in live | — |
-| V7 Apple Pay testen | ⏳ testmodus, zie H2 | R |
+| V7 Apple Pay testen | ⏭ overgeslagen 16-12 (geen iPhone, besluit R). Apple Pay blijft aan; de eerste echte Apple Pay-betaling volgen (betaald, mail, ChannelDock) | — |
 | V8 Nulmeting | ✅ 11-12: smoke NL/BE groen; Lighthouse mobiel home 99/100/100, /store 96/100/100 (prestaties/toegankelijkheid/best practices). SEO 66 alleen door indexering UIT (klopt) | — |
-| 1 Mollie live-key | ⏳ volgens testplan H (H3–H5), na H1–H2 | R → C |
-| 2 Bancontact | ⏳ R vinkt aan (H1); Mollie heeft hem ingeschakeld | R → C |
+| 1 Mollie live-key | ✅ 15/16-12: live-key in Production (Preview houdt de test-key); H3–H5 groen, zie H | — |
+| 2 Bancontact | ✅ 15-12: aangevinkt (H1), testorder #8 groen (H2a) | — |
 | 3 ChannelDock aan | ✅ 11-12: `CHANNELDOCK_ENABLED=true`, webhook WEBSHOP actief (alleen `shipment.created`), webhook geeft 401 zonder handtekening; voorraadsync en lage-voorraadmelding UIT | — |
 | 4 Eerste echte order | ✅ testorder #7: G0–G8 ✅ (11–13 december; pakket 12-12 bezorgd). Zie "Uitkomst testorder #7" onder G | — |
 | 5 CONCEPT-labels weg | ✅ 14-12 (#92, live gecontroleerd: 8 pagina's NL en BE zonder label, smoke groen) | — |
-| 6 Redirect rcchoice.nl | ⏳ | R → C |
-| 7 Indexering aan | ⏳ als laatste, na akkoord | R → C |
+| 6 Redirect 8 domeinen | ✅ 17-12: rc-coming-soon gestopt, 16 varianten 301 naar `https://shop.rcchoice.nl/`, certificaten geldig (I1) | — |
+| 7 Indexering aan | ✅ 17-12: vlag + Redeploy door R; smoke `--index aan` NL en BE groen; sitemap 60 URL's, alle 200 | — |
 | 8 Search Console | ⏳ na 7 | R |
 
 Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na elke stap: `yarn smoke` (F).
@@ -62,7 +62,7 @@ Eén stap tegelijk; pas door als "Klaar als" klopt. Details per stap: zie E. Na 
 | 3 | ChannelDock aan, voorraadsync UIT | R → C | Testplan G0–G2: Coolify → rc-medusa → `CHANNELDOCK_WEBHOOK_SECRET` + `CHANNELDOCK_ENABLED=true` (`CHANNELDOCK_STOCK_SYNC` en `LOW_STOCK_ALERT` blijven uit) → Redeploy; daarna pas webhook WEBSHOP in ChannelDock | C: webhook geeft 401 zonder handtekening (was 404); geen `[channeldock]`-fouten in de logs | `CHANNELDOCK_ENABLED=false` + Redeploy; webhook op inactief |
 | 4 | Eerste echte order | R (C kijkt mee) | Testplan G3–G8: testklant, 1 st van de 14, Mollie testmodus, eigen adres; R wijst toe aan E-Freight | Precies 1 order in ChannelDock, verzonden, track & trace in Medusa, verzendmail binnen | Per stap in G |
 | 5 | CONCEPT-labels weg | R "ja" → C | C merget de PR van V1 | Servicepagina's live zonder CONCEPT; smoke groen | Revert-PR |
-| 6 | Redirect 8 domeinen (rcchoice/rc-choice .nl/.com, met en zonder www) | R → C | Coolify → Servers → Proxy → Dynamic Configurations: [rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml); als laatste app rc-coming-soon Stop. Zie I1 | C: `node scripts/redirect-check.mjs`: 16 varianten 301 naar de shop | rc-coming-soon Start |
+| 6 | Redirect 8 domeinen (rcchoice/rc-choice .nl/.com, met en zonder www) | R → C | Coolify → Servers → Proxy → Dynamic Configurations: [rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml); als laatste app rc-coming-soon Stop. Zie I1 | C: `node scripts/redirect-check.mjs`: 16 varianten 301 naar de shop | rc-coming-soon → **Deploy** in Coolify (niet Start) |
 | 7 | Indexering aan (als laatste) | R → C | Coolify → rc-storefront → `NEXT_PUBLIC_SITE_INDEXABLE=true` (Build Variable) → Redeploy. Eén vlag sinds #96 | `yarn smoke --index aan` groen (NL en BE) | `false` + Redeploy |
 | 8 | Search Console | R | Domeinproperty `rcchoice.nl` (DNS-TXT bij Namecheap) → Sitemaps → `https://shop.rcchoice.nl/sitemap.xml`. Zie I2 | Sitemap "Geslaagd" | Verwijderingen-tool |
 
@@ -299,7 +299,7 @@ Volg testplan G, stap G3–G8 (Mollie-testmodus, echte verzending naar het adres
 
 **Stap 6: Redirect `rcchoice.nl` → shop** (±15 min)
 Exacte klikroute: zie **I1**. Kort: Traefik-redirect als Dynamic Configuration in Coolify ([deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml)), als laatste de app rc-coming-soon stoppen (8 domeinen).
-- **Rollback:** het bestand in Dynamic Configurations verwijderen en de app "Komt binnenkort" weer starten.
+- **Rollback:** rc-coming-soon → **Deploy** in Coolify (niet Start). De app wint dan meteen weer; het bestand mag blijven staan.
 
 **Stap 7: Indexering aan** (±20 min, als laatste, alleen na akkoord R). Sinds #96 is dit **één vlag**: `NEXT_PUBLIC_SITE_INDEXABLE=true` zet ook de SEO-uitvoer aan (canonical, hreflang, JSON-LD, titels).
 1. Coolify → rc-storefront → Environment Variables:
@@ -331,7 +331,7 @@ Exacte klikroute: zie **I1**. Kort: Traefik-redirect als Dynamic Configuration i
 | 3 ChannelDock | `CHANNELDOCK_ENABLED=false` | ja (rc-medusa) |
 | 4 Eerste order | annuleren in de admin + in ChannelDock | nee |
 | 5 CONCEPT-labels | revert-PR | auto |
-| 6 Redirect | YAML weg uit Dynamic Configurations + app "Komt binnenkort" starten | nee (Traefik leest het bestand direct) |
+| 6 Redirect | rc-coming-soon → **Deploy** in Coolify (niet Start) | nee (de app komt terug, het bestand mag blijven) |
 | 7 Indexering | `NEXT_PUBLIC_SITE_INDEXABLE=false` | ja (rc-storefront) |
 
 ## F. Smoke-test vóór en na elke deploy
@@ -397,11 +397,18 @@ Code (15-12 gecontroleerd): Bancontact zit al in rc-medusa (`pp_mollie_bancontac
 | H4 Echte betaling | Als testklant 1 st van het goedkoopste van de 14 (± € 23 incl. verzending), iDEAL eigen rekening; Mollie-pagina zonder test-melding; bedankpagina + mail. **Niet** toewijzen aan E-Freight; toewijsmail negeren | Precies 1 order RC-N in ChannelDock, totaal = Medusa-totaal (bewijs #25); mail afgeleverd | — |
 | H5 Annuleren + terugbetalen | Admin → order → Cancel; Mollie (live) → betaling → terugbetaald | Medusa *canceled* / *refunded*; ChannelDock-order weg; voorraad van het artikel weer als vóór de order | Lukt de refund via Medusa niet: terugbetalen in het Mollie-dashboard. ChannelDock-order blijft staan: R annuleert hem daar met de hand |
 
+**Uitkomst (gemeld door R, gecontroleerd door C, alleen lezen):**
+- H0 ✅ 15-12. H1 ✅ 15-12: 6 providers in de regio, BE-checkout begint met Bancontact.
+- H2a ✅ 15-12: Bancontact-testorder #8 (BE, € 18,90) geannuleerd + terugbetaald; RC-8 weg uit ChannelDock; mails *delivered*; voorraad gelijk. H2b (Apple Pay) overgeslagen: geen iPhone (zie V7).
+- H3 ✅ 15-12: live-key in Production, Redeploy *Finished*; health 200, smoke NL en BE groen met 6 methodes.
+- H4: eerste poging (15-12) faalde met "Betalen is nu niet mogelijk": iDEAL 2.0 stuurt in live naar `pay.ideal.nl`, de shop liet alleen `*.mollie.com` toe. Opgelost in #95 (strikte allowlist). Daarna ✅ 16-12: order #9 echt betaald met iDEAL, € 18,90; ChannelDock RC-9 = € 18,90 (bewijs #25), niet toegewezen.
+- H5 ✅ 16-12: #9 *canceled* + *refunded*; Mollie "Terugstorting"; RC-9 automatisch weg uit ChannelDock; bevestigings- en toewijsmail *delivered*; DP→VGA terug op 75, voorraadcheck groen. De open pogingen zonder betaling (15-12 en 16-12 22:27) verlopen vanzelf.
+
 **Stoppen bij:** 5xx, Mollie-fout in de logs, of twee orders in ChannelDock. Na een rollback naar de test-key ziet Medusa de live-betalingen niet meer: die terugbetalen in het Mollie-dashboard. Of Mollie een terugbetaling direct na de eerste live-betaling toestaat bij een laag saldo, is niet gecontroleerd: R ziet dat in Mollie.
 
 ## I. Livedag: redirect, Search Console, eindcheck (voorbereid 16-12)
 
-Niets hiervan is uitgevoerd. Volgorde op de dag: H4/H5 groen → I1 redirect → stap 7 indexering (#96 gemerged + vlag) → I2 Search Console → I3 eindcheck.
+Uitgevoerd 17-12: I1 ✅, stap 7 ✅, I3 ✅; I2 (Search Console) open bij R. Volgorde op de dag: H4/H5 groen → I1 redirect → stap 7 indexering (#96 gemerged + vlag) → I2 Search Console → I3 eindcheck.
 
 ### I1. Redirect alle 8 domeinen van `rc-coming-soon` → `https://shop.rcchoice.nl/` (301)
 
@@ -416,7 +423,8 @@ Gemeten door C (17-12, alleen lezen): de app **rc-coming-soon** (Coolify v4.7.11
 | 3 | **Als laatste:** **Projects** → rc-coming-soon → rechtsboven **Stop** (niet Delete) | App op *Stopped* |
 | 4 | C: `node scripts/redirect-check.mjs` | Alle 16 varianten (8 hosts × http/https) **301** naar `https://shop.rcchoice.nl/`, geen certificaatfout |
 
-- **Terugdraaien:** rc-coming-soon → **Start** (de app wint dan meteen weer; het bestand mag blijven staan).
+- **Terugdraaien:** rc-coming-soon → **Deploy** in Coolify (niet Start). De app wint dan meteen weer; het bestand mag blijven staan. **Vervallen sinds J (17-12):** rcchoice.nl en www staan niet meer bij rc-coming-soon; de rollback van de redirect staat nu in J.
+- **Uitkomst 17-12:** R controleerde Proxy → Configuration (entrypoints `http` :80 en `https` :443, `certificatesresolvers.letsencrypt`, `providers.file.watch=true`), voegde het bestand toe en stopte rc-coming-soon (*Exited*). C: `redirect-check.mjs` 16/16 ✅; elke host houdt zijn eigen certificaat (geldig tot 29-01-2027). Een HEAD-verzoek (`curl -I`) krijgt 308 in plaats van 301: zo doet Traefik het voor andere methodes dan GET; GET (browsers, Google) krijgt 301.
 - Certificaatvernieuwing (rond 30-12-2026) gebeurt met de app gestopt. Na 30-12: C controleert de vervaldatum van de 8 certificaten.
 
 ### I2. Google Search Console (R)
@@ -443,7 +451,60 @@ Vóór stap 7 geen sitemap indienen: hij is dan leeg en robots.txt blokkeert all
 | Live-betaling | H4/H5 | iDEAL live betaald, geannuleerd en terugbetaald; RC-order weg uit ChannelDock |
 | Mails | Resend (alleen lezen) | Bevestigingsmail en toewijsmail van de laatste order *delivered*; geen *bounced* |
 | ChannelDock | Alleen lezen: orders RC-…, webhook-log WEBSHOP | Elke betaalde order precies 1 keer; totaal = Medusa-totaal; webhook-log 200; voorraadsync UIT |
-| Voorraad | `node scripts/voorraad-check.mjs --csv <pad>` | 14 juist, rest 0, bestelbaar eerst |
+| Voorraad | `node scripts/voorraad-check.mjs --csv <pad> --index aan` | 14 juist, rest 0, bestelbaar eerst |
 | Redirect | `node scripts/redirect-check.mjs` (16 varianten, I1) | 301 naar `https://shop.rcchoice.nl/` |
 | Indexering | robots.txt, X-Robots-Tag, sitemap (stap 7) | Allow, geen header, ±60 URL's op de shop |
 | Lighthouse | Mobiel: home, categorie, product | ≥ 90; SEO nu ook ≥ 90 (was 66 door noindex) |
+
+**Uitkomst eindcheck 17-12 (C, productie, alleen lezen; niets betaald of besteld):**
+
+| Punt | Uitkomst |
+|---|---|
+| Home NL en BE, categorie (`/nl/categories/displayport`, `/be/categories/cat6`), product NL en BE, winkelwagen NL en BE | ✅ alle 200 |
+| Checkout tot het betaalmethode-scherm (anonieme testwinkelwagen, nep-adres, geen betaalsessie) | ✅ NL: iDEAL, Creditcard, Google Pay, PayPal, Bancontact; BE: Bancontact, Creditcard, Google Pay, PayPal, iDEAL; € 18,90; geen console-fouten. Apple Pay alleen in Safari |
+| Account/login | ✅ `/nl/account` en `/be/account` 200, inlogformulier, `noindex` (bewust) |
+| Smoke NL en BE `--index aan` | ✅ alles groen, 6 betaalmethodes |
+| Voorraad | ✅ 14 juist, 152 op 0, oververkoop geweigerd, bestelbaar eerst |
+| robots.txt / X-Robots-Tag | ✅ `Allow: /` + 4 afgeschermde paden + sitemapregel; geen header |
+| Sitemap | ✅ 60 URL's (30 NL, 30 BE), alle 200 |
+| Redirects | ✅ 16/16 301 naar `https://shop.rcchoice.nl/` |
+| Certificaten | ✅ geldig: shop tot 05-02-2027, api tot 27-01-2027, de 8 redirectdomeinen tot 29-01-2027 |
+| `api.rcchoice.nl/health` | ✅ 200 |
+| Lighthouse | niet gedraaid op 17-12 |
+
+Na 30-12: C controleert dat de certificaten van de 8 redirectdomeinen vernieuwd zijn (rc-coming-soon staat dan gestopt).
+
+## J. Domeinverhuizing naar `https://rcchoice.nl` (akkoord R 17-12)
+
+Doel: de storefront draait op `https://rcchoice.nl`. `www.rcchoice.nl`, `shop.rcchoice.nl`, `rcchoice.com`, `rc-choice.nl` en `rc-choice.com` (met en zonder www) geven een 301 naar `https://rcchoice.nl` met hetzelfde pad en dezelfde query. `api.rcchoice.nl` blijft zoals hij is.
+
+**Inventaris (C, 17-12, alleen lezen)**
+- DNS: rcchoice.nl, www, shop en api wijzen alle vier naar 94.130.150.162; geen AAAA of CAA; MX naar Google. **Geen DNS-wijziging nodig.** Alle hosts hebben al een certificaat (worden hergebruikt).
+- Storefront: het domein zit alleen in `NEXT_PUBLIC_BASE_URL` (build-variabele): metadata, canonical, hreflang, sitemap, robots, JSON-LD en de Mollie-terugkeerroute. Geen code-wijziging nodig.
+- rc-medusa: `STORE_CORS` en `AUTH_CORS` (laten nu alleen shop toe), `STOREFRONT_URL` (Mollie-`redirectUrl`, links in bestel- en verzendmails, resetlink voor klanten). Mollie- en ChannelDock-webhooks gaan naar `api.rcchoice.nl`: niets te doen. Resend-afzender `noreply@rcchoice.nl`: niets te doen.
+- Cookies (cart, login) zijn host-only op shop.rcchoice.nl: na stap 5 moeten klanten opnieuw inloggen of de winkelwagen opnieuw vullen.
+- Search Console: domeinproperty `rcchoice.nl` (geverifieerd 17-12) dekt alle hosts.
+
+| # | Wie | Wat | Check (C) | Rollback |
+|---|---|---|---|---|
+| 0 | C | PR's klaarzetten, niet mergen: storefront (dit bestand, redirect v2, scripts) en rc-medusa (terugval-URL's) | CI groen | PR sluiten |
+| 1 | R | rc-medusa → Environment Variables: `STORE_CORS` en `AUTH_CORS` aanvullen met `,https://rcchoice.nl` → Redeploy | 1c: preflight met Origin `https://rcchoice.nl` geeft allow-origin; health 200; smoke op shop groen | Oude waarden terug + Redeploy |
+| 2 | R | rc-storefront → Domains: `https://rcchoice.nl` erbij (shop blijft); `NEXT_PUBLIC_BASE_URL=https://rcchoice.nl` (build) → Redeploy | 2c: smoke `--shop https://rcchoice.nl --index aan` NL en BE; sitemap en canonical op rcchoice.nl; shop werkt nog | Domein eruit, `NEXT_PUBLIC_BASE_URL=https://shop.rcchoice.nl`, Redeploy |
+| 3 | R | rc-medusa: `STOREFRONT_URL=https://rcchoice.nl` → Redeploy (pas na 2) | 3c: iDEAL starten op rcchoice.nl tot de Mollie-pagina; API-logboek: `redirectUrl` begint met `https://rcchoice.nl/`; op de Mollie-pagina terug → `rcchoice.nl/nl/checkout?…betaling=mislukt`. Niet betalen | `STOREFRONT_URL=https://shop.rcchoice.nl` + Redeploy |
+| 4 | R | Servers → Proxy → Dynamic Configurations → `rcchoice-redirect.yaml` vervangen door v2 ([deploy/rcchoice-redirect.yaml](deploy/rcchoice-redirect.yaml)) → opslaan | 4c: www en de 6 andere hosts 301 naar rcchoice.nl met pad; shop geeft nog 200 | v1 terugzetten (git `d00ceeb`) |
+| 5 | R | rc-storefront → Domains: alleen `https://rcchoice.nl` → Redeploy | 5c: `node scripts/redirect-check.mjs` (8 hosts × http/https × 2 paden + rcchoice.nl zelf); smoke NL en BE; checkout tot het betaalscherm in de pane; certificaten; api-health | `https://shop.rcchoice.nl` weer erbij + Redeploy |
+| 6 | C | PR's mergen (storefront: auto-deploy; rc-medusa: geen deploy nodig) en eindcheck | smoke NL en BE groen na de deploy | Revert-PR |
+| 7 | R | Search Console: sitemap `https://rcchoice.nl/sitemap.xml` indienen; Mollie-websiteprofiel op rcchoice.nl; over 1–2 weken `https://shop.rcchoice.nl` uit `STORE_CORS`/`AUTH_CORS` (Redeploy) | Sitemap "Geslaagd" | — |
+
+**Stoppen bij** een rode check: niet door naar de volgende stap, eerst de rollback van díe stap.
+
+**Uitkomst 17-12 (alle checks groen):**
+- 1 ✅ R: `STORE_CORS` en `AUTH_CORS` + `https://rcchoice.nl`. 1c: preflight voor rcchoice.nl en shop (store en auth), vreemde origin geweigerd; smoke groen.
+- 2 ✅ R: rc-storefront Domains `https://shop.rcchoice.nl,https://rcchoice.nl` (www bewust niet; redirect-type Permanent), `NEXT_PUBLIC_BASE_URL=https://rcchoice.nl`. 2c: rcchoice.nl 200, http → 301 https; sitemap 60 URL's op rcchoice.nl, alle 200; canonical en hreflang op rcchoice.nl; smoke NL en BE groen.
+- 3 ✅ R: `STOREFRONT_URL=https://rcchoice.nl`. 3c (C, pane): anonieme winkelwagen op rcchoice.nl, iDEAL tot `pay.ideal.nl`, daar **Annuleer** → terug op `https://rcchoice.nl/nl/checkout?step=review&betaling=mislukt` met melding. Niets betaald, geen order.
+- 4 ✅ C (Coolify, akkoord R): `rcchoice-redirect.yaml` vervangen door v2 (back-up van v1 bewaard). Coolify slaat het bestand op zonder commentaar. 4c: 7 hosts 301 met pad en query naar rcchoice.nl; shop nog 200.
+- 5 ✅ C: `https://shop.rcchoice.nl` uit Domains van rc-storefront → Redeploy. **Let op:** het venster "Remove domain?" heeft standaard **"Also delete the DNS record created by Coolify" aangevinkt**: altijd uitvinken (gedaan; DNS ongewijzigd gecontroleerd).
+- Opruimen ✅ C: bij rc-coming-soon (Exited, niet gestart, niet verwijderd) `https://rcchoice.nl` en `https://www.rcchoice.nl` weg, DNS-vinkje uit. Overgebleven: rcchoice.com, rc-choice.nl, rc-choice.com (met www); die routeren niet zolang de app gestopt is.
+- 6 ✅ C: `redirect-check.mjs` 34/34 (8 hosts × http/https × 2 paden + rcchoice.nl); resetlink met token houdt de query; certificaten van alle 10 hosts geldig (rcchoice.nl en redirectdomeinen tot 29-01-2027, shop tot 05-02-2027, api tot 27-01-2027); CORS goed; robots en sitemap (60, alle 200, 0 op shop); canonical, hreflang en JSON-LD op rcchoice.nl; smoke NL en BE groen; voorraadcheck groen; checkout tot het betaalscherm in de pane: NL iDEAL eerst, BE Bancontact eerst, € 18,90, geen console-fouten; account 200 met noindex.
+- Niet aangeraakt: DNS, Mollie, Resend, ChannelDock, Restart Proxy. In Coolify stond bij de proxy al "Changes pending" (niet door C, niet toegepast).
+- J7 open (R): Search Console-sitemap `https://rcchoice.nl/sitemap.xml`, Mollie-websiteprofiel; over 1–2 weken shop uit `STORE_CORS`/`AUTH_CORS`.

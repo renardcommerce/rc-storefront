@@ -2,7 +2,7 @@
 // Live-controle na de voorraadstap (B18, LIVEGANG stap 3b). Alleen lezen + anonieme
 // testwinkelwagens (geen betaalsessie, geen bestelling, geen mail).
 //
-//   node scripts/voorraad-check.mjs --csv C:/pad/voorraad.csv [--shop URL] [--api URL]
+//   node scripts/voorraad-check.mjs --csv C:/pad/voorraad.csv [--shop URL] [--api URL] [--index aan]
 //
 // De CSV (sku;aantal) staat NIET in deze (publieke) repo; geef het pad mee.
 // Controleert:
@@ -13,7 +13,7 @@
 //  3. Pagina's: home (hero + rij), alle producten p1/p2, elke categorie uit het menu,
 //     zoeken: bestelbaar eerst, label "Niet op voorraad" alleen achteraan, en geen
 //     label bij een bestelbaar product.
-//  4. yarn smoke voor NL en BE.
+//  4. yarn smoke voor NL en BE (--index wordt doorgegeven; sinds stap 7 live: --index aan).
 // Exitcode 1 = iets klopt niet.
 
 import { readFileSync, existsSync } from "node:fs"
@@ -22,7 +22,7 @@ import { execFileSync } from "node:child_process"
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]]] : acc), [])
 )
-const SHOP = (args.shop || "https://shop.rcchoice.nl").replace(/\/$/, "")
+const SHOP = (args.shop || "https://rcchoice.nl").replace(/\/$/, "")
 const API = (args.api || "https://api.rcchoice.nl").replace(/\/$/, "")
 if (!args.csv || !existsSync(args.csv)) {
   console.error("Gebruik: node scripts/voorraad-check.mjs --csv <pad naar sku;aantal>")
@@ -181,7 +181,7 @@ await step("Alle bestelbare producten vooraan (alle producten p1+p2)", async () 
 for (const cc of ["nl", "be"]) {
   await step(`Smoke ${cc.toUpperCase()}`, async () => {
     try {
-      const out = execFileSync(process.execPath, ["scripts/smoke.mjs", "--country", cc, "--shop", SHOP, "--api", API], { encoding: "utf8", timeout: 120000 })
+      const out = execFileSync(process.execPath, ["scripts/smoke.mjs", "--country", cc, "--shop", SHOP, "--api", API, ...(args.index ? ["--index", args.index] : [])], { encoding: "utf8", timeout: 120000 })
       return (out.match(/Alles groen[^\n]*/) || ["groen"])[0]
     } catch (e) {
       throw new Error(((e.stdout || "") + "").split("\n").filter((l) => l.startsWith("❌")).join(" | ") || e.message)
