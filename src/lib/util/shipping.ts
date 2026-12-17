@@ -1,6 +1,8 @@
 // Gratis verzending vanaf dit winkelmandbedrag (incl. btw, na korting), in
 // hoofdeenheden (EUR). Moet gelijk blijven aan de prijsregel van de shipping
 // option in Medusa ("Standaard verzending (NL & BE)").
+// Staat ook in Google Merchant Center (verzendbeleid NL en BE, zie LIVEGANG K):
+// wijzig je drempel of kosten, pas het daar ook aan, anders keurt Google producten af.
 export const FREE_SHIPPING_THRESHOLD = 20
 
 // Verzendkosten onder de drempel (incl. btw), zie shipping option in Medusa.

@@ -1,0 +1,251 @@
+import { validGtin } from "./product-jsonld"
+
+// Productfeed voor Google Merchant Center (gratis vermeldingen), RSS 2.0 met g:-namespace.
+// Puur (geen fetch), zodat het testbaar is; de route staat in src/app/feeds/[file]/route.ts.
+//
+// - Eén feed per land (NL en BE): de link gaat naar /nl of /be, zodat de klant in de
+//   checkout van zijn eigen land uitkomt.
+// - Alleen varianten met aantoonbare voorraad (strenger dan de sitemap: "onbekend" telt
+//   hier niet als bestelbaar, anders gaat een uitverkocht product als in_stock naar Google).
+// - Prijs = calculated_amount van de regio, incl. btw (zelfde bron als pagina en JSON-LD).
+// - Geen g:shipping: verzendkosten (€ 6,95, gratis vanaf € 20) en levertijd staan in
+//   Merchant Center op accountniveau. Een prijs in de feed zou die per product overschrijven.
+// - Zonder geldige GTIN, prijs of foto komt een item er niet in (liever weglaten dan
+//   afgekeurd), en het staat in `skipped` voor de log.
+
+/** Bestandsnaam in de URL -> landcode. Andere namen geven een 404. */
+export const GOOGLE_FEED_FILES: Record<string, string> = {
+  "google-nl.xml": "nl",
+  "google-be.xml": "be",
+}
+
+export const FEED_BRAND = "RC Choice"
+const TITLE_MAX = 150
+const DESCRIPTION_MAX = 5000
+const EXTRA_IMAGES_MAX = 10
+
+type FeedVariant = {
+  id?: string | null
+  title?: string | null
+  sku?: string | null
+  barcode?: string | null
+  ean?: string | null
+  manage_inventory?: boolean | null
+  allow_backorder?: boolean | null
+  inventory_quantity?: number | null
+  calculated_price?: {
+    calculated_amount?: number | null
+    currency_code?: string | null
+  } | null
+}
+
+export type FeedCategory = {
+  id: string
+  name?: string | null
+  parent_category_id?: string | null
+}
+
+export type FeedProduct = {
+  id: string
+  title?: string | null
+  handle?: string | null
+  description?: string | null
+  thumbnail?: string | null
+  images?: { url?: string | null }[] | null
+  categories?: FeedCategory[] | null
+  variants?: FeedVariant[] | null
+}
+
+export type FeedSkip = { id: string; reason: string }
+
+/** true = op voorraad, false = uitverkocht, null = onbekend (voorraadvelden niet opgehaald). */
+export function feedStock(v: FeedVariant): boolean | null {
+  if (v.allow_backorder === true || v.manage_inventory === false) return true
+  if (v.manage_inventory === true && typeof v.inventory_quantity === "number") {
+    return v.inventory_quantity > 0
+  }
+  return null
+}
+
+// Tekens die in XML 1.0 niet mogen (behalve tab, LF, CR).
+const INVALID_XML = /[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g
+
+export function xmlEscape(value: string): string {
+  return value
+    .replace(INVALID_XML, "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;")
+}
+
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  euro: "€",
+}
+
+function decodeEntities(s: string): string {
+  return s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] === "#") {
+      const code = e[1].toLowerCase() === "x" ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10)
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : ""
+    }
+    return ENTITIES[e.toLowerCase()] ?? m
+  })
+}
+
+function cut(s: string, max: number): string {
+  if (s.length <= max) return s
+  const part = s.slice(0, max - 1)
+  const space = part.lastIndexOf(" ")
+  return `${(space > max * 0.6 ? part.slice(0, space) : part).trimEnd()}…`
+}
+
+/** HTML-omschrijving naar platte tekst (Google: "Plain text", max 5000 tekens). */
+export function plainText(html: string | null | undefined, max = DESCRIPTION_MAX): string {
+  const text = decodeEntities(
+    (html || "")
+      .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, "")
+      .replace(/<br\s*\/?>|<\/(p|div|li|h[1-6]|tr)>/gi, "\n")
+      .replace(/<li[^>]*>/gi, "- ")
+      .replace(/<[^>]+>/g, "")
+  )
+    .replace(/[ \t ]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{2,}/g, "\n")
+    .trim()
+  return cut(text, max)
+}
+
+/**
+ * Categoriepad van hoofd- naar subcategorie ("Audio & Video > DisplayPort"),
+ * voor de diepste categorie van het product. `all` vult ontbrekende ouders aan.
+ */
+export function categoryPath(productCats: FeedCategory[], all: FeedCategory[] = []): string {
+  if (!productCats.length) return ""
+  const byId = new Map<string, FeedCategory>()
+  for (const c of [...all, ...productCats]) byId.set(c.id, { ...byId.get(c.id), ...c })
+  const parents = new Set(productCats.map((c) => c.parent_category_id).filter(Boolean))
+  const depth = (c: FeedCategory) => {
+    let d = 0
+    let cur: FeedCategory | undefined = c
+    while (cur?.parent_category_id && d < 10) {
+      cur = byId.get(cur.parent_category_id)
+      d++
+    }
+    return d
+  }
+  const leaf = [...productCats]
+    .filter((c) => !parents.has(c.id))
+    .sort((a, b) => depth(b) - depth(a))[0] ?? productCats[0]
+
+  const names: string[] = []
+  let cur: FeedCategory | undefined = byId.get(leaf.id)
+  const seen = new Set<string>()
+  while (cur && !seen.has(cur.id) && names.length < 10) {
+    seen.add(cur.id)
+    if (cur.name) names.unshift(cur.name.trim())
+    cur = cur.parent_category_id ? byId.get(cur.parent_category_id) : undefined
+  }
+  return names.join(" > ")
+}
+
+const tag = (name: string, value: string | null | undefined) =>
+  value ? `      <g:${name}>${xmlEscape(value)}</g:${name}>\n` : ""
+
+/** De feed als XML, plus hoeveel items erin staan en wat er (met reden) niet in staat. */
+export function buildGoogleFeed(input: {
+  base: string
+  countryCode: string
+  products: FeedProduct[]
+  categories?: FeedCategory[]
+}): { xml: string; items: number; skipped: FeedSkip[] } {
+  const base = input.base.replace(/\/$/, "")
+  const cc = input.countryCode.toLowerCase()
+  const skipped: FeedSkip[] = []
+  const seenIds = new Set<string>()
+  let body = ""
+  let items = 0
+
+  for (const p of input.products) {
+    if (!p.handle) continue
+    const variants = p.variants ?? []
+    const images = (p.images ?? []).map((i) => i.url).filter((u): u is string => !!u)
+    if (!images.length && p.thumbnail) images.push(p.thumbnail)
+    const productType = categoryPath(p.categories ?? [], input.categories)
+    const description = plainText(p.description)
+
+    for (const v of variants) {
+      const id = (v.sku || v.id || "").trim()
+      if (!id || seenIds.has(id)) continue
+      const stock = feedStock(v)
+      if (stock === false) continue
+      if (stock === null) {
+        skipped.push({ id, reason: "voorraad onbekend" })
+        continue
+      }
+      const amount = v.calculated_price?.calculated_amount
+      const currency = v.calculated_price?.currency_code?.toUpperCase()
+      const gtin = validGtin(v.barcode || v.ean)
+      const reason =
+        amount == null || !(Number(amount) > 0) || !currency
+          ? "geen prijs"
+          : !gtin
+            ? "geen geldige GTIN"
+            : !images.length
+              ? "geen foto"
+              : !p.title
+                ? "geen titel"
+                : null
+      if (reason) {
+        skipped.push({ id, reason })
+        continue
+      }
+      seenIds.add(id)
+
+      const variantTitle =
+        variants.length > 1 && v.title && !/^default/i.test(v.title) ? ` - ${v.title}` : ""
+      const title = cut(`${p.title}${variantTitle}`.replace(/\s+/g, " ").trim(), TITLE_MAX)
+
+      body +=
+        "    <item>\n" +
+        tag("id", id) +
+        tag("title", title) +
+        tag("description", description || title) +
+        tag("link", `${base}/${cc}/products/${p.handle}`) +
+        tag("image_link", images[0]) +
+        images
+          .slice(1, 1 + EXTRA_IMAGES_MAX)
+          .map((u) => tag("additional_image_link", u))
+          .join("") +
+        tag("availability", "in_stock") +
+        tag("price", `${Number(amount).toFixed(2)} ${currency}`) +
+        tag("gtin", gtin!.value) +
+        tag("brand", FEED_BRAND) +
+        tag("condition", "new") +
+        tag("product_type", productType) +
+        (variants.length > 1 ? tag("item_group_id", p.id) : "") +
+        "    </item>\n"
+      items++
+    }
+  }
+
+  const xml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n' +
+    "  <channel>\n" +
+    `    <title>${xmlEscape(`${FEED_BRAND} (${cc.toUpperCase()})`)}</title>\n` +
+    `    <link>${xmlEscape(`${base}/${cc}`)}</link>\n` +
+    `    <description>${xmlEscape(`Productfeed ${FEED_BRAND} voor Google Merchant Center, land ${cc.toUpperCase()}`)}</description>\n` +
+    body +
+    "  </channel>\n" +
+    "</rss>\n"
+
+  return { xml, items, skipped }
+}
