@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-Stand: 17 december 2026: **shop live op `https://rcchoice.nl`** (domeinverhuizing J klaar 17-12; shop.rcchoice.nl, www en de oude domeinen 301 met pad). Open: Search Console-sitemap en Mollie-websiteprofiel (R, J7). Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
+Stand: 17 december 2026: **shop live op `https://rcchoice.nl`** (domeinverhuizing J klaar 17-12; shop.rcchoice.nl, www en de oude domeinen 301 met pad). Volgende fase: Google Merchant Center (K, feed in PR). Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
@@ -508,3 +508,27 @@ Doel: de storefront draait op `https://rcchoice.nl`. `www.rcchoice.nl`, `shop.rc
 - 6 ✅ C: `redirect-check.mjs` 34/34 (8 hosts × http/https × 2 paden + rcchoice.nl); resetlink met token houdt de query; certificaten van alle 10 hosts geldig (rcchoice.nl en redirectdomeinen tot 29-01-2027, shop tot 05-02-2027, api tot 27-01-2027); CORS goed; robots en sitemap (60, alle 200, 0 op shop); canonical, hreflang en JSON-LD op rcchoice.nl; smoke NL en BE groen; voorraadcheck groen; checkout tot het betaalscherm in de pane: NL iDEAL eerst, BE Bancontact eerst, € 18,90, geen console-fouten; account 200 met noindex.
 - Niet aangeraakt: DNS, Mollie, Resend, ChannelDock, Restart Proxy. In Coolify stond bij de proxy al "Changes pending" (niet door C, niet toegepast).
 - J7 open (R): Search Console-sitemap `https://rcchoice.nl/sitemap.xml`, Mollie-websiteprofiel; over 1–2 weken shop uit `STORE_CORS`/`AUTH_CORS`.
+
+## K. Google Merchant Center: gratis vermeldingen (feed gebouwd 17-12, nog niet live)
+
+**Feeds** (storefront, `src/app/feeds/[file]/route.ts`, regels in `src/lib/seo/google-feed.ts`):
+- `https://rcchoice.nl/feeds/google-nl.xml` en `https://rcchoice.nl/feeds/google-be.xml`: RSS 2.0 met `g:`-namespace, links naar `/nl` resp. `/be`.
+- Alleen varianten met aantoonbare voorraad (strenger dan de sitemap: voorraad onbekend = niet in de feed). Zonder geldige GTIN, prijs of foto: niet in de feed, wel in de log ("Google-feed nl: … niet opgenomen").
+- Velden: id (SKU = EAN), title, description (platte tekst, max 5000), link, image_link + max 10 extra foto's, availability, price (incl. btw, "11.95 EUR"), gtin, brand RC Choice, condition new, product_type (hoofd- > subcategorie), item_group_id bij meerdere varianten.
+- **Geen g:shipping in de feed**: verzendkosten en transporttijd staan in Merchant Center (accountniveau). Een prijs in de feed zou die per product overschrijven.
+- **Levertijd op één plek**: `src/lib/util/levering.ts` (verwerking 1 werkdag + transport 1–3 werkdagen = "2 tot 4 werkdagen", cut-off nog leeg). De site-tekst komt daaruit, en de feed zet `g:min_handling_time`/`g:max_handling_time` uit dezelfde config. Komt er een cut-off van E-Freight ("voor X uur besteld, morgen in huis"): `cutoff` en `verwerking` hier aanpassen, en in Merchant Center Transit time en Order cutoff time gelijkzetten.
+- Indexering uit: lege feed. Ophalen bij Medusa mislukt: **503** (geen lege feed; Merchant Center houdt dan de vorige versie).
+- Header `X-Robots-Tag: noindex`, cache 15 minuten.
+
+**Controle:** `node scripts/feed-check.mjs` (feed tegen sitemap, pagina, JSON-LD, zichtbare prijs en hoofdfoto, NL en BE). Uit een preview: `--feed http://localhost:8000`. De smoke-test heeft een stap "Google-feed" (aantal producten gelijk aan de sitemap).
+
+**Verzendgegevens staan op twee plekken:** Medusa (shipping option "Standaard verzending (NL & BE)", `src/lib/util/shipping.ts`) en Merchant Center. Wijzig je kosten, drempel of transporttijd: beide aanpassen (de verwerkingstijd gaat via de feed mee). Nu: € 6,95, gratis vanaf € 20 (incl. btw, na korting), levertijd 2 tot 4 werkdagen, NL en BE. Retour: 14 dagen, retourkosten voor de klant.
+
+**Merchant Center (R, na de merge van de feed-PR):**
+1. Account op https://merchants.google.com met het Google-account van de Search Console-property `rcchoice.nl`.
+2. Settings → Business info → Edit online store → `https://rcchoice.nl` → Continue; verifiëren via Search Console, daarna claimen.
+3. Business info: adres en klantenservice (gelijk aan de contactpagina).
+4. Products & store → Shipping and returns → Shipping policies → Add shipping policy, voor Nederland en voor België: EUR, Handling time 1–1 dag, Transit time 1–3 dagen (samen 2–4 werkdagen), Flat rate fee € 6,95, Free shipping over a certain amount € 20.
+5. Shipping and returns → Return policies → Add return policy: NL en BE, 14 dagen, per post, kosten voor de klant, `https://rcchoice.nl/nl/content/retourneren`.
+6. Settings → Data sources → Add product source → Add products from a file → Enter a link to your file: `google-nl.xml` (Nederland, Nederlands) en `google-be.xml` (België, Nederlands), elke 24 uur.
+7. Products → Automations: automatische updates aan laten.

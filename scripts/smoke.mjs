@@ -121,6 +121,20 @@ await step(`Sitemap ${EXPECT_INDEX ? "gevuld (NL + BE, canonical op de shop)" : 
   ok(/hreflang="nl-BE"/.test(r.text), "geen hreflang")
   return `${locs.length} URL's, ${n("/nl/products/")} producten, ${n("/nl/categories/")} categorieën per land`
 })
+await step(`Google-feed ${CC.toUpperCase()} ${EXPECT_INDEX ? "gevuld, gelijk aan de sitemap" : "leeg"}`, async () => {
+  const r = await http(`${SHOP}/feeds/google-${CC}.xml`)
+  ok(r.status === 200, `status ${r.status}`)
+  const links = new Set([...r.text.matchAll(/<g:link>([^<]+)<\/g:link>/g)].map((m) => m[1].replace(/&amp;/g, "&")))
+  if (!EXPECT_INDEX) {
+    ok(links.size === 0, `${links.size} producten terwijl indexering UIT staat`)
+    return "leeg"
+  }
+  const sm = await http(`${SHOP}/sitemap.xml`)
+  const products = [...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => u.startsWith(`${SHOP}/${CC}/products/`))
+  ok(links.size > 0, "feed is leeg")
+  ok(links.size === products.length && products.every((u) => links.has(u)), `feed ${links.size}, sitemap ${products.length} producten (details: node scripts/feed-check.mjs)`)
+  return `${links.size} producten, gelijk aan de sitemap`
+})
 
 // 2. Catalogus
 
