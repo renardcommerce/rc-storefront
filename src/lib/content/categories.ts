@@ -11,6 +11,7 @@
 // - Platte tekst (geen HTML); wordt ook als FAQPage-JSON-LD uitgeleverd.
 import { levertijdTekst } from "../util/levering"
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST_TEXT } from "../util/shipping"
+import { EXTRA_CATEGORY_CONTENT } from "./category-texts"
 
 export type CategoryFaq = { q: string; a: string }
 export type CategoryTable = {
@@ -101,10 +102,12 @@ const CONTENT: Record<string, CategoryContent> = {
       { label: "CAT6-kabels", href: "/categories/cat6" },
       { label: "CAT7-kabels", href: "/categories/cat7" },
       { label: "CAT8-kabels", href: "/categories/cat8" },
+      { label: "Platte netwerkkabels", href: "/categories/platte-netwerkkabels" },
       { label: "Koppelstukken & splitters", href: "/categories/rj45-koppelstukken" },
       { label: "Verzending & levering", href: "/content/verzending" },
     ],
   },
+  ...EXTRA_CATEGORY_CONTENT,
 }
 
 /** Tekst voor een categorie, of null als er (nog) geen is. */
@@ -114,6 +117,18 @@ export function categoryContent(handle: string | undefined | null): CategoryCont
 }
 
 export const CATEGORY_CONTENT_HANDLES = Object.keys(CONTENT)
+
+/**
+ * Categorienaam midden in een zin ("Veelgestelde vragen over netwerkkabels").
+ * Alleen een gewoon woord krijgt een kleine letter; namen met hoofdletters
+ * verderop (CAT8, DisplayPort, Mini DisplayPort) blijven zoals ze zijn.
+ */
+export function nameInSentence(name: string): string {
+  const rest = name.slice(1)
+  return rest === rest.toLowerCase() && !/\d/.test(name)
+    ? name.charAt(0).toLowerCase() + rest
+    : name
+}
 
 /** FAQPage-JSON-LD; dezelfde vragen en antwoorden als zichtbaar op de pagina. */
 export function faqJsonLd(faq: CategoryFaq[]) {

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { resolvePageOrRedirect } from "@lib/data/pagination-redirect"
 import { stripBrand, titleWithBrand } from "@lib/util/brand"
 import { getCategoryByHandle, listCategories } from "@lib/data/categories"
+import { withAncestors } from "@lib/util/category-parents"
 import { categoryContent, faqJsonLd } from "@lib/content/categories"
 import { listRegions } from "@lib/data/regions"
 import {
@@ -125,11 +126,17 @@ export default async function CategoryPage(props: Props) {
   const { sortBy } = searchParams
   const filters = categoryFilters(searchParams)
 
-  const productCategory = await getCategoryByHandle(params.category)
+  const fetchedCategory = await getCategoryByHandle(params.category)
 
-  if (!productCategory) {
+  if (!fetchedCategory) {
     notFound()
   }
+
+  // De API geeft maar één ouder; vul de keten aan voor het kruimelpad.
+  const productCategory = withAncestors(
+    fetchedCategory,
+    (await listCategories().catch(() => null)) ?? []
+  )
 
   const page = await resolvePageOrRedirect({
     searchParams,

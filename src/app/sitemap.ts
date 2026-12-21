@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next"
 
 import { CONTENT_PAGES } from "@lib/content/pages"
+import { publishedGuideSlugs } from "@lib/content/guides"
 import { listCategories, listOrderableCategoryIds } from "@lib/data/categories"
 import { listProducts } from "@lib/data/products"
 import { SITE_INDEXABLE } from "@lib/seo"
@@ -48,7 +49,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return buildSitemap({
     base: getBaseURL(),
-    contentSlugs: Object.keys(CONTENT_PAGES),
+    contentSlugs: [...Object.keys(CONTENT_PAGES), ...publishedGuideSlugs()],
     categories: categories ?? [],
     orderableCategoryIds,
     products,

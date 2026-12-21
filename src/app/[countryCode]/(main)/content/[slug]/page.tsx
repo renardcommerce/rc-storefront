@@ -10,6 +10,7 @@ import {
   ContentBlock,
   SHOW_CONCEPT_LABEL,
 } from "@lib/content/pages"
+import { GUIDES, GUIDE_CONCEPT_LABEL } from "@lib/content/guides"
 import { withSeo } from "@lib/seo"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import PrintButton from "@modules/common/components/print-button"
@@ -21,7 +22,7 @@ type Props = {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug, countryCode } = await props.params
-  const page = CONTENT_PAGES[slug]
+  const page = CONTENT_PAGES[slug] ?? GUIDES[slug]
 
   if (!page) {
     return {}
@@ -30,6 +31,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const current: Metadata = {
     title: `${page.title} | RC Choice`,
     description: page.description,
+  }
+
+  // Koopgids in concept: bereikbaar via de link, maar niet indexeren.
+  if (GUIDES[slug]?.concept) {
+    return { ...current, robots: { index: false, follow: false } }
   }
 
   return withSeo(current, () => ({
@@ -108,13 +114,14 @@ const Block = ({ block }: { block: ContentBlock }) => {
 
 export default async function ContentPage(props: Props) {
   const { slug } = await props.params
-  const page = CONTENT_PAGES[slug]
+  const page = CONTENT_PAGES[slug] ?? GUIDES[slug]
 
   if (!page) {
     notFound()
   }
 
   const isService = SERVICE.includes(slug)
+  const guide = GUIDES[slug]
   const faq = slug === "faq" ? toSections(page.blocks) : null
 
   return (
@@ -128,17 +135,17 @@ export default async function ContentPage(props: Props) {
           slug === PRINTABLE && "print-sheet"
         )}
       >
-        {SHOW_CONCEPT_LABEL && (
+        {(SHOW_CONCEPT_LABEL || guide?.concept) && (
           <p
             className={badgeClass("gold", "w-fit")}
             data-testid="concept-label"
           >
-            {CONCEPT_LABEL}
+            {guide?.concept ? GUIDE_CONCEPT_LABEL : CONCEPT_LABEL}
           </p>
         )}
         <div>
           <p className="eyebrow mb-2">
-            {isService ? "Klantenservice" : "Juridisch"}
+            {guide ? "Kennisbank" : isService ? "Klantenservice" : "Juridisch"}
           </p>
           <h1 className="text-h1 text-ink">{page.title}</h1>
         </div>
