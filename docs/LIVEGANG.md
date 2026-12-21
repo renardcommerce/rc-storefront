@@ -18,6 +18,12 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - Rich Results Test: productpagina (CAT8 plat 2 m) 3 geldige items (Productfragmenten met alleen de 2 optionele meldingen over reviews, Verkopersvermeldingen, Broodkruimels); homepage 2 geldige items (Organisatie, Retourbeleid); conceptgids: "URL is niet beschikbaar voor Google", met als reden "noindex gedetecteerd" (crawl toegestaan, pagina ophalen geslaagd). Dat is de bedoeling zolang een gids concept is. De `FAQPage` van de productpagina toont de test niet als uitgebreid resultaat (zie het plan, sectie 3);
   - Lighthouse 12 mobiel, productpagina DisplayPort naar VGA, één meting: prestaties 100, toegankelijkheid 100, best practices 100, SEO 100, LCP 1,4 s (21-12: 100 en 1,3 s).
 - CAT6 en 10 Gbps: de gids "CAT6, CAT7 of CAT8" en de categorieën CAT6 en Netwerkkabels noemen dat de CAT6-standaard op korte afstand (tot ongeveer 55 meter) tot 10 Gbps aankan, met erachter "Onze CAT6-kabels zijn opgegeven tot 1000 Mbps". Die laatste zin is op 22-12 getoetst aan Medusa: alle 22 CAT6-producten hebben "tot 1000Mbps" in de titel en "snelheden tot 1000 Mbps" in de omschrijving. Verandert de productdata, dan ook deze zin (`CAT6_10G_ONZE_KABELS` in `category-texts.ts`).
+- Leesronde en consoles, nacht van 22-12 (alleen gelezen, niets gewijzigd buiten de code):
+  - Koopgidsen: alle 10 getoetst aan de titels en omschrijvingen van de 166 producten. Cijfers klopten; te sterke en onduidelijke zinnen aangepast in #111 (open, wacht op "ja"). Gids 7 dekt alleen DisplayPort en Mini DisplayPort; zie de kanttekening in het plan, sectie 5.
+  - Search Console: sitemap Succesvol, laatst gelezen 21-12, 60 pagina's (live staan er 64). Indexering (rapport van 18-12): 30 geïndexeerd, 33 niet. De 15 404's en de 5 "gecrawld, niet geïndexeerd" zijn oude Shopify-URL's; ze geven nu allemaal een 301 naar een pagina met 200. Geen nieuwe 404's. De 2 "dubbel" zijn `/be` en `/be/content/algemene-voorwaarden`; canonical en hreflang staan goed. Prestaties: 7 vertoningen, 0 klikken, dezelfde 3 zoekopdrachten (data t/m 19-12). Geen handmatige acties, geen beveiligingsproblemen. Search Console is niet gekoppeld aan Merchant Center.
+  - Merchant Center: 28 producten goedgekeurd (14 per land), 0 beperkt, 0 afgekeurd; gratis vermeldingen Aan; 1 klik in 28 dagen. Verzendbeleid NL en BE "Afgerond", retourbeleid "Geverifieerd". Winkelkwaliteit: nog geen score. Vierkant logo: wordt beoordeeld. **Rechthoekig logo: niet goedgekeurd** ("tekst moet op kleinere schermen leesbaar zijn"). Melding: klantenservicekanalen valideren.
+  - Bing Webmaster Tools: sitemap Geslaagd (60 URL's, 21-12). Nog geen geïndexeerde pagina's en geen zoekdata; `site:rcchoice.nl` geeft op Bing nog niets. IndexNow staat niet aan.
+  - Lighthouse 12 mobiel, één meting: homepage 97 (LCP 2,5 s), Netwerkkabels 98 (LCP 2,4 s); toegankelijkheid, best practices en SEO 100.
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
@@ -27,7 +33,9 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
-| Merchant Center: vierkant en rechthoekig logo staan op "wordt beoordeeld" (5 tot 7 werkdagen) | C leest de status | vanaf 30-12-2026 |
+| Merchant Center: vierkant logo staat op "wordt beoordeeld"; rechthoekig logo is afgekeurd (22-12). Nieuw rechthoekig logo met grotere tekst maken en uploaden | C maakt het bestand, uploaden na "ja" van R | vierkant: lezen vanaf 30-12-2026 |
+| #111 (gidsen nagelezen) mergen; daarna per gids publiceren | R beslist | open |
+| Search Console koppelen aan Merchant Center; klantenservicekanalen valideren in Merchant Center; IndexNow voor Bing | na "ja" van R per punt | open |
 | Bedrijfsprofiel: servicegebied België stond 21-12 "in behandeling" | C leest de status | volgende sessie |
 | Search Console: validatie van de 404's loopt sinds 21-12; nieuwe 404's toevoegen aan `docs/seo/shopify-oude-urls.txt` | C | wekelijks kijken |
 | Het `purchase`-event van de Google-tag is nooit in de browser getest (vraagt een echte bestelling) | R bestelt, C kijkt mee | bij de eerste echte order |
@@ -51,7 +59,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Link op renardcommerce.com aanpassen | niet doen | ligt bij RC WEB |
 | #109 mergen (ronde 2) | ja (22-12) | gemerged (`264da4f`), live gecontroleerd 22-12 |
 | Zin "Onze CAT6-kabels zijn opgegeven tot 1000 Mbps" | blijft staan, mits gelijk aan de productdata | getoetst 22-12: 22 van 22 CAT6-producten; zin staat er |
-| Koopgidsen publiceren | wacht | na leesronde R (10 gidsen op concept) |
+| Koopgidsen publiceren | wacht | na leesronde R (10 gidsen op concept); C heeft ze 22-12 nagelezen tegen de productdata (#111) |
 | Google Ads-campagne (Shopping, € 5 per dag) | nee, eerst alles wat gratis kan | niet gestart |
 | Interne modus / GA4-filter intern verkeer actief maken | nee | filter staat op "Testen" |
 
