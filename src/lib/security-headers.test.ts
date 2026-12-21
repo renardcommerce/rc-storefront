@@ -37,6 +37,10 @@ test("CSP: geen framing, geen plugins, beelden van eigen CDN en bol", () => {
 test("CSP: Google-tag mag laden en meten (alleen na toestemming, zie consent.ts)", () => {
   assert.match(CSP, /script-src [^;]*https:\/\/www\.googletagmanager\.com/)
   assert.match(CSP, /connect-src [^;]*https:\/\/\*\.google-analytics\.com/)
+  // analytics.google.com zonder subdomein valt niet onder *.analytics.google.com
+  assert.match(CSP, /connect-src [^;]*https:\/\/analytics\.google\.com/)
+  assert.match(CSP, /img-src [^;]*https:\/\/www\.google\.nl/)
+  assert.match(CSP, /img-src [^;]*https:\/\/www\.google\.be/)
   assert.match(CSP, /connect-src [^;]*https:\/\/api\.rcchoice\.nl/)
   assert.doesNotMatch(CSP, /script-src [^;]*\*[^.]/)
 })

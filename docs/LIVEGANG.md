@@ -551,6 +551,8 @@ rcchoice.nl draaide eerder op Shopify. Google crawlt nog paden als `/products/<o
 - **Metingen:** `page_view` bij elke route (ook zonder herladen), `purchase` op de bedankpagina (ordernummer, bedrag incl. btw, EUR, artikelen met EAN), één keer per order. In Google Ads is "rcchoice.nl (web) purchase" uit GA4 geïmporteerd: die conversie loopt via dit event.
 - **Code:** `src/lib/analytics/` (pure logica + tests), `src/modules/analytics/` (tag, banner, link, purchase), CSP in `src/lib/security-headers.js`, privacybeleid in `src/lib/content/pages.ts`.
 - **Na de merge (R):** Coolify → rc-storefront → Environment Variables → `NEXT_PUBLIC_GA_ID` = `G-NVK7MCYD1W` (Build Variable aan) → Save → Redeploy. Daarna: GA4 → Rapporten → Realtime toont je eigen bezoek na "Alles accepteren".
+- **Live sinds 21-12:** meet-ID in Coolify gezet (Production, build) en geredeployed, met akkoord van R. Gecontroleerd op rcchoice.nl: banner zichtbaar; vóór een keuze geen Google-script, geen Google-verzoek en geen `_ga`-cookie; na "Alles accepteren" `page_view` in GA4 Realtime. Het `purchase`-event is nog niet in de browser getest (vraagt een echte bestelling).
+- **CSP-aanvulling 21-12:** `https://analytics.google.com` (zonder subdomein) aan `connect-src` en `https://www.google.be` aan `img-src` toegevoegd. Zonder de eerste blokkeerde de browser het eerste meetverzoek; de tag viel terug op `www.google.com`, dus de meting kwam wel aan.
 
 ## N. Gratis zichtbaarheid: SEO-content en kennisbank (gestart 21-12)
 
@@ -558,3 +560,4 @@ rcchoice.nl draaide eerder op Shopify. Google crawlt nog paden als `/products/<o
 - Sjabloon categoriepagina: `docs/seo/categorie-sjabloon.md`. Proefpagina: Netwerkkabels (intro, uitleg, tabel, FAQ, `FAQPage` + `BreadcrumbList`), NL en BE.
 - Teksten: `src/lib/content/categories.ts`. Specificaties alleen uit de productdata; test in `categories.test.ts`.
 - Meetmoment: 4 weken na livegang van de proefpagina de zoekopdrachten in Search Console opnieuw uitlezen.
+- **Bing Webmaster Tools (21-12):** `https://rcchoice.nl/` geïmporteerd uit Search Console (account@renardcommerce.com, R gaf zelf de Google-toestemming). Sitemap `https://rcchoice.nl/sitemap.xml` ingediend: status Geslaagd, 60 URL's.

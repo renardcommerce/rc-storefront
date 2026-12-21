@@ -19,6 +19,9 @@ const GOOGLE_SCRIPT = ["https://www.googletagmanager.com"]
 const GOOGLE_CONNECT = [
   "https://*.google-analytics.com",
   "https://*.analytics.google.com",
+  // Zonder subdomein: de tag stuurt page_view eerst naar analytics.google.com;
+  // de wildcard hierboven dekt die host niet (gezien op productie, 21-12).
+  "https://analytics.google.com",
   "https://www.googletagmanager.com",
   "https://*.g.doubleclick.net",
   "https://www.google.com",
@@ -29,6 +32,8 @@ const GOOGLE_IMG = [
   "https://*.g.doubleclick.net",
   "https://www.google.com",
   "https://www.google.nl",
+  // Belgische bezoekers: de doelgroep-pixel gaat naar het Google-domein van het land.
+  "https://www.google.be",
 ]
 
 const CSP = [
