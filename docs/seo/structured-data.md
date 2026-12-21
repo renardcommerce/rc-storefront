@@ -1,0 +1,77 @@
+# Structured data, alt-teksten, snelheid en feedkwaliteit
+
+Stand 21-12-2026. Hoort bij de fase "Gratis zichtbaarheid" (`docs/seo/zichtbaarheid-plan.md`).
+
+## 1. Structured data per paginatype
+
+| Pagina | JSON-LD | Bron in de code |
+|---|---|---|
+| Home | `Organization` (naam, logo, klantenservice, retourbeleid) en `WebSite` | `src/lib/seo/organization-jsonld.ts` |
+| Product | `Product` met `Offer`, `gtin13`, `brand`, `shippingDetails`, `hasMerchantReturnPolicy`; `BreadcrumbList` | `src/lib/seo/product-jsonld.ts` |
+| Categorie | `BreadcrumbList`; `FAQPage` als de categorie tekst heeft | `src/lib/content/categories.ts` |
+| Winkel, collectie | `BreadcrumbList` | `src/lib/seo/index.ts` |
+
+Regels:
+- Verzendkosten, levertijd en retour komen uit één plek: `src/lib/util/shipping.ts`, `levering.ts` en `retour.ts`. De site, de Google-feed en de structured data lezen daar allemaal uit. Tests bewaken dat ze gelijk blijven.
+- `shippingDetails`: het tarief als je alleen dit product bestelt (gratis vanaf de drempel), per land van de pagina (`/nl` = NL, `/be` = BE).
+- `hasMerchantReturnPolicy`: 14 dagen, per post, kosten voor de klant, volledige terugbetaling. Gelijk aan de retourpagina.
+- Geen `review` of `aggregateRating`: we hebben geen beoordelingen en verzinnen ze niet.
+- `Organization` bevat geen adres en geen telefoonnummer; die staan op de contactpagina.
+- JSON-LD staat alleen aan als `NEXT_PUBLIC_SITE_INDEXABLE` of `NEXT_PUBLIC_SEO_ENABLED` aan staat.
+
+## 2. Rich Results Test (Google), productpagina DP→VGA
+
+| | Vóór (live, 21-12) | Na (deze wijziging, als code getest) |
+|---|---|---|
+| Geldige items | 3 | 4 (bij de homepage komt `Organisatie` erbij) |
+| Verkopersvermeldingen | geldig, 2 meldingen: `shippingDetails` en `hasMerchantReturnPolicy` ontbreken | geldig, 0 meldingen |
+| Productfragmenten | geldig, 2 optionele meldingen: `aggregateRating`, `review` | gelijk (bewust: geen beoordelingen) |
+| Broodkruimels | geldig | geldig |
+| Organisatie | n.v.t. | geldig |
+| Retourbeleid | n.v.t. | geldig |
+
+Na de merge opnieuw testen op de live-URL: <https://search.google.com/test/rich-results>.
+
+## 3. Alt-teksten
+
+- Galerij op de productpagina: titel + soort foto uit de bestandsnaam ("– vooraanzicht", "– kenmerken", "– detail", "– in gebruik", "– in de verpakking"); onbekend soort: "– afbeelding n van N". Elke foto heeft een eigen alt. Code: `src/lib/seo/image-alt.ts`.
+- Productkaarten (categorie, home) houden bewust een lege alt: de titel staat als tekst in dezelfde link. Een alt met dezelfde titel laat een schermlezer alles twee keer voorlezen.
+- Hero op de homepage: alt = producttitel.
+
+## 4. Snelheid (Lighthouse 12, mobiel, lokaal gedraaid tegen productie)
+
+Vóór, 21-12-2026:
+
+| Pagina | Performance | SEO | Toegankelijkheid | Best practices | LCP |
+|---|---|---|---|---|---|
+| Home `/nl` | 96 | 100 | 100 | 100 | 2,5 s |
+| Categorie `/nl/categories/netwerkkabels` | 97 | 100 | 100 | 100 | 2,4 s |
+| Product (DP→VGA) | 94 | 100 | 100 | 100 | 2,7 s |
+
+Gedaan:
+- Productpagina: de eerste foto (het LCP-element) krijgt `fetchpriority="high"`. Lighthouse meldde dat dit ontbrak.
+
+Bewust niet gedaan (kleine winst, wel risico):
+- Het verborgen logo (licht/donker) wordt ook geladen: 11 KiB. Aanpassen raakt de logo-weergave, die eerder problemen gaf.
+- "Legacy JavaScript" (11 KiB) en "unused JavaScript" (42 KiB op de productpagina): zit in gedeelde Next-bundels.
+- bf-cache: de pagina's sturen `no-store` vanwege winkelwagen en login.
+
+De na-meting kan pas op productie, na de merge. PageSpeed Insights (API) gaf op 21-12 een dagquotum-fout; daarom lokaal Lighthouse.
+
+## 5. Google-feed (`/feeds/google-nl.xml`, `/feeds/google-be.xml`)
+
+| Veld | Stand | Bron |
+|---|---|---|
+| `gtin` | 14/14 | EAN van de variant (gecontroleerd op controlecijfer) |
+| `brand` | 14/14 | "RC Choice" |
+| `mpn` | bewust niet | we hebben geen fabrikantnummer; met een geldige GTIN is het niet nodig |
+| `product_type` | 14/14 | ons categoriepad |
+| `google_product_category` | 14/14 (nieuw) | taxonomie-id uit onze categorie + titel, zie `googleCategoryId` |
+| `additional_image_link` | 14/14, 7 per product | alle foto's na de eerste |
+| `product_highlight` | 14/14, 5 of 6 per product (nieuw) | de lijst "Belangrijkste voordelen" in de omschrijving |
+| `product_detail` | 14/14, 2 tot 5 per product (nieuw) | specificaties uit de titel (categorie, snelheid, uitvoering, beeld, lengte, aansluiting, aantal) |
+| `color` | 6/14 (nieuw) | alleen als de kleur in de titel staat |
+
+Google-categorieën (taxonomie 2021-09-21): 1480 Netwerkkabels, 1867 Audio- en videokabels, 4463 Audio- en videoadapters, 258 Adapters (koppelstukken), 500035 Opslag- en gegevensoverdrachtkabels, 7182 USB-adapters, 259 Kabels (rest).
+
+Controle na de merge: `node scripts/feed-check.mjs` en `--country be`, daarna in Merchant Center kijken of de nieuwe velden zijn opgepikt (Producten → een product → "Alle kenmerken").

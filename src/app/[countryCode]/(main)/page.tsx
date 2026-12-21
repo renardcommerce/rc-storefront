@@ -7,6 +7,9 @@ import Usps from "@modules/home/components/usps"
 import { listHomeProducts } from "@lib/data/home"
 import { getRegion } from "@lib/data/regions"
 import { withSeo } from "@lib/seo"
+import { organizationJsonLd, websiteJsonLd } from "@lib/seo/organization-jsonld"
+import { getBaseURL } from "@lib/util/env"
+import JsonLd from "@modules/seo/json-ld"
 
 const BASE_METADATA: Metadata = {
   title: "RC Choice | Kabels & Accessoires",
@@ -42,6 +45,8 @@ export default async function Home(props: {
 
   return (
     <>
+      <JsonLd data={organizationJsonLd(getBaseURL())} />
+      <JsonLd data={websiteJsonLd(getBaseURL())} />
       <Hero product={products[0]} />
       <Usps />
       <Categories region={region} />

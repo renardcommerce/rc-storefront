@@ -6,6 +6,9 @@
 export const FREE_SHIPPING_THRESHOLD = 20
 
 // Verzendkosten onder de drempel (incl. btw), zie shipping option in Medusa.
+/** Verzendkosten incl. btw onder de gratis-drempel (NL en BE). Zelfde bedrag als SHIPPING_COST_TEXT. */
+export const SHIPPING_COST = 6.95
+
 export const SHIPPING_COST_TEXT = "€ 6,95"
 
 // Vaste tekst voor productpagina en footer.
