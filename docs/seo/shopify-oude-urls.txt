@@ -95,3 +95,5 @@
 /policies/privacy-policy
 /policies/terms-of-service
 /policies/shipping-policy
+/products/rc-choice-mini-displayport-naar-hdmi-kabel-4k-x-2k-30hz?pr_prod_strat=collection_fallback&pr_rec_id=10f79c501&pr_rec_pid=7247353315524&pr_ref_pid=7179106484420&pr_seq=uniform
+/products/rc-choice-usb-c-naar-displayport-kabel-4k-60hz-1-8-meter?pr_prod_strat=collection_fallback&pr_rec_id=da2fe1d1d&pr_rec_pid=7179106320580&pr_ref_pid=7247353118916&pr_seq=uniform
