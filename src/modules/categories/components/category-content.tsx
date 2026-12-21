@@ -10,9 +10,12 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 export default function CategoryContent({
   name,
   content,
+  guides = [],
 }: {
   name: string
   content: Content
+  /** Gepubliceerde koopgidsen bij deze categorie. */
+  guides?: { slug: string; title: string }[]
 }) {
   return (
     <section
@@ -106,6 +109,24 @@ export default function CategoryContent({
                   className="inline-flex min-h-tap items-center rounded-full bg-bone px-4 text-small font-medium text-ink transition-colors hover:bg-line focus-visible:outline-none focus-visible:shadow-focus"
                 >
                   {l.label}
+                </LocalizedClientLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+
+      {guides.length > 0 && (
+        <nav className="mt-8" aria-label={`Koopgidsen bij ${name}`} data-testid="category-guides">
+          <p className="eyebrow mb-3">Koopgidsen</p>
+          <ul className="flex flex-col gap-y-1">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <LocalizedClientLink
+                  href={`/content/${g.slug}`}
+                  className="inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink focus-visible:outline-none focus-visible:shadow-focus"
+                >
+                  {g.title}
                 </LocalizedClientLink>
               </li>
             ))}

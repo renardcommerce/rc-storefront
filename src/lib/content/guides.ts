@@ -6,13 +6,18 @@
 // - Geen prijzen of voorraad.
 // - concept: true = de gids is bereikbaar via de link (om te lezen en te keuren),
 //   maar staat niet in de sitemap, is noindex en wordt nergens gelinkt.
-//   Publiceren = concept op false zetten (akkoord R) en de gids linken vanuit de categorie.
+//   Publiceren = concept op false zetten (akkoord R). De gids staat dan in de
+//   sitemap en onder "Koopgidsen" op de categorieën in `categories`.
+// - Stand 22-12-2026: gids 1 t/m 6 en 8 t/m 10 gepubliceerd (akkoord R); gids 7
+//   (laptop aansluiten) blijft concept tot er HDMI- of USB-C-kabels op voorraad zijn.
 import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 import { EXTRA_GUIDES } from "./guide-texts"
 import type { ContentPage } from "./pages"
 
 export type Guide = ContentPage & {
   concept: boolean
+  /** Handles van de categorieën die naar deze gids linken zodra hij gepubliceerd is. */
+  categories: string[]
   /** Doel-zoekwoord uit het plan; alleen voor ons, niet zichtbaar. */
   keyword: string
 }
@@ -23,7 +28,8 @@ const LENGTES = "0,5, 1, 1,5, 2, 3, 5, 10, 15, 20, 25 en 30 meter"
 
 export const GUIDES: Record<string, Guide> = {
   "welke-netwerkkabel-heb-ik-nodig": {
-    concept: true,
+    concept: false,
+    categories: ["netwerkkabels", "cat6", "cat8"],
     keyword: "welke netwerkkabel heb ik nodig",
     title: "Welke netwerkkabel heb ik nodig?",
     description:
@@ -97,7 +103,8 @@ export const GUIDES: Record<string, Guide> = {
   },
 
   "verschil-cat6-cat7-cat8": {
-    concept: true,
+    concept: false,
+    categories: ["netwerkkabels", "cat6", "cat8"],
     keyword: "verschil cat6 cat7 cat8",
     title: "CAT6, CAT7 of CAT8: wat is het verschil?",
     description:
@@ -166,7 +173,8 @@ export const GUIDES: Record<string, Guide> = {
   },
 
   "netwerkkabel-verlengen": {
-    concept: true,
+    concept: false,
+    categories: ["rj45-koppelstukken", "netwerkkabels"],
     keyword: "netwerkkabel verlengen",
     title: "Netwerkkabel verlengen: zo werkt een koppelstuk",
     description:
@@ -249,6 +257,12 @@ export const relatedGuides = (slug: string): { slug: string; title: string }[] =
     .filter(([s, g]) => s !== slug && (current.concept || !g.concept))
     .map(([s, g]) => ({ slug: s, title: g.title }))
 }
+
+/** Gepubliceerde gidsen die bij een categorie horen (blok "Koopgidsen" op de categoriepagina). */
+export const guidesForCategory = (handle: string): { slug: string; title: string }[] =>
+  Object.entries(GUIDES)
+    .filter(([, g]) => !g.concept && g.categories.includes(handle))
+    .map(([slug, g]) => ({ slug, title: g.title }))
 
 /** Slugs van gepubliceerde gidsen (voor de sitemap en voor links). */
 export const publishedGuideSlugs = (): string[] =>
