@@ -1,5 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
+import { shopifyRedirect } from "@lib/seo/shopify-redirects"
 
 const BACKEND_URL = process.env.MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
@@ -115,6 +116,16 @@ async function getCountryCode(
  * Middleware to handle region selection and onboarding status.
  */
 export async function middleware(request: NextRequest) {
+  // Oude Shopify-URL's (/products/…, /collections/…, /pages/…, /policies/…, /account, /cart):
+  // direct 301 naar de nieuwe pagina, zonder query en zonder landredirect ertussen (geen keten).
+  const legacy = shopifyRedirect(request.nextUrl.pathname)
+  if (legacy) {
+    const url = request.nextUrl.clone()
+    url.pathname = legacy
+    url.search = ""
+    return withRobotsHeader(NextResponse.redirect(url, 301))
+  }
+
   let redirectUrl = request.nextUrl.href
 
   let response = NextResponse.redirect(redirectUrl, 307)
