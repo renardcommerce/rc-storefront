@@ -1,5 +1,7 @@
 import React, { Suspense } from "react"
 
+import { clx } from "@medusajs/ui"
+
 import ImageGallery from "@modules/products/components/image-gallery"
 import ProductActions from "@modules/products/components/product-actions"
 import ProductOnboardingCta from "@modules/products/components/product-onboarding-cta"
@@ -69,10 +71,16 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           </div>
         </div>
 
-        {/* Omschrijving + specificaties. Mobiel: omschrijving → specificaties →
-            geschikt voor → FAQ. Desktop: links omschrijving en FAQ, rechts
-            specificaties en geschikt voor. */}
-        <div className="mt-12 grid grid-cols-1 gap-y-10 border-t border-line pt-10 small:mt-20 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:grid-rows-[auto_1fr] small:gap-x-12 small:pt-14 medium:gap-x-16">
+        {/* Omschrijving + specificaties. Met eigen tekst erbij: mobiel
+            omschrijving → specificaties → geschikt voor → FAQ; desktop links
+            omschrijving en FAQ, rechts specificaties en geschikt voor.
+            Zonder eigen tekst blijft het raster zoals het was. */}
+        <div
+          className={clx(
+            "mt-12 grid grid-cols-1 gap-y-10 border-t border-line pt-10 small:mt-20 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:gap-x-12 small:pt-14 medium:gap-x-16",
+            text && "small:grid-rows-[auto_1fr]"
+          )}
+        >
           <section aria-labelledby="omschrijving-title" className="min-w-0">
             <h2 id="omschrijving-title" className="text-h3 text-ink">
               Over dit product
@@ -81,7 +89,12 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
               <ProductDescription html={sanitizeDescription(product.description)} />
             </div>
           </section>
-          <div className="flex min-w-0 flex-col gap-y-10 small:col-start-2 small:row-span-2 small:row-start-1">
+          <div
+            className={clx(
+              "flex min-w-0 flex-col gap-y-10",
+              text && "small:col-start-2 small:row-span-2 small:row-start-1"
+            )}
+          >
             <ProductDetails product={product} />
             {text && <ProductSuitableFor text={text} />}
           </div>
