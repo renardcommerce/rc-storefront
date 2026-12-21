@@ -11,6 +11,7 @@
 // - Platte tekst (geen HTML); wordt ook als FAQPage-JSON-LD uitgeleverd.
 import { levertijdTekst } from "../util/levering"
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST_TEXT } from "../util/shipping"
+import { EXTRA_CATEGORY_CONTENT } from "./category-texts"
 
 export type CategoryFaq = { q: string; a: string }
 export type CategoryTable = {
@@ -101,10 +102,12 @@ const CONTENT: Record<string, CategoryContent> = {
       { label: "CAT6-kabels", href: "/categories/cat6" },
       { label: "CAT7-kabels", href: "/categories/cat7" },
       { label: "CAT8-kabels", href: "/categories/cat8" },
+      { label: "Platte netwerkkabels", href: "/categories/platte-netwerkkabels" },
       { label: "Koppelstukken & splitters", href: "/categories/rj45-koppelstukken" },
       { label: "Verzending & levering", href: "/content/verzending" },
     ],
   },
+  ...EXTRA_CATEGORY_CONTENT,
 }
 
 /** Tekst voor een categorie, of null als er (nog) geen is. */
