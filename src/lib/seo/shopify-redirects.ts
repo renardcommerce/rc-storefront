@@ -46,6 +46,8 @@ export const OLD_PRODUCTS: Record<string, string> = {
   "mini-displayport-naar-hdmi-4k-ultra-hd-30hz-mini-dp-male-naar-hdmi-female-kabel-adapter": P("mini-displayport-naar-hdmi-adapter-kabel-4k-30hz-mini-dp-male-naar-hdmi-female"), // 8720648987786
   "mini-displayport-naar-hdmi-4k-ultra-hd-30hz-mini-dp-male-naar-hdmi-male-kabel-1-8-meter": P("mini-displayport-naar-hdmi-kabel-4k-30hz-1-8-meter-mini-dp-male-naar-hdmi-female"), // 8720648987793
   "mini-displayport-naar-vga-full-hd-1080p-60hz-mini-dp-male-naar-vga-female-kabel-adapter": C("mini-displayport"), // niet meer in het assortiment
+  // Search Console 21-12 ("Gecrawld - niet geïndexeerd"): kabel 4K 30Hz zonder lengte (1,8 m en 3 m bestaan) → categorie
+  "rc-choice-mini-displayport-naar-hdmi-kabel-4k-x-2k-30hz": C("mini-displayport"),
   // USB-C video
   "usb-c-naar-displayport-4k-ultra-hd-60hz-usb-type-c-male-naar-dp-female-kabel-adapter": P("usb-c-naar-displayport-adapter-kabel-4k-60hz-usb-c-male-naar-dp-female"), // 8720648987700
   "usb-c-naar-displayport-4k-ultra-hd-60hz-usb-type-c-male-naar-dp-male-kabel-1-8-meter": P("usb-c-naar-displayport-kabel-4k-60hz-1-8-meter-usb-c-male-naar-dp-male"), // 8720648987717

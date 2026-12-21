@@ -95,6 +95,7 @@ test("elk oud product uit de map staat ook in de lijst met oude paden (map en li
   for (const handle of Object.keys(OLD_PRODUCTS)) {
     if (handle.endsWith("-1-8-meter") && handle.startsWith("rc-choice-")) continue
     if (handle === "rc-choice-displayport-naar-hdmi-adapter-15-cm-kabel-hoge-kwaliteit-4-k-1080-p") continue
+    if (handle === "rc-choice-mini-displayport-naar-hdmi-kabel-4k-x-2k-30hz") continue // staat in de lijst mét query
     assert.ok(list.includes(`/products/${handle}`), `ontbreekt in docs/seo/shopify-oude-urls.txt: ${handle}`)
   }
 })
