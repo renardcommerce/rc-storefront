@@ -161,3 +161,97 @@ test("lege feed (indexering uit): geldige RSS zonder items", () => {
   assert.match(xml, /^<\?xml version="1.0" encoding="UTF-8"\?>\n<rss version="2.0" xmlns:g="http:\/\/base.google.com\/ns\/1.0">/)
   assert.ok(xml.includes("</channel>\n</rss>"))
 })
+
+// --- feedkwaliteit: Google-categorie, kenmerken en specificaties ---
+import { googleCategoryId, productHighlights, titleSpecs } from "./google-feed"
+
+const CAT8 = "Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Platte UTP Kabel - Zwart - 0.5 Meter"
+const VOORDELEN =
+  "<p>Intro.</p><p><strong>Belangrijkste voordelen</strong></p><ul><li>CAT8 RJ45 UTP internetkabel.</li>" +
+  "<li>Plug &amp; Play: aansluiten en gebruiken.</li><li>Plat en zwart ontwerp.</li></ul>" +
+  "<p><strong>Let op</strong></p><ul><li>Alleen voor RJ45.</li></ul>"
+
+test("Google-categorie uit onze categorie en de titel", () => {
+  assert.equal(googleCategoryId(["netwerkkabels", "cat8"], CAT8), 1480)
+  assert.equal(googleCategoryId(["netwerkkabels", "rj45-koppelstukken"], "Internet Kabel Koppelstuk - 1 naar 2"), 258)
+  assert.equal(googleCategoryId(["audio-video", "displayport"], "DisplayPort naar HDMI Kabel - 4K 60Hz"), 1867)
+  assert.equal(googleCategoryId(["audio-video", "displayport"], "DisplayPort naar HDMI Adapter - 4K 60Hz"), 4463)
+  assert.equal(googleCategoryId(["audio-video", "mini-displayport"], "Mini DisplayPort naar HDMI Adapter Kabel"), 4463)
+  assert.equal(googleCategoryId(["usb-kabels", "usb-3"], "USB 3.0 Verlengkabel"), 500035)
+  assert.equal(googleCategoryId(["usb-kabels", "usb-3"], "USB 3.0 naar Ethernet Adapter Kabel"), 7182)
+  assert.equal(googleCategoryId([], "Iets anders"), 259)
+})
+
+test("kenmerken: alleen de lijst onder 'Belangrijkste voordelen', platte tekst, max 150 tekens", () => {
+  assert.deepEqual(productHighlights(VOORDELEN), [
+    "CAT8 RJ45 UTP internetkabel.",
+    "Plug & Play: aansluiten en gebruiken.",
+    "Plat en zwart ontwerp.",
+  ])
+  assert.deepEqual(productHighlights("<p>Geen lijst</p>"), [])
+  // één bruikbaar punt is te weinig (Google: minimaal 2)
+  const long = "x".repeat(151)
+  assert.deepEqual(productHighlights(`<strong>Belangrijkste voordelen</strong><ul><li>Kort.</li><li>${long}</li></ul>`), [])
+  // maximaal 6
+  const many = `<strong>Belangrijkste voordelen</strong><ul>${"<li>Punt.</li>".repeat(9)}</ul>`
+  assert.equal(productHighlights(many).length, 6)
+})
+
+test("specificaties uit de titel: alleen wat er staat", () => {
+  assert.deepEqual(titleSpecs(CAT8), [
+    { name: "Categorie", value: "CAT8" },
+    { name: "Snelheid", value: "tot 40 Gbps" },
+    { name: "Uitvoering", value: "Plat" },
+    { name: "Kleur", value: "Zwart" },
+    { name: "Lengte", value: "0,5 meter" },
+  ])
+  assert.deepEqual(titleSpecs("DisplayPort naar HDMI Kabel - 4K 60Hz - 1.8 Meter - DP Male naar HDMI Male"), [
+    { name: "Beeld", value: "4K 60Hz" },
+    { name: "Lengte", value: "1,8 meter" },
+    { name: "Aansluiting", value: "DP Male naar HDMI Male" },
+  ])
+  assert.deepEqual(titleSpecs("Internet Kabel Koppelstuk - 1 naar 2 - RJ45 naar RJ45 - Verlengstuk - 2 Stuks"), [
+    { name: "Aansluiting", value: "RJ45 naar RJ45" },
+    { name: "Aantal", value: "2 stuks" },
+  ])
+  assert.deepEqual(titleSpecs("DisplayPort naar VGA Adapter Kabel - Full HD 60Hz - DP Male naar VGA Female"), [
+    { name: "Beeld", value: "Full HD 60Hz" },
+    { name: "Aansluiting", value: "DP Male naar VGA Female" },
+  ])
+  assert.deepEqual(titleSpecs("Iets zonder herkenbare delen"), [])
+  assert.deepEqual(titleSpecs(null), [])
+})
+
+test("feed: Google-categorie, kleur, kenmerken en specificaties in het item; geen mpn", () => {
+  const netCats = [
+    { id: "pcat_net", name: "Netwerkkabels", handle: "netwerkkabels", parent_category_id: null },
+    { id: "pcat_c8", name: "CAT8", handle: "cat8", parent_category_id: "pcat_net" },
+  ]
+  const { xml } = buildGoogleFeed({
+    base,
+    countryCode: "nl",
+    categories: netCats,
+    products: [product({ title: CAT8, description: VOORDELEN, categories: netCats })],
+  })
+  const [it] = items(xml)
+  assert.deepEqual(field(it, "google_product_category"), ["1480"])
+  assert.deepEqual(field(it, "product_type"), ["Netwerkkabels &gt; CAT8"])
+  assert.deepEqual(field(it, "color"), ["Zwart"])
+  assert.equal(field(it, "product_highlight").length, 3)
+  assert.deepEqual(field(it, "product_highlight")[1], "Plug &amp; Play: aansluiten en gebruiken.")
+  assert.deepEqual(field(it, "section_name"), Array(5).fill("Specificaties"))
+  assert.deepEqual(field(it, "attribute_name"), ["Categorie", "Snelheid", "Uitvoering", "Kleur", "Lengte"])
+  assert.deepEqual(field(it, "attribute_value"), ["CAT8", "tot 40 Gbps", "Plat", "Zwart", "0,5 meter"])
+  assert.deepEqual(field(it, "mpn"), [], "geen fabrikantnummer in onze data: niet verzinnen")
+  assert.deepEqual(field(it, "gtin"), ["8720648987908"])
+  assert.deepEqual(field(it, "brand"), ["RC Choice"])
+})
+
+test("feed: product zonder herkenbare titel of lijst blijft geldig (alleen de categorie erbij)", () => {
+  const { xml, items: n } = feed([product({ description: "<p>Kort.</p>" })])
+  assert.equal(n, 1)
+  const [it] = items(xml)
+  assert.deepEqual(field(it, "product_highlight"), [])
+  assert.deepEqual(field(it, "color"), [])
+  assert.deepEqual(field(it, "google_product_category"), ["259"]) // testcategorieën zonder handle
+})

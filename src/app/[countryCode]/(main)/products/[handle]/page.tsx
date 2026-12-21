@@ -169,6 +169,8 @@ export default async function ProductPage(props: Props) {
             productJsonLd(pricedProduct, {
               url: `${getBaseURL()}/${params.countryCode}/products/${pricedProduct.handle}`,
               description: metaDescription(pricedProduct),
+              countryCode: params.countryCode,
+              baseUrl: getBaseURL(),
             })
           ).replace(/</g, "\\u003c"),
         }}

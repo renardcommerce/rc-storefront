@@ -5,6 +5,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
 import { useCallback, useEffect, useRef, useState } from "react"
 
+import { galleryAlts } from "@lib/seo/image-alt"
+
 type ImageGalleryProps = {
   images: HttpTypes.StoreProductImage[]
   productTitle?: string
@@ -21,10 +23,9 @@ const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
-  const alt = (index: number) =>
-    productTitle
-      ? `${productTitle} – afbeelding ${index + 1} van ${visible.length}`
-      : `Productafbeelding ${index + 1} van ${visible.length}`
+  // Alt per foto: titel + soort foto uit de bestandsnaam (vooraanzicht, in gebruik, …).
+  const alts = galleryAlts(productTitle, visible.map((image) => image.url))
+  const alt = (index: number) => alts[index]
 
   // Actieve dia volgen tijdens swipen/scrollen
   useEffect(() => {
@@ -83,6 +84,7 @@ const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
                 sizes="(max-width: 1023px) 100vw, (max-width: 1440px) 55vw, 760px"
                 className="object-contain mix-blend-multiply"
                 priority={index === 0}
+                fetchPriority={index === 0 ? "high" : undefined}
                 loading={index === 0 ? undefined : "lazy"}
               />
             </div>

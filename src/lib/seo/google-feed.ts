@@ -43,6 +43,7 @@ type FeedVariant = {
 export type FeedCategory = {
   id: string
   name?: string | null
+  handle?: string | null
   parent_category_id?: string | null
 }
 
@@ -157,6 +158,90 @@ export function categoryPath(productCats: FeedCategory[], all: FeedCategory[] = 
   return names.join(" > ")
 }
 
+/**
+ * Google-productcategorie (taxonomie 2021-09-21, id's uit taxonomy-with-ids.nl-NL.txt).
+ * Bepaald uit onze categorie-handles en de titel; onbekend = de algemene categorie Kabels.
+ *   1480   Kabels > Netwerkkabels
+ *   1867   Kabels > Audio- en videokabels
+ *   500035 Kabels > Opslag- en gegevensoverdrachtkabels
+ *   4463   Adapters > Audio- en videoadapters (Engels: "… Cable Adapters & Couplers")
+ *   7182   Adapters > USB-adapters
+ *   258    Adapters
+ *   259    Kabels
+ */
+const NETWORK = ["netwerkkabels", "cat6", "cat7", "cat8", "platte-netwerkkabels"]
+const VIDEO = [
+  "audio-video", "hdmi", "displayport", "displayport-naar-hdmi", "mini-displayport",
+  "micro-hdmi", "mini-hdmi", "usb-c-video",
+]
+const USB = ["usb-kabels", "usb-2", "usb-3", "usb-c"]
+
+export function googleCategoryId(handles: string[], title: string): number {
+  const has = (list: string[]) => handles.some((h) => list.includes(h))
+  const adapter = /\badapter\b/i.test(title)
+  if (handles.includes("rj45-koppelstukken")) return 258
+  if (has(NETWORK)) return 1480
+  if (has(VIDEO)) return adapter ? 4463 : 1867
+  if (has(USB)) return adapter ? 7182 : 500035
+  return 259
+}
+
+const HIGHLIGHT_MAX = 150
+const HIGHLIGHTS_MAX = 6
+
+/**
+ * Productkenmerken (g:product_highlight): de punten onder "Belangrijkste voordelen" in
+ * de omschrijving. Google: 2 tot 100 stuks, elk max 150 tekens; aanbevolen 4 tot 6.
+ * Minder dan 2 bruikbare punten = geen kenmerken.
+ */
+export function productHighlights(html: string | null | undefined): string[] {
+  const m = (html || "").match(/Belangrijkste voordelen[\s\S]*?<ul[^>]*>([\s\S]*?)<\/ul>/i)
+  if (!m) return []
+  const list = [...m[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
+    .map((li) => plainText(li[1], 1000))
+    .filter((t) => t.length > 0 && t.length <= HIGHLIGHT_MAX)
+    .slice(0, HIGHLIGHTS_MAX)
+  return list.length >= 2 ? list : []
+}
+
+export type FeedSpec = { name: string; value: string }
+
+/**
+ * Specificaties uit de producttitel (g:product_detail). Onze titels zijn opgebouwd uit
+ * delen met " - " ertussen; alleen delen die we herkennen worden een specificatie.
+ */
+export function titleSpecs(title: string | null | undefined): FeedSpec[] {
+  const specs: FeedSpec[] = []
+  const add = (name: string, value: string) => {
+    if (!specs.some((s) => s.name === name)) specs.push({ name, value })
+  }
+  for (const raw of (title || "").split(" - ")) {
+    const part = raw.replace(/\s+/g, " ").trim()
+    let m: RegExpMatchArray | null
+    if ((m = part.match(/\bCAT ?(\d)\b/i))) add("Categorie", `CAT${m[1]}`)
+    if ((m = part.match(/\btot (\d+) ?(Gbps|Mbps)\b/i))) add("Snelheid", `tot ${m[1]} ${m[2]}`)
+    if (/\bPlatte\b/i.test(part)) add("Uitvoering", "Plat")
+    if (/\bRonde\b/i.test(part)) add("Uitvoering", "Rond")
+    if ((m = part.match(/^(\d+K|Full HD) ?(\d+) ?Hz$/i))) add("Beeld", `${m[1]} ${m[2]}Hz`)
+    if ((m = part.match(/^(\d+(?:[.,]\d+)?) meter$/i))) add("Lengte", `${m[1].replace(".", ",")} meter`)
+    if ((m = part.match(/^(Zwart|Wit)$/i))) add("Kleur", m[1][0].toUpperCase() + m[1].slice(1).toLowerCase())
+    if (/\b(Male|Female)\b/.test(part) || /^RJ45 naar RJ45$/i.test(part)) add("Aansluiting", part)
+    if ((m = part.match(/^(\d+) stuks$/i))) add("Aantal", `${m[1]} stuks`)
+    if (/\bnylon\b/i.test(part)) add("Mantel", "Nylon")
+    if (/^aluminium$/i.test(part)) add("Behuizing", "Aluminium")
+  }
+  return specs
+}
+
+const SPEC_SECTION = "Specificaties"
+
+const detailTag = (spec: FeedSpec) =>
+  "      <g:product_detail>\n" +
+  `        <g:section_name>${xmlEscape(SPEC_SECTION)}</g:section_name>\n` +
+  `        <g:attribute_name>${xmlEscape(spec.name)}</g:attribute_name>\n` +
+  `        <g:attribute_value>${xmlEscape(spec.value)}</g:attribute_value>\n` +
+  "      </g:product_detail>\n"
+
 const tag = (name: string, value: string | null | undefined) =>
   value ? `      <g:${name}>${xmlEscape(value)}</g:${name}>\n` : ""
 
@@ -181,6 +266,11 @@ export function buildGoogleFeed(input: {
     if (!images.length && p.thumbnail) images.push(p.thumbnail)
     const productType = categoryPath(p.categories ?? [], input.categories)
     const description = plainText(p.description)
+    const handles = (p.categories ?? []).map((c) => c.handle).filter((h): h is string => !!h)
+    const googleCategory = googleCategoryId(handles, p.title ?? "")
+    const highlights = productHighlights(p.description)
+    const specs = titleSpecs(p.title)
+    const color = specs.find((s) => s.name === "Kleur")?.value
 
     for (const v of variants) {
       const id = (v.sku || v.id || "").trim()
@@ -232,7 +322,11 @@ export function buildGoogleFeed(input: {
         tag("condition", "new") +
         tag("min_handling_time", String(LEVERING.verwerking.min)) +
         tag("max_handling_time", String(LEVERING.verwerking.max)) +
+        tag("google_product_category", String(googleCategory)) +
         tag("product_type", productType) +
+        tag("color", color) +
+        highlights.map((h) => tag("product_highlight", h)).join("") +
+        specs.map(detailTag).join("") +
         (variants.length > 1 ? tag("item_group_id", p.id) : "") +
         "    </item>\n"
       items++
