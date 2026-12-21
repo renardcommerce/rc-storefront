@@ -78,7 +78,7 @@ test("modelformulier: wettelijke tekst voor goederen", () => {
 
 test("privacy: verwerkers, bewaartermijnen, rechten en cookies", () => {
   const t = pageText("privacybeleid")
-  for (const w of ["Medusa", "Mollie", "Resend", "E-Freight", "vervoerder", "7 jaar", "binnen een maand", "Autoriteit Persoonsgegevens", "_medusa_cart_id", "geen tracking"]) {
+  for (const w of ["Medusa", "Mollie", "Resend", "E-Freight", "vervoerder", "7 jaar", "binnen een maand", "Autoriteit Persoonsgegevens", "_medusa_cart_id", "alleen met je toestemming", "Google Analytics", "Cookie-instellingen", "Google Ireland", "14 maanden"]) {
     assert.ok(t.includes(w), `privacy: "${w}" ontbreekt`)
   }
 })

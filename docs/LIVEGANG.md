@@ -542,3 +542,12 @@ rcchoice.nl draaide eerder op Shopify. Google crawlt nog paden als `/products/<o
 - **Overig:** `/collections/*` naar categorie of winkel, `/pages/*` en `/policies/*` naar de klantenservicepagina's, `/account*` naar `/nl/account`, `/cart` en `/checkouts/*` naar `/nl/cart`, `/blogs/*` naar de categorie van het kabeltype. De huidige `/checkout` blijft ongemoeid.
 - **Lijst:** `docs/seo/shopify-oude-urls.txt` (Search Console + Wayback Machine). Nieuwe 404 in Search Console: pad toevoegen, zo nodig een regel in `OLD_PRODUCTS`, test draaien.
 - **Controle:** `node scripts/shopify-redirect-check.mjs --shop https://rcchoice.nl` (elk pad 301, Location onder /nl/ zonder query, bestemming 200).
+
+## M. Google-tag, Consent Mode v2 en cookiebanner (PR, akkoord R 21-12 na demo)
+
+- **Aan/uit:** alleen actief als `NEXT_PUBLIC_GA_ID` (Build Variable, Production) een geldig GA4-ID is: `G-NVK7MCYD1W` (property "rcchoice.nl"). Leeg = geen banner, geen script, site ongewijzigd. Terugdraaien: variabele leegmaken → Redeploy.
+- **Werking (basic consent mode):** zonder keuze laadt er géén Google-script en gaat er niets naar Google. Een inline-script zet alle vier de signalen (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`) op denied. Na "Alles accepteren" of een eigen keuze laadt `gtag.js` met de gekozen signalen.
+- **Banner:** "Alles accepteren" en "Alleen noodzakelijk" even groot, "Instellingen" met losse vinkjes voor Analyse en Marketing (niets vooraf aangevinkt). Keuze in `localStorage` `rc-consent`, 1 jaar geldig; versie ophogen = iedereen krijgt de vraag opnieuw. Footer: "Cookie-instellingen" opent de banner opnieuw.
+- **Metingen:** `page_view` bij elke route (ook zonder herladen), `purchase` op de bedankpagina (ordernummer, bedrag incl. btw, EUR, artikelen met EAN), één keer per order. In Google Ads is "rcchoice.nl (web) purchase" uit GA4 geïmporteerd: die conversie loopt via dit event.
+- **Code:** `src/lib/analytics/` (pure logica + tests), `src/modules/analytics/` (tag, banner, link, purchase), CSP in `src/lib/security-headers.js`, privacybeleid in `src/lib/content/pages.ts`.
+- **Na de merge (R):** Coolify → rc-storefront → Environment Variables → `NEXT_PUBLIC_GA_ID` = `G-NVK7MCYD1W` (Build Variable aan) → Save → Redeploy. Daarna: GA4 → Rapporten → Realtime toont je eigen bezoek na "Alles accepteren".
