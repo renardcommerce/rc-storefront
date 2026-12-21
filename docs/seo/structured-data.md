@@ -56,7 +56,19 @@ Bewust niet gedaan (kleine winst, wel risico):
 - "Legacy JavaScript" (11 KiB) en "unused JavaScript" (42 KiB op de productpagina): zit in gedeelde Next-bundels.
 - bf-cache: de pagina's sturen `no-store` vanwege winkelwagen en login.
 
-De na-meting kan pas op productie, na de merge. PageSpeed Insights (API) gaf op 21-12 een dagquotum-fout; daarom lokaal Lighthouse.
+Na, 21-12-2026 (na de deploy van #106 en #107, zelfde drie pagina's, één meting per pagina):
+
+| Pagina | Prestaties vóór | Prestaties na | LCP vóór | LCP na |
+|---|---|---|---|---|
+| Home | 96 | 98 | 2,5 s | 2,2 s |
+| Categorie Netwerkkabels | 97 | 98 | 2,4 s | 2,3 s |
+| Product DP→VGA | 94 | 100 | 2,7 s | 1,3 s |
+
+SEO, toegankelijkheid en best practices bleven op alle drie 100. Eén meting per pagina: een verschil van 1 à 2 punten valt binnen de ruis; de winst op de productpagina komt van `fetchpriority="high"` op de eerste foto.
+
+Rich Results Test op live, 21-12-2026: productpagina 3 geldige items (Productfragmenten met alleen de optionele meldingen over reviews, Verkopersvermeldingen zonder meldingen, Broodkruimels); homepage 2 geldige items (Organisatie, Retourbeleid); categorie DisplayPort naar HDMI: Broodkruimels geldig. De FAQ-data wordt door de test niet als uitgebreid resultaat getoond; Google toont dat type alleen nog bij een beperkte groep sites.
+
+De na-meting kon pas op productie, na de merge. PageSpeed Insights (API) gaf op 21-12 een dagquotum-fout; daarom lokaal Lighthouse.
 
 ## 5. Google-feed (`/feeds/google-nl.xml`, `/feeds/google-be.xml`)
 
