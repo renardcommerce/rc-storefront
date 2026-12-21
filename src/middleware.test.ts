@@ -89,3 +89,34 @@ test("noindex-header blijft staan zolang NEXT_PUBLIC_SITE_INDEXABLE niet true is
   const res = await middleware(req("/nl/store"))
   assert.equal(res.headers.get("x-robots-tag"), "noindex, nofollow")
 })
+
+test("oude Shopify-URL: direct 301 naar de nieuwe pagina, query weg, ook zonder cookie", async () => {
+  const res = await middleware(
+    req("/products/rc-choice-usb-c-naar-hdmi-adapter-kabel-4k-30hz?pr_prod_strat=e5_desc&variant=1")
+  )
+
+  assert.equal(res.status, 301)
+  assert.equal(
+    res.headers.get("location"),
+    "https://shop.test/nl/products/usb-c-naar-hdmi-adapter-kabel-4k-30hz-usb-c-male-naar-hdmi-female"
+  )
+})
+
+test("oude Shopify-beleidspagina en /account: 301, geen 307 via de landredirect", async () => {
+  const refund = await middleware(req("/policies/refund-policy"))
+  assert.equal(refund.status, 301)
+  assert.equal(refund.headers.get("location"), "https://shop.test/nl/content/retourneren")
+
+  const account = await middleware(req("/account"))
+  assert.equal(account.status, 301)
+  assert.equal(account.headers.get("location"), "https://shop.test/nl/account")
+})
+
+test("nieuwe paden blijven ongemoeid: /nl/products/... en /checkout geen 301", async () => {
+  const nl = await middleware(req("/nl/products/dp-vga", "_medusa_cache_id=abc"))
+  assert.equal(nl.status, 200)
+
+  const checkout = await middleware(req("/checkout"))
+  assert.equal(checkout.status, 307)
+  assert.equal(checkout.headers.get("location"), "https://shop.test/nl/checkout")
+})
