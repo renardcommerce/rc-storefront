@@ -31,7 +31,7 @@ export const OLD_PRODUCTS: Record<string, string> = {
   "displayport-naar-hdmi-4k-ultra-hd-30hz-dp-male-naar-hdmi-male-kabel": P("displayport-naar-hdmi-kabel-4k-30hz-1-8-meter-dp-male-naar-hdmi-male"), // 8720648987120
   "displayport-naar-hdmi-4k-ultra-hd-60hz-dp-m-naar-hdmi-v-adapter": P("displayport-naar-hdmi-adapter-4k-60hz-dp-male-naar-hdmi-female-compact"), // 8720648987946
   "displayport-naar-hdmi-4k-ultra-hd-60hz-dp-m-naar-hdmi-v-kabel-adapter": P("displayport-naar-hdmi-adapter-kabel-4k-60hz-dp-male-naar-hdmi-female"), // 8720648987953
-  // 15 cm adapterkabel, "4K" zonder Hz: de 4K 30Hz-adapterkabel (twijfel, zie PR)
+  // 15 cm adapterkabel = de 4K 30Hz-adapterkabel (bevestigd door Renard, 21-12)
   "rc-choice-displayport-naar-hdmi-adapter-15-cm-kabel-hoge-kwaliteit-4-k-1080-p-1": P("displayport-naar-hdmi-adapter-kabel-4k-30hz-dp-male-naar-hdmi-female"), // 8720648987014
   "rc-choice-displayport-naar-hdmi-adapter-15-cm-kabel-hoge-kwaliteit-4-k-1080-p": P("displayport-naar-hdmi-adapter-kabel-4k-30hz-dp-male-naar-hdmi-female"), // 8720648987014
   // DisplayPort → VGA
@@ -57,8 +57,8 @@ export const OLD_PRODUCTS: Record<string, string> = {
   // USB → HDMI / VGA
   "usb-2-0-naar-hdmi-full-hd-60hz-usb-male-naar-hdmi-female-kabel-adapter": P("usb-2-0-naar-hdmi-adapter-kabel-full-hd-60hz-usb-male-naar-hdmi-female"), // 8721042980892
   "usb-2-0-naar-hdmi-full-hd-60hz-usb-male-naar-hdmi-female-kabel-adapter-1": P("usb-2-0-naar-hdmi-adapter-kabel-full-hd-60hz-usb-male-naar-hdmi-female"), // 8721042980892
-  // Oude titel "4K 30 Hz", huidige USB 3.0-adapters zijn Full HD: geen zekere match → categorie (twijfel, zie PR)
-  "usb-3-0-naar-hdmi-adapter-kabel-4k-30-hz": C("hdmi"),
+  // Oude titel "4K 30 Hz": dezelfde USB 3.0→HDMI-adapterkabel (bevestigd door Renard, 21-12)
+  "usb-3-0-naar-hdmi-adapter-kabel-4k-30-hz": P("usb-3-0-naar-hdmi-adapter-kabel-full-hd-60hz-usb-male-naar-hdmi-female"), // 8720648987885
   "usb-3-0-naar-vga-full-hd-1080p-60hz-usb-3-0-male-naar-vga-female-kabel-adapter": C("audio-video"), // niet meer in het assortiment
   // USB-verlengkabels
   "usb-2-0-verlengkabel-usb-2-0-male-naar-usb-2-0-female": C("usb-kabels"), // geen USB 2.0-verlengkabel meer

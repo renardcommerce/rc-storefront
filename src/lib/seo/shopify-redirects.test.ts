@@ -49,6 +49,7 @@ test("algemene regels: collecties, pagina's, beleid, account, winkelwagen, blog"
   assert.equal(shopifyRedirect("/checkouts/c/abc"), "/nl/cart")
   assert.equal(shopifyRedirect("/blogs/nieuws/internetkabel-cat6"), "/nl/categories/cat6")
   assert.equal(shopifyRedirect("/blogs/nieuws"), "/nl/store")
+  assert.equal(shopifyRedirect("/products/usb-3-0-naar-hdmi-adapter-kabel-4k-30-hz"), "/nl/products/usb-3-0-naar-hdmi-adapter-kabel-full-hd-60hz-usb-male-naar-hdmi-female")
 })
 
 test("schrijfwijzen: hoofdletters, slash aan het eind, URL-codering", () => {

@@ -538,7 +538,7 @@ Doel: de storefront draait op `https://rcchoice.nl`. `www.rcchoice.nl`, `shop.rc
 rcchoice.nl draaide eerder op Shopify. Google crawlt nog paden als `/products/<oude-handle>`, `/collections/…`, `/pages/…` en `/policies/…`; die gaven via de landredirect (307) een 404.
 
 - **Waar:** `src/lib/seo/shopify-redirects.ts`, aangeroepen bovenaan `src/middleware.ts`. Eén 301 rechtstreeks naar de eindpagina in de NL-shop, query weg, geen keten.
-- **Producten:** 49 oude handles in `OLD_PRODUCTS` (25 naar het huidige product, match op type, specificatie en EAN; 24 naar de best passende categorie omdat het product weg is of de lengte onbekend is). Onbekende oude handle: categorie op trefwoord, anders `/nl/store`. Nooit de homepage.
+- **Producten:** 49 oude handles in `OLD_PRODUCTS` (26 naar het huidige product, match op type, specificatie en EAN; 23 naar de best passende categorie omdat het product weg is of de lengte onbekend is). Onbekende oude handle: categorie op trefwoord, anders `/nl/store`. Nooit de homepage.
 - **Overig:** `/collections/*` naar categorie of winkel, `/pages/*` en `/policies/*` naar de klantenservicepagina's, `/account*` naar `/nl/account`, `/cart` en `/checkouts/*` naar `/nl/cart`, `/blogs/*` naar de categorie van het kabeltype. De huidige `/checkout` blijft ongemoeid.
 - **Lijst:** `docs/seo/shopify-oude-urls.txt` (Search Console + Wayback Machine). Nieuwe 404 in Search Console: pad toevoegen, zo nodig een regel in `OLD_PRODUCTS`, test draaien.
 - **Controle:** `node scripts/shopify-redirect-check.mjs --shop https://rcchoice.nl` (elk pad 301, Location onder /nl/ zonder query, bestemming 200).
