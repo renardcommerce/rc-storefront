@@ -95,6 +95,28 @@ Kennisbank onder `/nl/content/…` (en `/be/…`), elk 400 tot 700 woorden, eige
 
 Gids 3 sluit aan op de enige inhoudelijke zoekopdracht die Search Console nu laat zien.
 
+**Stand ronde 2 (21-12-2026):** alle 10 gidsen staan als concept in de code (`src/lib/content/guides.ts` voor 1 t/m 3, `guide-texts.ts` voor 4 t/m 10). Een concept is bereikbaar via de link, is `noindex`, staat niet in de sitemap en wordt nergens vanaf een gewone pagina gelinkt. Onder elke conceptgids staat de lijst "Alle koopgidsen (concept)", zodat R ze achter elkaar kan lezen. Publiceren gaat per gids: `concept: false` en linken vanuit de categorie.
+
+| # | Pad (na `/nl` of `/be`) |
+|---|---|
+| 1 | `/content/welke-netwerkkabel-heb-ik-nodig` |
+| 2 | `/content/verschil-cat6-cat7-cat8` |
+| 3 | `/content/netwerkkabel-verlengen` |
+| 4 | `/content/platte-of-ronde-netwerkkabel` |
+| 5 | `/content/displayport-naar-hdmi-kabel-of-adapter` |
+| 6 | `/content/4k-30hz-of-60hz-displayport-naar-hdmi` |
+| 7 | `/content/laptop-aansluiten-op-tv-of-monitor` |
+| 8 | `/content/mini-displayport-naar-hdmi-waar-op-letten` |
+| 9 | `/content/displayport-naar-vga-oude-monitor-of-beamer` |
+| 10 | `/content/wifi-of-kabel` |
+
+## 5a. Productpagina's en homepage (ronde 2)
+
+- **Productpagina's:** de 14 bestelbare producten hebben een eigen specificatietabel, een blok "Geschikt voor" (met "Niet geschikt voor") en 3 of 4 vragen. Tekst: `src/lib/content/product-texts.ts`, sleutel = de handle van het product. Elke waarde komt uit de titel of de omschrijving van dat product in Medusa; wat daar niet staat (kleur van een DisplayPort-kabel, lengte van een adapter) staat ook niet in de tabel. Een product zonder blok houdt de afgeleide specificaties en krijgt geen FAQ. Wordt een ander product bestelbaar, dan komt er een blok bij.
+- **Structured data:** `FAQPage` op de productpagina, alleen waar de vragen zichtbaar staan, met dezelfde tekst.
+- **Homepage:** korte intro met links naar Netwerkkabels en Audio & Video en hun subcategorieën met tekst. Tekst: `src/lib/content/home.ts`.
+- **CAT6 en 10 Gbps:** de gids over CAT6, CAT7 en CAT8 en de categorieën CAT6 en Netwerkkabels noemen dat de CAT6-standaard op korte afstand (tot ongeveer 55 meter) tot 10 Gbps aankan. Dat komt niet uit onze productdata; daarom staat er direct achter dat onze CAT6-kabels zijn opgegeven tot 1000 Mbps. Tabellen en de productpagina houden 1000 Mbps.
+
 ## 6. Sjabloon categoriepagina
 
 Zie `docs/seo/categorie-sjabloon.md`. Proefpagina: Netwerkkabels.

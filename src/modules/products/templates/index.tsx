@@ -6,6 +6,11 @@ import ProductOnboardingCta from "@modules/products/components/product-onboardin
 import DeliveryBlock from "@modules/products/components/delivery-block"
 import ProductDescription from "@modules/products/components/product-description"
 import ProductDetails from "@modules/products/components/product-details"
+import {
+  ProductFaq,
+  ProductSuitableFor,
+} from "@modules/products/components/product-extra"
+import { productText } from "@lib/content/product-texts"
 import { sanitizeDescription } from "@lib/util/sanitize-description"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -31,6 +36,9 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   if (!product || !product.id) {
     return notFound()
   }
+
+  // Eigen tekst (geschikt voor + FAQ) voor de producten die er een hebben.
+  const text = productText(product.handle)
 
   return (
     <>
@@ -61,8 +69,10 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           </div>
         </div>
 
-        {/* Omschrijving + specificaties */}
-        <div className="mt-12 grid grid-cols-1 gap-y-10 border-t border-line pt-10 small:mt-20 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:gap-x-12 small:pt-14 medium:gap-x-16">
+        {/* Omschrijving + specificaties. Mobiel: omschrijving → specificaties →
+            geschikt voor → FAQ. Desktop: links omschrijving en FAQ, rechts
+            specificaties en geschikt voor. */}
+        <div className="mt-12 grid grid-cols-1 gap-y-10 border-t border-line pt-10 small:mt-20 small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:grid-rows-[auto_1fr] small:gap-x-12 small:pt-14 medium:gap-x-16">
           <section aria-labelledby="omschrijving-title" className="min-w-0">
             <h2 id="omschrijving-title" className="text-h3 text-ink">
               Over dit product
@@ -71,7 +81,15 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
               <ProductDescription html={sanitizeDescription(product.description)} />
             </div>
           </section>
-          <ProductDetails product={product} />
+          <div className="flex min-w-0 flex-col gap-y-10 small:col-start-2 small:row-span-2 small:row-start-1">
+            <ProductDetails product={product} />
+            {text && <ProductSuitableFor text={text} />}
+          </div>
+          {text && (
+            <div className="min-w-0 small:col-start-1 small:row-start-2">
+              <ProductFaq text={text} />
+            </div>
+          )}
         </div>
       </div>
       <div

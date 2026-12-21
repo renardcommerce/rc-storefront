@@ -10,7 +10,7 @@ import {
   ContentBlock,
   SHOW_CONCEPT_LABEL,
 } from "@lib/content/pages"
-import { GUIDES, GUIDE_CONCEPT_LABEL } from "@lib/content/guides"
+import { GUIDES, GUIDE_CONCEPT_LABEL, relatedGuides } from "@lib/content/guides"
 import { withSeo } from "@lib/seo"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import PrintButton from "@modules/common/components/print-button"
@@ -122,6 +122,7 @@ export default async function ContentPage(props: Props) {
 
   const isService = SERVICE.includes(slug)
   const guide = GUIDES[slug]
+  const moreGuides = relatedGuides(slug)
   const faq = slug === "faq" ? toSections(page.blocks) : null
 
   return (
@@ -176,6 +177,29 @@ export default async function ContentPage(props: Props) {
           </>
         ) : (
           page.blocks.map((b, i) => <Block key={i} block={b} />)
+        )}
+        {moreGuides.length > 0 && (
+          <nav
+            aria-label="Meer uit de kennisbank"
+            className="mt-10 border-t border-line pt-6 print:hidden"
+            data-testid="guide-links"
+          >
+            <p className="eyebrow mb-3">
+              {guide?.concept ? "Alle koopgidsen (concept)" : "Meer uit de kennisbank"}
+            </p>
+            <ul className="flex flex-col gap-y-1">
+              {moreGuides.map((g) => (
+                <li key={g.slug}>
+                  <LocalizedClientLink
+                    href={`/content/${g.slug}`}
+                    className="inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink focus-visible:outline-none focus-visible:shadow-focus"
+                  >
+                    {g.title}
+                  </LocalizedClientLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
         <nav
           aria-label="Klantenservice en juridisch"

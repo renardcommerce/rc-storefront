@@ -7,6 +7,8 @@ import { HttpTypes } from "@medusajs/types"
 import { getBaseURL } from "@lib/util/env"
 import { breadcrumbJsonLd, Crumb, withSeo } from "@lib/seo"
 import { productJsonLd } from "@lib/seo/product-jsonld"
+import { faqJsonLd } from "@lib/content/categories"
+import { productText } from "@lib/content/product-texts"
 import JsonLd from "@modules/seo/json-ld"
 
 type Props = {
@@ -159,6 +161,8 @@ export default async function ProductPage(props: Props) {
   }
 
   const images = getImagesForVariant(pricedProduct, selectedVariantId) ?? []
+  // FAQPage alleen waar de FAQ zichtbaar op de pagina staat.
+  const faq = productText(pricedProduct.handle)?.faq
 
   return (
     <>
@@ -176,6 +180,7 @@ export default async function ProductPage(props: Props) {
         }}
       />
       <JsonLd data={breadcrumbJsonLd(productCrumbs(pricedProduct, params.countryCode))} />
+      {faq && <JsonLd data={faqJsonLd(faq)} />}
       <ProductTemplate
         product={pricedProduct}
         region={region}

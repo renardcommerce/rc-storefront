@@ -1,4 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
+import { productText } from "@lib/content/product-texts"
 import { getProductSpecs } from "@lib/util/product-specs"
 
 /** Alle productgegevens in één tabel; lege velden worden niet getoond. */
@@ -11,8 +12,9 @@ export function getProductDetails(product: HttpTypes.StoreProduct) {
     (product.metadata?.merk as string | undefined) ||
     "RC Choice"
 
+  // Eigen specificaties (product-texts.ts) gaan voor de afgeleide rijen.
   const rows: { label: string; value: string }[] = [
-    ...getProductSpecs(product),
+    ...(productText(product.handle)?.specs ?? getProductSpecs(product)),
     { label: "Merk", value: brand },
   ]
   if (ean) rows.push({ label: "EAN", value: ean })

@@ -2,6 +2,7 @@ import { Metadata } from "next"
 
 import Categories from "@modules/home/components/categories"
 import Hero from "@modules/home/components/hero"
+import Intro from "@modules/home/components/intro"
 import Popular from "@modules/home/components/popular"
 import Usps from "@modules/home/components/usps"
 import { listHomeProducts } from "@lib/data/home"
@@ -51,6 +52,7 @@ export default async function Home(props: {
       <Usps />
       <Categories region={region} />
       <Popular products={products.slice(1)} region={region} curated={curated} />
+      <Intro />
     </>
   )
 }

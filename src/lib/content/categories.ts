@@ -11,7 +11,7 @@
 // - Platte tekst (geen HTML); wordt ook als FAQPage-JSON-LD uitgeleverd.
 import { levertijdTekst } from "../util/levering"
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST_TEXT } from "../util/shipping"
-import { EXTRA_CATEGORY_CONTENT } from "./category-texts"
+import { CAT6_10G, EXTRA_CATEGORY_CONTENT } from "./category-texts"
 
 export type CategoryFaq = { q: string; a: string }
 export type CategoryTable = {
@@ -80,6 +80,10 @@ const CONTENT: Record<string, CategoryContent> = {
       {
         q: "Wordt mijn internet sneller met een CAT8-kabel?",
         a: "Alleen als de rest van je netwerk die snelheid ook aankan. De snelheid die je haalt, hangt af van je internetabonnement, je modem of router en het apparaat dat je aansluit. De kabel is dan niet meer de beperkende factor.",
+      },
+      {
+        q: "Kan een CAT6-kabel ook 10 Gbps aan?",
+        a: CAT6_10G,
       },
       {
         q: "Past een netwerkkabel op mijn modem, tv of spelcomputer?",
