@@ -1,13 +1,14 @@
 // Koopgidsen 4 t/m 10 (plan: docs/seo/zichtbaarheid-plan.md, sectie 5).
 // Zelfde regels als guides.ts: eigen tekst, specificaties alleen uit onze
 // productdata in Medusa (nagelezen tegen de data op 22-12-2026), geen prijzen of voorraad.
-// Alle zeven staan op concept tot R ze gelezen heeft.
+// Gepubliceerd op 22-12-2026 (akkoord R), behalve gids 7 (laptop aansluiten).
 import { LENGTES } from "./category-texts"
 import type { Guide } from "./guides"
 
 export const EXTRA_GUIDES: Record<string, Guide> = {
   "platte-of-ronde-netwerkkabel": {
-    concept: true,
+    concept: false,
+    categories: ["platte-netwerkkabels", "cat8", "netwerkkabels"],
     keyword: "platte netwerkkabel",
     title: "Platte of ronde netwerkkabel: wat kies je?",
     description:
@@ -83,7 +84,8 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
   },
 
   "displayport-naar-hdmi-kabel-of-adapter": {
-    concept: true,
+    concept: false,
+    categories: ["displayport-naar-hdmi", "displayport"],
     keyword: "displayport naar hdmi",
     title: "DisplayPort naar HDMI: kabel of adapter?",
     description:
@@ -154,7 +156,8 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
   },
 
   "4k-30hz-of-60hz-displayport-naar-hdmi": {
-    concept: true,
+    concept: false,
+    categories: ["displayport-naar-hdmi", "displayport"],
     keyword: "displayport naar hdmi 4k 60hz",
     title: "4K op 30Hz of 60Hz: welke DisplayPort naar HDMI-kabel?",
     description:
@@ -225,6 +228,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
 
   "laptop-aansluiten-op-tv-of-monitor": {
     concept: true,
+    categories: ["displayport", "mini-displayport"],
     keyword: "laptop aansluiten op tv",
     title: "Laptop of pc aansluiten op een tv of monitor",
     description:
@@ -300,7 +304,8 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
   },
 
   "mini-displayport-naar-hdmi-waar-op-letten": {
-    concept: true,
+    concept: false,
+    categories: ["mini-displayport"],
     keyword: "mini displayport naar hdmi",
     title: "Mini DisplayPort naar HDMI: waar moet je op letten?",
     description:
@@ -371,7 +376,8 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
   },
 
   "displayport-naar-vga-oude-monitor-of-beamer": {
-    concept: true,
+    concept: false,
+    categories: ["displayport"],
     keyword: "displayport naar vga",
     title: "Oude monitor of beamer aansluiten: DisplayPort naar VGA",
     description:
@@ -446,7 +452,8 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
   },
 
   "wifi-of-kabel": {
-    concept: true,
+    concept: false,
+    categories: ["netwerkkabels", "platte-netwerkkabels"],
     keyword: "internetkabel of wifi",
     title: "Wifi of kabel voor gamen, streamen en thuiswerken?",
     description:

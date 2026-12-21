@@ -4,6 +4,7 @@ import { Suspense } from "react"
 import { stripBrand } from "@lib/util/brand"
 import { ProductFilters } from "@lib/util/product-filters"
 import { CategoryContent as Content } from "@lib/content/categories"
+import { guidesForCategory } from "@lib/content/guides"
 import CategoryContent from "@modules/categories/components/category-content"
 import PageHeader from "@modules/store/components/page-header"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
@@ -96,7 +97,11 @@ export default function CategoryTemplate({
         />
       </Suspense>
       {content && (
-        <CategoryContent name={stripBrand(category.name)} content={content} />
+        <CategoryContent
+          name={stripBrand(category.name)}
+          content={content}
+          guides={guidesForCategory(category.handle)}
+        />
       )}
     </div>
   )
