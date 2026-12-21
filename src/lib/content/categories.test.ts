@@ -4,6 +4,7 @@ import {
   CATEGORY_CONTENT_HANDLES,
   categoryContent,
   faqJsonLd,
+  nameInSentence,
 } from "./categories"
 import { levertijdTekst } from "../util/levering"
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST_TEXT } from "../util/shipping"
@@ -138,4 +139,13 @@ test("links tussen categorieteksten wijzen naar bestaande categorieën", () => {
       assert.notEqual(l.href, `/categories/${handle}`, `${handle}: link naar zichzelf`)
     }
   }
+})
+
+test("categorienaam in een zin: productnamen houden hun hoofdletters", () => {
+  assert.equal(nameInSentence("Netwerkkabels"), "netwerkkabels")
+  assert.equal(nameInSentence("Platte netwerkkabels"), "platte netwerkkabels")
+  assert.equal(nameInSentence("Koppelstukken & splitters"), "koppelstukken & splitters")
+  assert.equal(nameInSentence("CAT8"), "CAT8")
+  assert.equal(nameInSentence("DisplayPort naar HDMI"), "DisplayPort naar HDMI")
+  assert.equal(nameInSentence("Mini DisplayPort"), "Mini DisplayPort")
 })

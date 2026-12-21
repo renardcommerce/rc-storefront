@@ -1,4 +1,7 @@
-import { CategoryContent as Content } from "@lib/content/categories"
+import {
+  CategoryContent as Content,
+  nameInSentence,
+} from "@lib/content/categories"
 import { ChevronDown } from "lucide-react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -73,7 +76,7 @@ export default function CategoryContent({
         </div>
 
         <div className="min-w-0">
-          <h2 className="text-h3 text-ink">Veelgestelde vragen over {name.toLowerCase()}</h2>
+          <h2 className="text-h3 text-ink">Veelgestelde vragen over {nameInSentence(name)}</h2>
           <div className="mt-4 divide-y divide-line rounded-card bg-surface ring-1 ring-inset ring-line">
             {content.faq.map((f) => (
               <details key={f.q} className="group px-5" data-testid="category-faq-item">

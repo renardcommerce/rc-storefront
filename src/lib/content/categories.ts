@@ -118,6 +118,18 @@ export function categoryContent(handle: string | undefined | null): CategoryCont
 
 export const CATEGORY_CONTENT_HANDLES = Object.keys(CONTENT)
 
+/**
+ * Categorienaam midden in een zin ("Veelgestelde vragen over netwerkkabels").
+ * Alleen een gewoon woord krijgt een kleine letter; namen met hoofdletters
+ * verderop (CAT8, DisplayPort, Mini DisplayPort) blijven zoals ze zijn.
+ */
+export function nameInSentence(name: string): string {
+  const rest = name.slice(1)
+  return rest === rest.toLowerCase() && !/\d/.test(name)
+    ? name.charAt(0).toLowerCase() + rest
+    : name
+}
+
 /** FAQPage-JSON-LD; dezelfde vragen en antwoorden als zichtbaar op de pagina. */
 export function faqJsonLd(faq: CategoryFaq[]) {
   return {
