@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { resolvePageOrRedirect } from "@lib/data/pagination-redirect"
 import { stripBrand, titleWithBrand } from "@lib/util/brand"
 import { getCategoryByHandle, listCategories } from "@lib/data/categories"
+import { categoryContent, faqJsonLd } from "@lib/content/categories"
 import { listRegions } from "@lib/data/regions"
 import {
   breadcrumbJsonLd,
@@ -77,8 +78,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     const name = stripBrand(productCategory.name)
     const title = titleWithBrand(name)
 
+    const intro = categoryContent(productCategory.handle)?.intro
     const description =
       productCategory.description ||
+      intro ||
       `${name} kopen bij RC Choice. Gratis verzending vanaf € 20 (NL & BE).`
 
     const filtered = hasFilters(categoryFilters(searchParams))
@@ -101,7 +104,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title: seoTitle(name, seoPage(searchParams.page)),
       ...(filtered ? { robots: { index: false, follow: true } } : {}),
       description: metaText(
-        productCategory.description,
+        productCategory.description || intro,
         `${name} kopen bij RC Choice. Gratis verzending vanaf € 20 (NL & BE).`
       ),
       alternates: {
@@ -137,11 +140,29 @@ export default async function CategoryPage(props: Props) {
     skipCountCheck: hasFilters(filters),
   })
 
+  // Eigen tekst en FAQ alleen op de eerste pagina zonder filters: de
+  // vervolgpagina's en gefilterde lijsten blijven kale productlijsten.
+  const content =
+    page === 1 && !hasFilters(filters)
+      ? categoryContent(productCategory.handle)
+      : null
+
+  // Kruimelpad met de bovenliggende categorieën (Home > Netwerkkabels > CAT6).
+  const parentCrumbs: { name: string; path: string }[] = []
+  for (let p = productCategory.parent_category; p; p = p.parent_category) {
+    parentCrumbs.unshift({
+      name: stripBrand(p.name),
+      path: `/${params.countryCode}/categories/${p.handle}`,
+    })
+  }
+
   return (
     <>
+      {content && <JsonLd data={faqJsonLd(content.faq)} />}
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: `/${params.countryCode}` },
+          ...parentCrumbs,
           {
             name: stripBrand(productCategory.name),
             path: `/${params.countryCode}/categories/${params.category.join(
@@ -156,6 +177,7 @@ export default async function CategoryPage(props: Props) {
         page={String(page)}
         countryCode={params.countryCode}
         filters={filters}
+        content={content}
       />
     </>
   )

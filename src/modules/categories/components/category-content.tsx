@@ -1,0 +1,114 @@
+import { CategoryContent as Content } from "@lib/content/categories"
+import { ChevronDown } from "lucide-react"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+
+// Uitleg, vergelijkingstabel, FAQ en verwante links onder het productraster.
+// Server-component zonder JavaScript: de FAQ gebruikt <details>.
+export default function CategoryContent({
+  name,
+  content,
+}: {
+  name: string
+  content: Content
+}) {
+  return (
+    <section
+      className="mt-12 border-t border-line pt-10 small:mt-16 small:pt-12"
+      aria-label={`Meer over ${name}`}
+      data-testid="category-content"
+    >
+      <div className="grid gap-x-16 gap-y-10 small:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div className="flex min-w-0 flex-col gap-y-3 text-muted">
+          {content.sections.map((s, i) => (
+            <div key={s.heading} className={i ? "mt-5" : undefined}>
+              <h2 className="text-h3 text-ink">{s.heading}</h2>
+              {s.paragraphs?.map((p) => (
+                <p key={p} className="mt-3">
+                  {p}
+                </p>
+              ))}
+              {s.items && (
+                <ul className="mt-3 flex list-disc flex-col gap-y-1 pl-5 marker:text-muted">
+                  {s.items.map((it) => (
+                    <li key={it}>{it}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+
+          {content.table && (
+            <div className="mt-6 overflow-x-auto rounded-card ring-1 ring-inset ring-line">
+              <table className="w-full min-w-[28rem] border-collapse text-left text-small">
+                <caption className="sr-only">{content.table.caption}</caption>
+                <thead className="bg-bone text-ink">
+                  <tr>
+                    {content.table.head.map((h) => (
+                      <th key={h} scope="col" className="px-4 py-3 font-semibold">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {content.table.rows.map((r) => (
+                    <tr key={r[0]}>
+                      {r.map((c, i) =>
+                        i === 0 ? (
+                          <th key={c} scope="row" className="px-4 py-3 font-semibold text-ink">
+                            {c}
+                          </th>
+                        ) : (
+                          <td key={`${i}-${c}`} className="px-4 py-3">
+                            {c}
+                          </td>
+                        )
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0">
+          <h2 className="text-h3 text-ink">Veelgestelde vragen over {name.toLowerCase()}</h2>
+          <div className="mt-4 divide-y divide-line rounded-card bg-surface ring-1 ring-inset ring-line">
+            {content.faq.map((f) => (
+              <details key={f.q} className="group px-5" data-testid="category-faq-item">
+                <summary className="flex min-h-tap cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <ChevronDown
+                    size={18}
+                    aria-hidden="true"
+                    className="shrink-0 text-muted transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <p className="pb-5 text-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {content.links.length > 0 && (
+        <nav className="mt-10" aria-label={`Verder kijken bij ${name}`}>
+          <p className="eyebrow mb-3">Verder kijken</p>
+          <ul className="flex flex-wrap gap-2">
+            {content.links.map((l) => (
+              <li key={l.href}>
+                <LocalizedClientLink
+                  href={l.href}
+                  className="inline-flex min-h-tap items-center rounded-full bg-bone px-4 text-small font-medium text-ink transition-colors hover:bg-line focus-visible:outline-none focus-visible:shadow-focus"
+                >
+                  {l.label}
+                </LocalizedClientLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </section>
+  )
+}

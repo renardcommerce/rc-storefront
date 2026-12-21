@@ -553,3 +553,11 @@ rcchoice.nl draaide eerder op Shopify. Google crawlt nog paden als `/products/<o
 - **Na de merge (R):** Coolify → rc-storefront → Environment Variables → `NEXT_PUBLIC_GA_ID` = `G-NVK7MCYD1W` (Build Variable aan) → Save → Redeploy. Daarna: GA4 → Rapporten → Realtime toont je eigen bezoek na "Alles accepteren".
 - **Live sinds 21-12:** meet-ID in Coolify gezet (Production, build) en geredeployed, met akkoord van R. Gecontroleerd op rcchoice.nl: banner zichtbaar; vóór een keuze geen Google-script, geen Google-verzoek en geen `_ga`-cookie; na "Alles accepteren" `page_view` in GA4 Realtime. Het `purchase`-event is nog niet in de browser getest (vraagt een echte bestelling).
 - **CSP-aanvulling 21-12:** `https://analytics.google.com` (zonder subdomein) aan `connect-src` en `https://www.google.be` aan `img-src` toegevoegd. Zonder de eerste blokkeerde de browser het eerste meetverzoek; de tag viel terug op `www.google.com`, dus de meting kwam wel aan.
+
+## N. Gratis zichtbaarheid: SEO-content en kennisbank (gestart 21-12)
+
+- Plan: `docs/seo/zichtbaarheid-plan.md` (Search Console-stand, wat andere kabelshops doen, kansenlijst, categoriestructuur, top 10 koopgidsen).
+- Sjabloon categoriepagina: `docs/seo/categorie-sjabloon.md`. Proefpagina: Netwerkkabels (intro, uitleg, tabel, FAQ, `FAQPage` + `BreadcrumbList`), NL en BE.
+- Teksten: `src/lib/content/categories.ts`. Specificaties alleen uit de productdata; test in `categories.test.ts`.
+- Meetmoment: 4 weken na livegang van de proefpagina de zoekopdrachten in Search Console opnieuw uitlezen.
+- **Bing Webmaster Tools (21-12):** `https://rcchoice.nl/` geïmporteerd uit Search Console (account@renardcommerce.com, R gaf zelf de Google-toestemming). Sitemap `https://rcchoice.nl/sitemap.xml` ingediend: status Geslaagd, 60 URL's.
