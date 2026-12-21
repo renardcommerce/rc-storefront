@@ -1,6 +1,6 @@
 # Livegang shop.rcchoice.nl: checklist
 
-## OVERDRACHT 21-12-2026 (lees dit eerst)
+## OVERDRACHT 22-12-2026 (lees dit eerst)
 
 Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account, LOG IN-stops, AKKOORDLIJST, wat zelfstandig mag, vorm van berichten) staan in `CLAUDE.md` in de root van deze repo en gelden voor elke sessie. De secties A t/m N hieronder zijn het logboek per fase.
 
@@ -10,12 +10,20 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 - Google Merchant Center 767180961: 2 feeds (`/feeds/google-nl.xml`, `/feeds/google-be.xml`), 14 producten per land, goedgekeurd; gratis vermeldingen aan (K).
 - Search Console (`sc-domain:rcchoice.nl`) en Bing Webmaster Tools hebben de sitemap `https://rcchoice.nl/sitemap.xml`.
 - 166 producten, 14 bestelbaar. 18 categorieën, waarvan 2 nieuw sinds 21-12: Platte netwerkkabels (44 producten) en DisplayPort naar HDMI (17 producten).
+- Eigen tekst (ronde 2, live sinds 22-12): de 14 bestelbare productpagina's hebben een eigen specificatietabel, "Geschikt voor" en 4 vragen (`src/lib/content/product-texts.ts`, sleutel = handle); de homepage heeft een korte intro met links naar Netwerkkabels, Audio & Video en 7 subcategorieën (`home.ts`); 8 categorieën hebben tekst en FAQ. De 152 andere productpagina's zijn ongewijzigd.
+- Kennisbank: 10 koopgidsen, alle 10 op concept (noindex, niet in de sitemap, nergens gelinkt vanaf een gewone pagina). Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Onder elke conceptgids staat de lijst "Alle koopgidsen (concept)".
+- Merge op 22-12: #109 (ronde 2: productteksten, homepage-intro, koopgids 4 t/m 10 als concept, CAT6-nuance). Controle na de deploy op 22-12:
+  - smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen (14 per land), redirect-check 34 van 34;
+  - live nagelopen voor NL en BE: 28 productpagina's (blok aanwezig, 4 vragen, 1 `FAQPage`, 1 H1), 20 gidspagina's (noindex, CONCEPT-label), homepage (9 links), CAT6 en Netwerkkabels (nuance staat erin, tabel houdt 1000 Mbps); sitemap 64 URL's, geen gids erin;
+  - Rich Results Test: productpagina (CAT8 plat 2 m) 3 geldige items (Productfragmenten met alleen de 2 optionele meldingen over reviews, Verkopersvermeldingen, Broodkruimels); homepage 2 geldige items (Organisatie, Retourbeleid); conceptgids: "URL is niet beschikbaar voor Google", met als reden "noindex gedetecteerd" (crawl toegestaan, pagina ophalen geslaagd). Dat is de bedoeling zolang een gids concept is. De `FAQPage` van de productpagina toont de test niet als uitgebreid resultaat (zie het plan, sectie 3);
+  - Lighthouse 12 mobiel, productpagina DisplayPort naar VGA, één meting: prestaties 100, toegankelijkheid 100, best practices 100, SEO 100, LCP 1,4 s (21-12: 100 en 1,3 s).
+- CAT6 en 10 Gbps: de gids "CAT6, CAT7 of CAT8" en de categorieën CAT6 en Netwerkkabels noemen dat de CAT6-standaard op korte afstand (tot ongeveer 55 meter) tot 10 Gbps aankan, met erachter "Onze CAT6-kabels zijn opgegeven tot 1000 Mbps". Die laatste zin is op 22-12 getoetst aan Medusa: alle 22 CAT6-producten hebben "tot 1000Mbps" in de titel en "snelheden tot 1000 Mbps" in de omschrijving. Verandert de productdata, dan ook deze zin (`CAT6_10G_ONZE_KABELS` in `category-texts.ts`).
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| Koopgids 1 t/m 3 lezen; daarna per gids publiceren (`concept: false` in `src/lib/content/guides.ts` en linken vanuit de categorie) | R leest, C publiceert na "ja" | na leesronde R |
+| Koopgids 1 t/m 10 lezen; daarna per gids publiceren (`concept: false` in `src/lib/content/guides.ts` of `guide-texts.ts` en linken vanuit de categorie) | R leest, C publiceert na "ja" | na leesronde R |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
@@ -25,13 +33,13 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Het `purchase`-event van de Google-tag is nooit in de browser getest (vraagt een echte bestelling) | R bestelt, C kijkt mee | bij de eerste echte order |
 | Apple Pay is nooit getest (geen iPhone); eerste echte Apple Pay-betaling volgen | C | bij de eerste betaling |
 | Cut-off van E-Freight navragen; daarna `src/lib/util/levering.ts` en "Order cutoff time" in Merchant Center | R vraagt, C past aan | open |
-| Koopgids 4 t/m 10 en tekst voor categorieën die later voorraad krijgen (plan: `docs/seo/zichtbaarheid-plan.md`) | C, demo en "ja" per ronde | na ronde 2 |
+| Tekst voor categorieën die later voorraad krijgen, en een blok in `product-texts.ts` voor elk product dat later bestelbaar wordt (plan: `docs/seo/zichtbaarheid-plan.md`) | C, demo en "ja" per ronde | als er voorraad bij komt |
 | Link op renardcommerce.com wijst nog naar `shop.rcchoice.nl` | chat RC WEB (andere repo) | niet hier |
 | Verwerkersovereenkomsten ChannelDock/E-Freight en Hetzner bevestigen | R | open |
 | Terugzettest van de databasebackup (D), healthcheck-screenshot Coolify (V3) | R | open |
 | Klein, niet gepland: postcodecontrole in de checkout; geen MPN in de feed (zit niet in de productdata); Tag Manager-container "Renard Commerce" nooit geopend | — | — |
 
-### Akkoordlijst: stand per 21-12
+### Akkoordlijst: stand per 22-12
 | Punt | Besluit R | Stand |
 |---|---|---|
 | #106 mergen | ja | gemerged (`bcd13ef`) |
@@ -41,7 +49,9 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Bedrijfsprofiel: adres verbergen, servicegebied NL en BE | ja | "Bedrijfsadres aan klanten tonen" stond al uit en Nederland stond er al; België toegevoegd 21-12 (in behandeling). De beheerdersweergave toont het adres nog; de openbare weergave is niet gecontroleerd |
 | Bedrijfsprofiel: website blijft renardcommerce.com | laten staan | niets gedaan |
 | Link op renardcommerce.com aanpassen | niet doen | ligt bij RC WEB |
-| Koopgidsen publiceren | wacht | na leesronde R |
+| #109 mergen (ronde 2) | ja (22-12) | gemerged (`264da4f`), live gecontroleerd 22-12 |
+| Zin "Onze CAT6-kabels zijn opgegeven tot 1000 Mbps" | blijft staan, mits gelijk aan de productdata | getoetst 22-12: 22 van 22 CAT6-producten; zin staat er |
+| Koopgidsen publiceren | wacht | na leesronde R (10 gidsen op concept) |
 | Google Ads-campagne (Shopping, € 5 per dag) | nee, eerst alles wat gratis kan | niet gestart |
 | Interne modus / GA4-filter intern verkeer actief maken | nee | filter staat op "Testen" |
 
@@ -61,7 +71,7 @@ Een akkoord geldt alleen voor dat punt. Nieuwe externe wijzigingen gaan opnieuw 
 4. Preview: `.claude/launch.json` in `C:\TECH\rc-webshop` heeft de configuratie `rc-storefront` (poort 8000). Lokaal staan SEO en indexering uit; voor een preview met JSON-LD, sitemap en feed tijdelijk `.env.development.local` met `NEXT_PUBLIC_SEO_ENABLED=true`, `NEXT_PUBLIC_SITE_INDEXABLE=true` en `NEXT_PUBLIC_BASE_URL=https://rcchoice.nl`, en dat bestand daarna weer verwijderen.
 5. De categorielijst is op productie gecachet: een nieuwe categorie in Medusa verschijnt pas na een deploy van de storefront in menu en sitemap.
 
-Stand: 21 december 2026: **shop live op `https://rcchoice.nl`**; de actuele stand, open punten en akkoorden staan in het blok OVERDRACHT hieronder. Stand op 17 december: **shop live op `https://rcchoice.nl`** (domeinverhuizing J klaar 17-12; shop.rcchoice.nl, www en de oude domeinen 301 met pad). Volgende fase: Google Merchant Center (K, feed in PR). Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
+Stand: 22 december 2026: **shop live op `https://rcchoice.nl`**; de actuele stand, open punten en akkoorden staan in het blok OVERDRACHT hierboven. Stand op 17 december: **shop live op `https://rcchoice.nl`** (domeinverhuizing J klaar 17-12; shop.rcchoice.nl, www en de oude domeinen 301 met pad). Volgende fase: Google Merchant Center (K, feed in PR). Mollie live (H3–H5 ✅), redirect van 8 domeinen live (I1), indexering aan (stap 7), eindcheck I3 groen; open: Search Console (I2). Daarvoor 16 december: de livedag-voorbereiding (I: redirect, Search Console, eindcheck), één indexeringsvlag en sitemap (#96), iDEAL 2.0-fix (#95) en G8; daarvoor het testplan live-key (H); daarvoor #92 (CONCEPT-labels weg), V2 (DPA) en V4 (backup). Per punt: wie, wat, en hoe het terug kan.
 **R** = Renard (handen, sleutels, akkoord). **C** = Claude (code, PR's, controle).
 Een vinkje zetten we pas na een live-controle.
 
