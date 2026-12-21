@@ -69,14 +69,14 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         type: "p",
-        text: "Een kabel die strak staat, trekt aan de stekkers en aan de poorten van je apparatuur. Een halve meter over is beter dan tien centimeter te kort.",
+        text: "Een kabel die strak staat, trekt aan de stekkers en aan de poorten van je apparatuur. Een halve meter over is beter dan tien centimeter te kort. De kabels zijn bedoeld voor gebruik binnen.",
       },
       { type: "h", text: "Snel kiezen" },
       {
         type: "ul",
         items: [
           "Tv, spelcomputer of pc aansluiten op het modem: CAT6, plat, in de gemeten lengte.",
-          "Een kabel die je voor jaren wegwerkt: CAT7 of CAT8, zodat je hem later niet hoeft te vervangen.",
+          "Een kabel die je voor jaren wegwerkt: CAT7 of CAT8, zodat er ruimte is als je netwerk later sneller wordt.",
           "Een korte kabel tussen modem, router en switch: CAT8 van 0,5 of 1 meter.",
           "Witte plinten of deurposten: CAT6 in het wit.",
         ],
@@ -129,11 +129,11 @@ export const GUIDES: Record<string, Guide> = {
       { type: "h", text: "Wat merk je ervan?" },
       {
         type: "p",
-        text: "Een netwerk is zo snel als de langzaamste schakel. Die schakel is meestal je internetabonnement, je modem of het apparaat zelf, en niet de kabel. Heb je een abonnement tot 1 Gbit/s, dan is een CAT6-kabel niet de beperkende factor. Een CAT8-kabel verandert daar niets aan.",
+        text: "Een netwerk is zo snel als de langzaamste schakel. Die schakel is meestal je internetabonnement, je modem of het apparaat zelf, en niet de kabel. Heb je een abonnement tot 1 Gbps, dan is een CAT6-kabel niet de beperkende factor. Een CAT8-kabel verandert daar niets aan.",
       },
       {
         type: "p",
-        text: "De hogere categorieën worden interessant als je apparatuur meer aankan dan 1 Gbps, bijvoorbeeld een router, switch of pc met een snellere netwerkpoort. Ook dan geldt: je haalt de hoge snelheid alleen als de apparaten aan beide kanten van de kabel haar ondersteunen.",
+        text: "De hogere categorieën worden interessant als je apparatuur meer aankan dan 1 Gbps, bijvoorbeeld een router, switch of pc met een snellere netwerkpoort. Ook dan geldt: je haalt de hoge snelheid alleen als de apparaten aan beide kanten van de kabel die ondersteunen.",
       },
       { type: "h", text: "Wanneer kies je welke?" },
       {
@@ -155,6 +155,7 @@ export const GUIDES: Record<string, Guide> = {
         text: "\"Met een CAT8-kabel wordt mijn wifi sneller.\" Dat klopt niet. Een netwerkkabel vervangt wifi voor het ene apparaat dat je ermee aansluit. Dat apparaat krijgt een vaste, stabiele verbinding. Voor de apparaten die op wifi blijven, verandert er niets.",
       },
       { type: "link", text: "Bekijk alle netwerkkabels", href: "/categories/netwerkkabels" },
+      { type: "link", text: "CAT6-kabels bekijken", href: "/categories/cat6", variant: "secondary" },
       {
         type: "link",
         text: "CAT8-kabels bekijken",
@@ -173,7 +174,7 @@ export const GUIDES: Record<string, Guide> = {
     blocks: [
       {
         type: "p",
-        text: "Je internetkabel is net te kort, of de tv is verhuisd naar de andere kant van de kamer. Je hebt dan twee mogelijkheden: een langere kabel leggen, of de bestaande kabel verlengen met een koppelstuk. Dat tweede is in een minuut gedaan.",
+        text: "Je internetkabel is net te kort, of de tv is verhuisd naar de andere kant van de kamer. Je hebt dan twee mogelijkheden: een langere kabel leggen, of de bestaande kabel verlengen met een koppelstuk. Dat tweede is zo gedaan: vastklikken en klaar.",
       },
       { type: "h", text: "Zo verleng je een netwerkkabel" },
       {
@@ -186,7 +187,7 @@ export const GUIDES: Record<string, Guide> = {
       },
       {
         type: "p",
-        text: "Daarna werkt het als één langere kabel. Je hebt geen voeding, software of gereedschap nodig.",
+        text: "Daarna heb je één langere verbinding. Je hebt geen voeding of software nodig.",
       },
       { type: "h", text: "Wat heb je nodig?" },
       {

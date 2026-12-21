@@ -51,7 +51,7 @@ const CONTENT: Record<string, CategoryContent> = {
       {
         heading: "Plat of rond?",
         items: [
-          "Platte kabel: dun en buigzaam, netjes weg te werken langs een plint, onder een kleed of achter een bureau.",
+          "Platte kabel: dun en buigzaam, netjes weg te werken langs een plint, in een kabelgoot of achter een bureau.",
           "Ronde kabel: de klassieke uitvoering, geschikt voor een vaste plek bij je router, switch of bureau.",
         ],
       },
