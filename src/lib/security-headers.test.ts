@@ -33,3 +33,10 @@ test("CSP: geen framing, geen plugins, beelden van eigen CDN en bol", () => {
   assert.match(CSP, /img-src [^;]*https:\/\/media\.s-bol\.com/)
   assert.doesNotMatch(CSP, /unsafe-eval/)
 })
+
+test("CSP: Google-tag mag laden en meten (alleen na toestemming, zie consent.ts)", () => {
+  assert.match(CSP, /script-src [^;]*https:\/\/www\.googletagmanager\.com/)
+  assert.match(CSP, /connect-src [^;]*https:\/\/\*\.google-analytics\.com/)
+  assert.match(CSP, /connect-src [^;]*https:\/\/api\.rcchoice\.nl/)
+  assert.doesNotMatch(CSP, /script-src [^;]*\*[^.]/)
+})

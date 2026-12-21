@@ -3,6 +3,8 @@ import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
 import { listCategories, listOrderableCategoryIds } from "@lib/data/categories"
 import { visibleTopCategories } from "@lib/util/menu-categories"
 import RcLogo from "@modules/common/components/rc-logo"
+import CookieSettingsLink from "@modules/analytics/components/cookie-settings-link"
+import { gaMeasurementId } from "@lib/analytics/consent"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -32,10 +34,12 @@ const LinkColumn = ({
   title,
   links,
   testId,
+  extra,
 }: {
   title: string
   links: FooterLink[]
   testId?: string
+  extra?: React.ReactNode
 }) => (
   <div className="flex min-w-0 flex-col gap-y-2 small:gap-y-3">
     <h2 className="eyebrow">{title}</h2>
@@ -51,6 +55,7 @@ const LinkColumn = ({
           </LocalizedClientLink>
         </li>
       ))}
+      {extra && <li>{extra}</li>}
     </ul>
   </div>
 )
@@ -95,7 +100,15 @@ export default async function Footer() {
               testId="footer-categories"
             />
             <LinkColumn title="Klantenservice" links={serviceLinks} />
-            <LinkColumn title="Over RC Choice" links={legalLinks} />
+            <LinkColumn
+              title="Over RC Choice"
+              links={legalLinks}
+              extra={
+                gaMeasurementId() ? (
+                  <CookieSettingsLink className={`${linkClass} text-left`} />
+                ) : null
+              }
+            />
           </div>
         </div>
         <div className="flex w-full flex-col gap-1 border-t border-line py-6 text-[0.75rem] text-muted">

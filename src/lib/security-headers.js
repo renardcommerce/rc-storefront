@@ -12,13 +12,32 @@ const IMG_HOSTS = [
   "https://api.rcchoice.nl",
 ]
 
+// Google Analytics 4 / Google Ads: alleen geladen na toestemming via de
+// cookiebanner (zie src/lib/analytics/consent.ts). Hosts volgens Google's
+// CSP-handleiding voor de Google-tag.
+const GOOGLE_SCRIPT = ["https://www.googletagmanager.com"]
+const GOOGLE_CONNECT = [
+  "https://*.google-analytics.com",
+  "https://*.analytics.google.com",
+  "https://www.googletagmanager.com",
+  "https://*.g.doubleclick.net",
+  "https://www.google.com",
+]
+const GOOGLE_IMG = [
+  "https://*.google-analytics.com",
+  "https://www.googletagmanager.com",
+  "https://*.g.doubleclick.net",
+  "https://www.google.com",
+  "https://www.google.nl",
+]
+
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' ${GOOGLE_SCRIPT.join(" ")}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob: ${IMG_HOSTS.join(" ")}`,
+  `img-src 'self' data: blob: ${[...IMG_HOSTS, ...GOOGLE_IMG].join(" ")}`,
   "font-src 'self' data:",
-  "connect-src 'self' https://api.rcchoice.nl",
+  `connect-src 'self' https://api.rcchoice.nl ${GOOGLE_CONNECT.join(" ")}`,
   "frame-src 'none'",
   "frame-ancestors 'none'",
   "object-src 'none'",
