@@ -8,10 +8,11 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 - De shop draait live op `https://rcchoice.nl` (NL en BE), backend `https://api.rcchoice.nl`. Mollie live, ChannelDock/E-Freight aan, indexering aan, Google-tag met Consent Mode v2 en cookiebanner aan (GA4 `G-NVK7MCYD1W`).
 - Alle oude domeinen (shop.rcchoice.nl, www, rcchoice.com, rc-choice.nl/.com) geven een 301 met pad naar rcchoice.nl (J). Oude Shopify-paden geven een 301 naar het juiste product of de juiste categorie (L).
 - Google Merchant Center 767180961: 2 feeds (`/feeds/google-nl.xml`, `/feeds/google-be.xml`), 14 producten per land, goedgekeurd; gratis vermeldingen aan (K).
-- Search Console (`sc-domain:rcchoice.nl`) en Bing Webmaster Tools hebben de sitemap `https://rcchoice.nl/sitemap.xml`.
+- Search Console (`sc-domain:rcchoice.nl`) en Bing Webmaster Tools hebben de sitemap `https://rcchoice.nl/sitemap.xml` (82 adressen sinds 22-12; in beide opnieuw ingediend op 22-12). Search Console is sinds 22-12 gekoppeld aan Merchant Center 767180961.
+- IndexNow (sinds 22-12, #113): de site meldt de adressen uit de sitemap zelf aan Bing, twee minuten na elke start van de server (dus na elke deploy), alleen op productie met indexering aan (`src/instrumentation.ts`, `src/lib/seo/indexnow.ts`). Het sleutelbestand staat in `public/` en is openbaar; de sleutel is geen geheim. Met de hand: `node scripts/indexnow.mjs` (`--dry` toont alleen wat er gemeld zou worden).
 - 166 producten, 14 bestelbaar. 18 categorieën, waarvan 2 nieuw sinds 21-12: Platte netwerkkabels (44 producten) en DisplayPort naar HDMI (17 producten).
 - Eigen tekst (ronde 2, live sinds 22-12): de 14 bestelbare productpagina's hebben een eigen specificatietabel, "Geschikt voor" en 4 vragen (`src/lib/content/product-texts.ts`, sleutel = handle); de homepage heeft een korte intro met links naar Netwerkkabels, Audio & Video en 7 subcategorieën (`home.ts`); 8 categorieën hebben tekst en FAQ. De 152 andere productpagina's zijn ongewijzigd.
-- Kennisbank: 10 koopgidsen, alle 10 op concept (noindex, niet in de sitemap, nergens gelinkt vanaf een gewone pagina). Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Onder elke conceptgids staat de lijst "Alle koopgidsen (concept)".
+- Kennisbank: 10 koopgidsen. **9 gepubliceerd sinds 22-12** (gids 1 t/m 6 en 8 t/m 10: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). **Gids 7 (laptop aansluiten op tv of monitor) blijft concept** (noindex, niet in de sitemap, alleen bereikbaar via het adres). Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 10).
 - Merge op 22-12: #109 (ronde 2: productteksten, homepage-intro, koopgids 4 t/m 10 als concept, CAT6-nuance). Controle na de deploy op 22-12:
   - smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen (14 per land), redirect-check 34 van 34;
   - live nagelopen voor NL en BE: 28 productpagina's (blok aanwezig, 4 vragen, 1 `FAQPage`, 1 H1), 20 gidspagina's (noindex, CONCEPT-label), homepage (9 links), CAT6 en Netwerkkabels (nuance staat erin, tabel houdt 1000 Mbps); sitemap 64 URL's, geen gids erin;
@@ -24,18 +25,28 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - Merchant Center: 28 producten goedgekeurd (14 per land), 0 beperkt, 0 afgekeurd; gratis vermeldingen Aan; 1 klik in 28 dagen. Verzendbeleid NL en BE "Afgerond", retourbeleid "Geverifieerd". Winkelkwaliteit: nog geen score. Vierkant logo: wordt beoordeeld. **Rechthoekig logo: niet goedgekeurd** ("tekst moet op kleinere schermen leesbaar zijn"). Melding: klantenservicekanalen valideren.
   - Bing Webmaster Tools: sitemap Geslaagd (60 URL's, 21-12). Nog geen geïndexeerde pagina's en geen zoekdata; `site:rcchoice.nl` geeft op Bing nog niets. IndexNow staat niet aan.
   - Lighthouse 12 mobiel, één meting: homepage 97 (LCP 2,5 s), Netwerkkabels 98 (LCP 2,4 s); toegankelijkheid, best practices en SEO 100.
+- Avondronde 22-12 (akkoord R per punt):
+  - Merges: #111 (gidsen nagelezen, `db711ee`), #112 (9 gidsen gepubliceerd en blok "Koopgidsen" op de categorie, `db226ef`), #113 (IndexNow, `701dffe`). Na elke deploy smoke NL en BE groen.
+  - Gidsen live gecontroleerd voor NL en BE: 18 gidspagina's met 200, geen noindex, canonical op het eigen adres, in de sitemap, geen CONCEPT-label, 8 links onder "Meer uit de kennisbank"; gids 7 met noindex, CONCEPT-label en niet in de sitemap; 8 categorieën tonen het juiste aantal gidsen (Netwerkkabels 5, CAT8 3, DisplayPort 3, CAT6 2, Platte netwerkkabels 2, DisplayPort naar HDMI 2, RJ45-koppelstukken 1, Mini DisplayPort 1). Sitemap 82 adressen.
+  - IndexNow: sleutelbestand op de site geeft 200 als platte tekst; een melding met de hand (`node scripts/indexnow.mjs`) gaf status 202 voor 82 adressen (ontvangen, sleutel wordt gecontroleerd). De automatische melding na de deploy is niet gelezen (dat staat in de Coolify-log, regel `[indexnow]`). De pagina IndexNow in Bing Webmaster Tools toonde op 22-12 nog alleen de uitleg, geen meldingen.
+  - Search Console: sitemap opnieuw ingediend, status Succesvol, 82 pagina's ontdekt. Koppeling met Merchant Center bevestigd ("Merchant Center-account gekoppeld"); vooraf gecontroleerd dat alleen `account@renardcommerce.com` toegang heeft tot de property. Weghalen kan via Instellingen > Koppelingen. De 5 berichten gelezen (koppeling 22-12; validatie van de 15 404's loopt, 21-12; nieuwe redenen voor niet-indexeren, 21-12: 404, omleiding, dubbel, alternatieve pagina; vertoningen sinds 18-12, 20-12; welkomstbericht 17-12). Geen bericht vraagt om actie.
+  - Bing Webmaster Tools: sitemap opnieuw ingediend ("ingediend voor verwerking"); het overzicht toonde daarna nog 60 URL's van 21-12, status "Verwerken".
+  - Rechthoekig logo: nieuw bestand `C:\TECH\rc-webshop\merk\rc-choice-logo-2x1-horizontaal.png` (2000×1000, PNG, 49 kB), gemaakt van het bestaande horizontale logo (`_logo/rc-choice-logo-horizontal.svg`): beeldmerk links, "RC Choice" rechts, tekst ongeveer 1,6 keer zo groot als in het afgekeurde bestand. **Niet geüpload**; wacht op "ja" van R.
+  - Klantenservicekanalen (Merchant Center, alleen bekeken): de melding opent het formulier "Contactgegevens van de klantenservice opgeven" (`/mc/merchantprofile/customerservicecontact/edit`). Website-URL (`/nl/content/contact`), e-mail en telefoonnummer staan er al in; "Voorkeursmethode voor contact" is leeg; live chat en chatbot staan uit. Onderaan staat "Doorgaan"; wat daarna komt is niet bekeken (niet geklikt). De hulppagina van Google (answer/13661344) beschrijft alleen invullen, voorkeursmethode kiezen en opslaan; over een code staat er niets.
+  - Gezien, niet aangepast: een adres in de root met een punt erin dat niet bestaat (bijvoorbeeld `/bestaat-niet.txt`) geeft 200 met een HTML-pagina in plaats van 404, omdat de middleware adressen met een punt doorlaat. Adressen onder `/nl` en `/be` geven wel 404.
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| Koopgids 1 t/m 10 lezen; daarna per gids publiceren (`concept: false` in `src/lib/content/guides.ts` of `guide-texts.ts` en linken vanuit de categorie) | R leest, C publiceert na "ja" | na leesronde R |
+| Koopgids 7 (laptop aansluiten op tv of monitor) blijft concept: dekt alleen DisplayPort en Mini DisplayPort. Publiceren kan als er HDMI- of USB-C-producten bij komen, of na "ja" van R | R beslist | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
-| Merchant Center: vierkant logo staat op "wordt beoordeeld"; rechthoekig logo is afgekeurd (22-12). Nieuw rechthoekig logo met grotere tekst maken en uploaden | C maakt het bestand, uploaden na "ja" van R | vierkant: lezen vanaf 30-12-2026 |
-| #111 (gidsen nagelezen) mergen; daarna per gids publiceren | R beslist | open |
-| Search Console koppelen aan Merchant Center; klantenservicekanalen valideren in Merchant Center; IndexNow voor Bing | na "ja" van R per punt | open |
+| Merchant Center: vierkant logo staat op "wordt beoordeeld"; rechthoekig logo is afgekeurd (22-12). Nieuw bestand staat klaar: `merk/rc-choice-logo-2x1-horizontaal.png` (naast de repo) | uploaden na "ja" van R | vierkant: lezen vanaf 30-12-2026 |
+| Klantenservicekanalen in Merchant Center: voorkeursmethode kiezen en op "Doorgaan" klikken (formulier is verder al ingevuld) | R zelf, of C na "ja" met de gekozen voorkeursmethode | open |
+| Bing: lezen of de sitemap op 82 URL's staat en of er pagina's geïndexeerd zijn (IndexNow sinds 22-12) | C leest | volgende sessie |
+| Adressen in de root met een punt die niet bestaan geven 200 in plaats van 404 (middleware) | C, kleine code-PR na "ja" van R | open |
 | Bedrijfsprofiel: servicegebied België stond 21-12 "in behandeling" | C leest de status | volgende sessie |
 | Search Console: validatie van de 404's loopt sinds 21-12; nieuwe 404's toevoegen aan `docs/seo/shopify-oude-urls.txt` | C | wekelijks kijken |
 | Het `purchase`-event van de Google-tag is nooit in de browser getest (vraagt een echte bestelling) | R bestelt, C kijkt mee | bij de eerste echte order |
@@ -59,7 +70,13 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Link op renardcommerce.com aanpassen | niet doen | ligt bij RC WEB |
 | #109 mergen (ronde 2) | ja (22-12) | gemerged (`264da4f`), live gecontroleerd 22-12 |
 | Zin "Onze CAT6-kabels zijn opgegeven tot 1000 Mbps" | blijft staan, mits gelijk aan de productdata | getoetst 22-12: 22 van 22 CAT6-producten; zin staat er |
-| Koopgidsen publiceren | wacht | na leesronde R (10 gidsen op concept); C heeft ze 22-12 nagelezen tegen de productdata (#111) |
+| #111 mergen (gidsen nagelezen) | ja (22-12) | gemerged (`db711ee`), smoke NL en BE groen |
+| Koopgidsen 1 t/m 6 en 8 t/m 10 publiceren; gids 7 blijft concept | ja (22-12) | gemerged (#112, `db226ef`), live gecontroleerd voor NL en BE |
+| IndexNow-PR mergen | ja (22-12) | gemerged (#113, `701dffe`), sleutelbestand live, melding met de hand gaf 202 |
+| Sitemap opnieuw indienen in Search Console en Bing | ja (22-12) | gedaan 22-12; Search Console toont 82 pagina's, Bing verwerkt nog |
+| Search Console koppelen aan Merchant Center 767180961 | ja (22-12) | gekoppeld 22-12 |
+| Nieuw rechthoekig logo uploaden in Merchant Center | wacht | bestand klaar, niet geüpload |
+| Klantenservicekanalen valideren | alleen uitzoeken | bekeken 22-12, niets ingevuld of verstuurd |
 | Google Ads-campagne (Shopping, € 5 per dag) | nee, eerst alles wat gratis kan | niet gestart |
 | Interne modus / GA4-filter intern verkeer actief maken | nee | filter staat op "Testen" |
 

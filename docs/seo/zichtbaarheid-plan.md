@@ -112,6 +112,8 @@ Gids 3 sluit aan op de enige inhoudelijke zoekopdracht die Search Console nu laa
 
 **Nagelezen op 22-12-2026:** alle 10 gidsen zijn zin voor zin getoetst aan de titels en omschrijvingen van de 166 producten in Medusa (snelheden, lengtes, kleuren, aansluitingen, richting, geluid, meegeleverd of niet). De cijfers klopten; aangepast zijn zinnen die sterker waren dan de data ("zonder software" waar de omschrijving "meestal" zegt, de USB-voeding van HDMI naar DisplayPort, "niet hoeven te vervangen") en een paar onduidelijke zinnen. Algemene uitleg die niet uit de productdata komt en bewust is blijven staan: wat hertz is, dat een kabel voor een hoger beeld ook op een lager scherm werkt, dat de langzaamste schakel de snelheid bepaalt, en "dun en buigzaam" voor de platte kabel.
 
+**Gepubliceerd op 22-12-2026 (#112):** gids 1 t/m 6 en 8 t/m 10. Gids 7 blijft concept. Elke gepubliceerde gids staat in de sitemap (NL en BE) en is gelinkt in het blok "Koopgidsen" op de categorieën uit het veld `categories`.
+
 **Kanttekening bij gids 7** (laptop aansluiten op tv): de gids behandelt alleen DisplayPort en Mini DisplayPort, omdat we alleen daar bestelbare producten voor hebben. De meeste laptops hebben HDMI of USB-C. De gids zegt dat nu eerlijk, maar sluit daardoor minder goed aan op het zoekwoord. Advies: als laatste publiceren, of pas als er HDMI- of USB-C-kabels op voorraad zijn.
 
 ## 5a. Productpagina's en homepage (ronde 2)
