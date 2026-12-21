@@ -7,6 +7,8 @@
 // - concept: true = de gids is bereikbaar via de link (om te lezen en te keuren),
 //   maar staat niet in de sitemap, is noindex en wordt nergens gelinkt.
 //   Publiceren = concept op false zetten (akkoord R) en de gids linken vanuit de categorie.
+import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
+import { EXTRA_GUIDES } from "./guide-texts"
 import type { ContentPage } from "./pages"
 
 export type Guide = ContentPage & {
@@ -118,6 +120,12 @@ export const GUIDES: Record<string, Guide> = {
         type: "p",
         text: "Alle drie zijn er in lengtes van 0,5 tot 30 meter.",
       },
+      { type: "h", text: "CAT6 en 10 Gbps" },
+      { type: "p", text: CAT6_10G_STANDAARD },
+      {
+        type: "p",
+        text: `${CAT6_10G_ONZE_KABELS} Wil je met zekerheid meer dan 1 Gbps, kies dan CAT7 of CAT8.`,
+      },
       { type: "h", text: "Wat merk je ervan?" },
       {
         type: "p",
@@ -223,6 +231,22 @@ export const GUIDES: Record<string, Guide> = {
       },
     ],
   },
+
+  // Gids 4 t/m 10: zie guide-texts.ts.
+  ...EXTRA_GUIDES,
+}
+
+/**
+ * Andere gidsen om onder een gids te tonen ("Meer uit de kennisbank").
+ * Een gepubliceerde gids linkt alleen naar gepubliceerde gidsen. Een gids in
+ * concept toont ze allemaal, zodat R van de ene naar de andere kan klikken.
+ */
+export const relatedGuides = (slug: string): { slug: string; title: string }[] => {
+  const current = GUIDES[slug]
+  if (!current) return []
+  return Object.entries(GUIDES)
+    .filter(([s, g]) => s !== slug && (current.concept || !g.concept))
+    .map(([s, g]) => ({ slug: s, title: g.title }))
 }
 
 /** Slugs van gepubliceerde gidsen (voor de sitemap en voor links). */

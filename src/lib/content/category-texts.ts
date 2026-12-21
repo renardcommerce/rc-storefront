@@ -11,7 +11,19 @@ export const verzendVraag = (wat: string): CategoryFaq => ({
   a: `Verzending naar Nederland en België kost ${SHIPPING_COST_TEXT} en is gratis vanaf € ${FREE_SHIPPING_THRESHOLD}. De levertijd is ${levertijdTekst()}. Je hebt 14 dagen bedenktijd.`,
 })
 
-const LENGTES = "0,5, 1, 1,5, 2, 3, 5, 10, 15, 20, 25 en 30 meter"
+/**
+ * CAT6 en 10 Gbps (verzoek R, 21-12-2026). De eerste twee zinnen gaan over de
+ * CAT6-standaard, niet over onze productdata; de laatste zin zegt wat wij
+ * opgeven. Tabellen en lijstjes houden "1000 Mbps" uit de productdata.
+ * Eén tekst voor de categorieën CAT6 en Netwerkkabels en voor de koopgids.
+ */
+export const CAT6_10G_STANDAARD =
+  "CAT6 doet 1 Gbps. Op korte afstand, tot ongeveer 55 meter, kan de CAT6-standaard ook tot 10 Gbps aan, als de apparaten aan beide kanten dat ondersteunen."
+export const CAT6_10G_ONZE_KABELS =
+  "Onze CAT6-kabels zijn opgegeven tot 1000 Mbps: reken daarmee als je kiest."
+export const CAT6_10G = `${CAT6_10G_STANDAARD} ${CAT6_10G_ONZE_KABELS}`
+
+export const LENGTES = "0,5, 1, 1,5, 2, 3, 5, 10, 15, 20, 25 en 30 meter"
 const LENGTE_TIP =
   "Meet de route die de kabel echt aflegt, dus langs de plint en om de hoek, en neem de eerstvolgende lengte die langer is."
 const RJ45_VRAAG: CategoryFaq = {
@@ -103,6 +115,13 @@ export const EXTRA_CATEGORY_CONTENT: Record<string, CategoryContent> = {
         ],
       },
       {
+        heading: "CAT6 en 10 Gbps",
+        paragraphs: [
+          CAT6_10G,
+          "Wil je met zekerheid meer dan 1 Gbps, kies dan CAT7 (tot 10 Gbps) of CAT8 (tot 40 Gbps).",
+        ],
+      },
+      {
         heading: "Zwart of wit?",
         paragraphs: [
           "Alle CAT6-kabels zijn plat en daardoor netjes te plaatsen langs muren, plinten en bureaus. Je kiest uit zwart en wit: wit valt weg langs een witte plint of deurpost, zwart achter een tv-meubel of bureau.",
@@ -125,6 +144,10 @@ export const EXTRA_CATEGORY_CONTENT: Record<string, CategoryContent> = {
       {
         q: "Is CAT6 snel genoeg voor mijn internetabonnement?",
         a: "CAT6 ondersteunt tot 1000 Mbps. Heb je een abonnement tot 1 Gbit/s, dan is de kabel niet de beperkende factor. Voor snellere abonnementen of apparatuur kies je CAT7 (tot 10 Gbps) of CAT8 (tot 40 Gbps).",
+      },
+      {
+        q: "Kan een CAT6-kabel ook 10 Gbps aan?",
+        a: CAT6_10G,
       },
       {
         q: "Wat is het verschil tussen CAT6 en CAT8?",
