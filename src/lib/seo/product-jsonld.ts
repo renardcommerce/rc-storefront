@@ -72,6 +72,8 @@ export function returnPolicyJsonLd(country: string | string[], returnUrl?: strin
     returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
     merchantReturnDays: RETOUR.dagen,
     returnMethod: "https://schema.org/ReturnByMail",
+    // Retourpagina: "we betalen alle betalingen terug, inclusief standaardverzending".
+    refundType: "https://schema.org/FullRefund",
     returnFees: RETOUR.kostenVoorKlant
       ? "https://schema.org/ReturnFeesCustomerResponsibility"
       : "https://schema.org/FreeReturn",

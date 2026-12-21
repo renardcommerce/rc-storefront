@@ -90,6 +90,8 @@ test("retourbeleid: 14 dagen, per post, kosten voor de klant; gelijk aan de site
   assert.equal(r.merchantReturnDays, RETOUR.dagen)
   assert.equal(r.returnPolicyCategory, "https://schema.org/MerchantReturnFiniteReturnWindow")
   assert.equal(r.returnMethod, "https://schema.org/ReturnByMail")
+  assert.equal(r.refundType, "https://schema.org/FullRefund")
+  assert.match(JSON.stringify(CONTENT_PAGES.retourneren.blocks), /betalen we alle betalingen .* terug/)
   assert.equal(r.returnFees, "https://schema.org/ReturnFeesCustomerResponsibility")
   assert.equal(r.merchantReturnLink, "https://rcchoice.nl/nl/content/retourneren")
   // de retourpagina bestaat en noemt dezelfde termijn
