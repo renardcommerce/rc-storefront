@@ -3,6 +3,8 @@ import { Suspense } from "react"
 
 import { stripBrand } from "@lib/util/brand"
 import { ProductFilters } from "@lib/util/product-filters"
+import { CategoryContent as Content } from "@lib/content/categories"
+import CategoryContent from "@modules/categories/components/category-content"
 import PageHeader from "@modules/store/components/page-header"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
@@ -16,12 +18,15 @@ export default function CategoryTemplate({
   page,
   countryCode,
   filters,
+  content,
 }: {
   category: HttpTypes.StoreProductCategory
   sortBy?: SortOptions
   page?: string
   countryCode: string
   filters?: ProductFilters
+  /** Eigen tekst (intro, uitleg, FAQ); alleen op pagina 1 zonder filters. */
+  content?: Content | null
 }) {
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
@@ -51,9 +56,12 @@ export default function CategoryTemplate({
         title={stripBrand(category.name)}
         titleTestId="category-page-title"
       >
-        {category.description && (
-          <p className="mt-3 max-w-2xl text-body text-muted">
-            {category.description}
+        {(content?.intro || category.description) && (
+          <p
+            className="mt-3 max-w-2xl text-body text-muted"
+            data-testid="category-intro"
+          >
+            {content?.intro || category.description}
           </p>
         )}
       </PageHeader>
@@ -87,6 +95,9 @@ export default function CategoryTemplate({
           hideFilters={["categorie"]}
         />
       </Suspense>
+      {content && (
+        <CategoryContent name={stripBrand(category.name)} content={content} />
+      )}
     </div>
   )
 }
