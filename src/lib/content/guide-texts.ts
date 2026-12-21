@@ -1,6 +1,6 @@
 // Koopgidsen 4 t/m 10 (plan: docs/seo/zichtbaarheid-plan.md, sectie 5).
 // Zelfde regels als guides.ts: eigen tekst, specificaties alleen uit onze
-// productdata in Medusa (stand 21-12-2026), geen prijzen of voorraad.
+// productdata in Medusa (nagelezen tegen de data op 22-12-2026), geen prijzen of voorraad.
 // Alle zeven staan op concept tot R ze gelezen heeft.
 import { LENGTES } from "./category-texts"
 import type { Guide } from "./guides"
@@ -32,7 +32,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       { type: "h", text: "Is een platte kabel even snel als een ronde?" },
       {
         type: "p",
-        text: "Bij ons wel. De categorie bepaalt de maximale snelheid, niet de vorm. Onze platte en onze ronde CAT8-kabel ondersteunen allebei tot 40 Gbps. Die snelheid haal je alleen als je modem, router, switch en het aangesloten apparaat haar ook ondersteunen.",
+        text: "Bij ons wel. De categorie bepaalt de maximale snelheid, niet de vorm. Onze platte en onze ronde CAT8-kabel ondersteunen allebei tot 40 Gbps. Die snelheid haal je alleen als je modem, router, switch en het aangesloten apparaat die ook ondersteunen.",
       },
       { type: "h", text: "Wanneer kies je plat?" },
       {
@@ -91,7 +91,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
     blocks: [
       {
         type: "p",
-        text: "Je pc, laptop of videokaart heeft een DisplayPort-uitgang en je monitor, tv of beamer heeft HDMI. Je kunt dat op drie manieren verbinden: met een kabel, met een compacte adapter of met een adapterkabel. Alle drie werken zonder software of drivers.",
+        text: "Je pc, laptop of videokaart heeft een DisplayPort-uitgang en je monitor, tv of beamer heeft HDMI. Je kunt dat op drie manieren verbinden: met een kabel, met een compacte adapter of met een adapterkabel. Alle drie zijn plug & play: software installeren is meestal niet nodig.",
       },
       { type: "h", text: "De drie mogelijkheden" },
       {
@@ -122,7 +122,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       { type: "h", text: "Let op de richting" },
       {
         type: "p",
-        text: "Een DisplayPort naar HDMI-kabel of -adapter werkt in één richting: van een DisplayPort-bron naar een HDMI-scherm. Wil je het omgekeerde, een HDMI-bron op een DisplayPort-scherm, dan heb je een HDMI naar DisplayPort-adapter nodig. Die is actief en krijgt voeding via USB.",
+        text: "Een DisplayPort naar HDMI-kabel of -adapter werkt in één richting: van een DisplayPort-bron naar een HDMI-scherm. Wil je het omgekeerde, een HDMI-bron op een DisplayPort-scherm, dan heb je een HDMI naar DisplayPort-kabel of een actieve adapter nodig. De actieve kabel en adapterkabel krijgen voeding via USB.",
       },
       { type: "h", text: "Resolutie en hertz" },
       {
@@ -131,7 +131,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       },
       {
         type: "p",
-        text: "Je haalt de resolutie alleen als je bron, je scherm en de instellingen haar ondersteunen. Bij een adapter moet ook je HDMI-kabel het aankunnen.",
+        text: "Je haalt de resolutie alleen als je bron, je scherm en de instellingen die ondersteunen. Bij een adapter moet ook je HDMI-kabel het aankunnen.",
       },
       { type: "h", text: "Beeld en geluid" },
       {
@@ -190,7 +190,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       },
       {
         type: "p",
-        text: "Het werkt naar twee kanten. Een 4K 30Hz-kabel beperkt een 4K 60Hz-scherm tot 30 beelden per seconde. Een kabel voor een hogere resolutie werkt ook op een scherm met een lagere resolutie.",
+        text: "De zwakste schakel bepaalt het beeld. Een 4K 30Hz-kabel beperkt een 4K 60Hz-scherm tot 30 beelden per seconde. Een kabel voor een hogere resolutie werkt ook op een scherm met een lagere resolutie.",
       },
       { type: "h", text: "Welke uitvoeringen zijn er?" },
       {
@@ -211,7 +211,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       { type: "h", text: "En de richting?" },
       {
         type: "p",
-        text: "Alle uitvoeringen werken van een DisplayPort-bron naar een HDMI-scherm, niet andersom. Voor een HDMI-bron op een DisplayPort-scherm is er een HDMI naar DisplayPort-adapter met USB-voeding, voor 4K 60Hz.",
+        text: "Alle uitvoeringen werken van een DisplayPort-bron naar een HDMI-scherm, niet andersom. Voor een HDMI-bron op een DisplayPort-scherm is er een actieve HDMI naar DisplayPort-kabel of -adapterkabel met USB-voeding, tot 4K 60Hz.",
       },
       { type: "link", text: "Bekijk DisplayPort naar HDMI", href: "/categories/displayport-naar-hdmi" },
       {
@@ -244,7 +244,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       },
       {
         type: "p",
-        text: "Mini DisplayPort is ook iets anders dan USB-C. Controleer de aansluiting goed voordat je bestelt.",
+        text: "Mini DisplayPort is ook iets anders dan USB-C. Controleer de aansluiting goed voordat je bestelt. Heeft je laptop of pc alleen een HDMI- of USB-C-uitgang, dan heb je een andere kabel nodig dan in deze gids staat.",
       },
       { type: "h", text: "Stap 2: welke ingang heeft je scherm?" },
       {
@@ -277,7 +277,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       },
       {
         type: "p",
-        text: "De kabels en adapters zijn plug & play: je hoeft geen software of drivers te installeren.",
+        text: "De kabels en adapters zijn plug & play: software of drivers installeren is meestal niet nodig.",
       },
       { type: "h", text: "Krijg je ook geluid?" },
       {
@@ -308,7 +308,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
     blocks: [
       {
         type: "p",
-        text: "Met een Mini DisplayPort naar HDMI-kabel of -adapterkabel sluit je een laptop of pc met Mini DisplayPort aan op een monitor, tv of beamer met HDMI. Vijf dingen om op te letten voordat je bestelt.",
+        text: "Met een Mini DisplayPort naar HDMI-kabel of -adapterkabel sluit je een laptop, pc of Mac met Mini DisplayPort aan op een monitor, tv of beamer met HDMI. Vijf dingen om op te letten voordat je bestelt.",
       },
       { type: "h", text: "1. Heb je echt Mini DisplayPort?" },
       {
@@ -320,7 +320,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
         type: "ul",
         items: [
           "Kabel: je gaat in één keer van je laptop naar het scherm. De kabels zijn er in 1,8 en 3 meter.",
-          "Adapterkabel: kort, met een HDMI-aansluiting (Mini DisplayPort male naar HDMI female). Je steekt er een losse HDMI-kabel in. Handig als je al een HDMI-kabel hebt.",
+          "Adapterkabel: met een HDMI-aansluiting (Mini DisplayPort male naar HDMI female). Je steekt er een losse HDMI-kabel in. Handig als je al een HDMI-kabel hebt.",
         ],
       },
       { type: "h", text: "3. 4K 30Hz of 4K 60Hz?" },
@@ -391,7 +391,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       },
       {
         type: "p",
-        text: "De adapterkabel is compact en zwart. Aan de ene kant zit de DisplayPort-stekker voor je pc of laptop, aan de andere kant de VGA-aansluiting waar je de VGA-kabel van je scherm in steekt. De afstand naar het scherm overbrug je dus met je eigen VGA-kabel.",
+        text: "De adapterkabel is compact en zwart, en is er ook met een sterke, flexibele nylon mantel. Aan de ene kant zit de DisplayPort-stekker voor je pc of laptop, aan de andere kant de VGA-aansluiting waar je de VGA-kabel van je scherm in steekt. De afstand naar het scherm overbrug je dus met je eigen VGA-kabel.",
       },
       { type: "h", text: "Zo sluit je het aan" },
       {
@@ -427,7 +427,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
         items: [
           "Een oude VGA-monitor als extra scherm op je werkplek.",
           "Een presentatie via een VGA-beamer.",
-          "Een scherm dat je nog hebt staan gebruiken met een moderne pc of videokaart.",
+          "Een scherm dat je nog hebt staan, opnieuw gebruiken met een moderne pc of videokaart.",
         ],
       },
       { type: "h", text: "Heeft je scherm ook HDMI?" },

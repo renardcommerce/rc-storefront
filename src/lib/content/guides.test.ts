@@ -93,6 +93,12 @@ test("koopgidsen: specificaties gelijk aan de productdata", () => {
   // Gids 4 t/m 10, bron: producttitels en -omschrijvingen (21-12-2026).
   const g = (slug: string) => JSON.stringify(GUIDES[slug])
   assert.match(g("platte-of-ronde-netwerkkabel"), /allebei tot 40 Gbps/)
+  // Nagelezen tegen de productdata op 22-12-2026.
+  assert.match(g("welke-netwerkkabel-heb-ik-nodig"), /bedoeld voor gebruik binnen/)
+  assert.match(g("displayport-naar-hdmi-kabel-of-adapter"), /software installeren is meestal niet nodig/)
+  assert.match(g("displayport-naar-hdmi-kabel-of-adapter"), /actieve kabel en adapterkabel krijgen voeding via USB/)
+  assert.match(g("laptop-aansluiten-op-tv-of-monitor"), /HDMI- of USB-C-uitgang/)
+  assert.doesNotMatch(all, /niet hoeft te vervangen|in een minuut|gereedschap/)
   assert.match(g("displayport-naar-hdmi-kabel-of-adapter"), /1, 1,8, 2 en 3 meter/)
   for (const w of ["4K 30Hz", "4K 60Hz", "4K 120Hz", "8K 60Hz", "USB-voeding"]) {
     assert.ok(g("4k-30hz-of-60hz-displayport-naar-hdmi").includes(w), `gids 6: "${w}" ontbreekt`)
