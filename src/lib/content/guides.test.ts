@@ -102,6 +102,15 @@ test("CAT6-nuance: standaard en eigen opgave staan naast elkaar", () => {
   }
 })
 
+test("gids 7: alleen wat te bestellen is, met de juiste cijfers", () => {
+  const g = JSON.stringify(GUIDES[CONCEPT])
+  for (const w of ["1,8 of 3 meter", "4K 30Hz is er een kabel van 3 meter", "compacte adapter voor 4K 60Hz", "Full HD bij 60Hz"]) {
+    assert.ok(g.includes(w), `"${w}" ontbreekt`)
+  }
+  // Niet bestelbaar op 24-12-2026: DisplayPort naar DisplayPort en Mini DisplayPort-kabels met vaste lengte.
+  assert.doesNotMatch(g, /naar DisplayPort:|DisplayPort-kabel van 1, 2/)
+})
+
 test("koopgidsen in concept staan niet in de sitemap", () => {
   const published = publishedGuideSlugs()
   for (const [slug, g] of Object.entries(GUIDES)) {
