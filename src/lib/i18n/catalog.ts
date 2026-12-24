@@ -2,8 +2,9 @@
 // Sleutel = handle. Ontbreekt een vertaling, dan blijft de Nederlandse naam staan.
 import type { HttpTypes } from "@medusajs/types"
 
-import { frProducts } from "@lib/content/fr/products"
-import { frSpacesDeep } from "./spaces"
+import { enProducts } from "@lib/content/en/products"
+import { frProducts, type LocalProductText } from "@lib/content/fr/products"
+import { localSpaces } from "./spaces"
 import type { Lang } from "./markets"
 
 const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
@@ -27,7 +28,29 @@ const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
     "usb-3": "USB 3.0",
     "usb-c": "USB-C",
   },
+  // CONCEPT: nog niet nagelezen door een moedertaalspreker.
+  en: {
+    netwerkkabels: "Network cables",
+    "platte-netwerkkabels": "Flat network cables",
+    "rj45-koppelstukken": "Couplers & splitters",
+    cat6: "CAT6",
+    cat7: "CAT7",
+    cat8: "CAT8",
+    "audio-video": "Audio and video",
+    displayport: "DisplayPort",
+    "displayport-naar-hdmi": "DisplayPort to HDMI",
+    "mini-displayport": "Mini DisplayPort",
+    hdmi: "HDMI",
+    "mini-hdmi": "Mini HDMI",
+    "micro-hdmi": "Micro HDMI",
+    "usb-c-video": "USB-C video",
+    "usb-kabels": "USB cables",
+    "usb-3": "USB 3.0",
+    "usb-c": "USB-C",
+  },
 }
+
+const PRODUCTS: Partial<Record<Lang, Record<string, LocalProductText>>> = { fr: frProducts, en: enProducts }
 
 export function categoryName(handle: string | null | undefined, name: string, lang: Lang): string {
   return CATEGORY_NAMES[lang]?.[handle ?? ""] ?? name
@@ -70,10 +93,10 @@ export function localItems<T extends WithItems | null>(order: T, lang: Lang): T 
 /** Product met vertaalde titel, omschrijving en categorienamen. */
 export function localProduct<T extends HttpTypes.StoreProduct>(p: T, lang: Lang): T {
   if (lang === "nl") return p
-  const own = lang === "fr" ? frProducts[p.handle ?? ""] : undefined
+  const own = PRODUCTS[lang]?.[p.handle ?? ""]
   return {
     ...p,
-    ...(own ? frSpacesDeep({ title: own.title, ...(p.description ? { description: own.description } : {}) }) : {}),
+    ...(own ? localSpaces({ title: own.title, ...(p.description ? { description: own.description } : {}) }, lang) : {}),
     ...(p.categories ? { categories: p.categories.map((c) => localCategory(c, lang)) } : {}),
   }
 }
