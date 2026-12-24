@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { GUIDES, guideWordCount, guidesForCategory, guidesForProduct, publishedGuideSlugs, relatedGuides } from "./guides"
+import { GUIDES, guideWordCount, guidesForCategory, guidesForProduct, GUIDE_PRODUCTS, publishedGuideSlugs, relatedGuides } from "./guides"
 import { CONTENT_PAGES } from "./pages"
 import { PRODUCT_TEXT_HANDLES } from "./product-texts"
 import { CATEGORY_CONTENT_HANDLES, categoryContent } from "./categories"
@@ -76,6 +76,15 @@ test("koopgidsen op het product: elk bestelbaar product heeft er 2 of 3, passend
   assert.equal(eerste("internet-kabel-koppelstuk"), "netwerkkabel-verlengen")
   assert.deepEqual(guidesForProduct("bestaat-niet"), [])
   assert.deepEqual(guidesForProduct(null), [])
+})
+
+test("producten bij de gids: elke gids 1 tot 3 bekende producten, geen dubbele", () => {
+  assert.deepEqual(Object.keys(GUIDE_PRODUCTS).sort(), publishedGuideSlugs().sort())
+  for (const [slug, handles] of Object.entries(GUIDE_PRODUCTS)) {
+    assert.ok(handles.length >= 1 && handles.length <= 3, slug)
+    assert.equal(new Set(handles).size, handles.length, slug)
+    for (const h of handles) assert.ok(PRODUCT_TEXT_HANDLES.includes(h), `${slug}: onbekend product ${h}`)
+  }
 })
 
 test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepubliceerd", () => {

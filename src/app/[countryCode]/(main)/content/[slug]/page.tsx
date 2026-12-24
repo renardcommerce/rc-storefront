@@ -3,6 +3,7 @@ import { isLegalConcept, localPage, localTitles } from "@lib/content/local"
 import { getLang, getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { Suspense } from "react"
 
 import { clx } from "@medusajs/ui"
 import { ChevronDown } from "lucide-react"
@@ -15,6 +16,7 @@ import {
 } from "@lib/content/pages"
 import { GUIDES, GUIDE_CONCEPT_LABEL, relatedGuides } from "@lib/content/guides"
 import { withSeo } from "@lib/seo"
+import GuideProducts from "@modules/content/components/guide-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import PrintButton from "@modules/common/components/print-button"
 import { badgeClass, buttonClass } from "@modules/common/components/ui/styles"
@@ -183,6 +185,11 @@ export default async function ContentPage(props: Props) {
           </>
         ) : (
           page.blocks.map((b, i) => <Block key={i} block={b} />)
+        )}
+        {guide && !guide.concept && (
+          <Suspense fallback={null}>
+            <GuideProducts slug={slug} countryCode={countryCode} />
+          </Suspense>
         )}
         {moreGuides.length > 0 && (
           <nav
