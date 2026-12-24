@@ -8,7 +8,8 @@ Volgorde: 0 → A → B → C. Eén stap tegelijk; pas verder als de test groen 
 - **Startzin van R:** "start draaiboek". Lees dan `CLAUDE.md`, dit draaiboek en het blok OVERDRACHT, en begin bij stap 0.
 - **Stand 24-12-2026 (avond): 0, A, B en C zijn gedaan. Het draaiboek is klaar.** Zie "Uitkomst" hieronder.
 - R gaf op 24-12 toestemming om 0, A, B en C zelf uit te voeren. Voor nieuwe stappen in Coolify geldt weer: eerst "ja".
-- **Open PR's, niet mergen zonder "ja":** #159 (koopgidsen 11 en 12, concept) en rc-medusa #37 (loginlimiet van 10 naar 5).
+- **Open PR, niet mergen zonder "ja":** rc-medusa #44 (tweestapsverificatie voor de admin en een vaste sessieduur).
+- **rc-medusa draait `85d7a07`** (#37, sinds 24-12 17:18 UTC). Terug kan via **Rollback** naar `5e85f34`.
 - Controles na elke stap: `node scripts/smoke.mjs --index aan`, hetzelfde met `--country be`, `node scripts/redirect-check.mjs`, `node scripts/feed-check.mjs`, `node scripts/seo-check.mjs`.
 
 ### Uitkomst (24-12-2026)
@@ -128,7 +129,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 - IndexNow (sinds 22-12, #113): de site meldt de adressen uit de sitemap zelf aan Bing, twee minuten na elke start van de server (dus na elke deploy), alleen op productie met indexering aan (`src/instrumentation.ts`, `src/lib/seo/indexnow.ts`). Het sleutelbestand staat in `public/` en is openbaar; de sleutel is geen geheim. Met de hand: `node scripts/indexnow.mjs` (`--dry` toont alleen wat er gemeld zou worden).
 - 166 producten, 14 bestelbaar. 18 categorieën, waarvan 2 nieuw sinds 21-12: Platte netwerkkabels (44 producten) en DisplayPort naar HDMI (17 producten).
 - Eigen tekst (ronde 2, live sinds 22-12): de 14 bestelbare productpagina's hebben een eigen specificatietabel, "Geschikt voor" en 4 vragen (`src/lib/content/product-texts.ts`, sleutel = handle); de homepage heeft een korte intro met links naar Netwerkkabels, Audio & Video en 7 subcategorieën (`home.ts`); 8 categorieën hebben tekst en FAQ. De 152 andere productpagina's zijn ongewijzigd.
-- Kennisbank: 10 koopgidsen, **alle 10 gepubliceerd** (gids 7 sinds 24-12, #138; de rest sinds 22-12: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). Gids 7 (`laptop-aansluiten-op-tv-of-monitor`) is op 24-12 herschreven (#127) en gaat alleen over DisplayPort en Mini DisplayPort. De sitemap heeft nu 84 adressen. Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 10).
+- Kennisbank: 12 koopgidsen, **alle 12 gepubliceerd** (gids 11 en 12 sinds 24-12, #159; gids 7 sinds 24-12, #138; de rest sinds 22-12: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). Gids 7 (`laptop-aansluiten-op-tv-of-monitor`) is op 24-12 herschreven (#127) en gaat alleen over DisplayPort en Mini DisplayPort. De sitemap heeft nu 88 adressen. Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 12).
 - Merge op 22-12: #109 (ronde 2: productteksten, homepage-intro, koopgids 4 t/m 10 als concept, CAT6-nuance). Controle na de deploy op 22-12:
   - smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen (14 per land), redirect-check 34 van 34;
   - live nagelopen voor NL en BE: 28 productpagina's (blok aanwezig, 4 vragen, 1 `FAQPage`, 1 H1), 20 gidspagina's (noindex, CONCEPT-label), homepage (9 links), CAT6 en Netwerkkabels (nuance staat erin, tabel houdt 1000 Mbps); sitemap 64 URL's, geen gids erin;
@@ -240,14 +241,23 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Testklant** `checkout-test@example.invalid` verwijderd (akkoord R; geen bestellingen). Weer 9 klanten. Ingelogd in de admin laden ook bestellingen (9), producten (166) en voorraad (166) op 2.25.
   - De back-up van 15:12 UTC is na de terugzettest van de pc verwijderd, net als de tijdelijke databases.
 
+- Negende ronde 24-12 (avond, beveiliging en inlog, opdracht van R):
+  - **Loginlimiet live (rc-medusa #37, `85d7a07`):** alleen mislukte logins tellen, 5 per e-mailadres per 15 minuten. Geldt voor klant en admin en voor elke schrijfwijze van het adres. Back-up vooraf: 17:15:57 UTC, 763 KB, ook op S3. Live getest met een verzonnen adres: 5 keer 401, daarna 429. Verder groen: `/health`, admin-loginpagina, smoke NL en BE, feed, redirects 34 van 34, checkout in de browser tot de betaalstap (NL). Geen mislukt verzoek gezien bij de wissel.
+  - **Klantcookie (#161, `e58cb39`):** `_medusa_jwt` blijft 1 dag staan, net als de login zelf (was 7 dagen). Cookieoverzicht aangepast in NL, FR en EN.
+  - **Koopgidsen 11 en 12 gepubliceerd (#159, `97b8833`):** eerst getoetst aan de 166 producten. Frans en Engels staan achter de vlag.
+  - **Admin extra afschermen: rc-medusa #44 (open).** Keuze: de ingebouwde tweestapsverificatie van Medusa (gratis, app op de telefoon plus herstelcodes). Een tweede wachtwoord via Traefik basicAuth is plan B: niet uitgeprobeerd, en het kan botsen met het inloggen van de admin. De PR stopt een adminsessie ook altijd 10 uur na het inloggen en zet de admincookie op SameSite=Strict. R maakt de sleutel zelf; stappen in `docs/ADMIN-MFA.md` van rc-medusa. Getest in CI zonder Redis; met Redis (productie) nog niet.
+  - **Cookies nagelopen:** de inlogcookies van admin en klant zijn HttpOnly en Secure; klant SameSite=Strict, admin Lax (wordt Strict met #44).
+  - **2FA per dienst:** klikpaden in `docs/2fa-klikpaden.md`.
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
-| rc-medusa #37: loginlimiet van 10 naar 5 pogingen per kwartier. Gelukte logins tellen ook mee | R beslist | open |
-| Indexering van gids 7 aanvragen in Search Console | R beslist | open |
+| rc-medusa #44: tweestapsverificatie voor de admin. Na "ja": back-up, R zet `AUTH_MFA_ENCRYPTION_KEY` in Coolify, merge, Redeploy, R koppelt de telefoon | R beslist | open |
+| 2FA aanzetten bij de diensten waar het nog uit staat (`docs/2fa-klikpaden.md`) | R, met telefoon | open, eerst Coolify |
+| Indexering van gids 7, 11 en 12 aanvragen in Search Console | R beslist | open |
 | Klantenservice per e-mail ook in het Engels beloven (Frans is al akkoord) | R beslist | open, vóór Engels live gaat |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
@@ -267,7 +277,6 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Link op renardcommerce.com wijst nog naar `shop.rcchoice.nl` | chat RC WEB (andere repo) | niet hier |
 | Verwerkersovereenkomsten ChannelDock/E-Freight en Hetzner bevestigen | R | open |
 | Healthcheck-screenshot Coolify (V3) | R | open |
-| Koopgidsen 11 en 12 lezen en publiceren (#159); daarna Frans en Engels erbij | R leest | open |
 | Overige tekstvoorstellen uit `docs/seo/kansenlijst.md` (5, 6, 7 en 9) | R kiest | open |
 | Klein, niet gepland: postcodecontrole in de checkout; geen MPN in de feed (zit niet in de productdata); Tag Manager-container "Renard Commerce" nooit geopend | — | — |
 
