@@ -97,6 +97,13 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - GitHub: Dependabot-beveiligingsupdates staan aan voor rc-storefront en rc-medusa; rc-coming-soon is privé.
   - Deploys: bij de gemeten wissels ging steeds 1 verzoek mis (502 of geen antwoord). Dat blijft tot de stappen in Coolify gedaan zijn.
 
+- Zesde ronde 24-12 (akkoord R per nummer):
+  - **Gemerged, één voor één, elk live gecontroleerd:** #140 (kleine beveiligingsfixes, `cf2ec61`), #144 (pakketten, `04b3de9`; Dependabot #132 t/m #137 zijn daarna gesloten), #142 (Frans: winkelwagen, afrekenen, account, `5bbf68d`) en #143 (Frans: juridisch, concept, `9faad1d`). Na elke merge: smoke NL en BE groen (6 betaalmethodes), redirects 34 van 34, SEO- en feedcontrole goed, checkout met testgegevens tot en met de betaalstap. Na #142 en #143: tekst van 91 pagina's en canonical/hreflang van 84 adressen gelijk aan ervoor.
+  - **Extra bij #140:** cookiebanner werkt, zonder toestemming laadt er niets van Google, na akkoord stuurt GA4 `G-NVK7MCYD1W` een `page_view`; doorsturen naar `pay.ideal.nl` werkt (niet betaald, de open betaling verloopt vanzelf). Eén CSP-melding in de console: een meetpixel van Google op het landdomein van de bezoeker (`www.google.la` bij de test). Alleen `.com`, `.nl` en `.be` zijn toegestaan; dat was vóór #140 al zo. Bezoekers uit NL en BE raakt het niet.
+  - **Engels (concept, achter dezelfde flag):** #146 gemerged (winkel, 14 producten, categorieën, 10 gidsen, `d418ee9`) en #148 (juridisch als concept, plus de Franse klantenservice en betaalmethodes, `b46ae69`). Na beide: dezelfde controles groen, 91 pagina's gelijk, `/fr` en `/en` niet bereikbaar op live en niet in de sitemap. Open: #149 (winkelwagen, afrekenen, account). Nalezen: `engels-nalezen.html` en `frans-nalezen-juridisch.html` in de projectmap van R. Duits wordt niet gebouwd (R 24-12).
+  - **Open, wacht op R:** #147 (FAQ en voorwaarden noemen alle zes betaalmethodes; zichtbaar en juridisch), #149, en rc-medusa #36 samen met de stappen in Coolify.
+  - Deploys: bij elke wissel gingen 1 of 2 verzoeken mis, tot de stappen in Coolify gedaan zijn.
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
@@ -105,8 +112,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Stappen in Coolify (`docs/deploy/zero-downtime.md`) tegen de 502 bij een deploy; daarna meet C de volgende deploy | R (Coolify) | open, akkoord 24-12 |
 | Headers op `api.rcchoice.nl` via labels (stappen in het rapport aan R), na het punt hierboven | R (Coolify) | open, akkoord 24-12 |
 | rc-medusa #36 (Medusa 2.25.4): back-up, merge, redeploy, controle | R beslist | open |
-| #140, #142, #143 en #144 mergen | R beslist | open |
-| Franse teksten laten nalezen, de juridische door een jurist | R | open |
+| #147 (betaalmethodes in FAQ en voorwaarden) en #149 (Engels afrekenen en account) mergen | R beslist | open |
+| Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
