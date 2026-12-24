@@ -44,6 +44,10 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - #115 gemerged (`1b50569`): (1) alleen `nl` en `be` zijn geldige landen (`src/app/[countryCode]/layout.tsx`), de rest is 404; robots, sitemap, IndexNow-sleutel, feeds en favicon blijven 200. (2) `/products/<handle>` zonder landcode: de middleware vraagt Medusa of het product bestaat (1 uur cache, max. 3 s) en stuurt dan met 301 naar `/nl/products/<handle>`; anders naar de categorie, zoals eerst. Google haalt die paden zonder landcode uit de paginadata; de zichtbare links hebben altijd `/nl` of `/be`. Smoke NL en BE groen (met twee nieuwe stappen), 97 van 97 oude Shopify-paden goed.
   - Sitemap opnieuw ingediend in Search Console: Succesvol, 82 pagina's, gelezen op 24-12. "Oplossing valideren" niet aangeklikt: de vier adressen blijven een omleiding (nu naar het product), dus Google zou de validatie afkeuren. De validatie van de 15 404's loopt nog (sinds 21-12).
   - Bing: `site:rcchoice.nl` geeft op 24-12 nog geen resultaten. Webmaster Tools niet gelezen (Bing vroeg om opnieuw in te loggen), dus of de 82 adressen verwerkt zijn is niet bekend.
+- Tweede ronde 24-12:
+  - Thema: tot nu toe volgde de shop zonder eigen keuze het apparaat (`prefers-color-scheme`). #117 maakt licht de standaard voor iedereen die nog niets gekozen heeft; de knop in de header bewaart de keuze in localStorage (`rc-theme`, geen cookie, geen tracking). **#117 is open en wacht op "ja" van R.** In de preview gecontroleerd op homepage en productpagina, licht en donker.
+  - Winkelnaam en logo (alleen gelezen): Merchant Center 767180961 heeft als bedrijfsnaam **Renard Commerce**. Dat is ook de winkelnaam die klanten zien bij gratis vermeldingen en advertenties; de site, het logo en de sitenaam heten RC Choice. Google: de bedrijfsnaam mag de bedrijfsnaam of de websitenaam zijn (answer/12159159); een logo wordt afgekeurd als het bij een ander bedrijf hoort of niet bij de huidige merkuitstraling past (answer/15098801).
+  - Advies: geen Renard Commerce-logo uploaden, maar de bedrijfsnaam in Merchant Center op "RC Choice" zetten en daar het RC Choice-logo bij houden. Het Organization-schema blijft zoals het is: `name` RC Choice (Google wil dezelfde naam als de sitenaam), `legalName` Renard Commerce. Niets gewijzigd.
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
@@ -53,9 +57,11 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
+| #117 (licht als standaardthema) mergen | C, na "ja" van R | open |
+| Merchant Center: bedrijfsnaam "Renard Commerce" wijzigen in "RC Choice" (dan passen naam, site en logo bij elkaar). Google waarschuwt voor tijdelijke schommelingen; zichtbaar na de volgende feedverwerking | C, na "ja" van R | open, vóór de logo-upload |
 | Merchant Center: vierkant logo staat op "wordt beoordeeld"; rechthoekig logo is afgekeurd (22-12). Nieuw bestand staat klaar: `merk/rc-choice-logo-2x1-horizontaal.png` (naast de repo) | uploaden na "ja" van R | vierkant: lezen vanaf 30-12-2026 |
 | Klantenservicekanalen in Merchant Center: voorkeursmethode kiezen en op "Doorgaan" klikken (formulier is verder al ingevuld) | R zelf, of C na "ja" met de gekozen voorkeursmethode | open |
-| Bing Webmaster Tools: lezen of de sitemap op 82 URL's staat en of er pagina's geïndexeerd zijn (24-12 niet gelukt: niet ingelogd) | C leest | volgende sessie |
+| Bing Webmaster Tools: lezen of de sitemap op 82 URL's staat en of er pagina's geïndexeerd zijn (24-12 niet gelukt: niet ingelogd) | C leest | als R inlogt; op 24-12 besloten: laten staan |
 | `cdn.rcchoice.nl/` toont de standaardpagina van nginx en Google heeft die gezien. Netter: de root een 404 laten geven. Onschuldig; de foto's werken gewoon | R (server), of C na "ja" | open, geen haast |
 | Bedrijfsprofiel: servicegebied België stond 21-12 "in behandeling" | C leest de status | volgende sessie |
 | Search Console: validatie van de 404's loopt sinds 21-12; nieuwe 404's toevoegen aan `docs/seo/shopify-oude-urls.txt`; ook kijken of de 4 adressen `/products/…` nu naar het product gaan | C | wekelijks kijken |
@@ -85,7 +91,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | IndexNow-PR mergen | ja (22-12) | gemerged (#113, `701dffe`), sleutelbestand live, melding met de hand gaf 202 |
 | Sitemap opnieuw indienen in Search Console en Bing | ja (22-12) | gedaan 22-12; Search Console toont 82 pagina's, Bing verwerkt nog |
 | Search Console koppelen aan Merchant Center 767180961 | ja (22-12) | gekoppeld 22-12 |
-| Nieuw rechthoekig logo uploaden in Merchant Center | nog niet (22-12) | bestand klaar, niet geüpload |
+| Nieuw rechthoekig logo uploaden in Merchant Center | nog niet (22-12, 24-12) | bestand klaar, niet geüpload |
 | Klantenservicekanalen valideren | alleen uitzoeken | bekeken 22-12, niets ingevuld of verstuurd |
 | Fouten uit Search Console en de 404 in de root oplossen en mergen | ja (24-12) | gemerged (#115, `1b50569`), smoke NL en BE groen |
 | Sitemap opnieuw indienen in Search Console | ja (24-12) | gedaan 24-12, 82 pagina's |
