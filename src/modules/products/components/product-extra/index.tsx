@@ -2,6 +2,7 @@ import { getT } from "@lib/i18n/server"
 import { Check, ChevronDown, X } from "lucide-react"
 
 import type { ProductText } from "@lib/content/product-texts"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 // Eigen tekst per product (src/lib/content/product-texts.ts): "geschikt voor"
 // en veelgestelde vragen. Server-componenten zonder JavaScript.
@@ -68,5 +69,31 @@ export function ProductFaq({ text }: { text: ProductText }) {
         ))}
       </div>
     </section>
+  )
+}
+
+/** Links naar de koopgidsen die bij dit product passen. */
+export function ProductGuides({ guides }: { guides: { slug: string; title: string }[] }) {
+  const t = getT()
+  if (!guides.length) return null
+
+  return (
+    <nav className="mt-10" data-testid="product-guides" aria-labelledby="product-guides-title">
+      <h2 id="product-guides-title" className="text-h3 text-ink">
+        {t("category.guides")}
+      </h2>
+      <ul className="mt-3 flex flex-col gap-y-1">
+        {guides.map((g) => (
+          <li key={g.slug}>
+            <LocalizedClientLink
+              href={`/content/${g.slug}`}
+              className="inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink focus-visible:outline-none focus-visible:shadow-focus"
+            >
+              {g.title}
+            </LocalizedClientLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

@@ -263,6 +263,25 @@ export const guidesForCategory = (handle: string): { slug: string; title: string
     .filter(([, g]) => !g.concept && g.categories.includes(handle))
     .map(([slug, g]) => ({ slug, title: g.title }))
 
+// Gidsen per soort product, de meest passende eerst. Het patroon wordt met de handle vergeleken;
+// het eerste dat past, telt.
+const PRODUCT_GUIDES: [RegExp, string[]][] = [
+  [/koppelstuk/, ["netwerkkabel-verlengen", "welke-netwerkkabel-heb-ik-nodig"]],
+  [/^internetkabel-/, ["welke-netwerkkabel-heb-ik-nodig", "verschil-cat6-cat7-cat8", "platte-of-ronde-netwerkkabel"]],
+  [/^mini-displayport-naar-hdmi/, ["mini-displayport-naar-hdmi-waar-op-letten", "laptop-aansluiten-op-tv-of-monitor"]],
+  [/^displayport-naar-vga/, ["displayport-naar-vga-oude-monitor-of-beamer", "laptop-aansluiten-op-tv-of-monitor"]],
+  [
+    /^displayport-naar-hdmi/,
+    ["displayport-naar-hdmi-kabel-of-adapter", "4k-30hz-of-60hz-displayport-naar-hdmi", "laptop-aansluiten-op-tv-of-monitor"],
+  ],
+]
+
+/** Gepubliceerde gidsen die bij een product horen (blok "Koopgidsen" op de productpagina). */
+export const guidesForProduct = (handle: string | undefined | null): { slug: string; title: string }[] =>
+  (PRODUCT_GUIDES.find(([re]) => re.test(handle ?? ""))?.[1] ?? [])
+    .filter((slug) => GUIDES[slug] && !GUIDES[slug].concept)
+    .map((slug) => ({ slug, title: GUIDES[slug].title }))
+
 /** Slugs van gepubliceerde gidsen (voor de sitemap en voor links). */
 export const publishedGuideSlugs = (): string[] =>
   Object.entries(GUIDES)
