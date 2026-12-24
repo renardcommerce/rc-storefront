@@ -10,6 +10,9 @@
  * - De query (bv. ?pr_prod_strat=…, ?variant=…) wordt weggegooid door de middleware.
  * - Oud product dat nog bestaat → dat product (match op type, specificatie en EAN, zie OLD_PRODUCTS).
  *   Bestaat het niet meer → de best passende categorie, nooit de homepage.
+ * - Handle van een product dat nu in de shop staat (/products/<huidige handle>) → dat product. Google haalt
+ *   zulke paden zonder landcode uit de paginadata. De middleware vraagt Medusa of de handle bestaat
+ *   (zie unmappedProductHandle).
  *
  * Bron van de oude paden: Search Console (404-rapport) en het Wayback Machine-archief van rcchoice.nl.
  * Controle tegen een draaiende shop: node scripts/shopify-redirect-check.mjs --shop <url>
@@ -118,6 +121,21 @@ export function productRedirect(handle: string): string {
   if (OLD_PRODUCTS[zonderNummer]) return OLD_PRODUCTS[zonderNummer]
   return categoryForHandle(h)
 }
+
+/**
+ * Producthandle uit /products/<h> of /collections/<c>/products/<h> die niet in OLD_PRODUCTS staat.
+ * Zo'n handle kan van een huidig product zijn; de aanroeper controleert dat. Anders null.
+ */
+export function unmappedProductHandle(pathname: string): string | null {
+  const seg = pathname.toLowerCase().split("/").filter(Boolean)
+  const handle =
+    seg[0] === "products" ? seg[1] : seg[0] === "collections" && seg[2] === "products" ? seg[3] : undefined
+  if (!handle || handle.length > 200 || !/^[a-z0-9-]+$/.test(handle)) return null
+  return Object.prototype.hasOwnProperty.call(OLD_PRODUCTS, handle) ? null : handle
+}
+
+/** Pad van een huidig product in de NL-shop. */
+export const currentProductPath = P
 
 /** Oude collecties → categorie of winkel. */
 export const OLD_COLLECTIONS: Record<string, string> = {

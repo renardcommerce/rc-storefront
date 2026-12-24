@@ -2,7 +2,7 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
 
-import { breadcrumbJsonLd, canonicalPath, metaText, seoPage, seoTitle } from "./index"
+import { breadcrumbJsonLd, canonicalPath, isShopCountry, metaText, seoPage, seoTitle } from "./index"
 
 test("titel: merknaam, paginanummer pas vanaf pagina 2", () => {
   assert.equal(seoTitle("Alle producten"), "Alle producten | RC Choice")
@@ -68,4 +68,11 @@ test("sitemap: absolute hreflang-URL's, andere hosts ongemoeid", async () => {
   assert.equal(e.alternates?.languages["nl-BE"], "https://shop.rcchoice.nl/be/products/a")
   assert.equal(e.alternates?.languages["x-default"], "https://shop.rcchoice.nl/nl/products/a")
   assert.deepEqual(withSitemapAlternates({ url: "https://elders.nl/nl" }, "https://shop.rcchoice.nl"), { url: "https://elders.nl/nl" })
+})
+
+test("isShopCountry: alleen nl en be, geen bestandsnamen of andere woorden", () => {
+  for (const cc of ["nl", "be"]) assert.equal(isShopCountry(cc), true)
+  for (const x of ["bestaat-niet.txt", "nl.txt", "onlangs", "NL", "de", "", "constructor"]) {
+    assert.equal(isShopCountry(x), false, x)
+  }
 })

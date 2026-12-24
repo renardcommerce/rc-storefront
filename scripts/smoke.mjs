@@ -92,6 +92,12 @@ await step("Onbekend pad: 404 mét header", async () => {
   ok(r.status === 404, `status ${r.status}`)
   ok(r.text.includes('data-testid="nav-store-link"'), "404 zonder header")
 })
+await step("Onbekend bestand in de root: 404", async () => {
+  for (const p of [`/smoke-bestaat-niet-${Date.now()}.txt`, "/smoke-bestaat-niet.html"]) {
+    const r = await http(`${SHOP}${p}`)
+    ok(r.status === 404, `${p} geeft ${r.status} (soft 404?)`)
+  }
+})
 await step(`Indexering staat ${EXPECT_INDEX ? "AAN" : "UIT"} (robots.txt + X-Robots-Tag)`, async () => {
   const robots = await http(`${SHOP}/robots.txt`)
   const home = await http(`${SHOP}/${CC}`)
@@ -162,6 +168,13 @@ if (haveKey) {
       const r = await http(`${SHOP}/${CC}/products/${product.handle}`)
       ok(r.status === 200, `status ${r.status}`)
       ok(r.text.includes("add-product-button"), "geen 'In winkelwagen'-knop")
+    })
+  }
+  if (product) {
+    await step("Product zonder landcode: 301 naar het product", async () => {
+      const r = await http(`${SHOP}/products/${product.handle}`)
+      const loc = new URL(r.headers.get("location") || "/", SHOP).pathname
+      ok(r.status === 301 && loc === `/nl/products/${product.handle}`, `status ${r.status} naar ${loc}`)
     })
   }
   await step("Categoriepagina", async () => {

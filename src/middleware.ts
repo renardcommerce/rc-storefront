@@ -1,6 +1,10 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
-import { shopifyRedirect } from "@lib/seo/shopify-redirects"
+import {
+  currentProductPath,
+  shopifyRedirect,
+  unmappedProductHandle,
+} from "@lib/seo/shopify-redirects"
 
 const BACKEND_URL = process.env.MEDUSA_BACKEND_URL
 const PUBLISHABLE_API_KEY = process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
@@ -113,6 +117,30 @@ async function getCountryCode(
 }
 
 /**
+ * Staat er nu een product met deze handle in de shop? Alleen gebruikt voor oude paden zonder landcode.
+ * Bij twijfel (backend traag of weg): false, dan geldt de categorie-redirect.
+ */
+async function productExists(handle: string): Promise<boolean> {
+  if (!BACKEND_URL) return false
+  try {
+    const res = await fetch(
+      `${BACKEND_URL}/store/products?handle=${encodeURIComponent(handle)}&fields=id&limit=1`,
+      {
+        headers: { "x-publishable-api-key": PUBLISHABLE_API_KEY! },
+        next: { revalidate: 3600 },
+        cache: "force-cache",
+        signal: AbortSignal.timeout(3000),
+      }
+    )
+    if (!res.ok) return false
+    const { products } = await res.json()
+    return Array.isArray(products) && products.length > 0
+  } catch {
+    return false
+  }
+}
+
+/**
  * Middleware to handle region selection and onboarding status.
  */
 export async function middleware(request: NextRequest) {
@@ -120,8 +148,10 @@ export async function middleware(request: NextRequest) {
   // direct 301 naar de nieuwe pagina, zonder query en zonder landredirect ertussen (geen keten).
   const legacy = shopifyRedirect(request.nextUrl.pathname)
   if (legacy) {
+    const handle = unmappedProductHandle(request.nextUrl.pathname)
     const url = request.nextUrl.clone()
-    url.pathname = legacy
+    url.pathname =
+      handle && (await productExists(handle)) ? currentProductPath(handle) : legacy
     url.search = ""
     return withRobotsHeader(NextResponse.redirect(url, 301))
   }

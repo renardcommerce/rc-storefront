@@ -34,6 +34,11 @@ export function withSeo(current: Metadata, extra: () => Metadata): Metadata {
 export const SHOP_LOCALES: Record<string, string> = { nl: "nl-NL", be: "nl-BE" }
 export const DEFAULT_COUNTRY = "nl"
 
+/** Is dit eerste padsegment een echt shopland (/nl, /be)? Al het andere hoort een 404 te geven. */
+export function isShopCountry(segment: string): boolean {
+  return Object.prototype.hasOwnProperty.call(SHOP_LOCALES, segment)
+}
+
 /** hreflang-varianten voor een pad dat met /{land} begint; null als het pad geen shopland heeft. */
 export function languageAlternates(path: string): Record<string, string> | null {
   const m = path.match(/^\/([a-z]{2})(\/.*)?$/)
