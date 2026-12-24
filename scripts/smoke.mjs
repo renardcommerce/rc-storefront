@@ -170,6 +170,13 @@ if (haveKey) {
       ok(r.text.includes("add-product-button"), "geen 'In winkelwagen'-knop")
     })
   }
+  if (product) {
+    await step("Product zonder landcode: 301 naar het product", async () => {
+      const r = await http(`${SHOP}/products/${product.handle}`)
+      const loc = new URL(r.headers.get("location") || "/", SHOP).pathname
+      ok(r.status === 301 && loc === `/nl/products/${product.handle}`, `status ${r.status} naar ${loc}`)
+    })
+  }
   await step("Categoriepagina", async () => {
     const r = await http(`${SHOP}/${CC}/categories/audio-video`)
     ok(r.status === 200, `status ${r.status}`)

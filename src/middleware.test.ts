@@ -13,8 +13,15 @@ before(async () => {
   process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY = "pk_test"
   process.env.NEXT_PUBLIC_DEFAULT_REGION = "nl"
 
-  globalThis.fetch = (async () =>
-    new Response(
+  globalThis.fetch = (async (input: any) => {
+    const url = new URL(String(input))
+    if (url.pathname === "/store/products") {
+      const handle = url.searchParams.get("handle")
+      if (handle === "cat6-backend-stuk") throw new Error("backend weg")
+      const products = handle === "internetkabel-cat6-wit-20-meter" ? [{ id: "prod_1" }] : []
+      return new Response(JSON.stringify({ products }), { status: 200 })
+    }
+    return new Response(
       JSON.stringify({
         regions: [
           {
@@ -24,7 +31,8 @@ before(async () => {
         ],
       }),
       { status: 200, headers: { "content-type": "application/json" } }
-    )) as typeof fetch
+    )
+  }) as typeof fetch
 
   middleware = (await import("./middleware")).middleware
 })
@@ -100,6 +108,25 @@ test("oude Shopify-URL: direct 301 naar de nieuwe pagina, query weg, ook zonder 
     res.headers.get("location"),
     "https://shop.test/nl/products/usb-c-naar-hdmi-adapter-kabel-4k-30hz-usb-c-male-naar-hdmi-female"
   )
+})
+
+test("/products/<huidige handle> zonder landcode: 301 naar dat product, niet naar de categorie", async () => {
+  for (const pad of ["/products/", "/collections/cat6/products/"]) {
+    const res = await middleware(req(`${pad}internetkabel-cat6-wit-20-meter?x=1`))
+    assert.equal(res.status, 301)
+    assert.equal(
+      res.headers.get("location"),
+      "https://shop.test/nl/products/internetkabel-cat6-wit-20-meter"
+    )
+  }
+})
+
+test("/products/<onbekende handle>, of backend weg: 301 naar de categorie", async () => {
+  for (const h of ["internetkabel-cat6-bestaat-niet-meer", "cat6-backend-stuk"]) {
+    const res = await middleware(req(`/products/${h}`))
+    assert.equal(res.status, 301)
+    assert.equal(res.headers.get("location"), "https://shop.test/nl/categories/cat6", h)
+  }
 })
 
 test("oude Shopify-beleidspagina en /account: 301, geen 307 via de landredirect", async () => {

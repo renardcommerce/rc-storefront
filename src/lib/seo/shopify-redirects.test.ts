@@ -9,6 +9,7 @@ import {
   OLD_PRODUCTS,
   productRedirect,
   shopifyRedirect,
+  unmappedProductHandle,
 } from "./shopify-redirects"
 
 const pathOnly = (u: string) => u.split("?")[0]
@@ -50,6 +51,14 @@ test("algemene regels: collecties, pagina's, beleid, account, winkelwagen, blog"
   assert.equal(shopifyRedirect("/blogs/nieuws/internetkabel-cat6"), "/nl/categories/cat6")
   assert.equal(shopifyRedirect("/blogs/nieuws"), "/nl/store")
   assert.equal(shopifyRedirect("/products/usb-3-0-naar-hdmi-adapter-kabel-4k-30-hz"), "/nl/products/usb-3-0-naar-hdmi-adapter-kabel-full-hd-60hz-usb-male-naar-hdmi-female")
+})
+
+test("unmappedProductHandle: alleen nette handles die niet in de map staan", () => {
+  assert.equal(unmappedProductHandle("/products/Nieuwe-Kabel-1-meter/"), "nieuwe-kabel-1-meter")
+  assert.equal(unmappedProductHandle("/collections/hdmi/products/nieuwe-kabel"), "nieuwe-kabel")
+  for (const p of ["/products", "/products/displayport-naar-hdmi-kabel-4k-60hz", "/products/a%20b", "/products/x.js", "/collections/hdmi", "/nl/products/x", "/", `/products/${"a".repeat(201)}`]) {
+    assert.equal(unmappedProductHandle(p), null, p)
+  }
 })
 
 test("schrijfwijzen: hoofdletters, slash aan het eind, URL-codering", () => {
