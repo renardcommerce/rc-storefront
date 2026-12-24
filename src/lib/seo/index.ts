@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 
+import { DEFAULT_MARKET, MARKETS, marketFor } from "@lib/i18n/markets"
 import { getBaseURL } from "@lib/util/env"
 
 /**
@@ -30,13 +31,15 @@ export function withSeo(current: Metadata, extra: () => Metadata): Metadata {
   return SEO_ENABLED ? withLanguageAlternates({ ...current, ...extra() }) : current
 }
 
-/** Landen van de shop met hun hreflang. Zelfde taal, ander land: zonder hreflang ziet Google /nl en /be als dubbele content. */
-export const SHOP_LOCALES: Record<string, string> = { nl: "nl-NL", be: "nl-BE" }
-export const DEFAULT_COUNTRY = "nl"
+/** Live adressen van de shop met hun hreflang (uit lib/i18n/markets.ts; concepttalen staan er niet in). Zelfde taal, ander land: zonder hreflang ziet Google /nl en /be als dubbele content. */
+export const SHOP_LOCALES: Record<string, string> = Object.fromEntries(
+  MARKETS.filter((m) => m.status === "live").map((m) => [m.code, m.hreflang])
+)
+export const DEFAULT_COUNTRY = DEFAULT_MARKET.code
 
 /** Is dit eerste padsegment een echt shopland (/nl, /be)? Al het andere hoort een 404 te geven. */
 export function isShopCountry(segment: string): boolean {
-  return Object.prototype.hasOwnProperty.call(SHOP_LOCALES, segment)
+  return marketFor(segment) !== null
 }
 
 /** hreflang-varianten voor een pad dat met /{land} begint; null als het pad geen shopland heeft. */

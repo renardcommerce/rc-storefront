@@ -1,5 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
+import { marketFor } from "@lib/i18n/markets"
 import {
   currentProductPath,
   shopifyRedirect,
@@ -96,7 +97,12 @@ async function getCountryCode(
 
     const urlCountryCode = request.nextUrl.pathname.split("/")[1]?.toLowerCase()
 
-    if (urlCountryCode && regionMap.has(urlCountryCode)) {
+    // Een taaladres (/fr, /en) hoort bij een land dat in Medusa bestaat.
+    const market = marketFor(urlCountryCode)
+
+    if (urlCountryCode && market && regionMap.has(market.country)) {
+      countryCode = urlCountryCode
+    } else if (urlCountryCode && regionMap.has(urlCountryCode)) {
       countryCode = urlCountryCode
     } else if (vercelCountryCode && regionMap.has(vercelCountryCode)) {
       countryCode = vercelCountryCode

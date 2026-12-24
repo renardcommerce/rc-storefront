@@ -2,6 +2,7 @@
 
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
+import { countryOf } from "@lib/i18n/markets"
 import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
 
@@ -37,7 +38,9 @@ export const retrieveRegion = async (id: string) => {
 
 const regionMap = new Map<string, HttpTypes.StoreRegion>()
 
-export const getRegion = async (countryCode: string) => {
+export const getRegion = async (marketCode: string) => {
+  // /fr en /en hebben geen eigen land in Medusa: ze horen bij een bestaand land.
+  const countryCode = countryOf(marketCode)
   try {
     if (regionMap.has(countryCode)) {
       return regionMap.get(countryCode)

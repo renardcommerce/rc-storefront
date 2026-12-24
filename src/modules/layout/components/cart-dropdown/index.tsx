@@ -2,6 +2,7 @@
 
 import { Popover, PopoverPanel, Transition } from "@headlessui/react"
 import { ShoppingBag } from "lucide-react"
+import { useT } from "@lib/i18n/use-t"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import FreeShippingNotice from "@modules/common/components/free-shipping-notice"
@@ -24,6 +25,7 @@ const CartDropdown = ({
     ReturnType<typeof setTimeout> | undefined
   >(undefined)
   const [cartDropdownOpen, setCartDropdownOpen] = useState(false)
+  const t = useT()
 
   const open = () => setCartDropdownOpen(true)
   const close = () => setCartDropdownOpen(false)
@@ -81,15 +83,13 @@ const CartDropdown = ({
           data-testid="nav-cart-link"
           aria-label={
             totalItems
-              ? `Winkelwagen, ${totalItems} ${
-                  totalItems === 1 ? "artikel" : "artikelen"
-                }`
-              : "Winkelwagen, leeg"
+              ? t(totalItems === 1 ? "cart.one" : "cart.many", { aantal: totalItems })
+              : t("cart.empty")
           }
         >
           <ShoppingBag size={22} strokeWidth={1.75} aria-hidden="true" />
           <span className="hidden small:inline" aria-hidden="true">
-            Winkelwagen
+            {t("nav.cart")}
           </span>
           {totalItems > 0 && (
             <span
