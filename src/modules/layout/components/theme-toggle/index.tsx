@@ -23,20 +23,11 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null)
 
   useEffect(() => {
-    const mq = window.matchMedia?.("(prefers-color-scheme: dark)")
-    const apply = () => {
-      const t = resolveTheme(storedTheme(), !!mq?.matches)
-      document.documentElement.setAttribute("data-mode", t)
-      setTheme(t)
-    }
     // Ook toepassen bij het laden: op foutpagina's die Next in de browser
     // opbouwt (404 via notFound()) draait het inline-script in <head> niet.
-    apply()
-    if (!mq) return
-    // Zonder eigen keuze: meeschakelen als het apparaat wisselt.
-    const onChange = apply
-    mq.addEventListener?.("change", onChange)
-    return () => mq.removeEventListener?.("change", onChange)
+    const t = resolveTheme(storedTheme())
+    document.documentElement.setAttribute("data-mode", t)
+    setTheme(t)
   }, [])
 
   const toggle = () => {
