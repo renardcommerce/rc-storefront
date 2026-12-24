@@ -249,7 +249,7 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
       { type: "p", text: "Functionele cookies zijn nodig om de webshop te laten werken; die plaatsen we altijd. Analyse- en marketingcookies plaatsen we alleen met je toestemming. Bij je eerste bezoek vragen we die via een cookiebanner; zonder toestemming laden we geen Google-script en gaat er niets naar Google. Je kunt je keuze altijd wijzigen of intrekken via \"Cookie-instellingen\" onderaan elke pagina. We vragen het na een jaar opnieuw." },
       { type: "ul", items: [
         "_medusa_cart_id: onthoudt je winkelwagen (7 dagen)",
-        "_medusa_jwt: houdt je ingelogd in je account (7 dagen, of tot je uitlogt)",
+        "_medusa_jwt: houdt je ingelogd in je account (1 dag, of tot je uitlogt)",
         "_medusa_cache_id: zorgt dat je de juiste, actuele versie van pagina's ziet (1 dag)",
         "_medusa_locale: onthoudt je taalkeuze, alleen als je die wijzigt",
         "rc-consent (in je browser, geen cookie): onthoudt je cookiekeuze (1 jaar)",

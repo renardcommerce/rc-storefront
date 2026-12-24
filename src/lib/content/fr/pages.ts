@@ -214,7 +214,7 @@ export const frPages: Record<string, ContentPage> = {
       { type: "p", text: "Les cookies fonctionnels sont nécessaires au fonctionnement de la boutique en ligne ; nous les plaçons toujours. Nous plaçons les cookies d'analyse et de marketing uniquement avec votre consentement. Lors de votre première visite, nous vous le demandons au moyen d'une bannière de cookies ; sans consentement, nous ne chargeons aucun script de Google et rien n'est envoyé à Google. Vous pouvez toujours modifier ou retirer votre choix via « Paramètres des cookies » en bas de chaque page. Nous vous reposons la question après un an." },
       { type: "ul", items: [
         "_medusa_cart_id : mémorise votre panier (7 jours)",
-        "_medusa_jwt : vous garde connecté à votre compte (7 jours, ou jusqu'à ce que vous vous déconnectiez)",
+        "_medusa_jwt : vous garde connecté à votre compte (1 jour, ou jusqu'à ce que vous vous déconnectiez)",
         "_medusa_cache_id : veille à ce que vous voyiez la version correcte et à jour des pages (1 jour)",
         "_medusa_locale : mémorise votre choix de langue, uniquement si vous le modifiez",
         "rc-consent (dans votre navigateur, pas un cookie) : mémorise votre choix de cookies (1 an)",
