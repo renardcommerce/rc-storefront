@@ -1,4 +1,5 @@
 import { Known } from "@modules/i18n/t"
+import { DATE_LOCALES } from "@lib/i18n/markets"
 import { getLang, getT } from "@lib/i18n/server"
 import { Container, Heading, Text } from "@medusajs/ui"
 
@@ -50,7 +51,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                           amount: payment.amount,
                           currency_code: order.currency_code,
                         }),
-                        datum: new Date(payment.created_at ?? "").toLocaleString(getLang() === "fr" ? "fr-BE" : "nl-NL"),
+                        datum: new Date(payment.created_at ?? "").toLocaleString(DATE_LOCALES[getLang()]),
                       })}
                 </Text>
               </div>

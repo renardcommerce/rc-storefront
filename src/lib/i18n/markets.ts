@@ -65,6 +65,9 @@ export function marketForCountry(current: unknown, country: string, active = ACT
   return active.find((m) => m.lang === here.lang && m.country === country)?.code ?? here.code
 }
 
+/** Notatie van datums (Intl). Engels: dag eerst, zoals in Nederland en België. */
+export const DATE_LOCALES: Record<Lang, string> = { nl: "nl-NL", fr: "fr-BE", en: "en-GB" }
+
 /** Keuzes voor de taalschakelaar vanaf een adres: één per taal, bij voorkeur hetzelfde land. */
 export function languageChoices(code: string, active = ACTIVE): Market[] {
   const here = marketFor(code, active) ?? DEFAULT_MARKET

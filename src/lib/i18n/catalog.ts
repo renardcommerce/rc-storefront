@@ -80,9 +80,9 @@ type WithItems = { items?: { title?: string | null; product_title?: string | nul
 
 /** Winkelwagen of bestelling: Medusa bewaart de Nederlandse titel bij het toevoegen; toon de vertaalde. */
 export function localItems<T extends WithItems | null>(order: T, lang: Lang): T {
-  if (lang !== "fr" || !order?.items) return order
+  if (lang === "nl" || !order?.items) return order
   const items = order.items.map((i) => {
-    const title = frProducts[i.product_handle ?? ""]?.title
+    const title = PRODUCTS[lang]?.[i.product_handle ?? ""]?.title
     if (!title) return i
     // title is de productnaam, tenzij de regel een eigen variantnaam heeft
     return { ...i, product_title: title, title: i.title === i.product_title ? title : i.title }
