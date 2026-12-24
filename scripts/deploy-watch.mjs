@@ -3,6 +3,7 @@
 //   node scripts/deploy-watch.mjs                     # 1 minuut meten
 //   node scripts/deploy-watch.mjs --sec 600 --wissel  # wachten op de wissel, stopt 20 s erna
 // Exitcode 1 = minstens één verzoek gaf een 5xx of geen antwoord.
+// Een 503 "stopping" op /api/health telt niet mee: zo meldt de oude container zich bewust af (src/lib/util/drain.ts).
 
 const arg = (naam, std) => {
   const i = process.argv.indexOf(`--${naam}`)
@@ -18,6 +19,7 @@ const start = Date.now()
 const fouten = []
 const bezig = new Set()
 let n = 0
+let afgemeld = 0
 let gewisseld = 0
 let jongsteStart = Infinity
 
@@ -27,7 +29,9 @@ async function meet(pad) {
   try {
     const res = await fetch(SHOP + pad, { redirect: "manual", signal: AbortSignal.timeout(15000) })
     const tekst = await res.text()
-    if (res.status >= 500) fouten.push(`${t.toISOString()} ${pad} ${res.status}`)
+    const stopt = pad === "/api/health" && res.status === 503 && tekst.includes('"stopping"')
+    if (stopt) afgemeld++
+    else if (res.status >= 500) fouten.push(`${t.toISOString()} ${pad} ${res.status}`)
     if (pad === "/api/health" && res.ok) {
       // Starttijd van de container die antwoordt; een duidelijk latere starttijd = de nieuwe container.
       const gestart = Date.now() - JSON.parse(tekst).uptime * 1000
@@ -52,6 +56,7 @@ while (Date.now() - start < SEC * 1000) {
 await Promise.all(bezig)
 
 for (const f of fouten) console.log(`❌ ${f}`)
+if (afgemeld) console.log(`ℹ️ ${afgemeld} × health "stopping" van de oude container (hoort zo)`)
 if (WISSEL && !gewisseld) console.log("⚠️ Geen wissel van container gezien in deze tijd")
 console.log(`${fouten.length ? "❌" : "✅"} ${n} verzoeken in ${Math.round((Date.now() - start) / 1000)} s, ${fouten.length} fout`)
 process.exit(fouten.length ? 1 : 0)

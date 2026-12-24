@@ -1,6 +1,6 @@
 # 502 tijdens een deploy van rc-storefront: oorzaak en fix
 
-Stand 24-12-2026: **stap A staat aan** (retry, healthcheck en `NEXT_MANUAL_SIG_HANDLE=true`). Geen 502 meer, maar per deploy blijft nog 1 verzoek hangen. Oorzaak bekend, zie "Uitkomst na stap A". De oplossing vraagt één wijziging in Coolify en een "ja" van R.
+Stand 24-12-2026: **stap A staat aan** en het startcommando is `node node_modules/next/dist/bin/next start -p 8000` (akkoord R). De oude container loopt nu netjes leeg.
 
 ## Metingen
 
@@ -17,6 +17,9 @@ Stand 24-12-2026: **stap A staat aan** (retry, healthcheck en `NEXT_MANUAL_SIG_H
 | #154 | 567 verzoeken: 0 × 502/503, 1 time-out |
 | #155 | 575 verzoeken: 0 × 502/503, 1 time-out |
 | #156 | 767 verzoeken: 0 × 502/503, 1 time-out |
+| #158, #157 | 561 en 569 verzoeken: 0 × 502/503, elk 1 time-out |
+| 2 redeploys om het startcommando te wijzigen | elk 1 time-out: hier stopte nog een container met `yarn start` |
+| Redeploy daarna (container met het nieuwe commando stopt) | 128 verzoeken: geen time-out, geen fout op de shoppagina's. 2 × 503 "stopping" op `/api/health`: zo meldt de oude container zich af |
 
 De hangende verzoeken waren toen niet verklaard (serverlogs niet gelezen). Waren ze al verstuurd naar de oude container, dan helpt een retry niet. Daarom deel 2 hieronder.
 
@@ -26,13 +29,14 @@ De hangende verzoeken waren toen niet verklaard (serverlogs niet gelezen). Waren
 - De ene time-out valt steeds 9 tot 10 s na de wissel. Dat is het moment waarop Coolify de oude container weghaalt.
 - Dat weghalen duurt 1 s, terwijl de leegloop 8 s hoort te duren. De leegloop werkt dus niet.
 - **Oorzaak, bewezen in CI (#157):** Coolify start met `yarn start`. Het hoofdproces eindigt dan 0,0 s na het stopsignaal, en daarmee is de container weg. Met node direct duurt de leegloop netjes de ingestelde tijd.
-- **Oplossing:** Coolify → rc-storefront → **General** → **Start command** van `yarn start` naar
+- **Opgelost op 24-12-2026:** Coolify → rc-storefront → **General** → **Start command** van `yarn start` naar
 
   ```
   node node_modules/next/dist/bin/next start -p 8000
   ```
 
-  Daarna Save, Redeploy en twee deploys meten. Terug: weer `yarn start`, Save, Redeploy.
+  Let op: een gewone Redeploy slaat de build over als de commit gelijk is, en dan verandert het startcommando niet. Kies **Redeploy (without cache)**.
+  "Removing old containers" duurt nu 8 s (was 1 s): de leegloop werkt. Terug: weer `yarn start`, Save, Redeploy (without cache).
 
 ## Oorzaak
 
