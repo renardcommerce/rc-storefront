@@ -420,8 +420,10 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         phone: formData.get("billing_address.phone"),
       }
     await updateCart(data)
-  } catch (e: any) {
-    return e.message
+  } catch (e) {
+    // Medusa antwoordt technisch en in het Engels; de klant krijgt een gewone melding.
+    console.error("[checkout] adres opslaan mislukt", e instanceof Error ? e.name : typeof e)
+    return cartErrorMessage(e)
   }
 
   const country = String(formData.get("shipping_address.country_code"))
