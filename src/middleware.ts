@@ -193,6 +193,9 @@ export async function middleware(request: NextRequest) {
 
     next.cookies.set("_medusa_cache_id", cacheId, {
       maxAge: 60 * 60 * 24,
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
     })
 
     return withRobotsHeader(next)
