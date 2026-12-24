@@ -1,5 +1,5 @@
 import { translatorFor } from "@lib/i18n"
-import { getT, setMarket } from "@lib/i18n/server"
+import { getLang, getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 
 import {
@@ -48,7 +48,7 @@ export default async function WithdrawalPage(props: Props) {
   return (
     <div className="content-container py-8 small:py-16" data-testid="withdrawal-page">
       <div className="mx-auto flex max-w-2xl flex-col gap-y-5 text-body text-ink/90">
-        {SHOW_CONCEPT_LABEL && (
+        {(SHOW_CONCEPT_LABEL || getLang() !== "nl") && (
           <p className={badgeClass("gold", "w-fit")}>{CONCEPT_LABEL}</p>
         )}
         <div>
