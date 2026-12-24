@@ -53,6 +53,27 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - Renard Commerce-logo's **geüpload** in Merchant Center 767180961, in plaats van de twee RC Choice-logo's: `renard-commerce-logo-vierkant-512-wit.png` (512×512, de volledige vos gecentreerd op wit) en `renard-commerce-logo-2x1-wit.png` (1000×500, het hele logo op wit). Beide gemaakt uit het origineel van renardcommerce.com (`renard-commerce-logo-licht.png`, 717×348), zonder transparantie. Na herladen: allebei "Wordt beoordeeld"; Google noemt 5 tot 7 werkdagen.
   - Vertalingen: onderzocht en door R geparkeerd. De shop is alleen Nederlands. Voorstel voor later: eerst Frans voor België.
   - Toegang tot de repo's op GitHub: onderzocht, niets gewijzigd. Bevindingen en plan staan in het rapport aan R van 24-12, bewust niet hier.
+  - Controle na de upload: beide logo's staan in Merchant Center op "Wordt beoordeeld"; het afgekeurde RC Choice-logo staat er niet meer.
+  - Productfeed: `g:brand` is "RC Choice" bij alle producten (14 van 14 in NL, 14 van 14 in BE); vaste waarde `FEED_BRAND` in `src/lib/seo/google-feed.ts`.
+  - Coolify: bron van rc-storefront en rc-medusa van de openbare URL naar de GitHub App `renard-commerce` (akkoord R 24-12, één voor één). Terugzetten naar "Public GitHub" kan niet via het scherm. Instellingen vlak vóór de omzetting (v4.7.13, zonder env-waarden):
+
+    | Instelling | rc-storefront | rc-medusa |
+    |---|---|---|
+    | Repo | `renardcommerce/rc-storefront` | `renardcommerce/rc-medusa` |
+    | Bron | Public GitHub | Public GitHub |
+    | Branch / commit | `main` / HEAD | `master` / HEAD |
+    | Buildpack | Nixpacks (Dynamic) | Dockerfile (`/Dockerfile`) |
+    | Base directory | `/` (publish `/`) | `/` |
+    | Install / build / start | `yarn install` / `yarn build` / `yarn start` | uit de Dockerfile |
+    | Poort | 8000 | 9000 |
+    | Domein | `https://rcchoice.nl` | `https://api.rcchoice.nl` |
+    | Auto deploy | Deploy on push | Deploy on push |
+    | Webhook op de GitHub-repo | ja (`push`, handmatige Coolify-webhook) | geen, dus redeploy met de hand |
+    | Healthcheck | GET `/api/health`, 200, start 60 s | GET `/health`, 200, "OK", start 180 s |
+    | Healthcheck-ritme | 10 s, timeout 5 s, 6 pogingen | 10 s, timeout 5 s, 6 pogingen |
+    | Container | rolling updates, netwerk `coolify` | rolling updates, netwerk `coolify`, geen opslag |
+    | Git | submodules en LFS aan, shallow clone | submodules en LFS aan, shallow clone |
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
