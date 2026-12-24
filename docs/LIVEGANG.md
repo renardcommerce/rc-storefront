@@ -6,19 +6,18 @@ Volgorde: 0 → A → B → C. Eén stap tegelijk; pas verder als de test groen 
 
 ### Start hier (nieuwe chat)
 - **Startzin van R:** "start draaiboek". Lees dan `CLAUDE.md`, dit draaiboek en het blok OVERDRACHT, en begin bij stap 0.
-- **Stand 24-12-2026 (avond): 0, A en B zijn gedaan, C wacht op "ja" van R.** Zie "Uitkomst" hieronder.
-- R gaf op 24-12 toestemming om 0, A en B zelf in het browserpaneel uit te voeren. Voor nieuwe stappen in Coolify geldt weer: eerst "ja".
-- **Open PR:** rc-medusa #36 (stap C). #147 en #149 zijn op 24-12 gemerged.
-- **Beslissingen nog van R:** het koppelen van 116 producten bij #36, en het startcommando van rc-storefront (zie Uitkomst).
+- **Stand 24-12-2026 (avond): 0, A, B en C zijn gedaan. Het draaiboek is klaar.** Zie "Uitkomst" hieronder.
+- R gaf op 24-12 toestemming om 0, A, B en C zelf uit te voeren. Voor nieuwe stappen in Coolify geldt weer: eerst "ja".
+- **Open PR's, niet mergen zonder "ja":** #159 (koopgidsen 11 en 12, concept) en rc-medusa #37 (loginlimiet van 10 naar 5).
 - Controles na elke stap: `node scripts/smoke.mjs --index aan`, hetzelfde met `--country be`, `node scripts/redirect-check.mjs`, `node scripts/feed-check.mjs`, `node scripts/seo-check.mjs`.
 
 ### Uitkomst (24-12-2026)
 | Stap | Uitkomst |
 |---|---|
 | 0. Back-up | Gemaakt 24-12 15:12 UTC, 686 KB, ook op S3. Lokaal teruggezet in een tijdelijke Postgres 16: geen fouten, 166 producten, 18 categorieën, 9 bestellingen, 3 promoties |
-| A. rc-storefront | Labels, healthcheck en leegloop staan aan. Vier deploys gemeten: 0 × 502/503, wel elke keer 1 time-out. Oorzaak bekend: het startcommando `yarn start` (`docs/deploy/zero-downtime.md`) |
+| A. rc-storefront | Labels, healthcheck en leegloop staan aan. Sinds het nieuwe startcommando (`node node_modules/next/dist/bin/next start -p 8000`) loopt de oude container 8 s leeg en blijft er geen verzoek meer hangen. Metingen: `docs/deploy/zero-downtime.md` |
 | B. rc-medusa | Headers staan op API en admin, `X-Powered-By` is weg. Draait `8f8db63` (zelfde app als `c48f43e`). 1,5 s onderbreking bij de wissel |
-| C. #36 | **Niet gemerged.** Getest op de kopie van de echte database: migratie 15 s, geen fouten. Medusa 2.25 toont alleen producten met een verkoopkanaal; 116 van de 166 hebben er geen, waarvan 7 bestelbare. #36 koppelt ze nu zelf tijdens de migratie; daarna zijn alle 166 gelijk aan live. Koppelen is productdata wijzigen, dus eerst "ja" van R |
+| C. #36 | **Live sinds 24-12 16:27 UTC**: Medusa 2.25.4, Node 22, commit `5e85f34`. Verse back-up vooraf: 16:22:53 UTC, 697 KB, ook op S3. Migratie zonder fouten, 116 van de 166 producten aan het standaard verkoopkanaal gekoppeld. Producten, categorieën, prijzen en voorraad in de winkel-API zijn exact gelijk aan ervoor. Bij de wissel 1 van 768 verzoeken zonder antwoord. Terug kan via **Rollback** naar `8f8db63` |
 
 De labels van vóór A en B staan in `docs/deploy/coolify-labels.md`.
 
@@ -232,13 +231,22 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Lighthouse 12 mobiel, één meting:** home 96, categorie 99, product 98, winkelwagen 99, checkout 99. Toegankelijkheid 100, checkout 96 (contrast, opgelost in #156). Winkelwagen en checkout zijn bewust noindex.
   - **SEO:** `docs/seo/kansenlijst.md`. Search Console 16 t/m 22-12: 26 vertoningen, 1 klik.
 
+- Achtste ronde 24-12 (avond, vraagblok 1 t/m 5 "ja" van R):
+  - **Startcommando shop** gewijzigd in Coolify, met een redeploy zonder cache. Gemeten bij de wissel daarna: geen time-out.
+  - **rc-medusa #36 live.** Gecontroleerd: `/health`, admin-loginpagina, winkel-API met 18 categorieën, de 14 bestelbare producten in NL en BE, smoke NL en BE, redirects, SEO, feed, tekstvergelijking van 90 pagina's (0 verschil), checkout in Chrome tot de betaalkeuze (NL 375 px, BE 1280 px). Log zonder fouten of waarschuwingen. ChannelDock: module geladen, webhook geeft 401 zonder handtekening. **Niet gezien:** een echte bestelling en de doorgifte daarvan naar ChannelDock op 2.25.
+  - **Staffelkorting live nagerekend** in winkelwagen en checkout: 1 stuk 0%, 2 en 3 stuks 4%, 4 stuks 8%, 8 stuks 12% (NL en BE). Klopt op de cent.
+  - **Koopgidsen 11 en 12** als concept in #159, **loginlimiet 5** als voorstel in rc-medusa #37.
+  - **Lighthouse mobiel opnieuw, één meting:** home 93, categorie 100, product 100, winkelwagen 100, checkout 100. Toegankelijkheid overal 100 (checkout was 96).
+  - **Testklant** `checkout-test@example.invalid` verwijderd (akkoord R; geen bestellingen). Weer 9 klanten. Ingelogd in de admin laden ook bestellingen (9), producten (166) en voorraad (166) op 2.25.
+  - De back-up van 15:12 UTC is na de terugzettest van de pc verwijderd, net als de tijdelijke databases.
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| Startcommando van rc-storefront in Coolify van `yarn start` naar node direct, tegen het ene hangende verzoek per deploy (`docs/deploy/zero-downtime.md`) | C, na "ja" van R | open |
-| rc-medusa #36 (Medusa 2.25.4): mag de migratie 116 producten aan het verkoopkanaal koppelen? Daarna verse back-up, merge, redeploy, controle | R beslist | open |
+| Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
+| rc-medusa #37: loginlimiet van 10 naar 5 pogingen per kwartier. Gelukte logins tellen ook mee | R beslist | open |
 | Indexering van gids 7 aanvragen in Search Console | R beslist | open |
 | Klantenservice per e-mail ook in het Engels beloven (Frans is al akkoord) | R beslist | open, vóór Engels live gaat |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
@@ -259,7 +267,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Link op renardcommerce.com wijst nog naar `shop.rcchoice.nl` | chat RC WEB (andere repo) | niet hier |
 | Verwerkersovereenkomsten ChannelDock/E-Freight en Hetzner bevestigen | R | open |
 | Healthcheck-screenshot Coolify (V3) | R | open |
-| Nieuwe koopgidsen en tekstvoorstellen uit `docs/seo/kansenlijst.md` (3 t/m 7 en 9) | R kiest | open |
+| Koopgidsen 11 en 12 lezen en publiceren (#159); daarna Frans en Engels erbij | R leest | open |
+| Overige tekstvoorstellen uit `docs/seo/kansenlijst.md` (5, 6, 7 en 9) | R kiest | open |
 | Klein, niet gepland: postcodecontrole in de checkout; geen MPN in de feed (zit niet in de productdata); Tag Manager-container "Renard Commerce" nooit geopend | — | — |
 
 ### Akkoordlijst: stand per 24-12

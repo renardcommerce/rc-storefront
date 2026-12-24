@@ -21,8 +21,8 @@ De lagere positie komt waarschijnlijk doordat er meer pagina's meedoen; per pagi
 |---|---|---|---|---|---|
 | 1 | Productpagina's linken naar passende koopgidsen | Eigen meting: 0 van de 14 deed dat | Midden | C | Klaar (#154) |
 | 2 | Koopgidsen linken naar passende, bestelbare producten | Eigen meting: 0 van de 10 deed dat | Midden | C | Klaar (#155) |
-| 3 | Gids "DisplayPort naar HDMI: geen beeld?" (richting, juiste uitgang, losse HDMI-kabel, 30 of 60 Hz) | Search Console: 2 vertoningen; veel hulpvragen bij computermerken en forums | Hoog | C schrijft, R keurt | Voorstel |
-| 4 | Gids "Hoe lang mag een netwerkkabel zijn?" | Terugkerende vraag; wij hebben lengtes van 0,5 tot 30 m | Midden | C schrijft, R keurt | Voorstel |
+| 3 | Gids "DisplayPort naar HDMI: geen beeld?" (richting, juiste uitgang, losse HDMI-kabel, 30 of 60 Hz) | Search Console: 2 vertoningen; veel hulpvragen bij computermerken en forums | Hoog | C schrijft, R keurt | Concept klaar (#159) |
+| 4 | Gids "Hoe lang mag een netwerkkabel zijn?" | Terugkerende vraag; wij hebben lengtes van 0,5 tot 30 m | Midden | C schrijft, R keurt | Concept klaar (#159) |
 | 5 | Antwoord op "CAT6 snelheid" bovenaan de categorie CAT6 en in gids 2 | Search Console: 1 vertoning | Midden | C, tekst na ja van R | Voorstel |
 | 6 | Koppelstuk of splitter: een koppelstuk 1 naar 2 geeft geen twee verbindingen | Search Console: koppelstuk internetkabel; veel verwarring op forums | Midden | Staat al op de productpagina; in gids 3 duidelijker | Voorstel |
 | 7 | "Internetkabel" naast "netwerkkabel" in titel of intro van de categorie | Twee zoekopdrachten met "internet kabel"; onze categorietitel zegt alleen "Netwerkkabels" | Midden | C, tekst na ja van R | Voorstel |
