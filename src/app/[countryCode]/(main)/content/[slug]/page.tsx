@@ -1,5 +1,5 @@
 import { langOf } from "@lib/i18n/markets"
-import { localPage, localTitles } from "@lib/content/local"
+import { isLegalConcept, localPage, localTitles } from "@lib/content/local"
 import { getLang, getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -142,7 +142,7 @@ export default async function ContentPage(props: Props) {
           slug === PRINTABLE && "print-sheet"
         )}
       >
-        {(SHOW_CONCEPT_LABEL || guide?.concept) && (
+        {(SHOW_CONCEPT_LABEL || guide?.concept || isLegalConcept(slug, lang)) && (
           <p
             className={badgeClass("gold", "w-fit")}
             data-testid="concept-label"

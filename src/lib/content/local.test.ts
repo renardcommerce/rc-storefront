@@ -2,8 +2,10 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 
 import { CATEGORY_CONTENT_HANDLES, categoryContent } from "./categories"
+import { MARKETS } from "../i18n/markets"
 import { GUIDES } from "./guides"
-import { localCategoryContent, localPage, localProductText } from "./local"
+import { CONTENT_PAGES } from "./pages"
+import { FR_LEGAL_CONCEPT, isLegalConcept, localCategoryContent, localPage, localProductText } from "./local"
 import { PRODUCT_TEXT_HANDLES, productText } from "./product-texts"
 import { frProducts } from "./fr/products"
 
@@ -58,4 +60,25 @@ test("Frans: alle koopgidsen, zelfde blokken, links en getallen", () => {
       assert.deepEqual(getallen(JSON.stringify(b)), getallen(JSON.stringify(n)), `${slug}, blok ${i + 1}`)
     })
   }
+})
+
+test("Frans: alle service- en juridische pagina's, zelfde blokken, links en getallen", () => {
+  for (const [slug, nl] of Object.entries(CONTENT_PAGES)) {
+    const fr = localPage(slug, "fr")!
+    assert.equal(localPage(slug, "nl"), nl)
+    assert.notEqual(fr.description, nl.description, `${slug}: niet vertaald`)
+    assert.deepEqual(fr.blocks.map((b) => b.type), nl.blocks.map((b) => b.type), slug)
+    fr.blocks.forEach((b, i) => {
+      const n = nl.blocks[i]
+      if (b.type === "link" && n.type === "link") assert.equal(b.href, n.href, slug)
+      if (b.type === "ul" && n.type === "ul") assert.equal(b.items.length, n.items.length, `${slug}, lijst ${i + 1}`)
+      assert.deepEqual(getallen(JSON.stringify(b)), getallen(JSON.stringify(n)), `${slug}, blok ${i + 1}`)
+    })
+  }
+})
+
+test("Frans mag niet live zolang de juridische teksten een concept zijn", () => {
+  assert.equal(isLegalConcept("algemene-voorwaarden", "fr"), FR_LEGAL_CONCEPT)
+  assert.equal(isLegalConcept("algemene-voorwaarden", "nl"), false)
+  if (FR_LEGAL_CONCEPT) assert.notEqual(MARKETS.find((m) => m.lang === "fr")?.status, "live")
 })
