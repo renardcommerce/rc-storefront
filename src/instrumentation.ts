@@ -3,6 +3,8 @@
 // indexering aan. Lokaal, in CI en op een staging zonder indexering gebeurt er niets.
 export async function register() {
   if (process.env.NEXT_RUNTIME !== "nodejs") return
+  const { installDrain } = await import("@lib/util/drain")
+  installDrain()
   if (process.env.NODE_ENV !== "production") return
   if (process.env.NEXT_PUBLIC_SITE_INDEXABLE !== "true") return
   const base = process.env.NEXT_PUBLIC_BASE_URL?.trim().replace(/\/+$/, "")
