@@ -1,3 +1,5 @@
+import type { Lang } from "./markets"
+
 /**
  * Franse leestekens: een vaste spatie voor ? ! : ; » € en % en na «, zodat ze niet op een nieuwe
  * regel belanden. In de bronteksten staan gewone spaties, dat leest en bewerkt makkelijker.
@@ -14,3 +16,6 @@ export function frSpacesDeep<T>(v: T): T {
   }
   return v
 }
+
+/** Leestekens volgens de taal: alleen Frans vraagt vaste spaties. */
+export const localSpaces = <T>(v: T, lang: Lang): T => (lang === "fr" ? frSpacesDeep(v) : v)
