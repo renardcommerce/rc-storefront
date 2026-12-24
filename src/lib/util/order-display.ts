@@ -1,5 +1,5 @@
 // Weergave van bestellingen voor de klant: datum, totaalbedrag en status.
-import type { Lang } from "../i18n/markets"
+import { DATE_LOCALES, type Lang } from "../i18n/markets"
 import { orderStatusLabel } from "./order-status"
 
 /** De winkel zit in Nederland; de server draait in UTC. */
@@ -10,7 +10,7 @@ export function formatOrderDate(value: unknown, lang: Lang = "nl"): string {
   if (value == null || value === "") return ""
   const d = value instanceof Date ? value : new Date(value as string | number)
   if (Number.isNaN(d.getTime())) return ""
-  return d.toLocaleDateString(lang === "fr" ? "fr-BE" : "nl-NL", { timeZone: SHOP_TIME_ZONE })
+  return d.toLocaleDateString(DATE_LOCALES[lang], { timeZone: SHOP_TIME_ZONE })
 }
 
 function toNumber(v: unknown): number | undefined {

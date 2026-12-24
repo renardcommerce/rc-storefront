@@ -63,13 +63,12 @@ test("taal wisselen houdt de pagina vast", () => {
   assert.equal(switchMarketPath("/iets", "nl", "en"), "/en")
 })
 
-test("vertalingen: Frans compleet, zelfde invulvelden als het Nederlands (Engels mag nog gaten hebben)", () => {
+test("vertalingen: Frans en Engels compleet, zelfde invulvelden als het Nederlands", () => {
   const velden = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort()
   for (const [naam, dict] of Object.entries({ fr, en })) {
     for (const [k, bron] of Object.entries(nl)) {
       const tekst = dict[k as keyof typeof nl]
-      if (naam === "fr") assert.ok(tekst, `${naam}: ${k} ontbreekt`)
-      if (!tekst) continue
+      assert.ok(tekst, `${naam}: ${k} ontbreekt`)
       assert.deepEqual(velden(tekst), velden(bron), `${naam}: ${k}`)
     }
   }
@@ -89,6 +88,7 @@ test("na het adres: Nederlands volgt het land, Frans blijft Frans", () => {
   for (const land of ["nl", "be"]) {
     for (const hier of ["nl", "be", null, undefined, "", "xx"]) assert.equal(marketForCountry(hier, land, alles), land)
     assert.equal(marketForCountry("fr", land, alles), "fr")
+    assert.equal(marketForCountry("en", land, alles), "en")
     // Flag uit: een oude cookie of een verzonnen waarde verandert niets.
     assert.equal(marketForCountry("fr", land, activeMarkets([])), land)
   }
@@ -99,7 +99,7 @@ test("bekende Nederlandse teksten van de server worden vertaald, de rest blijft 
   assert.equal(fromDutch("Bezorgd", "nl"), "Bezorgd")
   assert.equal(fromDutch("Onbekende melding", "fr"), "Onbekende melding")
   for (const tekst of [...Object.values(STATUS_LABELS), ...Object.values(AUTH_MESSAGES), ...Object.values(RESET_MESSAGES), ...FALLBACK_RETURN_REASONS, RETURN_COST_TEXT, STOCK_ERROR_MESSAGE, CART_UPDATE_FAILED]) {
-    assert.notEqual(fromDutch(tekst, "fr"), tekst, `geen Frans voor: ${tekst}`)
+    for (const lang of ["fr", "en"] as const) assert.notEqual(fromDutch(tekst, lang), tekst, `${lang} ontbreekt: ${tekst}`)
   }
 })
 
@@ -108,8 +108,9 @@ test("elke bestelstatus in de lijst heeft Frans, en de datum volgt de taal", () 
     for (const payment_status of ["captured", "refunded", "partially_refunded", "not_paid"])
       for (const fulfillment_status of ["not_fulfilled", "shipped", "delivered"]) {
         const label = orderListStatus({ status, payment_status, fulfillment_status })
-        assert.notEqual(fromDutch(label, "fr"), label, `geen Frans voor: ${label}`)
+        for (const lang of ["fr", "en"] as const) assert.notEqual(fromDutch(label, lang), label, `${lang} ontbreekt: ${label}`)
       }
   assert.equal(formatOrderDate("2026-12-07T12:00:00Z"), "7-12-2026")
   assert.match(formatOrderDate("2026-12-07T12:00:00Z", "fr"), /^0?7\/12\/2026$/)
+  assert.equal(formatOrderDate("2026-12-07T12:00:00Z", "en"), "07/12/2026")
 })

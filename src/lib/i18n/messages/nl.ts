@@ -362,7 +362,7 @@ export const nl = {
   "account.linkRequest": "Koppeling aanvragen",
   "account.linkFor": "Koppeling voor bestelling",
   "account.linkRequested": "aangevraagd",
-  "account.linkMailed": "Transfer request email sent to",
+  "account.linkMailed": "E-mail met koppelverzoek verstuurd naar",
   "account.questions": "Vragen?",
   "account.questionsText": "Over bestellen, verzending of retourneren.",
   "link.faq2": "Veelgestelde vragen",
