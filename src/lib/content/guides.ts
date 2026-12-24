@@ -282,6 +282,40 @@ export const guidesForProduct = (handle: string | undefined | null): { slug: str
     .filter((slug) => GUIDES[slug] && !GUIDES[slug].concept)
     .map((slug) => ({ slug, title: GUIDES[slug].title }))
 
+const CAT6_PLAT_2 = "internetkabel-cat6-ethernet-netwerk-tot-1000mbps-rj45-platte-utp-kabel-zwart-2-meter"
+const CAT8_PLAT = "internetkabel-cat8-ethernet-netwerk-tot-40gbps-rj45-platte-utp-kabel-zwart"
+const CAT8_ROND_1 = "internetkabel-cat8-ethernet-netwerk-tot-40gbps-rj45-ronde-utp-kabel-zwart-1-meter"
+const DP_HDMI = "displayport-naar-hdmi"
+const DP_HDMI_COMPACT_60 = `${DP_HDMI}-adapter-4k-60hz-dp-male-naar-hdmi-female-compact`
+const DP_VGA = "displayport-naar-vga-adapter-kabel-full-hd-60hz-dp-male-naar-vga-female"
+const MINI_DP_HDMI = "mini-displayport-naar-hdmi-adapter-kabel-4k-30hz-mini-dp-male-naar-hdmi-female"
+
+/** Producten (handles) onder elke gids: hooguit 3, elk een andere keuze uit de gids. */
+export const GUIDE_PRODUCTS: Record<string, string[]> = {
+  "welke-netwerkkabel-heb-ik-nodig": [CAT6_PLAT_2, `${CAT8_PLAT}-2-meter`, CAT8_ROND_1],
+  "verschil-cat6-cat7-cat8": [CAT6_PLAT_2, `${CAT8_PLAT}-2-meter`],
+  "netwerkkabel-verlengen": ["internet-kabel-koppelstuk-1-naar-2-rj45-naar-rj45-verlengstuk-2-stuks"],
+  "platte-of-ronde-netwerkkabel": [`${CAT8_PLAT}-1-meter`, CAT8_ROND_1, CAT6_PLAT_2],
+  "displayport-naar-hdmi-kabel-of-adapter": [
+    `${DP_HDMI}-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male`,
+    DP_HDMI_COMPACT_60,
+    `${DP_HDMI}-adapter-kabel-4k-30hz-dp-male-naar-hdmi-female`,
+  ],
+  "4k-30hz-of-60hz-displayport-naar-hdmi": [
+    `${DP_HDMI}-kabel-4k-30hz-3-meter-dp-male-naar-hdmi-male`,
+    `${DP_HDMI}-kabel-4k-60hz-3-meter-dp-male-naar-hdmi-male`,
+    DP_HDMI_COMPACT_60,
+  ],
+  "laptop-aansluiten-op-tv-of-monitor": [
+    `${DP_HDMI}-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male`,
+    MINI_DP_HDMI,
+    DP_VGA,
+  ],
+  "mini-displayport-naar-hdmi-waar-op-letten": [MINI_DP_HDMI],
+  "displayport-naar-vga-oude-monitor-of-beamer": [DP_VGA],
+  "wifi-of-kabel": [CAT6_PLAT_2, `${CAT8_PLAT}-3-meter`],
+}
+
 /** Slugs van gepubliceerde gidsen (voor de sitemap en voor links). */
 export const publishedGuideSlugs = (): string[] =>
   Object.entries(GUIDES)
