@@ -12,7 +12,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 - IndexNow (sinds 22-12, #113): de site meldt de adressen uit de sitemap zelf aan Bing, twee minuten na elke start van de server (dus na elke deploy), alleen op productie met indexering aan (`src/instrumentation.ts`, `src/lib/seo/indexnow.ts`). Het sleutelbestand staat in `public/` en is openbaar; de sleutel is geen geheim. Met de hand: `node scripts/indexnow.mjs` (`--dry` toont alleen wat er gemeld zou worden).
 - 166 producten, 14 bestelbaar. 18 categorieën, waarvan 2 nieuw sinds 21-12: Platte netwerkkabels (44 producten) en DisplayPort naar HDMI (17 producten).
 - Eigen tekst (ronde 2, live sinds 22-12): de 14 bestelbare productpagina's hebben een eigen specificatietabel, "Geschikt voor" en 4 vragen (`src/lib/content/product-texts.ts`, sleutel = handle); de homepage heeft een korte intro met links naar Netwerkkabels, Audio & Video en 7 subcategorieën (`home.ts`); 8 categorieën hebben tekst en FAQ. De 152 andere productpagina's zijn ongewijzigd.
-- Kennisbank: 10 koopgidsen. **9 gepubliceerd sinds 22-12** (gids 1 t/m 6 en 8 t/m 10: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). **Gids 7 (`laptop-aansluiten-op-tv-of-monitor`) blijft concept**, is op 24-12 herschreven (#127) en gaat nu alleen over DisplayPort en Mini DisplayPort (noindex, niet in de sitemap, alleen bereikbaar via het adres). Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 10).
+- Kennisbank: 10 koopgidsen, **alle 10 gepubliceerd** (gids 7 sinds 24-12, #138; de rest sinds 22-12: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). Gids 7 (`laptop-aansluiten-op-tv-of-monitor`) is op 24-12 herschreven (#127) en gaat alleen over DisplayPort en Mini DisplayPort. De sitemap heeft nu 84 adressen. Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 10).
 - Merge op 22-12: #109 (ronde 2: productteksten, homepage-intro, koopgids 4 t/m 10 als concept, CAT6-nuance). Controle na de deploy op 22-12:
   - smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen (14 per land), redirect-check 34 van 34;
   - live nagelopen voor NL en BE: 28 productpagina's (blok aanwezig, 4 vragen, 1 `FAQPage`, 1 H1), 20 gidspagina's (noindex, CONCEPT-label), homepage (9 links), CAT6 en Netwerkkabels (nuance staat erin, tabel houdt 1000 Mbps); sitemap 64 URL's, geen gids erin;
@@ -90,15 +90,23 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - Controle na #128: smoke NL en BE groen (6 betaalmethodes), feed-, redirect- en SEO-controle groen; in het browserpaneel met testgegevens tot en met de betaalstap (geen betaling), geen consolefouten; Lighthouse mobiel op de productpagina DisplayPort naar HDMI 4K 60Hz 3 m, één meting: 99/100/100/100, LCP 1,3 s (vóór de merge 100, 1,5 s). Deploy gemeten: 550 verzoeken, 0 × 502, 1 verzoek zonder antwoord. Direct na een deploy laden foto's eenmalig iets later (lege fotocache).
   - Na elke merge smoke NL en BE groen (6 betaalmethodes).
 
+- Vijfde ronde 24-12 (akkoord R per nummer):
+  - **Gemerged en live gecontroleerd:** #131, #126 (nette stop bij een deploy, uit tot de env-variabele aan staat), #129 (talen), #138 (gids 7), #139 (menu vraagt categorieën op zoals nieuwe Medusa-versies het toestaan), #141 (Frans: winkel, 14 producten, categorieën, gidsen) en rc-medusa #28. Na #141: smoke NL en BE groen (6 betaalmethodes), redirects 34 van 34, SEO-controle 84 en 258 adressen zonder fout, feeds goed, canonical en hreflang van 84 adressen gelijk, zichtbare tekst van 91 pagina's gelijk. Checkout tot en met de betaalstap op live gecontroleerd na #129 (niets betaald).
+  - **Frans (België) is een concept:** `/fr` bestaat alleen met `NEXT_PUBLIC_LANG_PREVIEW`; op live niet bereikbaar, niet in de sitemap en niet in hreflang. Werking en wat nog nodig is: `docs/i18n.md`. Open: #142 (winkelwagen, afrekenen, account) en #143 (klantenservice en juridisch, met CONCEPT-label).
+  - **Klaar om te mergen na "ja":** #140 (kleine beveiligingsfixes), #144 (pakketten bijwerken, vervangt Dependabot #132 t/m #137), rc-medusa #36 (Medusa 2.25.4 en Node 22; volgorde en terugdraaien in `docs/MEDUSA-UPDATE.md` van die PR; eerst een back-up).
+  - GitHub: Dependabot-beveiligingsupdates staan aan voor rc-storefront en rc-medusa; rc-coming-soon is privé.
+  - Deploys: bij de gemeten wissels ging steeds 1 verzoek mis (502 of geen antwoord). Dat blijft tot de stappen in Coolify gedaan zijn.
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| #126 mergen en daarna de stappen in Coolify (`docs/deploy/zero-downtime.md`) tegen de 502 bij een deploy | R beslist | open |
-| rc-medusa #28 mergen (alleen CI, geen redeploy nodig) | R beslist | open |
-| #129: eerste taal kiezen, daarna pas mergen | R beslist | open |
-| Koopgids 7 (herschreven 24-12) publiceren | R beslist | open |
+| Stappen in Coolify (`docs/deploy/zero-downtime.md`) tegen de 502 bij een deploy; daarna meet C de volgende deploy | R (Coolify) | open, akkoord 24-12 |
+| Headers op `api.rcchoice.nl` via labels (stappen in het rapport aan R), na het punt hierboven | R (Coolify) | open, akkoord 24-12 |
+| rc-medusa #36 (Medusa 2.25.4): back-up, merge, redeploy, controle | R beslist | open |
+| #140, #142, #143 en #144 mergen | R beslist | open |
+| Franse teksten laten nalezen, de juridische door een jurist | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
