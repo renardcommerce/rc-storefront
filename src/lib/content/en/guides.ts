@@ -723,4 +723,137 @@ export const enGuides: Record<string, ContentPage> = {
       },
     ],
   },
+
+  "displayport-naar-hdmi-geen-beeld": {
+    title: "DisplayPort to HDMI: no picture?",
+    description:
+      "Black screen or 'no signal' with a DisplayPort to HDMI cable or adapter? Work through these seven checks, from the quickest to the settings.",
+    blocks: [
+      {
+        type: "p",
+        text: "You have connected your PC or laptop with DisplayPort to an HDMI screen, but it stays black or says 'no signal'. The cause is often something small. Work through the points below in this order and check after each step whether you have a picture.",
+      },
+      { type: "h", text: "1. Is the screen set to the right input?" },
+      {
+        type: "p",
+        text: "A TV or monitor often has several HDMI inputs. Use the remote control or the menu button to choose exactly the input the cable is plugged into, for example HDMI 2.",
+      },
+      { type: "h", text: "2. Is the direction right?" },
+      {
+        type: "p",
+        text: "Our DisplayPort to HDMI cables and adapters work in one direction: from a DisplayPort source to an HDMI screen. If you connect an HDMI source to a DisplayPort screen, you will not get a picture. For that you need an HDMI to DisplayPort cable or an active adapter.",
+      },
+      { type: "h", text: "3. Are you using the right output on your PC?" },
+      {
+        type: "p",
+        text: "A PC with a separate graphics card sometimes also has video outputs on the motherboard. Those are then often switched off. Connect the cable to the graphics card itself: those are usually the outputs lower down on the back, at right angles to the others.",
+      },
+      { type: "h", text: "4. Are both plugs firmly in place?" },
+      {
+        type: "ul",
+        items: [
+          "Unplug both ends and push them back in firmly.",
+          "Are you using an adapter? Then check your own HDMI cable too. Try another HDMI cable if you have one.",
+          "Try another HDMI input on the screen.",
+        ],
+      },
+      { type: "h", text: "5. Is your computer sending a picture to this screen?" },
+      {
+        type: "p",
+        text: "In Windows, press the Windows key and P. Choose 'Duplicate' to see the same picture on both screens, or 'Extend' for an extra screen. If it says 'PC screen only', the second screen stays black.",
+      },
+      { type: "h", text: "6. Is the resolution or refresh rate too high?" },
+      {
+        type: "p",
+        text: "If the picture drops out or flickers, lower the resolution or refresh rate in the display settings, for example from 60Hz to 30Hz. Your PC, the screen and the cable must all three support the setting. A cable for 4K 30Hz cannot do 4K 60Hz. The maximum picture is listed with every product.",
+      },
+      { type: "h", text: "7. Find out which part it is" },
+      {
+        type: "ul",
+        items: [
+          "Restart your computer with the cable connected.",
+          "Connect another screen to the same cable.",
+          "Connect another computer to the same cable.",
+          "Update your graphics card software from the manufacturer's website.",
+        ],
+      },
+      {
+        type: "p",
+        text: "If the cable works with another computer, the problem is in the first computer or its settings. If it does not work anywhere, the cable or adapter is probably the problem. Did you buy it from us? Then get in touch.",
+      },
+      { type: "h", text: "Does the plug not fit?" },
+      {
+        type: "p",
+        text: "Your laptop may not have a standard DisplayPort. Mini DisplayPort is smaller and USB-C is a different connection. We have separate cables and adapters for Mini DisplayPort.",
+      },
+      { type: "link", text: "View DisplayPort to HDMI", href: "/categories/displayport-naar-hdmi" },
+      {
+        type: "link",
+        text: "View Mini DisplayPort",
+        href: "/categories/mini-displayport",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "maximale-lengte-netwerkkabel": {
+    title: "How long can a network cable be?",
+    description:
+      "According to the standard, a network connection can be 100 metres long. At high speeds it is less. Per category, with tips for longer distances.",
+    blocks: [
+      {
+        type: "p",
+        text: "According to the standard, a network connection over copper cable can be up to 100 metres long. That covers the whole route between two devices, so from router to PC, including everything in between. In an ordinary home you will almost never reach that.",
+      },
+      { type: "h", text: "The faster, the shorter" },
+      {
+        type: "p",
+        text: "At 1 Gbps you can use the full 100 metres. If you want higher speeds, the distance depends on the category. This is what the standard says:",
+      },
+      {
+        type: "ul",
+        items: [
+          "CAT6: 1 Gbps up to 100 metres. 10 Gbps up to about 55 metres, and less if many cables are packed closely together.",
+          "CAT7: 10 Gbps up to 100 metres.",
+          "CAT8: 40 Gbps up to 30 metres. Beyond that, the connection runs at a lower speed.",
+        ],
+      },
+      { type: "p", text: CAT6_10G_OUR_CABLES },
+      { type: "h", text: "Does a longer cable slow down your internet?" },
+      {
+        type: "p",
+        text: "Not noticeably, as long as you stay under the maximum length. A cable of 20 metres gives the same speed as a cable of 2 metres. If you go over the limit, the connection can drop to a lower speed or fail.",
+      },
+      { type: "h", text: "Which length do you need?" },
+      {
+        type: "ul",
+        items: [
+          "Measure the route the cable will actually take: along the skirting board, around the corner and up to the device.",
+          "Then choose the next length up, so there is no strain on the plugs.",
+          "Do not get much more than you need. A big coil of spare cable mostly gets in the way.",
+        ],
+      },
+      {
+        type: "p",
+        text: `Our network cables are available in ${LENGTHS}. So they all stay well within the 100 metres.`,
+      },
+      { type: "h", text: "Joining two cables" },
+      {
+        type: "p",
+        text: "With an RJ45 coupler you turn two cables into one longer cable. Add the lengths together: combined, they must not be longer than the maximum length above. The connection runs at the speed of the slowest cable.",
+      },
+      { type: "h", text: "Further than 100 metres?" },
+      {
+        type: "p",
+        text: "Then put a network switch halfway. It passes the signal on again, so you get up to another 100 metres. A coupler does not do that: it only connects the cables. For long distances outdoors or between buildings, fibre is usually the better choice. Our network cables are intended for indoor use.",
+      },
+      { type: "link", text: "View all network cables", href: "/categories/netwerkkabels" },
+      {
+        type: "link",
+        text: "View the couplers",
+        href: "/categories/rj45-koppelstukken",
+        variant: "secondary",
+      },
+    ],
+  },
 }

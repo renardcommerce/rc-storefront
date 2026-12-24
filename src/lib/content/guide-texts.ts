@@ -537,10 +537,10 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
     ],
   },
 
-  // Gids 11 en 12: concept, wachten op akkoord R. Algemene grenswaarden komen uit de
-  // ethernet-standaard (openbare bronnen in de PR), de rest uit onze productdata.
+  // Gids 11 en 12: gepubliceerd op 25-12-2026 (opdracht R), nagelezen tegen de productdata.
+  // Algemene grenswaarden komen uit de ethernet-standaard (openbare bronnen in #159).
   "displayport-naar-hdmi-geen-beeld": {
-    concept: true,
+    concept: false,
     categories: ["displayport-naar-hdmi"],
     keyword: "displayport naar hdmi geen beeld",
     title: "DisplayPort naar HDMI: geen beeld?",
@@ -615,7 +615,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
   },
 
   "maximale-lengte-netwerkkabel": {
-    concept: true,
+    concept: false,
     categories: ["netwerkkabels"],
     keyword: "maximale lengte netwerkkabel",
     title: "Hoe lang mag een netwerkkabel zijn?",
@@ -661,7 +661,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       { type: "h", text: "Twee kabels aan elkaar" },
       {
         type: "p",
-        text: "Met een RJ45-koppelstuk maak je van twee kabels één langere. Tel de lengtes dan bij elkaar op: ook samen blijven ze onder de maximale lengte. De verbinding werkt op de snelheid van de langzaamste kabel.",
+        text: "Met een RJ45-koppelstuk maak je van twee kabels één langere. Tel de lengtes dan bij elkaar op: samen mogen ze niet langer zijn dan de maximale lengte hierboven. De verbinding werkt op de snelheid van de langzaamste kabel.",
       },
       { type: "h", text: "Verder dan 100 meter?" },
       {

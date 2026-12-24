@@ -36,17 +36,11 @@ test("koopgidsen: vorm en lengte", () => {
 
 const GIDS_7 = "laptop-aansluiten-op-tv-of-monitor"
 
-// Wachten op akkoord R; publiceren = concept op false, vertalen en hier weghalen.
-const CONCEPT = ["displayport-naar-hdmi-geen-beeld", "maximale-lengte-netwerkkabel"]
-
-test("koopgidsen: 10 gepubliceerd, 2 concept", () => {
-  // Akkoord R 22-12-2026 (gids 1 t/m 6 en 8 t/m 10) en 24-12-2026 (gids 7).
-  assert.deepEqual(Object.keys(GUIDES).filter((s) => GUIDES[s].concept), CONCEPT)
-  for (const slug of CONCEPT) {
-    for (const h of CATEGORY_CONTENT_HANDLES) assert.ok(!guidesForCategory(h).some((g) => g.slug === slug), `${slug}: gelinkt op ${h}`)
-    assert.ok(!relatedGuides(GIDS_7).some((g) => g.slug === slug), `${slug}: gelinkt onder een gids`)
-  }
-  assert.equal(publishedGuideSlugs().length, 10)
+test("koopgidsen: alle 12 gepubliceerd", () => {
+  // Akkoord R 22-12-2026 (gids 1 t/m 6 en 8 t/m 10), 24-12-2026 (gids 7) en 25-12-2026 (11 en 12).
+  for (const g of Object.values(GUIDES)) assert.equal(g.concept, false, g.title)
+  assert.equal(publishedGuideSlugs().length, 12)
+  assert.ok(guidesForCategory("displayport-naar-hdmi").some((g) => g.slug === "displayport-naar-hdmi-geen-beeld"))
   assert.ok(guidesForCategory("displayport").some((g) => g.slug === GIDS_7))
 })
 
@@ -65,6 +59,7 @@ test("koopgidsen op de categorie: alleen gepubliceerd, alleen categorieën met t
     "netwerkkabel-verlengen",
     "platte-of-ronde-netwerkkabel",
     "wifi-of-kabel",
+    "maximale-lengte-netwerkkabel",
   ])
   assert.deepEqual(guidesForCategory("mini-displayport").map((g) => g.slug), [GIDS_7, "mini-displayport-naar-hdmi-waar-op-letten"])
   assert.deepEqual(guidesForCategory("bestaat-niet"), [])
@@ -113,9 +108,9 @@ test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepublice
   } finally {
     for (const [s, g] of Object.entries(GUIDES)) g.concept = was[s]
   }
-  // echte stand: elke gids toont de 9 andere
-  assert.equal(relatedGuides(first).length, 9)
-  assert.equal(relatedGuides(GIDS_7).length, 9)
+  // echte stand: elke gids toont de 11 andere
+  assert.equal(relatedGuides(first).length, 11)
+  assert.equal(relatedGuides(GIDS_7).length, 11)
 })
 
 test("CAT6-nuance: standaard en eigen opgave staan naast elkaar", () => {

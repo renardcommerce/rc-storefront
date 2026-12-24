@@ -8,8 +8,7 @@
 //   maar staat niet in de sitemap, is noindex en wordt nergens gelinkt.
 //   Publiceren = concept op false zetten (akkoord R). De gids staat dan in de
 //   sitemap en onder "Koopgidsen" op de categorieën in `categories`.
-// - Stand 24-12-2026: gids 1 t/m 10 gepubliceerd (akkoord R; gids 7 herschreven in #127).
-//   Gids 11 (geen beeld) en 12 (maximale lengte) zijn concept.
+// - Stand 25-12-2026: alle 12 gidsen gepubliceerd (akkoord R; 11 en 12 in #159).
 import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 import { EXTRA_GUIDES } from "./guide-texts"
 import type { ContentPage } from "./pages"
