@@ -32,3 +32,5 @@ jobs:
           NEXT_PUBLIC_BASE_URL: http://localhost:8000
           NEXT_PUBLIC_DEFAULT_REGION: nl
           MEDUSA_BACKEND_URL: http://localhost:9000
+      # Stopsignaal op de echte build: health 503, shop blijft antwoorden, daarna exit 0.
+      - run: node scripts/drain-check.mjs
