@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 import { getPercentageDiff } from "@lib/util/get-percentage-diff"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
@@ -26,7 +27,7 @@ const LineItemPrice = ({
           <>
             <p>
               {style === "default" && (
-                <span className="text-ui-fg-subtle">Van: </span>
+                <span className="text-ui-fg-subtle"><T k="cart.from" /> </span>
               )}
               <span
                 className="line-through text-ui-fg-muted"

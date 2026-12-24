@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { Heading, Text } from "@medusajs/ui"
@@ -12,7 +13,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
   return (
     <div>
       <Heading level="h2" className="flex flex-row text-3xl-regular my-6">
-        Levering
+        <T k="order.delivery" />
       </Heading>
       <div className="flex flex-col small:flex-row items-start gap-x-8 gap-y-6">
         <div
@@ -20,7 +21,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           data-testid="shipping-address-summary"
         >
           <Text className="txt-medium-plus text-ink mb-1">
-            Verzendadres
+            <T k="checkout.shippingAddress" />
           </Text>
           <Text className="txt-medium text-muted">
             {order.shipping_address?.first_name}{" "}
@@ -43,7 +44,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           className="flex flex-col w-full small:w-1/3 min-w-0 break-words"
           data-testid="shipping-contact-summary"
         >
-          <Text className="txt-medium-plus text-ink mb-1">Contact</Text>
+          <Text className="txt-medium-plus text-ink mb-1"><T k="checkout.contact" /></Text>
           <Text className="txt-medium text-muted">
             {order.shipping_address?.phone}
           </Text>
@@ -54,7 +55,7 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
           className="flex flex-col w-full small:w-1/3 min-w-0 break-words"
           data-testid="shipping-method-summary"
         >
-          <Text className="txt-medium-plus text-ink mb-1">Verzendmethode</Text>
+          <Text className="txt-medium-plus text-ink mb-1"><T k="checkout.shippingMethod" /></Text>
           <Text className="txt-medium text-muted">
             {(order as any).shipping_methods[0]?.name} (
             {convertToLocale({

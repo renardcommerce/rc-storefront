@@ -1,3 +1,5 @@
+import { translatorFor } from "@lib/i18n"
+import { getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 
 import {
@@ -20,11 +22,12 @@ type Props = {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { countryCode } = await props.params
+  const t = translatorFor(countryCode)
   return withSeo(
     {
-      title: "Overeenkomst ontbinden (herroepen) | RC Choice",
+      title: t("herroep.metaTitle"),
       description:
-        "Binnen 14 dagen van je aankoop af? Ontbind je bestelling hier online met je bestelnummer en e-mailadres.",
+        t("herroep.meta"),
     },
     () => ({ alternates: { canonical: `/${countryCode}/herroepen` } })
   )
@@ -33,6 +36,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 const one = (v: unknown) => (typeof v === "string" ? v : "")
 
 export default async function WithdrawalPage(props: Props) {
+  setMarket((await props.params).countryCode)
+  const t = getT()
   const sp = await props.searchParams
   const order = normalizeOrderNumber(one(sp.order)).slice(0, 30)
   // Ingelogd? Dan staat het e-mailadres al klaar (niet via de URL, dat houdt
@@ -47,11 +52,10 @@ export default async function WithdrawalPage(props: Props) {
           <p className={badgeClass("gold", "w-fit")}>{CONCEPT_LABEL}</p>
         )}
         <div>
-          <p className="eyebrow mb-2">Klantenservice</p>
-          <h1 className="text-h1 text-ink">Bestelling ontbinden</h1>
+          <p className="eyebrow mb-2">{t("herroep.service")}</p>
+          <h1 className="text-h1 text-ink">{t("herroep.title")}</h1>
           <p className="mt-2 text-muted">
-            Ook wel herroepen: je maakt gebruik van je wettelijke bedenktijd
-            van 14 dagen.
+            {t("herroep.intro")}
           </p>
         </div>
 
@@ -63,39 +67,33 @@ export default async function WithdrawalPage(props: Props) {
 
         <section aria-labelledby="hoe-verder" className="mt-4 flex flex-col gap-y-3">
           <h2 id="hoe-verder" className="text-h3 text-ink">
-            Zo gaat het verder
+            {t("herroep.next")}
           </h2>
           <ol className="flex list-decimal flex-col gap-y-1 pl-5 marker:text-muted">
             <li>
-              Je ontvangt direct een ontvangstbevestiging per e-mail, met de
-              datum en tijd van je verzoek.
+              {t("herroep.step1")}
             </li>
             <li>
-              Stuur het product binnen 14 dagen terug naar {RETURN_ADDRESS}.
-              Vermeld je bestelnummer in of op het pakket. De kosten van het
-              terugsturen zijn voor jouw rekening.
+              {t("herroep.step2")} {RETURN_ADDRESS}{t("herroep.step2b")}
             </li>
             <li>
-              We betalen het aankoopbedrag, inclusief de kosten voor
-              standaardverzending, binnen 14 dagen nadat we je ontbinding
-              hebben ontvangen terug. We mogen wachten tot we het product
-              terug hebben of je hebt aangetoond dat je het hebt teruggestuurd.
+              {t("herroep.step3")}
             </li>
           </ol>
           <p>
-            Liever per e-mail of post? Dat kan ook, eventueel met het{" "}
+            {t("herroep.other")}{" "}
             <LocalizedClientLink
               href="/content/modelformulier-herroeping"
               className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
             >
-              modelformulier voor herroeping
+              {t("herroep.model")}
             </LocalizedClientLink>
-            . Alle details staan op{" "}
+            {t("herroep.details")}{" "}
             <LocalizedClientLink
               href="/content/retourneren"
               className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
             >
-              Retourneren &amp; herroeping
+              {t("link.returns2")}
             </LocalizedClientLink>
             .
           </p>

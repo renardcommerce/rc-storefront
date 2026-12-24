@@ -1,7 +1,7 @@
+import T, { Known, OrderDate } from "@modules/i18n/t"
 import { HttpTypes } from "@medusajs/types"
 import { formatStatus, orderStatusLabel } from "@lib/util/order-status"
 import { Text } from "@medusajs/ui"
-import { formatOrderDate } from "@lib/util/order-display"
 
 type OrderDetailsProps = {
   order: HttpTypes.StoreOrder
@@ -12,7 +12,7 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
   return (
     <div>
       <Text>
-        We hebben de orderbevestiging gestuurd naar{" "}
+        <T k="order.confirmationSent" />{" "}
         <span
           className="text-ui-fg-medium-plus font-semibold"
           data-testid="order-email"
@@ -22,31 +22,31 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
         .
       </Text>
       <Text className="mt-2">
-        Besteldatum:{" "}
+        <T k="order.dateColon" />{" "}
         <span data-testid="order-date">
-          {formatOrderDate(order.created_at)}
+          <OrderDate value={order.created_at} />
         </span>
       </Text>
       <Text className="mt-2 text-ui-fg-interactive">
-        Bestelnummer: <span data-testid="order-id">{order.display_id}</span>
+        <T k="order.numberColon" /> <span data-testid="order-id">{order.display_id}</span>
       </Text>
 
       <div className="flex items-center text-compact-small gap-x-4 mt-4">
         {showStatus && (
           <>
             <Text>
-              Bestelstatus:{" "}
+              <T k="order.statusColon" />{" "}
               <span className="text-muted " data-testid="order-status">
-                {orderStatusLabel(order)}
+                <Known text={orderStatusLabel(order)} />
               </span>
             </Text>
             <Text>
-              Betaalstatus:{" "}
+              <T k="order.paymentStatus" />{" "}
               <span
                 className="text-muted "
                 data-testid="order-payment-status"
               >
-                {formatStatus(order.payment_status)}
+                <Known text={formatStatus(order.payment_status)} />
               </span>
             </Text>
           </>

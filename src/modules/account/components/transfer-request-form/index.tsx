@@ -1,5 +1,7 @@
 "use client"
 
+import { Known } from "@modules/i18n/t"
+import { useT } from "@lib/i18n/use-t"
 import { useActionState } from "react"
 import { createTransferRequest } from "@lib/data/orders"
 import { Text, Heading, Input, Button, IconButton, Toaster } from "@medusajs/ui"
@@ -8,6 +10,7 @@ import { CheckCircleMiniSolid, XCircleSolid } from "@medusajs/icons"
 import { useEffect, useState } from "react"
 
 export default function TransferRequestForm() {
+  const t = useT()
   const [showSuccess, setShowSuccess] = useState(false)
 
   const [state, formAction] = useActionState(createTransferRequest, {
@@ -27,11 +30,11 @@ export default function TransferRequestForm() {
       <div className="grid sm:grid-cols-2 items-center gap-x-8 gap-y-4 w-full">
         <div className="flex flex-col gap-y-1">
           <Heading level="h3" className="text-lg text-neutral-950">
-            Bestelling koppelen
+            {t("account.linkOrder")}
           </Heading>
           <Text className="text-base-regular text-neutral-500">
-            Zie je een bestelling niet?
-            <br /> Koppel een bestelling aan je account.
+            {t("account.linkMissing")}
+            <br /> {t("account.linkText")}
           </Text>
         </div>
         <form
@@ -39,19 +42,20 @@ export default function TransferRequestForm() {
           className="flex flex-col gap-y-1 sm:items-end"
         >
           <div className="flex flex-col gap-y-2 w-full">
-            <Input className="w-full" name="order_id" placeholder="Bestel-ID" />
+            <Input className="w-full" name="order_id" placeholder={t("account.orderId")} />
             <SubmitButton
               variant="secondary"
               className="w-fit whitespace-nowrap self-end"
             >
-              Koppeling aanvragen
+              {t("account.linkRequest")}
             </SubmitButton>
           </div>
         </form>
       </div>
       {!state.success && state.error && (
         <Text className="text-base-regular text-rose-500 text-right">
-          {state.error}
+          <Known text={state.error} />
+
         </Text>
       )}
       {showSuccess && (
@@ -60,10 +64,10 @@ export default function TransferRequestForm() {
             <CheckCircleMiniSolid className="w-4 h-4 text-emerald-500" />
             <div className="flex flex-col gap-y-1">
               <Text className="text-medim-pl text-neutral-950">
-                Koppeling voor bestelling {state.order?.id} aangevraagd
+                {t("account.linkFor")} {state.order?.id} {t("account.linkRequested")}
               </Text>
               <Text className="text-base-regular text-neutral-600">
-                Transfer request email sent to {state.order?.email}
+                {t("account.linkMailed")} {state.order?.email}
               </Text>
             </div>
           </div>

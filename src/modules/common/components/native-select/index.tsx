@@ -1,3 +1,4 @@
+import { useT } from "@lib/i18n/use-t"
 import { ChevronUpDown } from "@medusajs/icons"
 import { clx } from "@medusajs/ui"
 import {
@@ -17,9 +18,12 @@ export type NativeSelectProps = {
 
 const NativeSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
   (
-    { placeholder = "Selecteer...", defaultValue, className, children, ...props },
+    { placeholder: ownPlaceholder, defaultValue, className, children, ...props },
     ref
   ) => {
+  const t = useT()
+  const placeholder = ownPlaceholder ?? t("common.select")
+
     const innerRef = useRef<HTMLSelectElement>(null)
     const [isPlaceholder, setIsPlaceholder] = useState(false)
 

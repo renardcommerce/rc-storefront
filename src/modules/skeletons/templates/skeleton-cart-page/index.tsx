@@ -1,11 +1,13 @@
+import T from "@modules/i18n/t"
 import repeat from "@lib/util/repeat"
 
 // Laadstaat winkelwagen: zelfde opbouw als CartTemplate.
 const SkeletonCartPage = () => {
+  
   return (
     <div className="py-6 small:py-12" aria-busy="true">
       <span className="sr-only" role="status">
-        Winkelwagen laden…
+        <T k="cart.loading" />
       </span>
       <div
         className="content-container motion-safe:animate-pulse"

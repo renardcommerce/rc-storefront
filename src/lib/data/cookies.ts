@@ -66,6 +66,28 @@ export const removeAuthToken = async () => {
   })
 }
 
+/**
+ * Taaladres van de klant tijdens het afrekenen. Alleen gezet buiten /nl en /be: de betaalpagina
+ * stuurt terug naar het land, en zo komt een Franstalige klant toch weer op /fr uit.
+ */
+export const getMarketCookie = async () => (await nextCookies()).get("_rc_market")?.value
+
+export const setMarketCookie = async (code: string) => {
+  const cookies = await nextCookies()
+  cookies.set("_rc_market", code, {
+    maxAge: 60 * 60 * 24,
+    httpOnly: true,
+    // lax: moet meekomen bij de terugkeer vanaf de betaalpagina
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  })
+}
+
+export const removeMarketCookie = async () => {
+  const cookies = await nextCookies()
+  if (cookies.has("_rc_market")) cookies.set("_rc_market", "", { maxAge: -1 })
+}
+
 export const getCartId = async () => {
   const cookies = await nextCookies()
   return cookies.get("_medusa_cart_id")?.value

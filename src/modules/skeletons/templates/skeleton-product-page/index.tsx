@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 // Laadstaat productpagina: zelfde raster als ProductTemplate.
 const SkeletonProductPage = () => (
   <div
@@ -5,7 +6,7 @@ const SkeletonProductPage = () => (
     aria-busy="true"
   >
     <span className="sr-only" role="status">
-      Product laden…
+      <T k="product.loading" />
     </span>
     <div
       className="grid grid-cols-1 gap-y-5 motion-safe:animate-pulse small:grid-cols-[minmax(0,1fr)_minmax(360px,440px)] small:gap-x-12 medium:gap-x-16"

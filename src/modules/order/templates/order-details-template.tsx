@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { XMark } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -21,16 +22,17 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
   order,
   returnEligible = false,
 }) => {
+  const t = useT()
   return (
     <div className="flex flex-col justify-center gap-y-4">
       <div className="flex gap-2 justify-between items-center">
-        <h1 className="text-2xl-semi">Bestelgegevens</h1>
+        <h1 className="text-2xl-semi">{t("order.details")}</h1>
         <LocalizedClientLink
           href="/account/orders"
           className="flex gap-2 items-center text-muted hover:text-ink"
           data-testid="back-to-overview-button"
         >
-          <XMark /> Terug naar overzicht
+          <XMark /> {t("order.backToOverview")}
         </LocalizedClientLink>
       </div>
       <div
@@ -47,7 +49,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
               className={buttonClass("primary", "md", "w-full small:w-fit")}
               data-testid="withdrawal-button"
             >
-              Hier de overeenkomst ontbinden
+              {t("order.withdrawHere")}
             </LocalizedClientLink>
             {returnEligible && (
               <LocalizedClientLink
@@ -55,7 +57,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
                 className={buttonClass("secondary", "md", "w-full small:w-fit")}
                 data-testid="return-button"
               >
-                Retour aanmelden
+                {t("return.register")}
               </LocalizedClientLink>
             )}
           </div>

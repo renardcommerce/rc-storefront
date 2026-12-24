@@ -1,5 +1,7 @@
 "use client"
 
+import { Known } from "@modules/i18n/t"
+import { useT } from "@lib/i18n/use-t"
 import { Radio, RadioGroup } from "@headlessui/react"
 import { setShippingMethod } from "@lib/data/cart"
 import { calculatePriceForShippingOption } from "@lib/data/fulfillment"
@@ -62,6 +64,7 @@ const Shipping: React.FC<ShippingProps> = ({
   cart,
   availableShippingMethods,
 }) => {
+  const t = useT()
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingPrices, setIsLoadingPrices] = useState(true)
 
@@ -176,7 +179,7 @@ const Shipping: React.FC<ShippingProps> = ({
             }
           )}
         >
-          <span className="mr-1 text-muted">2.</span>Verzending
+          <span className="mr-1 text-muted">2.</span>{t("cart.shipping")}
           {!isOpen && (cart.shipping_methods?.length ?? 0) > 0 && (
             <CheckCircleSolid />
           )}
@@ -191,7 +194,7 @@ const Shipping: React.FC<ShippingProps> = ({
                 className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
                 data-testid="edit-delivery-button"
               >
-                Wijzigen
+                {t("common.edit")}
               </button>
             </Text>
           )}
@@ -201,10 +204,10 @@ const Shipping: React.FC<ShippingProps> = ({
           <div className="grid">
             <div className="flex flex-col">
               <span className="font-medium txt-medium text-ui-fg-base">
-                Verzendmethode
+                {t("checkout.shippingMethod")}
               </span>
               <span className="mb-4 text-ui-fg-muted txt-medium">
-                Hoe wil je je bestelling laten bezorgen?
+                {t("checkout.howDeliver")}
               </span>
             </div>
             <div data-testid="delivery-options-container">
@@ -244,7 +247,7 @@ const Shipping: React.FC<ShippingProps> = ({
                           checked={showPickupOptions === PICKUP_OPTION_ON}
                         />
                         <span className="text-base-regular">
-                          Bestelling afhalen
+                          {t("checkout.pickup")}
                         </span>
                       </div>
                       <span className="justify-self-end text-ui-fg-base">
@@ -288,7 +291,7 @@ const Shipping: React.FC<ShippingProps> = ({
                             checked={option.id === shippingMethodId}
                           />
                           <span className="text-base-regular">
-                            {option.name}
+                            <Known text={option.name} />
                           </span>
                         </div>
                         <span className="justify-self-end text-ui-fg-base">
@@ -320,10 +323,10 @@ const Shipping: React.FC<ShippingProps> = ({
             <div className="grid">
               <div className="flex flex-col">
                 <span className="font-medium txt-medium text-ui-fg-base">
-                  Afhaallocatie
+                  {t("checkout.pickupPoint")}
                 </span>
                 <span className="mb-4 text-ui-fg-muted txt-medium">
-                  Kies een afhaallocatie bij jou in de buurt
+                  {t("checkout.pickupChoose")}
                 </span>
               </div>
               <div data-testid="delivery-options-container">
@@ -359,7 +362,7 @@ const Shipping: React.FC<ShippingProps> = ({
                             />
                             <div className="flex flex-col">
                               <span className="text-base-regular">
-                                {option.name}
+                                <Known text={option.name} />
                               </span>
                               <span className="text-base-regular text-ui-fg-muted">
                                 {formatAddress(
@@ -398,7 +401,7 @@ const Shipping: React.FC<ShippingProps> = ({
               disabled={!cart.shipping_methods?.[0]}
               data-testid="submit-delivery-option-button"
             >
-              Verder naar betaling
+              {t("checkout.toPayment")}
             </Button>
           </div>
         </>
@@ -411,10 +414,10 @@ const Shipping: React.FC<ShippingProps> = ({
                 data-testid="shipping-method-summary"
               >
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Methode
+                  {t("checkout.method")}
                 </Text>
                 <Text className="txt-medium text-ui-fg-subtle">
-                  {cart.shipping_methods!.at(-1)!.name}{" "}
+                  <Known text={cart.shipping_methods!.at(-1)!.name} />{" "}
                   {convertToLocale({
                     amount: cart.shipping_methods!.at(-1)!.amount!,
                     currency_code: cart?.currency_code,

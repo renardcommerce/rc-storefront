@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { IconBadge, clx } from "@medusajs/ui"
 import {
   SelectHTMLAttributes,
@@ -19,7 +20,10 @@ type NativeSelectProps = {
 } & Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">
 
 const CartItemSelect = forwardRef<HTMLSelectElement, NativeSelectProps>(
-  ({ placeholder = "Selecteer...", className, children, ...props }, ref) => {
+  ({ placeholder: ownPlaceholder, className, children, ...props }, ref) => {
+  const t = useT()
+  const placeholder = ownPlaceholder ?? t("common.select")
+
     const innerRef = useRef<HTMLSelectElement>(null)
     const [isPlaceholder, setIsPlaceholder] = useState(false)
 

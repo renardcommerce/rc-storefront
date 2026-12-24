@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import ItemsTemplate from "./items"
 import Summary from "./summary"
 import EmptyCartMessage from "../components/empty-cart-message"
@@ -11,6 +12,7 @@ const CartTemplate = ({
   cart: HttpTypes.StoreCart | null
   customer: HttpTypes.StoreCustomer | null
 }) => {
+  const t = getT()
   const count = cart?.items?.reduce((n, i) => n + i.quantity, 0) ?? 0
 
   return (
@@ -19,10 +21,10 @@ const CartTemplate = ({
         {cart?.items?.length ? (
           <>
             <div className="mb-5 small:mb-8">
-              <p className="eyebrow mb-2">Bestelling</p>
-              <h1 className="text-h1 text-ink">Winkelwagen</h1>
+              <p className="eyebrow mb-2">{t("cart.order")}</p>
+              <h1 className="text-h1 text-ink">{t("cart.title")}</h1>
               <p className="mt-1 text-small text-muted">
-                {count} {count === 1 ? "artikel" : "artikelen"}
+                {t(count === 1 ? "cart.itemOne" : "cart.itemMany", { aantal: count })}
               </p>
             </div>
             <div className="grid grid-cols-1 items-start gap-6 small:grid-cols-[minmax(0,1fr)_380px] small:gap-10">

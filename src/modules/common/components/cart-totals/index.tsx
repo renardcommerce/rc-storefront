@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { convertToLocale } from "@lib/util/money"
 import { getDisplayTotals, getShippingLine } from "@lib/util/shipping"
 import React from "react"
@@ -24,8 +25,9 @@ type CartTotalsProps = {
 
 const CartTotals: React.FC<CartTotalsProps> = ({
   totals,
-  pendingShippingText = "Bij afrekenen",
+  pendingShippingText,
 }) => {
+  const t = useT()
   const { currency_code, total, tax_total } = totals
 
   // Alles incl. btw en onderling sluitend (zie getDisplayTotals).
@@ -44,14 +46,14 @@ const CartTotals: React.FC<CartTotalsProps> = ({
     <div>
       <dl className="flex flex-col gap-y-2 text-small text-muted">
         <div className="flex items-center justify-between">
-          <dt>Subtotaal</dt>
+          <dt>{t("cart.subtotal")}</dt>
           <dd data-testid="cart-subtotal" data-value={display.subtotal}>
             {money(display.subtotal)}
           </dd>
         </div>
         {!!display.discount && (
           <div className="flex items-center justify-between">
-            <dt>Korting</dt>
+            <dt>{t("cart.discount")}</dt>
             <dd
               className="text-success"
               data-testid="cart-discount"
@@ -62,7 +64,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({
           </div>
         )}
         <div className="flex items-center justify-between">
-          <dt>Verzending</dt>
+          <dt>{t("cart.shipping")}</dt>
           <dd
             className={shipping.kind === "free" ? "text-success" : undefined}
             data-testid="cart-shipping"
@@ -71,15 +73,15 @@ const CartTotals: React.FC<CartTotalsProps> = ({
             {shipping.kind === "amount"
               ? money(shipping.amount)
               : shipping.kind === "free"
-              ? "Gratis"
-              : pendingShippingText}
+              ? t("cart.free")
+              : pendingShippingText ?? t("cart.atCheckout")}
           </dd>
         </div>
       </dl>
       <div className="my-4 h-px w-full bg-line" />
       <div className="flex items-baseline justify-between text-ink">
         <span className="font-semibold">
-          {shipping.kind === "pending" ? "Totaal excl. verzending" : "Totaal"}
+          {shipping.kind === "pending" ? t("cart.totalExShipping") : t("cart.total")}
         </span>
         <span
           className="text-h3 font-semibold"
@@ -94,7 +96,7 @@ const CartTotals: React.FC<CartTotalsProps> = ({
         data-testid="cart-taxes"
         data-value={tax_total || 0}
       >
-        {tax_total ? `Inclusief ${money(tax_total)} btw` : "Inclusief btw"}
+        {tax_total ? t("cart.taxAmount", { bedrag: money(tax_total) }) : t("cart.taxIncluded")}
       </p>
     </div>
   )

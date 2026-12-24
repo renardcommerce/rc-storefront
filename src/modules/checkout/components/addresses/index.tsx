@@ -1,5 +1,6 @@
 "use client"
 
+import { useMarketCode, useT } from "@lib/i18n/use-t"
 import { setAddresses } from "@lib/data/cart"
 import compareAddresses from "@lib/util/compare-addresses"
 import { CheckCircleSolid } from "@medusajs/icons"
@@ -22,6 +23,8 @@ const Addresses = ({
   cart: HttpTypes.StoreCart | null
   customer: HttpTypes.StoreCustomer | null
 }) => {
+  const t = useT()
+  const market = useMarketCode()
   const searchParams = useSearchParams()
   const router = useRouter()
   const pathname = usePathname()
@@ -47,7 +50,7 @@ const Addresses = ({
           level="h2"
           className="flex flex-row items-baseline gap-x-2 text-h3 text-ink"
         >
-          <span className="mr-1 text-muted">1.</span>Verzendadres
+          <span className="mr-1 text-muted">1.</span>{t("checkout.shippingAddress")}
           {!isOpen && <CheckCircleSolid />}
         </Heading>
         {!isOpen && hasFullShippingAddress(cart) && (
@@ -57,13 +60,14 @@ const Addresses = ({
               className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
               data-testid="edit-address-button"
             >
-              Wijzigen
+              {t("common.edit")}
             </button>
           </Text>
         )}
       </div>
       {isOpen ? (
         <form action={formAction}>
+          <input type="hidden" name="market" value={market} />
           <div>
             <ShippingAddress
               customer={customer}
@@ -78,7 +82,7 @@ const Addresses = ({
                   level="h2"
                   className="text-xl font-semibold text-ink gap-x-4 pb-6 pt-8"
                 >
-                  Factuuradres
+                  {t("checkout.billingAddress")}
                 </Heading>
 
                 <BillingAddress cart={cart} />
@@ -88,7 +92,7 @@ const Addresses = ({
               className="mt-6 w-full !rounded-full small:w-auto"
               data-testid="submit-address-button"
             >
-              Verder naar verzending
+              {t("checkout.toShipping")}
             </SubmitButton>
             <ErrorMessage error={message} data-testid="address-error-message" />
           </div>
@@ -104,7 +108,7 @@ const Addresses = ({
                     data-testid="shipping-address-summary"
                   >
                     <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                      Verzendadres
+                      {t("checkout.shippingAddress")}
                     </Text>
                     <Text className="txt-medium text-ui-fg-subtle">
                       {cart.shipping_address.first_name}{" "}
@@ -128,7 +132,7 @@ const Addresses = ({
                     data-testid="shipping-contact-summary"
                   >
                     <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                      Contact
+                      {t("checkout.contact")}
                     </Text>
                     <Text className="txt-medium text-ui-fg-subtle">
                       {cart.shipping_address.phone}
@@ -143,12 +147,12 @@ const Addresses = ({
                     data-testid="billing-address-summary"
                   >
                     <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                      Factuuradres
+                      {t("checkout.billingAddress")}
                     </Text>
 
                     {sameAsBilling ? (
                       <Text className="txt-medium text-ui-fg-subtle">
-                        Factuuradres en verzendadres zijn hetzelfde.
+                        {t("checkout.sameAddress")}
                       </Text>
                     ) : (
                       <>

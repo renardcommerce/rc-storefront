@@ -1,15 +1,26 @@
+import { getT, setMarket } from "@lib/i18n/server"
+import { translatorFor } from "@lib/i18n"
 import { Metadata } from "next"
 
 import OrderOverview from "@modules/account/components/order-overview"
 import { notFound } from "next/navigation"
 import { listOrders } from "@lib/data/orders"
 
-export const metadata: Metadata = {
-  title: "Bestellingen",
-  description: "Overzicht van je eerdere bestellingen.",
+export async function generateMetadata(props: {
+  params: Promise<{ countryCode: string }>
+}): Promise<Metadata> {
+  const t = translatorFor((await props.params).countryCode)
+  return {
+    title: t("account.orders"),
+    description: t("account.ordersMeta"),
+  }
 }
 
-export default async function Orders() {
+export default async function Orders(props: {
+  params: Promise<{ countryCode: string }>
+}) {
+  setMarket((await props.params).countryCode)
+  const t = getT()
   const orders = await listOrders()
 
   if (!orders) {
@@ -19,10 +30,9 @@ export default async function Orders() {
   return (
     <div className="w-full" data-testid="orders-page-wrapper">
       <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-2xl-semi">Bestellingen</h1>
+        <h1 className="text-2xl-semi">{t("account.orders")}</h1>
         <p className="text-base-regular">
-          Bekijk je eerdere bestellingen en hun status. Je kunt hier ook een
-          retour of ruiling aanvragen indien nodig.
+          {t("account.ordersText")}
         </p>
       </div>
       <div>

@@ -1,3 +1,5 @@
+import { getMarketCookie } from "@lib/data/cookies"
+import { marketForCountry } from "@lib/i18n/markets"
 import { placeOrder } from "@lib/data/cart"
 import { getBaseURL } from "@lib/util/env"
 import { unstable_rethrow } from "next/navigation"
@@ -28,6 +30,6 @@ export async function GET(
   }
 
   return NextResponse.redirect(
-    new URL(`/${cc}/checkout?step=review&betaling=mislukt`, getBaseURL())
+    new URL(`/${marketForCountry(await getMarketCookie(), cc)}/checkout?step=review&betaling=mislukt`, getBaseURL())
   )
 }

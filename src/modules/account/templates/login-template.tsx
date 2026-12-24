@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { useEffect, useRef, useState } from "react"
 
 import { titleWithBrand } from "@lib/util/brand"
@@ -13,6 +14,7 @@ export enum LOGIN_VIEW {
 }
 
 const LoginTemplate = () => {
+  const t = useT()
   const [currentView, setCurrentView] = useState("sign-in")
   const firstRender = useRef(true)
 
@@ -23,7 +25,7 @@ const LoginTemplate = () => {
       return
     }
     document.title = titleWithBrand(
-      currentView === LOGIN_VIEW.REGISTER ? "Registreren" : "Inloggen"
+      currentView === LOGIN_VIEW.REGISTER ? t("account.register") : t("account.logIn")
     )
   }, [currentView])
 

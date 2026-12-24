@@ -1,3 +1,4 @@
+import { useKnown, useT } from "@lib/i18n/use-t"
 import { Disclosure } from "@headlessui/react"
 import { Badge, Button, clx } from "@medusajs/ui"
 import { useEffect } from "react"
@@ -22,10 +23,12 @@ const AccountInfo = ({
   isSuccess,
   isError,
   clearState,
-  errorMessage = "Er ging iets mis, probeer het opnieuw",
+  errorMessage,
   children,
   'data-testid': dataTestid
 }: AccountInfoProps) => {
+  const t = useT()
+  const known = useKnown()
   const { state, close, toggle } = useToggleState()
 
   const { pending } = useFormStatus()
@@ -63,7 +66,7 @@ const AccountInfo = ({
             data-testid="edit-button"
             data-active={state}
           >
-            {state ? "Annuleren" : "Wijzigen"}
+            {state ? t("common.cancel") : t("common.edit")}
           </Button>
         </div>
       </div>
@@ -82,7 +85,7 @@ const AccountInfo = ({
           data-testid="success-message"
         >
           <Badge className="p-2 my-4" color="green">
-            <span>{label} bijgewerkt</span>
+            <span>{label} {t("account.updated")}</span>
           </Badge>
         </Disclosure.Panel>
       </Disclosure>
@@ -101,7 +104,7 @@ const AccountInfo = ({
           data-testid="error-message"
         >
           <Badge className="p-2 my-4" color="red">
-            <span>{errorMessage}</span>
+            <span>{errorMessage ? known(errorMessage) : t("account.errorRetry")}</span>
           </Badge>
         </Disclosure.Panel>
       </Disclosure>
@@ -126,7 +129,7 @@ const AccountInfo = ({
                 type="submit"
                 data-testid="save-button"
               >
-                Wijzigingen opslaan
+                {t("account.saveChanges")}
               </Button>
             </div>
           </div>

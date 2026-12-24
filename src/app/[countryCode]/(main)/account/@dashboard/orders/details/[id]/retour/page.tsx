@@ -1,3 +1,6 @@
+import { Known } from "@modules/i18n/t"
+import { getT, setMarket } from "@lib/i18n/server"
+import { translatorFor } from "@lib/i18n"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -10,12 +13,19 @@ import ReturnForm from "@modules/returns/components/return-form"
 
 type Props = { params: Promise<{ id: string; countryCode: string }> }
 
-export const metadata: Metadata = {
-  title: "Retour aanmelden",
-  description: "Meld een retour aan voor je bestelling.",
+export async function generateMetadata(props: {
+  params: Promise<{ countryCode: string }>
+}): Promise<Metadata> {
+  const t = translatorFor((await props.params).countryCode)
+  return {
+    title: t("return.register"),
+    description: t("return.meta"),
+  }
 }
 
 export default async function ReturnPage(props: Props) {
+  setMarket((await props.params).countryCode)
+  const t = getT()
   const { id, countryCode } = await props.params
   const ro = await retrieveReturnOrder(id)
 
@@ -28,26 +38,26 @@ export default async function ReturnPage(props: Props) {
   return (
     <div className="flex flex-col gap-y-4" data-testid="return-page">
       <div>
-        <p className="eyebrow mb-2">Bestelling #{ro.order.display_id}</p>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink">Retour aanmelden</h1>
+        <p className="eyebrow mb-2">{t("order.hash")}{ro.order.display_id}</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-ink">{t("return.register")}</h1>
       </div>
 
       {ro.eligible ? (
         <>
           <p className="text-sm text-grey-70">
-            Kies de artikelen die je wilt retourneren en geef per artikel een reden. Dat kan tot{" "}
-            {RETURN_WINDOW_DAYS} dagen na levering. {RETURN_COST_TEXT}
+            {t("return.choose")}{" "}
+            {RETURN_WINDOW_DAYS} {t("return.daysAfter")} <Known text={RETURN_COST_TEXT} />
           </p>
           <ReturnForm order={ro.order} reasons={reasons} countryCode={countryCode} />
         </>
       ) : (
         <div className="rounded-large border border-grey-20 p-5" data-testid="return-not-eligible">
-          <p className="font-semibold text-ink">Retour aanmelden is hier niet mogelijk.</p>
+          <p className="font-semibold text-ink">{t("return.notPossible")}</p>
           <p className="mt-1 text-sm text-grey-70">
             {ro.deliveredAt
-              ? `Je kunt een retour aanmelden tot ${RETURN_WINDOW_DAYS} dagen na levering en die termijn is verstreken.`
-              : "We zien nog geen bezorgdatum bij deze bestelling, of die kunnen we niet bepalen."}{" "}
-            Neem contact met ons op via {COMPANY.email}.
+              ? t("return.expired", { dagen: RETURN_WINDOW_DAYS })
+              : t("return.noDate")}{" "}
+            {t("return.contactVia")} {COMPANY.email}.
           </p>
         </div>
       )}
@@ -56,7 +66,7 @@ export default async function ReturnPage(props: Props) {
         href={`/account/orders/details/${id}`}
         className="w-fit text-sm text-grey-60 underline hover:text-ink"
       >
-        Terug naar de bestelling
+        {t("return.backToOrder")}
       </LocalizedClientLink>
     </div>
   )

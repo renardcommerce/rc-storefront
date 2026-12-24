@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
@@ -27,7 +28,7 @@ const LineItemUnitPrice = ({
         <>
           <p>
             {style === "default" && (
-              <span className="text-ui-fg-muted">Van: </span>
+              <span className="text-ui-fg-muted"><T k="cart.from" /> </span>
             )}
             <span
               className="line-through"

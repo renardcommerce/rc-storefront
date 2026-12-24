@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 import { COMPANY, RETURN_ADDRESS_LINES } from "@lib/content/pages"
 import { RETURN_COST_TEXT } from "@lib/content/returns"
 
@@ -17,23 +18,23 @@ const ReturnSheet = ({
 }) => (
   <section className="print-sheet rounded-large border border-grey-20 p-5 small:p-8" data-testid="return-sheet">
     <p className="eyebrow mb-1">{COMPANY.brand}</p>
-    <h2 className="text-2xl font-semibold tracking-tight text-ink">Retourformulier</h2>
+    <h2 className="text-2xl font-semibold tracking-tight text-ink"><T k="return.sheet" /></h2>
 
     <dl className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 text-sm small:grid-cols-2">
       <div>
-        <dt className="text-grey-60">Retournummer</dt>
+        <dt className="text-grey-60"><T k="return.number" /></dt>
         <dd className="font-semibold text-ink" data-testid="return-number">{number}</dd>
       </div>
       <div>
-        <dt className="text-grey-60">Bestelnummer</dt>
+        <dt className="text-grey-60"><T k="order.number" /></dt>
         <dd className="font-semibold text-ink">#{orderNumber}</dd>
       </div>
       <div>
-        <dt className="text-grey-60">Klant</dt>
+        <dt className="text-grey-60"><T k="return.customer" /></dt>
         <dd className="text-ink">{customerName}</dd>
       </div>
       <div>
-        <dt className="text-grey-60">Retouradres</dt>
+        <dt className="text-grey-60"><T k="return.address" /></dt>
         <dd className="font-semibold text-ink" data-testid="return-address">
           {RETURN_ADDRESS_LINES.map((line) => (
             <span key={line} className="block">
@@ -47,9 +48,9 @@ const ReturnSheet = ({
     <table className="mt-6 w-full text-left text-sm">
       <thead>
         <tr className="border-b border-grey-20 text-grey-60">
-          <th className="py-2 pr-3 font-medium">Artikel</th>
-          <th className="py-2 pr-3 font-medium">Aantal</th>
-          <th className="py-2 font-medium">Reden</th>
+          <th className="py-2 pr-3 font-medium"><T k="return.item" /></th>
+          <th className="py-2 pr-3 font-medium"><T k="cart.quantity" /></th>
+          <th className="py-2 font-medium"><T k="return.reason" /></th>
         </tr>
       </thead>
       <tbody>
@@ -64,7 +65,7 @@ const ReturnSheet = ({
     </table>
 
     <p className="mt-6 text-sm text-ink">
-      Stop dit formulier bij het pakket. {RETURN_COST_TEXT}
+      <T k="return.putInParcel" /> {RETURN_COST_TEXT}
     </p>
     <p className="mt-3 text-xs text-grey-60">
       {COMPANY.legalName} · {COMPANY.email}

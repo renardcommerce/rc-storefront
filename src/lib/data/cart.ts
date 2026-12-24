@@ -1,7 +1,9 @@
 "use server"
 
+import { localItems } from "@lib/i18n/catalog"
+import { getLang } from "@lib/i18n/server"
 import { sdk } from "@lib/config"
-import { countryOf } from "@lib/i18n/markets"
+import { countryOf, marketForCountry } from "@lib/i18n/markets"
 import medusaError from "@lib/util/medusa-error"
 import { cartErrorMessage } from "@lib/util/stock"
 import { HttpTypes } from "@medusajs/types"
@@ -12,8 +14,11 @@ import {
   getCacheOptions,
   getCacheTag,
   getCartId,
+  getMarketCookie,
   removeCartId,
+  removeMarketCookie,
   setCartId,
+  setMarketCookie,
 } from "./cookies"
 import { getRegion } from "./regions"
 import { getLocale } from "@lib/data/locale-actions"
@@ -54,7 +59,7 @@ export async function retrieveCart(cartId?: string, fields?: string) {
     })
     // Een afgeronde cart (al besteld) telt niet meer als winkelwagen.
     .then(({ cart }: { cart: HttpTypes.StoreCart }) =>
-      isUsableCart(cart) ? cart : null
+      isUsableCart(cart) ? localItems(cart, getLang()) : null
     )
     .catch(() => null)
 }
@@ -419,9 +424,12 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
     return e.message
   }
 
-  redirect(
-    `/${formData.get("shipping_address.country_code")}/checkout?step=delivery`
-  )
+  const country = String(formData.get("shipping_address.country_code"))
+  const market = marketForCountry(formData.get("market"), country)
+  if (market !== country) await setMarketCookie(market)
+  else await removeMarketCookie()
+
+  redirect(`/${market}/checkout?step=delivery`)
 }
 
 /**
@@ -459,7 +467,9 @@ export async function placeOrder(cartId?: string) {
     // Eerst de cookie echt weghalen: redirect() gooit meteen, en een niet
     // afgewachte removeCartId() ging bij de Mollie-terugkeer verloren.
     await removeCartId()
-    redirect(`/${countryCode}/order/${cartRes?.order.id}/confirmed`)
+    const market = marketForCountry(await getMarketCookie(), String(countryCode))
+    await removeMarketCookie()
+    redirect(`/${market}/order/${cartRes?.order.id}/confirmed`)
   }
 
   return cartRes.cart
