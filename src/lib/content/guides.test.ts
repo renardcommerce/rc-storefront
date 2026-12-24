@@ -58,7 +58,7 @@ test("koopgidsen op de categorie: alleen gepubliceerd, alleen categorieën met t
     "platte-of-ronde-netwerkkabel",
     "wifi-of-kabel",
   ])
-  assert.deepEqual(guidesForCategory("mini-displayport").map((g) => g.slug), ["mini-displayport-naar-hdmi-waar-op-letten"])
+  assert.deepEqual(guidesForCategory("mini-displayport").map((g) => g.slug), [GIDS_7, "mini-displayport-naar-hdmi-waar-op-letten"])
   assert.deepEqual(guidesForCategory("bestaat-niet"), [])
 })
 
