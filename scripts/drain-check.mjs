@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // Test de leegloop op een echte build (Linux/CI, na `next build`): node scripts/drain-check.mjs
+// Met --start "<opdracht>" zoals Coolify hem start: bash -l -c "<opdracht>" (poort 8000).
 // SIGTERM → health 503, een andere route blijft antwoorden, daarna stopt het proces met code 0.
 import { spawn } from "node:child_process"
 
-const PORT = 8123
+const START = process.argv.includes("--start") ? process.argv[process.argv.indexOf("--start") + 1] : null
+const PORT = START ? 8000 : 8123
 const url = (p) => `http://127.0.0.1:${PORT}${p}`
 const slaap = (ms) => new Promise((r) => setTimeout(r, ms))
 const status = (p) => fetch(url(p), { redirect: "manual" }).then((r) => r.status, () => 0)
@@ -12,7 +14,10 @@ const eis = (ok, tekst) => {
   if (!ok) process.exitCode = 1
 }
 
-const kind = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)], {
+const [cmd, args] = START
+  ? ["bash", ["-l", "-c", START]]
+  : [process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(PORT)]]
+const kind = spawn(cmd, args, {
   stdio: "inherit",
   env: { ...process.env, NODE_ENV: "production", NEXT_MANUAL_SIG_HANDLE: "true", DRAIN_SECONDS: "3",
     NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: "pk_dummy_ci", MEDUSA_BACKEND_URL: "http://localhost:9000" },
