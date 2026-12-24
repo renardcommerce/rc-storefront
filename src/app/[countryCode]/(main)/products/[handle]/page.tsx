@@ -5,6 +5,7 @@ import { getRegion, listRegions } from "@lib/data/regions"
 import ProductTemplate from "@modules/products/templates"
 import { HttpTypes } from "@medusajs/types"
 import { getBaseURL } from "@lib/util/env"
+import { countryOf } from "@lib/i18n/markets"
 import { breadcrumbJsonLd, Crumb, withSeo } from "@lib/seo"
 import { productJsonLd } from "@lib/seo/product-jsonld"
 import { faqJsonLd } from "@lib/content/categories"
@@ -176,7 +177,7 @@ export default async function ProductPage(props: Props) {
             productJsonLd(pricedProduct, {
               url: `${getBaseURL()}/${params.countryCode}/products/${pricedProduct.handle}`,
               description: metaDescription(pricedProduct),
-              countryCode: params.countryCode,
+              countryCode: countryOf(params.countryCode),
               baseUrl: getBaseURL(),
             })
           ).replace(/</g, "\\u003c"),

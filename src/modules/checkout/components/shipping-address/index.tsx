@@ -1,4 +1,5 @@
 import { HttpTypes } from "@medusajs/types"
+import { countryOf } from "@lib/i18n/markets"
 import { Container } from "@medusajs/ui"
 import Checkbox from "@modules/common/components/checkbox"
 import Input from "@modules/common/components/input"
@@ -20,7 +21,8 @@ const ShippingAddress = ({
   checked: boolean
   onChange: () => void
 }) => {
-  const { countryCode } = useParams<{ countryCode?: string }>()
+  const params = useParams<{ countryCode?: string }>()
+  const countryCode = params.countryCode && countryOf(params.countryCode)
   const defaultCountry =
     countryCode && countryCode in CHECKOUT_COUNTRIES ? countryCode : ""
 

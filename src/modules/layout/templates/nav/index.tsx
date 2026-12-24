@@ -5,14 +5,16 @@ import { ShoppingBag, UserRound } from "lucide-react"
 import { listRegions } from "@lib/data/regions"
 import { listCategories, listOrderableCategoryIds } from "@lib/data/categories"
 import { visibleTopCategories } from "@lib/util/menu-categories"
-import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
+import { FREE_SHIPPING_THRESHOLD } from "@lib/util/shipping"
 import { StoreRegion } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
+import LanguageSwitcher from "@modules/layout/components/language-switcher"
 import SearchBar from "@modules/layout/components/search-bar"
 import SideMenu from "@modules/layout/components/side-menu"
 import ThemeToggle from "@modules/layout/components/theme-toggle"
 import { navIconClass } from "@modules/layout/components/nav-styles"
+import T from "@modules/i18n/t"
 
 export default async function Nav() {
   const [regions, allCategories, orderable] = await Promise.all([
@@ -45,13 +47,14 @@ export default async function Nav() {
 
           <div className="-mr-2.5 flex items-center gap-x-0.5 justify-self-end small:col-start-3 small:row-start-1 small:gap-x-1">
             <ThemeToggle />
+            <LanguageSwitcher />
             <LocalizedClientLink
               className={navIconClass}
               href="/account"
               data-testid="nav-account-link"
             >
               <UserRound size={22} strokeWidth={1.75} aria-hidden="true" />
-              <span className="sr-only small:not-sr-only">Account</span>
+              <span className="sr-only small:not-sr-only"><T k="nav.account" /></span>
             </LocalizedClientLink>
             <Suspense
               fallback={
@@ -65,7 +68,7 @@ export default async function Nav() {
                     strokeWidth={1.75}
                     aria-hidden="true"
                   />
-                  <span className="sr-only small:not-sr-only">Winkelwagen</span>
+                  <span className="sr-only small:not-sr-only"><T k="nav.cart" /></span>
                 </LocalizedClientLink>
               }
             >
@@ -79,10 +82,13 @@ export default async function Nav() {
 
         {/* Desktop: categorieën + belofte. Mobiel staan deze in het menu. */}
         <nav
-          aria-label="Categorieën"
+          aria-labelledby="nav-categories-label"
           className="hidden border-t border-line small:block"
           data-testid="nav-categories"
         >
+          <span id="nav-categories-label" className="hidden">
+            <T k="nav.categories" />
+          </span>
           <div className="content-container flex h-11 items-center justify-between gap-x-8">
             <ul className="flex items-center gap-x-1 text-small font-medium text-ink">
               <li>
@@ -91,7 +97,7 @@ export default async function Nav() {
                   className="inline-flex h-11 items-center rounded-field px-3 hover:bg-bone focus-visible:outline-none focus-visible:shadow-focus"
                   data-testid="nav-store-all-link"
                 >
-                  Alle producten
+                  <T k="nav.allProducts" />
                 </LocalizedClientLink>
               </li>
               {categories.map((c) => (
@@ -106,7 +112,7 @@ export default async function Nav() {
                 </li>
               ))}
             </ul>
-            <p className="text-small text-muted">{FREE_SHIPPING_TEXT}</p>
+            <p className="text-small text-muted"><T k="nav.freeShipping" vars={{ bedrag: FREE_SHIPPING_THRESHOLD }} /></p>
           </div>
         </nav>
       </header>

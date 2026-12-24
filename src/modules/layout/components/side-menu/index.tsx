@@ -7,11 +7,14 @@ import {
   DialogTitle,
 } from "@headlessui/react"
 import { ChevronRight, Menu, X } from "lucide-react"
-import { useParams, usePathname } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { useEffect, useState, useTransition } from "react"
 
 import { updateRegion } from "@lib/data/cart"
-import { CHECKOUT_COUNTRIES, FREE_SHIPPING_TEXT } from "@lib/util/shipping"
+import type { MessageKey } from "@lib/i18n"
+import { countryOf } from "@lib/i18n/markets"
+import { useMarketCode, useT } from "@lib/i18n/use-t"
+import { FREE_SHIPPING_THRESHOLD } from "@lib/util/shipping"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
 import CountryFlag from "@modules/common/components/country-flag"
@@ -25,16 +28,14 @@ type SideMenuProps = {
   regions: HttpTypes.StoreRegion[] | null
 }
 
-const shopLinks = [{ name: "Alle producten", href: "/store" }]
-
-const serviceLinks = [
-  { name: "Mijn account", href: "/account" },
-  { name: "Winkelwagen", href: "/cart" },
-  { name: "Veelgestelde vragen", href: "/content/faq" },
-  { name: "Verzending & levering", href: "/content/verzending" },
-  { name: "Retourneren", href: "/content/retourneren" },
-  { name: "Bestelling ontbinden", href: "/herroepen" },
-  { name: "Contact", href: "/content/contact" },
+const serviceLinks: { key: MessageKey; href: string }[] = [
+  { key: "link.myAccount", href: "/account" },
+  { key: "nav.cart", href: "/cart" },
+  { key: "link.faq", href: "/content/faq" },
+  { key: "link.shipping", href: "/content/verzending" },
+  { key: "link.returnsShort", href: "/content/retourneren" },
+  { key: "link.withdraw", href: "/herroepen" },
+  { key: "link.contact", href: "/content/contact" },
 ]
 
 const rowClass =
@@ -45,6 +46,7 @@ const rowClass =
 // Escape of een tik naast het paneel sluit het.
 const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
   const [open, setOpen] = useState(false)
+  const t = useT()
   const pathname = usePathname()
 
   // Na navigeren het menu sluiten (ook bij terug-knop).
@@ -63,7 +65,7 @@ const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
         data-testid="nav-menu-button"
       >
         <Menu size={24} strokeWidth={1.75} aria-hidden="true" />
-        <span className="sr-only">Menu</span>
+        <span className="sr-only">{t("menu.title")}</span>
       </button>
 
       <Dialog open={open} onClose={close} className="relative z-[80]">
@@ -79,7 +81,7 @@ const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
           >
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-line pl-gutter pr-2.5">
               <DialogTitle className="text-small font-semibold uppercase tracking-[0.18em] text-muted">
-                Menu
+                {t("menu.title")}
               </DialogTitle>
               <button
                 type="button"
@@ -88,18 +90,18 @@ const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
                 data-testid="close-menu-button"
               >
                 <X size={24} strokeWidth={1.75} aria-hidden="true" />
-                <span className="sr-only">Menu sluiten</span>
+                <span className="sr-only">{t("menu.close")}</span>
               </button>
             </div>
 
             <nav
-              aria-label="Hoofdmenu"
+              aria-label={t("menu.main")}
               className="flex-1 overflow-y-auto px-gutter pb-6 pt-4"
             >
-              <p className="eyebrow mb-1">Winkel</p>
+              <p className="eyebrow mb-1">{t("menu.shop")}</p>
               <ul>
                 {[
-                  ...shopLinks,
+                  { name: t("nav.allProducts"), href: "/store" },
                   ...categories.map((c) => ({
                     name: c.name,
                     href: `/categories/${c.handle}`,
@@ -123,7 +125,7 @@ const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
                 ))}
               </ul>
 
-              <p className="eyebrow mb-1 mt-7">Service</p>
+              <p className="eyebrow mb-1 mt-7">{t("menu.service")}</p>
               <ul>
                 {serviceLinks.map((l) => (
                   <li key={l.href}>
@@ -132,7 +134,7 @@ const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
                       className={clx(rowClass, "font-normal")}
                       onClick={close}
                     >
-                      {l.name}
+                      {t(l.key)}
                     </LocalizedClientLink>
                   </li>
                 ))}
@@ -141,7 +143,7 @@ const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
 
             <div className="shrink-0 border-t border-line bg-paper px-gutter pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
               {regions && <CountryChoice regions={regions} />}
-              <p className="mt-3 text-small text-muted">{FREE_SHIPPING_TEXT}</p>
+              <p className="mt-3 text-small text-muted">{t("nav.freeShipping", { bedrag: FREE_SHIPPING_THRESHOLD })}</p>
             </div>
           </DialogPanel>
         </div>
@@ -153,7 +155,9 @@ const SideMenu = ({ regions, categories = [] }: SideMenuProps) => {
 // Land kiezen (bepaalt verzendland en prijzen); twee knoppen i.p.v. een
 // hover-dropdown, zodat het op touch gewoon werkt.
 const CountryChoice = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
-  const { countryCode } = useParams<{ countryCode?: string }>()
+  const t = useT()
+  const code = useMarketCode()
+  const name = (c: string) => (c === "nl" || c === "be" ? t(`country.${c}`) : c.toUpperCase())
   const pathname = usePathname()
   const [pending, startTransition] = useTransition()
 
@@ -161,22 +165,18 @@ const CountryChoice = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
     .flatMap((r) => r.countries ?? [])
     .map((c) => c.iso_2)
     .filter((c): c is string => !!c)
-    .sort((a, b) =>
-      (CHECKOUT_COUNTRIES[a] ?? a).localeCompare(CHECKOUT_COUNTRIES[b] ?? b)
-    )
+    .sort((a, b) => name(a).localeCompare(name(b)))
 
   if (countries.length < 2) return null
 
-  const currentPath = countryCode
-    ? pathname.split(`/${countryCode}`)[1] ?? ""
-    : ""
+  const currentPath = pathname.split(`/${code}`)[1] ?? ""
 
   return (
     <fieldset>
-      <legend className="mb-2 text-small text-muted">Verzenden naar</legend>
+      <legend className="mb-2 text-small text-muted">{t("menu.shipTo")}</legend>
       <div className="flex gap-2" data-testid="menu-country-choice">
         {countries.map((c) => {
-          const active = c === countryCode
+          const active = c === countryOf(code)
           return (
             <button
               key={c}
@@ -194,7 +194,7 @@ const CountryChoice = ({ regions }: { regions: HttpTypes.StoreRegion[] }) => {
               )}
             >
               <CountryFlag countryCode={c} />
-              {CHECKOUT_COUNTRIES[c] ?? c.toUpperCase()}
+              {name(c)}
             </button>
           )
         })}

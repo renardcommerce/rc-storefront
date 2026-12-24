@@ -4,6 +4,7 @@ import { Moon, Sun } from "lucide-react"
 import { useEffect, useState } from "react"
 
 import { THEME_STORAGE_KEY, Theme, nextTheme, resolveTheme } from "@lib/util/theme"
+import { useT } from "@lib/i18n/use-t"
 import { navIconClass } from "@modules/layout/components/nav-styles"
 
 function storedTheme(): string | null {
@@ -21,6 +22,7 @@ function currentTheme(): Theme {
 // Knop in de header: wisselt licht/donker en onthoudt de keuze.
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme | null>(null)
+  const t = useT()
 
   useEffect(() => {
     // Ook toepassen bij het laden: op foutpagina's die Next in de browser
@@ -48,8 +50,8 @@ export default function ThemeToggle() {
       onClick={toggle}
       className={navIconClass}
       aria-pressed={theme === null ? undefined : dark}
-      aria-label="Donkere modus"
-      title={dark ? "Lichte modus" : "Donkere modus"}
+      aria-label={t("theme.dark")}
+      title={t(dark ? "theme.light" : "theme.dark")}
       data-testid="theme-toggle"
     >
       {dark ? (

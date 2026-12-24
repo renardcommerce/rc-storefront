@@ -1,6 +1,7 @@
 "use server"
 
 import { sdk } from "@lib/config"
+import { countryOf } from "@lib/i18n/markets"
 import medusaError from "@lib/util/medusa-error"
 import { cartErrorMessage } from "@lib/util/stock"
 import { HttpTypes } from "@medusajs/types"
@@ -58,7 +59,8 @@ export async function retrieveCart(cartId?: string, fields?: string) {
     .catch(() => null)
 }
 
-export async function getOrSetCart(countryCode: string) {
+export async function getOrSetCart(marketCode: string) {
+  const countryCode = countryOf(marketCode)
   const region = await getRegion(countryCode)
 
   if (!region) {
@@ -484,7 +486,7 @@ export async function updateRegion(countryCode: string, currentPath: string) {
       "id,completed_at,shipping_address.country_code,shipping_address.address_1"
     )
     if (cart) {
-      const country = taxCountryUpdate(cart, countryCode)
+      const country = taxCountryUpdate(cart, countryOf(countryCode))
       await updateCart({
         region_id: region.id,
         ...(country ? { shipping_address: { country_code: country } } : {}),
