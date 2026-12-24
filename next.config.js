@@ -42,31 +42,21 @@ const nextConfig = {
   },
 
   images: {
+    // Alleen hosts die we zelf beheren: /_next/image haalt elk adres op dat hier staat.
+    // Alle productfoto's staan op cdn.rcchoice.nl (gecontroleerd 24-12-2026, 166 producten).
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "media.s-bol.com",
-      },
       {
         protocol: "https",
         hostname: "cdn.rcchoice.nl",
       },
-      {
-        protocol: "http",
-        hostname: "localhost",
-      },
-      {
-        protocol: "https",
-        hostname: "medusa-public-images.s3.eu-west-1.amazonaws.com",
-      },
-      {
-        protocol: "https",
-        hostname: "medusa-server-testing.s3.amazonaws.com",
-      },
-      {
-        protocol: "https",
-        hostname: "medusa-server-testing.s3.us-east-1.amazonaws.com",
-      },
+      ...(process.env.NODE_ENV === "production"
+        ? []
+        : [
+            {
+              protocol: "http",
+              hostname: "localhost",
+            },
+          ]),
 
       ...(S3_HOSTNAME && S3_PATHNAME
         ? [
