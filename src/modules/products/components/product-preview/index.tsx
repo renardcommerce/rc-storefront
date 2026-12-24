@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import { getHoverPhoto } from "@lib/util/product-photo"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { isProductOrderable } from "@lib/util/stock"
@@ -21,6 +22,8 @@ export default async function ProductPreview({
     product,
   })
   const orderable = isProductOrderable(product)
+  const t = getT()
+
 
   return (
     <LocalizedClientLink
@@ -51,7 +54,7 @@ export default async function ProductPreview({
               className="mt-1 text-small text-muted"
               data-testid="product-out-of-stock"
             >
-              Niet op voorraad
+              {t("product.outOfStock")}
             </p>
           )}
         </div>

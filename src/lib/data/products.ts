@@ -1,5 +1,8 @@
 "use server"
 
+import { categoryName, localProduct } from "@lib/i18n/catalog"
+import { getLang } from "@lib/i18n/server"
+import { specValue } from "@lib/i18n/specs"
 import { sdk } from "@lib/config"
 import { fetchAllUnique, paginate } from "@lib/util/fetch-all"
 import { sortProducts } from "@lib/util/sort-products"
@@ -9,7 +12,8 @@ import { SortOptions } from "@modules/store/components/refinement-list/sort-prod
 import { getAuthHeaders, getCacheOptions } from "./cookies"
 import { getRegion, retrieveRegion } from "./regions"
 
-export const listProducts = async ({
+/** Zoals Medusa ze geeft (Nederlands): voor filters en specificaties, die uit de titel lezen. */
+const fetchProducts = async ({
   pageParam = 1,
   queryParams,
   countryCode,
@@ -91,6 +95,15 @@ export const listProducts = async ({
     })
 }
 
+/** Producten in de taal van dit verzoek. */
+export const listProducts = async (args: Parameters<typeof fetchProducts>[0]): ReturnType<typeof fetchProducts> => {
+  const result = await fetchProducts(args)
+  const lang = getLang()
+  if (lang === "nl") return result
+  const products = result.response.products.map((p) => localProduct(p, lang))
+  return { ...result, response: { ...result.response, products } }
+}
+
 const API_PAGE_SIZE = 100
 
 /**
@@ -127,7 +140,7 @@ export const listProductsWithSort = async ({
 
   const { products, count, complete } = await fetchAllUnique<HttpTypes.StoreProduct>(
     async (offset, size) => {
-      const { response } = await listProducts({
+      const { response } = await fetchProducts({
         pageParam: Math.floor(offset / size) + 1,
         // vaste volgorde, zodat producten met dezelfde prijs stabiel blijven
         queryParams: { ...queryParams, limit: size, order: "-created_at" },
@@ -149,15 +162,21 @@ export const listProductsWithSort = async ({
   // Met actieve filters telt de gefilterde lijst; anders het totaal van de API.
   const total = filters && hasFilters(filters) ? filtered.length : count
   const sorted = sortProducts(filtered, sortBy)
+  const lang = getLang()
   const start = (safePage - 1) * limit
 
   return {
     response: {
-      products: paginate(sorted, safePage, limit),
+      products: paginate(sorted, safePage, limit).map((p) => localProduct(p, lang)),
       count: total,
     },
     nextPage: total > start + limit ? safePage + 1 : null,
     queryParams,
-    facets,
+    facets: facets && {
+      ...facets,
+      categorie: facets.categorie.map((o) => ({ ...o, label: categoryName(o.value, o.label, lang) })),
+      aansluiting: facets.aansluiting.map((o) => ({ ...o, label: specValue(o.label, lang) })),
+    },
+
   }
 }

@@ -1,3 +1,5 @@
+import type { Lang } from "@lib/i18n/markets"
+
 /**
  * Levertijd: de enige plek om hem te wijzigen.
  * Leest mee: de site (verzendpagina, FAQ, algemene voorwaarden art. 7, productpagina) en de Google-feed
@@ -29,8 +31,9 @@ export function levertijdDagen(l: Levering = LEVERING): { min: number; max: numb
 }
 
 /** Tekst voor de site, bijvoorbeeld "2 tot 4 werkdagen" of "1 werkdag". */
-export function levertijdTekst(l: Levering = LEVERING): string {
+export function levertijdTekst(l: Levering = LEVERING, lang: Lang = "nl"): string {
   const { min, max } = levertijdDagen(l)
+  if (lang === "fr") return min === max ? `${min} ${min === 1 ? "jour ouvrable" : "jours ouvrables"}` : `${min} à ${max} jours ouvrables`
   if (min === max) return `${min} ${min === 1 ? "werkdag" : "werkdagen"}`
   return `${min} tot ${max} werkdagen`
 }

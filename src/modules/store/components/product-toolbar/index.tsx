@@ -1,5 +1,7 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
+import type { MessageKey } from "@lib/i18n"
 import { clx } from "@medusajs/ui"
 import { ArrowDownUp, ChevronDown, X } from "lucide-react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
@@ -8,22 +10,22 @@ import { ReactNode, useTransition } from "react"
 import {
   Facets,
   FILTER_KEYS,
-  FILTER_LABELS,
+    
   FilterKey,
   ProductFilters,
 } from "@lib/util/product-filters"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
-export const SORT_OPTIONS: { value: SortOptions; label: string }[] = [
-  { value: "created_at", label: "Nieuwste eerst" },
-  { value: "price_asc", label: "Prijs laag-hoog" },
-  { value: "price_desc", label: "Prijs hoog-laag" },
+const SORT_OPTIONS: { value: SortOptions; label: MessageKey }[] = [
+  { value: "created_at", label: "sort.newest" },
+  { value: "price_asc", label: "sort.priceAsc" },
+  { value: "price_desc", label: "sort.priceDesc" },
 ]
 
-const ALL_LABELS: Record<FilterKey, string> = {
-  categorie: "Alle categorieën",
-  lengte: "Alle lengtes",
-  aansluiting: "Alle aansluitingen",
+const ALL_LABELS: Record<FilterKey, MessageKey> = {
+  categorie: "filter.allCategorie",
+  lengte: "filter.allLengte",
+  aansluiting: "filter.allAansluiting",
 }
 
 // label: tekst in de keuzelijst (met aantal); short: tekst op de pil.
@@ -118,6 +120,8 @@ export default function ProductToolbar({
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const [pending, startTransition] = useTransition()
+  const t = useT()
+
 
   const push = (update: (p: URLSearchParams) => void) => {
     const params = new URLSearchParams(searchParams)
@@ -145,9 +149,9 @@ export default function ProductToolbar({
       >
         <div className="order-first small:order-last small:ml-auto">
           <SelectPill
-            label="Sorteren"
+            label={t("sort.label")}
             value={sortBy}
-            options={SORT_OPTIONS}
+            options={SORT_OPTIONS.map((o) => ({ ...o, label: t(o.label) }))}
             onChange={(v) => push((p) => p.set("sortBy", v))}
             highlight={false}
             showValue
@@ -164,10 +168,10 @@ export default function ProductToolbar({
         {visible.map((k) => (
           <SelectPill
             key={k}
-            label={FILTER_LABELS[k]}
+            label={t(`filter.${k}`)}
             value={filters?.[k] ?? ""}
             options={[
-              { value: "", label: ALL_LABELS[k] },
+              { value: "", label: t(ALL_LABELS[k]) },
               ...facets![k].map((o) => ({
                 value: o.value,
                 label: `${o.label} (${o.count})`,
@@ -188,7 +192,7 @@ export default function ProductToolbar({
             data-testid="filters-reset"
           >
             <X size={16} aria-hidden="true" />
-            Wissen
+            {t("filter.reset")}
           </button>
         )}
       </div>
@@ -200,7 +204,7 @@ export default function ProductToolbar({
         data-testid="product-count"
         aria-live="polite"
       >
-        {count} {count === 1 ? "product" : "producten"}
+        {t(count === 1 ? "count.one" : "count.many", { aantal: count })}
       </p>
     </div>
   )

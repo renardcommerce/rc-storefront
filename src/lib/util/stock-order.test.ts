@@ -77,7 +77,7 @@ test("label op de productkaart, home en gerelateerd sorteren bestelbaar eerst", 
     "utf8"
   )
   assert.match(card, /!orderable &&/)
-  assert.match(card, /Niet op voorraad/)
+  assert.match(card, /t\("product\.outOfStock"\)/)
   const home = readFileSync("src/lib/data/home.ts", "utf8")
   assert.match(home, /\+variants\.inventory_quantity/)
   assert.equal((home.match(/orderableFirst\(/g) ?? []).length, 2)

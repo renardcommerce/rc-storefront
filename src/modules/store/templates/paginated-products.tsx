@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import { listProductsWithSort } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { PRODUCTS_PER_PAGE } from "@lib/util/pagination"
@@ -49,6 +50,8 @@ export default async function PaginatedProducts({
   /** Filters die op deze pagina geen zin hebben (bv. categorie op een categoriepagina). */
   hideFilters?: FilterKey[]
 }) {
+  const t = getT()
+
   const queryParams: PaginatedProductsParams = {
     limit: PRODUCTS_PER_PAGE,
   }
@@ -100,10 +103,10 @@ export default async function PaginatedProducts({
         data-testid="products-error"
       >
         <p className="font-semibold text-ink">
-          De producten konden niet worden geladen.
+          {t("store.loadError")}
         </p>
         <p className="mt-1 text-muted">
-          Er is tijdelijk een storing. Probeer het zo nog eens.
+          {t("store.loadErrorText")}
         </p>
         <RetryButton />
       </div>
@@ -129,17 +132,16 @@ export default async function PaginatedProducts({
         data-testid="no-results"
       >
         <p className="font-semibold text-ink">
-          Geen producten gevonden voor “{q}”.
+          {t("store.noResults", { q })}
         </p>
         <p className="mt-1 text-muted">
-          Controleer de spelling of zoek op een algemener woord, zoals “HDMI” of
-          “USB-C”.
+          {t("store.noResultsText")}
         </p>
         <LocalizedClientLink
           href="/store"
           className="mt-4 inline-flex min-h-tap items-center text-small font-semibold text-ink underline underline-offset-4"
         >
-          Bekijk alle producten
+          {t("shop.viewAllProducts")}
         </LocalizedClientLink>
       </div>
     )
@@ -153,7 +155,7 @@ export default async function PaginatedProducts({
           className="rounded-card bg-bone p-6 text-muted"
           data-testid="no-filter-results"
         >
-          Geen producten met deze filters. Kies “Wissen” om alles te zien.
+          {t("store.noFilterResults")}
         </p>
       </>
     )

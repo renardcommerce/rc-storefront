@@ -2,6 +2,9 @@
 // subcategorieën. Alleen categorieën met bestelbare producten (stand
 // 21-12-2026); dezelfde regels als de categorieteksten: eigen tekst,
 // specificaties uit onze productdata, geen prijzen of voorraad.
+import type { Lang } from "../i18n/markets"
+import { frSpacesDeep } from "../i18n/spaces"
+import { FR_HOME_INTRO } from "./fr/home"
 import type { CategoryLink } from "./categories"
 
 export type HomeIntroGroup = CategoryLink & {
@@ -11,11 +14,15 @@ export type HomeIntroGroup = CategoryLink & {
   links: CategoryLink[]
 }
 
-export const HOME_INTRO: {
+export type HomeIntro = {
   heading: string
   paragraphs: string[]
   groups: HomeIntroGroup[]
-} = {
+}
+
+export const homeIntro = (lang: Lang): HomeIntro => (lang === "fr" ? frSpacesDeep(FR_HOME_INTRO) : HOME_INTRO)
+
+export const HOME_INTRO: HomeIntro = {
   heading: "Netwerkkabels en DisplayPort-kabels voor thuis en kantoor",
   paragraphs: [
     "RC Choice verkoopt kabels en adapters om je apparaten aan te sluiten: netwerkkabels voor een vaste internetverbinding en DisplayPort-kabels om een pc of laptop op een monitor, tv of beamer aan te sluiten.",

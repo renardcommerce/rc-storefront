@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { HttpTypes } from "@medusajs/types"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import Image from "next/image"
@@ -20,11 +21,13 @@ type ImageGalleryProps = {
  */
 const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
   const visible = images.filter((image) => !!image.url)
+  const t = useT()
+
   const trackRef = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
 
   // Alt per foto: titel + soort foto uit de bestandsnaam (vooraanzicht, in gebruik, …).
-  const alts = galleryAlts(productTitle, visible.map((image) => image.url))
+  const alts = galleryAlts(productTitle, visible.map((image) => image.url), t)
   const alt = (index: number) => alts[index]
 
   // Actieve dia volgen tijdens swipen/scrollen
@@ -61,8 +64,8 @@ const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
           ref={trackRef}
           className="no-scrollbar flex w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-panel bg-bone"
           role="region"
-          aria-roledescription="carrousel"
-          aria-label={`Afbeeldingen van ${productTitle ?? "het product"}`}
+          aria-roledescription={t("gallery.role")}
+          aria-label={t("gallery.label", { product: productTitle ?? t("gallery.theProduct") })}
           tabIndex={0}
           onKeyDown={(e) => {
             if (e.key === "ArrowRight") goTo(active + 1)
@@ -74,8 +77,8 @@ const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
               key={image.id}
               id={image.id}
               className="relative aspect-square w-full shrink-0 snap-center"
-              aria-roledescription="dia"
-              aria-label={`${index + 1} van ${visible.length}`}
+              aria-roledescription={t("gallery.slide")}
+              aria-label={t("gallery.of", { nr: index + 1, totaal: visible.length })}
             >
               <Image
                 src={image.url}
@@ -103,7 +106,7 @@ const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
               type="button"
               onClick={() => goTo(active - 1)}
               disabled={active === 0}
-              aria-label="Vorige afbeelding"
+              aria-label={t("gallery.prev")}
               className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-paper disabled:opacity-0 small:flex"
             >
               <ChevronLeft size={20} aria-hidden="true" />
@@ -112,7 +115,7 @@ const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
               type="button"
               onClick={() => goTo(active + 1)}
               disabled={active === visible.length - 1}
-              aria-label="Volgende afbeelding"
+              aria-label={t("gallery.next")}
               className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-surface text-ink shadow-card transition-opacity hover:bg-paper disabled:opacity-0 small:flex"
             >
               <ChevronRight size={20} aria-hidden="true" />
@@ -124,14 +127,14 @@ const ImageGallery = ({ images, productTitle }: ImageGalleryProps) => {
       {visible.length > 1 && (
         <ul
           className="no-scrollbar mt-3 hidden gap-2 overflow-x-auto pb-1 small:flex"
-          aria-label="Kies een afbeelding"
+          aria-label={t("gallery.choose")}
         >
           {visible.map((image, index) => (
             <li key={image.id} className="shrink-0">
               <button
                 type="button"
                 onClick={() => goTo(index)}
-                aria-label={`Toon afbeelding ${index + 1}`}
+                aria-label={t("gallery.show", { nr: index + 1 })}
                 aria-current={index === active ? "true" : undefined}
                 className={[
                   "relative block h-14 w-14 overflow-hidden rounded-field bg-bone transition-shadow small:h-[4.5rem] small:w-[4.5rem]",

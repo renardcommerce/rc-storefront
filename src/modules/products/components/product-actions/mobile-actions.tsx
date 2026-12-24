@@ -1,3 +1,4 @@
+import { useT } from "@lib/i18n/use-t"
 import { Dialog, Transition } from "@headlessui/react"
 import { Button, clx } from "@medusajs/ui"
 import React, { Fragment, useEffect, useMemo } from "react"
@@ -35,6 +36,8 @@ const MobileActions: React.FC<MobileActionsProps> = ({
   optionsDisabled,
 }) => {
   const { state, open, close } = useToggleState()
+  const t = useT()
+
 
   const price = getProductPrice({
     product: product,
@@ -102,7 +105,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
               data-testid="mobile-actions-button"
             >
               <span className="flex items-center gap-1">
-                {variant ? Object.values(options).join(" / ") : "Opties"}
+                {variant ? Object.values(options).join(" / ") : t("product.options")}
                 <ChevronDown />
               </span>
             </Button>
@@ -115,10 +118,10 @@ const MobileActions: React.FC<MobileActionsProps> = ({
             data-testid="mobile-cart-button"
           >
             {!variant
-              ? "Selecteer variant"
+              ? t("product.selectVariant")
               : !inStock
-              ? "Niet op voorraad"
-              : "In winkelwagen"}
+              ? t("product.outOfStock")
+              : t("product.addToCart")}
           </Button>
         </div>
       </div>
@@ -155,7 +158,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                     <button
                       onClick={close}
                       className="bg-surface w-12 h-12 rounded-full text-ink flex justify-center items-center"
-                      aria-label="Sluiten"
+                      aria-label={t("common.close")}
                       data-testid="close-modal-button"
                     >
                       <X />

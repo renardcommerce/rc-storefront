@@ -1,3 +1,5 @@
+import { localCategoryContent } from "@lib/content/local"
+import { getLang, getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -5,7 +7,7 @@ import { resolvePageOrRedirect } from "@lib/data/pagination-redirect"
 import { stripBrand, titleWithBrand } from "@lib/util/brand"
 import { getCategoryByHandle, listCategories } from "@lib/data/categories"
 import { withAncestors } from "@lib/util/category-parents"
-import { categoryContent, faqJsonLd } from "@lib/content/categories"
+import { faqJsonLd } from "@lib/content/categories"
 import { listRegions } from "@lib/data/regions"
 import {
   breadcrumbJsonLd,
@@ -72,18 +74,21 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
+  setMarket(params.countryCode)
+  const t = getT()
   const searchParams = await props.searchParams
+
   try {
     const productCategory = await getCategoryByHandle(params.category)
 
     const name = stripBrand(productCategory.name)
     const title = titleWithBrand(name)
 
-    const intro = categoryContent(productCategory.handle)?.intro
+    const intro = localCategoryContent(productCategory.handle, getLang())?.intro
     const description =
       productCategory.description ||
       intro ||
-      `${name} kopen bij RC Choice. Gratis verzending vanaf € 20 (NL & BE).`
+      t("category.meta", { naam: name })
 
     const filtered = hasFilters(categoryFilters(searchParams))
     const seoPageNr = filtered ? 1 : seoPage(searchParams.page)
@@ -106,7 +111,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       ...(filtered ? { robots: { index: false, follow: true } } : {}),
       description: metaText(
         productCategory.description || intro,
-        `${name} kopen bij RC Choice. Gratis verzending vanaf € 20 (NL & BE).`
+        t("category.meta", { naam: name })
       ),
       alternates: {
         canonical: canonicalPath(
@@ -123,6 +128,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function CategoryPage(props: Props) {
   const searchParams = await props.searchParams
   const params = await props.params
+  setMarket(params.countryCode)
   const { sortBy } = searchParams
   const filters = categoryFilters(searchParams)
 
@@ -151,7 +157,7 @@ export default async function CategoryPage(props: Props) {
   // vervolgpagina's en gefilterde lijsten blijven kale productlijsten.
   const content =
     page === 1 && !hasFilters(filters)
-      ? categoryContent(productCategory.handle)
+      ? localCategoryContent(productCategory.handle, getLang())
       : null
 
   // Kruimelpad met de bovenliggende categorieën (Home > Netwerkkabels > CAT6).
@@ -168,7 +174,7 @@ export default async function CategoryPage(props: Props) {
       {content && <JsonLd data={faqJsonLd(content.faq)} />}
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Home", path: `/${params.countryCode}` },
+          { name: getT()("nav.home"), path: `/${params.countryCode}` },
           ...parentCrumbs,
           {
             name: stripBrand(productCategory.name),

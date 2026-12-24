@@ -1,3 +1,5 @@
+import { translatorFor } from "@lib/i18n"
+import { setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 
 import Categories from "@modules/home/components/categories"
@@ -12,16 +14,18 @@ import { organizationJsonLd, websiteJsonLd } from "@lib/seo/organization-jsonld"
 import { getBaseURL } from "@lib/util/env"
 import JsonLd from "@modules/seo/json-ld"
 
-const BASE_METADATA: Metadata = {
-  title: "RC Choice | Kabels & Accessoires",
-  description: "Betrouwbare kabels, adapters en accessoires van RC Choice.",
-}
+
 
 export async function generateMetadata(props: {
   params: Promise<{ countryCode: string }>
 }): Promise<Metadata> {
   const { countryCode } = await props.params
-  return withSeo(BASE_METADATA, () => ({
+  const t = translatorFor(countryCode)
+  const base: Metadata = {
+    title: t("home.metaTitle"),
+    description: t("home.metaDescription"),
+  }
+  return withSeo(base, () => ({
     alternates: { canonical: `/${countryCode}` },
   }))
 }
@@ -32,6 +36,7 @@ export default async function Home(props: {
   const params = await props.params
 
   const { countryCode } = params
+  setMarket(countryCode)
 
   const region = await getRegion(countryCode)
 

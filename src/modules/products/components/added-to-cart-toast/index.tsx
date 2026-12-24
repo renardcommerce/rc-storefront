@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { Check, X } from "lucide-react"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -20,6 +21,8 @@ const AddedToCartToast = ({
   productTitle: string
   onClose: () => void
 }) => {
+  const t = useT()
+
   return (
     <div
       role="status"
@@ -41,7 +44,7 @@ const AddedToCartToast = ({
           <div className="min-w-0 flex-1 text-sm">
             {status.type === "success" ? (
               <>
-                <p className="font-semibold">Toegevoegd aan winkelwagen</p>
+                <p className="font-semibold">{t("cart.added")}</p>
                 <p className="mt-0.5 truncate text-bone/80">
                   {status.quantity}× {productTitle}
                 </p>
@@ -50,12 +53,12 @@ const AddedToCartToast = ({
                   className="mt-1 inline-flex min-h-tap items-center font-semibold underline underline-offset-4"
                   data-testid="toast-cart-link"
                 >
-                  Bekijk winkelwagen
+                  {t("cart.view")}
                 </LocalizedClientLink>
               </>
             ) : (
               <>
-                <p className="font-semibold">Toevoegen mislukt</p>
+                <p className="font-semibold">{t("cart.addFailed")}</p>
                 <p className="mt-0.5 text-bone/80">{status.message}</p>
               </>
             )}
@@ -63,7 +66,7 @@ const AddedToCartToast = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Melding sluiten"
+            aria-label={t("common.closeMessage")}
             className="-m-2 flex h-tap w-tap shrink-0 items-center justify-center rounded-full text-bone/80 hover:text-paper focus-visible:outline-none focus-visible:shadow-focus"
           >
             <X size={16} aria-hidden="true" />

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { useEffect } from "react"
 
 import StatusPage, {
@@ -16,15 +17,17 @@ const ErrorView = ({
   error: Error & { digest?: string }
   reset: () => void
 }) => {
+  const t = useT()
+
   useEffect(() => {
     console.error(error)
   }, [error])
 
   return (
     <StatusPage
-      eyebrow="Fout"
-      title="Er ging iets mis"
-      text="Deze pagina kon niet worden geladen. Probeer het nog eens. Lukt het nog steeds niet, kom dan later terug of neem contact met ons op."
+      eyebrow={t("error.eyebrow")}
+      title={t("error.title")}
+      text={t("error.text")}
       testId="error-page"
     >
       <button
@@ -33,15 +36,15 @@ const ErrorView = ({
         className={primaryButtonClass}
         data-testid="error-retry"
       >
-        Opnieuw proberen
+        {t("common.retry")}
       </button>
       {/* gewone link (volledige herlaadbeurt): de middleware kiest de regio */}
       <a href="/" className={secondaryButtonClass}>
-        Naar de homepage
+        {t("common.toHome")}
       </a>
       {error.digest && (
         <p className="mt-2 w-full text-xs text-grey-60">
-          Foutcode: {error.digest}
+          {t("error.code")} {error.digest}
         </p>
       )}
     </StatusPage>
