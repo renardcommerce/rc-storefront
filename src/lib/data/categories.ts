@@ -76,7 +76,8 @@ export const listOrderableCategoryIds =
                   limit,
                   order: "-created_at",
                   fields:
-                    "id,categories.id,+variants.manage_inventory,+variants.allow_backorder,+variants.inventory_quantity",
+                    // Niet categories.id: Medusa laat dat los gevraagde veld vanaf 2.21 stil weg, dan is het menu leeg.
+                    "id,*categories,+variants.manage_inventory,+variants.allow_backorder,+variants.inventory_quantity",
                 },
                 next,
                 cache: "force-cache",
