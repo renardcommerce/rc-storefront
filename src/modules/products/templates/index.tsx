@@ -11,9 +11,11 @@ import ProductDescription from "@modules/products/components/product-description
 import ProductDetails from "@modules/products/components/product-details"
 import {
   ProductFaq,
+  ProductGuides,
   ProductSuitableFor,
 } from "@modules/products/components/product-extra"
-import { localProductText } from "@lib/content/local"
+import { localProductText, localTitles } from "@lib/content/local"
+import { guidesForProduct } from "@lib/content/guides"
 import { sanitizeDescription } from "@lib/util/sanitize-description"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -104,6 +106,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           {text && (
             <div className="min-w-0 small:col-start-1 small:row-start-2">
               <ProductFaq text={text} />
+              <ProductGuides guides={localTitles(guidesForProduct(product.handle), getLang())} />
             </div>
           )}
         </div>

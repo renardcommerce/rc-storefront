@@ -1,7 +1,8 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { GUIDES, guideWordCount, guidesForCategory, publishedGuideSlugs, relatedGuides } from "./guides"
+import { GUIDES, guideWordCount, guidesForCategory, guidesForProduct, publishedGuideSlugs, relatedGuides } from "./guides"
 import { CONTENT_PAGES } from "./pages"
+import { PRODUCT_TEXT_HANDLES } from "./product-texts"
 import { CATEGORY_CONTENT_HANDLES, categoryContent } from "./categories"
 import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 
@@ -60,6 +61,21 @@ test("koopgidsen op de categorie: alleen gepubliceerd, alleen categorieën met t
   ])
   assert.deepEqual(guidesForCategory("mini-displayport").map((g) => g.slug), [GIDS_7, "mini-displayport-naar-hdmi-waar-op-letten"])
   assert.deepEqual(guidesForCategory("bestaat-niet"), [])
+})
+
+test("koopgidsen op het product: elk bestelbaar product heeft er 2 of 3, passend bij de aansluiting", () => {
+  for (const h of PRODUCT_TEXT_HANDLES) {
+    const g = guidesForProduct(h)
+    assert.ok(g.length >= 2 && g.length <= 3, `${h}: ${g.length} gidsen`)
+    assert.ok(g.every((x) => publishedGuideSlugs().includes(x.slug)), h)
+  }
+  const eerste = (h: string) => guidesForProduct(PRODUCT_TEXT_HANDLES.find((x) => x.startsWith(h)))[0].slug
+  assert.equal(eerste("mini-displayport-naar-hdmi"), "mini-displayport-naar-hdmi-waar-op-letten")
+  assert.equal(eerste("displayport-naar-vga"), "displayport-naar-vga-oude-monitor-of-beamer")
+  assert.equal(eerste("displayport-naar-hdmi"), "displayport-naar-hdmi-kabel-of-adapter")
+  assert.equal(eerste("internet-kabel-koppelstuk"), "netwerkkabel-verlengen")
+  assert.deepEqual(guidesForProduct("bestaat-niet"), [])
+  assert.deepEqual(guidesForProduct(null), [])
 })
 
 test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepubliceerd", () => {
