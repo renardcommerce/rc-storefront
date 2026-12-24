@@ -111,6 +111,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 function metaDescription(product: HttpTypes.StoreProduct) {
+  // Eigen tekst als die er is: anders krijgen kabels die alleen in lengte verschillen dezelfde description.
+  const own = productText(product.handle)?.meta
+  if (own) return own
   const text = (product.description || product.subtitle || product.title || "")
     .replace(/<[^>]*>/g, " ")
     .replace(/&amp;/g, "&")

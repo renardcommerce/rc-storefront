@@ -38,13 +38,14 @@ async function check(url, verwacht) {
   console.log(regel)
 }
 
-for (const host of HOSTS) {
+// Per host na elkaar, de 8 hosts naast elkaar: zelfde controles, veel sneller.
+await Promise.all(HOSTS.map(async (host) => {
   for (const proto of ["http", "https"]) {
     for (const pad of PADEN) {
       await check(`${proto}://${host}${pad}`, (s, loc) => s === 301 && loc === `${DOEL}${pad}`)
     }
   }
-}
+}))
 await check("http://rcchoice.nl/", (s, loc) => [301, 302, 307, 308].includes(s) && loc === `${DOEL}/`)
 await check(`${DOEL}/`, (s, loc) => s === 200 || (s === 307 && /^\/(nl|be)\/?$|^https:\/\/rcchoice\.nl\/(nl|be)\/?$/.test(loc ?? "")))
 

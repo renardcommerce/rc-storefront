@@ -39,8 +39,11 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       title: seoTitle(collection.title, page),
       description: `Bekijk de collectie ${collection.title} van RC Choice.`,
       alternates: {
+        // "alle-producten" toont hetzelfde als /store: één canoniek adres voor beide.
         canonical: canonicalPath(
-          `/${params.countryCode}/collections/${params.handle}`,
+          params.handle === "alle-producten"
+            ? `/${params.countryCode}/store`
+            : `/${params.countryCode}/collections/${params.handle}`,
           page
         ),
       },
