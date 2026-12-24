@@ -50,7 +50,7 @@ test("koopgidsen op de categorie: alleen gepubliceerd, alleen categorieën met t
   // elke gepubliceerde gids is vanaf minstens één categorie bereikbaar
   const linked = new Set(CATEGORY_CONTENT_HANDLES.flatMap((h) => guidesForCategory(h).map((g) => g.slug)))
   assert.deepEqual([...linked].sort(), publishedGuideSlugs().sort())
-  assert.ok(!linked.has(CONCEPT))
+  assert.ok(linked.has(GIDS_7))
   assert.deepEqual(guidesForCategory("netwerkkabels").map((g) => g.slug), [
     "welke-netwerkkabel-heb-ik-nodig",
     "verschil-cat6-cat7-cat8",
