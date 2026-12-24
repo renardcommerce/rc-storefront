@@ -219,7 +219,7 @@ export const enPages: Record<string, ContentPage> = {
       { type: "p", text: "Functional cookies are needed to make the webshop work; we always place these. We only place analytics and marketing cookies with your consent. On your first visit we ask for this through a cookie banner; without consent we do not load any Google script and nothing is sent to Google. You can change or withdraw your choice at any time via \"Cookie settings\" at the bottom of every page. We will ask you again after one year." },
       { type: "ul", items: [
         "_medusa_cart_id: remembers your basket (7 days)",
-        "_medusa_jwt: keeps you logged in to your account (7 days, or until you log out)",
+        "_medusa_jwt: keeps you logged in to your account (1 day, or until you log out)",
         "_medusa_cache_id: makes sure you see the correct, current version of pages (1 day)",
         "_medusa_locale: remembers your language choice, only if you change it",
         "rc-consent (in your browser, not a cookie): remembers your cookie choice (1 year)",

@@ -52,7 +52,9 @@ export const getCacheOptions = async (
 export const setAuthToken = async (token: string) => {
   const cookies = await nextCookies()
   cookies.set("_medusa_jwt", token, {
-    maxAge: 60 * 60 * 24 * 7,
+    // Even lang als de token zelf (Medusa: 1 dag). Langer heeft geen zin: dan lijkt iemand
+    // nog ingelogd en toont de shop bewaarde accountgegevens, terwijl de login verlopen is.
+    maxAge: 60 * 60 * 24,
     httpOnly: true,
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
