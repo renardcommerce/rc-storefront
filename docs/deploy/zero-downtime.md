@@ -1,6 +1,6 @@
 # 502 tijdens een deploy van rc-storefront: oorzaak en fix
 
-Stand 24-12-2026: voorbereid, **nog niets gewijzigd**. Uitvoeren pas na "ja" van R.
+Stand 24-12-2026: **stap A staat aan** (retry, healthcheck en `NEXT_MANUAL_SIG_HANDLE=true`). Geen 502 meer, maar per deploy blijft nog 1 verzoek hangen. Oorzaak bekend, zie "Uitkomst na stap A". De oplossing vraagt één wijziging in Coolify en een "ja" van R.
 
 ## Metingen
 
@@ -11,7 +11,28 @@ Stand 24-12-2026: voorbereid, **nog niets gewijzigd**. Uitvoeren pas na "ja" van
 | #125 (24-12) | 498 verzoeken: 1 × 502 op `/api/health`, 10 s nadat de nieuwe container begon te antwoorden |
 | #127 (24-12) | 341 verzoeken: 0 × 502, wel 1 verzoek op `/api/health` zonder antwoord binnen 15 s |
 
-De hangende verzoeken zijn niet verklaard (serverlogs niet gelezen). Waren ze al verstuurd naar de oude container, dan helpt een retry niet. Daarom deel 2 hieronder.
+| #147, #149 (24-12, vóór stap A) | 577 en 567 verzoeken: 0 en 1 fout (time-out) |
+| Redeploy van stap A zelf | 24 × 503 in ruim 6 s: oude en nieuwe container hadden even verschillende labels. Eenmalig |
+| #153 (na stap A) | 538 verzoeken: 0 × 502/503, 1 time-out |
+| #154 | 567 verzoeken: 0 × 502/503, 1 time-out |
+| #155 | 575 verzoeken: 0 × 502/503, 1 time-out |
+| #156 | 767 verzoeken: 0 × 502/503, 1 time-out |
+
+De hangende verzoeken waren toen niet verklaard (serverlogs niet gelezen). Waren ze al verstuurd naar de oude container, dan helpt een retry niet. Daarom deel 2 hieronder.
+
+## Uitkomst na stap A
+
+- De 502's zijn weg: vier deploys zonder 5xx.
+- De ene time-out valt steeds 9 tot 10 s na de wissel. Dat is het moment waarop Coolify de oude container weghaalt.
+- Dat weghalen duurt 1 s, terwijl de leegloop 8 s hoort te duren. De leegloop werkt dus niet.
+- **Oorzaak, bewezen in CI (#157):** Coolify start met `yarn start`. Het hoofdproces eindigt dan 0,0 s na het stopsignaal, en daarmee is de container weg. Met node direct duurt de leegloop netjes de ingestelde tijd.
+- **Oplossing:** Coolify → rc-storefront → **General** → **Start command** van `yarn start` naar
+
+  ```
+  node node_modules/next/dist/bin/next start -p 8000
+  ```
+
+  Daarna Save, Redeploy en twee deploys meten. Terug: weer `yarn start`, Save, Redeploy.
 
 ## Oorzaak
 

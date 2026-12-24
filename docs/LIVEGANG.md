@@ -6,18 +6,28 @@ Volgorde: 0 → A → B → C. Eén stap tegelijk; pas verder als de test groen 
 
 ### Start hier (nieuwe chat)
 - **Startzin van R:** "start draaiboek". Lees dan `CLAUDE.md`, dit draaiboek en het blok OVERDRACHT, en begin bij stap 0.
-- **Nog niets van 0, A, B of C is gedaan.** In Coolify is voor dit draaiboek niets gewijzigd; de knopnamen en het terugzetten van een back-up zijn nooit uitgeprobeerd.
-- **R klikt zelf in Coolify.** C geeft één stap tegelijk, wacht op R, test en meldt de uitkomst.
-- **Open PR's, alle met groene CI:** rc-medusa #36 (stap C), #147 en #149. #147 en #149 horen niet bij dit draaiboek en zijn niet goedgekeurd (R 24-12): niet mergen zonder nieuw "ja", zie Open punten.
-- **Beslissing nog van R:** eerst een proef met terugzetten (stap 0.5), ja of nee. Advies: ja.
+- **Stand 24-12-2026 (avond): 0, A en B zijn gedaan, C wacht op "ja" van R.** Zie "Uitkomst" hieronder.
+- R gaf op 24-12 toestemming om 0, A en B zelf in het browserpaneel uit te voeren. Voor nieuwe stappen in Coolify geldt weer: eerst "ja".
+- **Open PR:** rc-medusa #36 (stap C). #147 en #149 zijn op 24-12 gemerged.
+- **Beslissingen nog van R:** het koppelen van 116 producten bij #36, en het startcommando van rc-storefront (zie Uitkomst).
 - Controles na elke stap: `node scripts/smoke.mjs --index aan`, hetzelfde met `--country be`, `node scripts/redirect-check.mjs`, `node scripts/feed-check.mjs`, `node scripts/seo-check.mjs`.
+
+### Uitkomst (24-12-2026)
+| Stap | Uitkomst |
+|---|---|
+| 0. Back-up | Gemaakt 24-12 15:12 UTC, 686 KB, ook op S3. Lokaal teruggezet in een tijdelijke Postgres 16: geen fouten, 166 producten, 18 categorieën, 9 bestellingen, 3 promoties |
+| A. rc-storefront | Labels, healthcheck en leegloop staan aan. Vier deploys gemeten: 0 × 502/503, wel elke keer 1 time-out. Oorzaak bekend: het startcommando `yarn start` (`docs/deploy/zero-downtime.md`) |
+| B. rc-medusa | Headers staan op API en admin, `X-Powered-By` is weg. Draait `8f8db63` (zelfde app als `c48f43e`). 1,5 s onderbreking bij de wissel |
+| C. #36 | **Niet gemerged.** Getest op de kopie van de echte database: migratie 15 s, geen fouten. Medusa 2.25 toont alleen producten met een verkoopkanaal; 116 van de 166 hebben er geen, waarvan 7 bestelbare. #36 koppelt ze nu zelf tijdens de migratie; daarna zijn alle 166 gelijk aan live. Koppelen is productdata wijzigen, dus eerst "ja" van R |
+
+De labels van vóór A en B staan in `docs/deploy/coolify-labels.md`.
 
 ### 0. Vooraf
 1. R zegt "start draaiboek". C draait smoke NL en BE, redirects en feed. Alles groen, anders niet beginnen.
 2. R maakt een back-up: Coolify → de Postgres van rc-medusa → **Backups** → bij het bestaande schema **Back up now**.
 3. Onder **Executions** staat een nieuwe regel met *Success* en een grootte (was ongeveer 630 KB op 14-12).
 4. **Download backup** en bewaar het bestand op de eigen pc. Er staan klantgegevens in: niet in de chat, GitHub of de projectmap.
-5. Aangeraden: één keer proberen terug te zetten in een losse, tijdelijke Postgres van dezelfde versie (zie "Back-up terugzetten"). Dat is nog nooit gedaan. Daarna die tijdelijke database weer weghalen.
+5. Aangeraden: één keer proberen terug te zetten in een losse, tijdelijke Postgres van dezelfde versie (zie "Back-up terugzetten"). Op 24-12-2026 één keer gelukt, lokaal. Daarna die tijdelijke database weer weghalen.
 
 ### A. rc-storefront: geen fouten meer bij een deploy
 Achtergrond: `docs/deploy/zero-downtime.md`.
@@ -77,10 +87,11 @@ Nog niet eerder uitgeprobeerd. De redeploy bouwt de huidige versie opnieuw; daar
 ### C. rc-medusa #36: Medusa 2.25.4
 1. B is groen en er loopt geen bestelling of retour.
 2. Maak een **nieuwe back-up** (stap 0.2 t/m 0.4). Noteer het tijdstip.
-3. Coolify → rc-medusa → **Rollback**: noteer welke versie nu draait en of er onder **Available images** al images staan.
-4. R zegt "ja, merge #36". C merget. Dat zet nog niets live (rc-medusa deployt alleen met de hand).
-5. R: **Redeploy**. Wacht tot de log `Server is ready on port: 9000` toont. De oude versie hoort door te draaien tot de nieuwe gezond is; reken toch op een paar minuten waarin bestellen kan haperen.
-6. Mislukt de deploy, dan blijft de oude versie draaien: niets terugzetten, de log laten staan en C roepen.
+3. Vraag R of #36 de 116 producten mag koppelen aan het standaard verkoopkanaal. Zonder "ja" niet mergen: dan verdwijnen ze uit de shop.
+4. Coolify → rc-medusa → **Rollback**: noteer welke versie nu draait en of er onder **Available images** al images staan.
+5. R zegt "ja, merge #36". C merget. Dat zet nog niets live (rc-medusa deployt alleen met de hand).
+6. R: **Redeploy**. Wacht tot de log `Server is ready on port: 9000` toont. De oude versie hoort door te draaien tot de nieuwe gezond is; reken toch op een paar minuten waarin bestellen kan haperen.
+7. Mislukt de deploy, dan blijft de oude versie draaien: niets terugzetten, de log laten staan en C roepen.
 
 **Test C**
 - R: inloggen op de admin; bestellingen, producten en voorraad bekijken.
@@ -213,16 +224,21 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Search Console, alleen gelezen op 24-12 (rapport van Google nog van 21-12):** 56 geïndexeerd, 82 niet; niets veranderd sinds vanochtend. De drie redenen: "Pagina met omleiding" 17, "Google heeft een andere canonieke pagina gekozen" 11, "Dubbele pagina zonder canonieke versie" 1. De eerste is in de code opgelost (#115; voorbeeld live nagelopen: 301 naar het product), de tweede is verwacht (`/be` lijkt op `/nl`), de derde is `cdn.rcchoice.nl/` (later). Verder: gevonden maar nog niet gelezen 24, gecrawld 13, 404 15 (validatie loopt), alternatief 1. Sitemap gelezen op 24-12: Succesvol, 82 pagina's; de 2 adressen van gids 7 kwamen er daarna bij.
   - **Gids 7 live gecontroleerd (NL en BE):** 200, geen noindex, geen conceptlabel, canonical op zichzelf, hreflang NL, BE en x-default, in de sitemap, gelinkt vanaf DisplayPort en Mini DisplayPort. Google kent het adres nog niet ("URL is onbekend bij Google"); normaal op de dag van publicatie. Indexering is niet aangevraagd.
 
+- Zevende ronde 24-12 (draaiboek, vooraf goedgekeurd door R):
+  - **Gemerged:** #147 (betaalmethodes, `1de3f09`), #149 (Engels, achter de flag, `44c7414`), #153 (labels in docs, `ca1a78f`), #154 (koopgidsen op de 14 productpagina's, `5a6b498`), #155 (producten onder de 10 koopgidsen, `4b6193b`), #156 (toegankelijkheid, `a77a28b`), #158 (gewone melding bij een adresfout). Na elke merge smoke NL en BE, redirects, SEO, feed en tekstvergelijking van 90 pagina's. Na #155 gaf zoeken in de smoke één keer een time-out tijdens het meten; daarna drie keer groen.
+  - **Checkout in een echte browser (live):** NL op 375 px en BE op 1280 px tot en met de betaalkeuze, zonder fouten. Niet betaald, geen bestelling. In Medusa staat hierdoor een gastklant `checkout-test@example.invalid`.
+  - **Staffelkorting 4, 8 en 12% bij 2, 4 en 8 stuks** bestond al en staat live sinds 7-12 (rc-medusa #8, storefront #62). Niets gebouwd of gewijzigd.
+  - **Inlog- en resetlimieten:** reset op live aangetoond (4e poging geeft 429). Inloggen (429 vanaf poging 11) is lokaal aangetoond met dezelfde code; op live kan dat niet binnen de afgesproken 10 pogingen.
+  - **Lighthouse 12 mobiel, één meting:** home 96, categorie 99, product 98, winkelwagen 99, checkout 99. Toegankelijkheid 100, checkout 96 (contrast, opgelost in #156). Winkelwagen en checkout zijn bewust noindex.
+  - **SEO:** `docs/seo/kansenlijst.md`. Search Console 16 t/m 22-12: 26 vertoningen, 1 klik.
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| Stappen in Coolify tegen de 502 bij een deploy (draaiboek bovenaan, A); daarna meet C de volgende deploy | R (Coolify) | open, akkoord 24-12 |
-| Headers op `api.rcchoice.nl` via labels (draaiboek bovenaan, B), na het punt hierboven | R (Coolify) | open, akkoord 24-12 |
-| rc-medusa #36 (Medusa 2.25.4): back-up, merge, redeploy, controle (draaiboek bovenaan, C) | R beslist | open |
-| #147: alle zes betaalmethodes in de FAQ en artikel 6 van de voorwaarden. Zichtbaar en juridisch, niet achter de flag | R beslist | open; 24-12 niet gemerged (voldeed niet aan de voorwaarde) |
-| #149: Engels in winkelwagen, afrekenen en account. Kan achter de flag als de ene Nederlandse zin eruit gaat; of R keurt die zin goed | R beslist | open; 24-12 niet gemerged (voldeed niet aan de voorwaarde) |
+| Startcommando van rc-storefront in Coolify van `yarn start` naar node direct, tegen het ene hangende verzoek per deploy (`docs/deploy/zero-downtime.md`) | C, na "ja" van R | open |
+| rc-medusa #36 (Medusa 2.25.4): mag de migratie 116 producten aan het verkoopkanaal koppelen? Daarna verse back-up, merge, redeploy, controle | R beslist | open |
 | Indexering van gids 7 aanvragen in Search Console | R beslist | open |
 | Klantenservice per e-mail ook in het Engels beloven (Frans is al akkoord) | R beslist | open, vóór Engels live gaat |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
@@ -242,7 +258,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Tekst voor categorieën die later voorraad krijgen, en een blok in `product-texts.ts` voor elk product dat later bestelbaar wordt (plan: `docs/seo/zichtbaarheid-plan.md`) | C, demo en "ja" per ronde | als er voorraad bij komt |
 | Link op renardcommerce.com wijst nog naar `shop.rcchoice.nl` | chat RC WEB (andere repo) | niet hier |
 | Verwerkersovereenkomsten ChannelDock/E-Freight en Hetzner bevestigen | R | open |
-| Terugzettest van de databasebackup (D), healthcheck-screenshot Coolify (V3) | R | open |
+| Healthcheck-screenshot Coolify (V3) | R | open |
+| Nieuwe koopgidsen en tekstvoorstellen uit `docs/seo/kansenlijst.md` (3 t/m 7 en 9) | R kiest | open |
 | Klein, niet gepland: postcodecontrole in de checkout; geen MPN in de feed (zit niet in de productdata); Tag Manager-container "Renard Commerce" nooit geopend | — | — |
 
 ### Akkoordlijst: stand per 24-12

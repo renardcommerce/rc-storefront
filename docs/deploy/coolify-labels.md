@@ -67,3 +67,9 @@ caddy_ingress_network=coolify
 - Vijf regels erbij: `rc-storefront-retry` (attempts 4, initialinterval 100ms) en de healthcheck van `https-0` (`/api/health`, 1s, 2s).
 - Environment: `NEXT_MANUAL_SIG_HANDLE=true`, alleen runtime.
 - Wijzigt later domein, poort of een proxy-instelling, dan moet dat ook met de hand in deze labels.
+
+## Wat er sinds stap B anders is (rc-medusa, 24-12-2026)
+
+- **Managed manually**. De regel van `https-0` is `…middlewares=gzip,rc-medusa-headers`.
+- Vijf regels erbij voor `rc-medusa-headers`: `stsSeconds=31536000`, `contentTypeNosniff=true`, `frameDeny=true`, `referrerPolicy=strict-origin-when-cross-origin` en `customResponseHeaders.X-Powered-By=` (leeg).
+- Bij een wijziging van de labels stopt Coolify de oude container direct ("The proxy labels changed"). Dat gaf 1,5 s een 503; eenmalig.
