@@ -13,6 +13,8 @@ import type { CategoryFaq } from "./categories"
 
 export type ProductSpecRow = { label: string; value: string }
 export type ProductText = {
+  /** Meta description (max. 155 tekens), per product anders: de omschrijvingen in Medusa beginnen vaak gelijk. */
+  meta: string
   /** Vervangt de afgeleide rijen (lengte, aansluiting, versie) in de tabel. */
   specs: ProductSpecRow[]
   suitableFor: string[]
@@ -83,6 +85,7 @@ const lengteVraag = (n: Netwerk): CategoryFaq => ({
 const cat8Plat = (lengte: Netwerk["lengte"]): ProductText => {
   const n: Netwerk = { cat: "CAT8", snelheid: "40 Gbps", vorm: "Plat", lengte }
   return {
+    meta: `Platte zwarte CAT8-netwerkkabel van ${METER[lengte]}, tot 40 Gbps. Makkelijk weg te werken langs plint of bureau. Voor modem, router, pc, tv en spelcomputer.`,
     specs: netwerkSpecs(n),
     suitableFor: [...NETWERK_GESCHIKT, "Wegwerken langs plint, muur, bureau of in een kabelgoot"],
     notFor: NETWERK_NIET,
@@ -93,6 +96,7 @@ const cat8Plat = (lengte: Netwerk["lengte"]): ProductText => {
 const cat8Rond = (lengte: Netwerk["lengte"]): ProductText => {
   const n: Netwerk = { cat: "CAT8", snelheid: "40 Gbps", vorm: "Rond", lengte }
   return {
+    meta: `Ronde zwarte CAT8-netwerkkabel van ${METER[lengte]}, tot 40 Gbps, met RJ45-stekkers. Voor een vaste plek bij je bureau, router, switch of access point.`,
     specs: netwerkSpecs(n),
     suitableFor: [...NETWERK_GESCHIKT, "Een vaste plek bij bureau, router of switch"],
     notFor: NETWERK_NIET,
@@ -111,6 +115,7 @@ const cat8Rond = (lengte: Netwerk["lengte"]): ProductText => {
 const cat6Plat = (lengte: Netwerk["lengte"]): ProductText => {
   const n: Netwerk = { cat: "CAT6", snelheid: "1000 Mbps", vorm: "Plat", lengte }
   return {
+    meta: `Platte zwarte CAT6-netwerkkabel van ${METER[lengte]}, tot 1000 Mbps. Voor internet, streamen, gamen en werken. Makkelijk weg te werken langs een plint.`,
     specs: netwerkSpecs(n),
     suitableFor: [...NETWERK_GESCHIKT, "Wegwerken langs plint, muur, bureau of in een kabelgoot"],
     notFor: NETWERK_NIET,
@@ -129,6 +134,7 @@ const cat6Plat = (lengte: Netwerk["lengte"]): ProductText => {
 // ---------- koppelstuk ----------
 
 const KOPPELSTUK_1_NAAR_2: ProductText = {
+  meta: "Zwart RJ45-koppelstuk 1 naar 2, set van 2 stuks. Klik je netwerkkabels netjes vast, zonder stroom of software. Let op: het is geen netwerkswitch.",
   specs: [
     { label: "Type", value: "RJ45-koppelstuk" },
     { label: "Uitvoering", value: "1 naar 2" },
@@ -194,6 +200,7 @@ const HDMI_KABEL_NODIG_VRAAG = (wat: string): CategoryFaq => ({
 })
 
 const dpHdmiKabel = (beeld: "4K 30Hz" | "4K 60Hz", lengte: "1,8" | "3"): ProductText => ({
+  meta: `DisplayPort naar HDMI-kabel van ${lengte} meter, beeld tot ${beeld}. Van een pc of laptop met DisplayPort direct naar een tv, monitor of beamer met HDMI.`,
   specs: [
     { label: "Type", value: "Kabel" },
     { label: "Aansluiting", value: "DisplayPort naar HDMI" },
@@ -234,6 +241,7 @@ const DP_ADAPTER_NIET = [
 ]
 
 const DP_HDMI_ADAPTER_COMPACT_60: ProductText = {
+  meta: "Compacte DisplayPort naar HDMI-adapter, beeld tot 4K 60Hz. Sluit je eigen HDMI-kabel aan tussen je pc of laptop en een monitor, tv of beamer.",
   specs: [
     { label: "Type", value: "Compacte adapter" },
     { label: "Aansluiting", value: "DisplayPort naar HDMI" },
@@ -258,6 +266,7 @@ const DP_HDMI_ADAPTER_COMPACT_60: ProductText = {
 }
 
 const DP_HDMI_ADAPTERKABEL_30: ProductText = {
+  meta: "DisplayPort naar HDMI-adapterkabel, beeld tot 4K 30Hz. Kort en flexibel, dus minder druk op de poort van je pc of laptop. Voor je eigen HDMI-kabel.",
   specs: [
     { label: "Type", value: "Adapterkabel" },
     { label: "Aansluiting", value: "DisplayPort naar HDMI" },
@@ -282,6 +291,7 @@ const DP_HDMI_ADAPTERKABEL_30: ProductText = {
 }
 
 const DP_VGA_ADAPTERKABEL: ProductText = {
+  meta: "DisplayPort naar VGA-adapterkabel, Full HD bij 60Hz. Sluit een pc of laptop aan op een ouder VGA-scherm of een beamer. VGA-kabel los nodig.",
   specs: [
     { label: "Type", value: "Adapterkabel" },
     { label: "Aansluiting", value: "DisplayPort naar VGA" },
@@ -325,6 +335,7 @@ const DP_VGA_ADAPTERKABEL: ProductText = {
 }
 
 const MINI_DP_HDMI_ADAPTERKABEL_30: ProductText = {
+  meta: "Mini DisplayPort naar HDMI-adapterkabel, beeld tot 4K 30Hz. Sluit je laptop of pc aan op een monitor, tv of beamer met je eigen HDMI-kabel.",
   specs: [
     { label: "Type", value: "Adapterkabel" },
     { label: "Aansluiting", value: "Mini DisplayPort naar HDMI" },

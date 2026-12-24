@@ -226,36 +226,37 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
     ],
   },
 
+  // Herschreven 24-12-2026: alleen kabels en adapters die te bestellen zijn (DisplayPort en
+  // Mini DisplayPort naar HDMI, DisplayPort naar VGA). Bron: product-texts.ts en de productdata.
   "laptop-aansluiten-op-tv-of-monitor": {
     concept: true,
     categories: ["displayport", "mini-displayport"],
-    keyword: "laptop aansluiten op tv",
-    title: "Laptop of pc aansluiten op een tv of monitor",
+    keyword: "laptop met displayport aansluiten op tv",
+    title: "Laptop of pc met DisplayPort aansluiten op een tv of monitor",
     description:
-      "In drie stappen je laptop of pc op een tv, monitor of beamer: kijk welke uitgang je hebt, welke ingang je scherm heeft en kies de kabel die past.",
+      "Heeft je laptop of pc een DisplayPort- of Mini DisplayPort-uitgang? Zo kies je de kabel of adapter naar een tv, monitor of beamer met HDMI of VGA.",
     blocks: [
       {
         type: "p",
-        text: "Een tweede scherm, een presentatie via de beamer of een film op de tv: je sluit je laptop of pc aan met één kabel of adapter. Welke je nodig hebt, hangt af van twee aansluitingen: de uitgang van je laptop of pc en de ingang van je scherm.",
+        text: "Een tweede scherm, een presentatie via de beamer of een film op de tv: met één kabel of adapter sluit je je laptop of pc aan. Deze gids is voor laptops en pc's met een DisplayPort- of Mini DisplayPort-uitgang. Heeft die van jou alleen een HDMI- of USB-C-uitgang, dan heb je een andere kabel nodig.",
       },
       { type: "h", text: "Stap 1: welke uitgang heeft je laptop of pc?" },
       {
         type: "ul",
         items: [
-          "DisplayPort: zit op pc's, videokaarten, docking stations en een deel van de laptops.",
+          "DisplayPort: zit op veel pc's en grafische kaarten, op docking stations en op een deel van de laptops.",
           "Mini DisplayPort: de kleine variant van DisplayPort. Een gewone DisplayPort-stekker past er niet in.",
         ],
       },
       {
         type: "p",
-        text: "Mini DisplayPort is ook iets anders dan USB-C. Controleer de aansluiting goed voordat je bestelt. Heeft je laptop of pc alleen een HDMI- of USB-C-uitgang, dan heb je een andere kabel nodig dan in deze gids staat.",
+        text: "Let op: Mini DisplayPort is iets anders dan USB-C. Kijk goed naar de aansluiting voordat je bestelt. De kabels en adapters in deze gids passen niet in een USB-C-poort.",
       },
       { type: "h", text: "Stap 2: welke ingang heeft je scherm?" },
       {
         type: "ul",
         items: [
           "HDMI: de aansluiting op tv's en op veel monitoren en beamers.",
-          "DisplayPort: zit op veel monitoren.",
           "VGA: zit op oudere monitoren en beamers.",
         ],
       },
@@ -263,12 +264,21 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       {
         type: "ul",
         items: [
-          "Van DisplayPort naar HDMI: een DisplayPort naar HDMI-kabel, of een adapter voor je eigen HDMI-kabel.",
-          "Van DisplayPort naar DisplayPort: een DisplayPort-kabel van 1, 2 of 3 meter.",
-          "Van DisplayPort naar VGA: een adapterkabel voor Full HD bij 60Hz. Je hebt er een losse VGA-kabel bij nodig.",
-          "Van Mini DisplayPort naar HDMI: een kabel van 1,8 of 3 meter, of een adapterkabel voor je eigen HDMI-kabel.",
-          "Van Mini DisplayPort naar DisplayPort: een kabel van 1, 2 of 3 meter.",
+          "DisplayPort naar HDMI, zonder losse onderdelen: een kabel met aan de ene kant DisplayPort en aan de andere kant HDMI. Voor 4K 60Hz kies je 1,8 of 3 meter, voor 4K 30Hz is er een kabel van 3 meter.",
+          "DisplayPort naar HDMI met je eigen HDMI-kabel: een compacte adapter voor 4K 60Hz, of een adapterkabel voor 4K 30Hz.",
+          "DisplayPort naar VGA: een adapterkabel voor Full HD bij 60Hz. Je hebt er een losse VGA-kabel bij nodig.",
+          "Mini DisplayPort naar HDMI: een adapterkabel voor 4K 30Hz. Je gebruikt er je eigen HDMI-kabel bij.",
         ],
+      },
+      { type: "h", text: "Kabel of adapter: wat is handiger?" },
+      {
+        type: "p",
+        text: "Met een kabel ben je in één keer klaar: DisplayPort in je laptop of pc, HDMI in het scherm. Een adapter is handig als je al een HDMI-kabel hebt liggen, of als er een vaste HDMI-kabel uit de beamer of het bureau komt. De adapterkabel heeft een kort, flexibel stukje kabel. Daardoor staat er minder druk op de poort van je laptop dan bij een vast blokje.",
+      },
+      { type: "h", text: "4K 30Hz of 4K 60Hz?" },
+      {
+        type: "p",
+        text: "Bij 60Hz krijgt je scherm twee keer zoveel beelden per seconde als bij 30Hz. Muis, sport en games bewegen dan vloeiender. Je haalt 4K 60Hz alleen als je laptop of pc, je scherm en de instellingen dat ook ondersteunen. Gebruik je een adapter, dan geldt dat ook voor je HDMI-kabel.",
       },
       { type: "h", text: "Zo sluit je het aan" },
       {
@@ -286,12 +296,12 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       { type: "h", text: "Krijg je ook geluid?" },
       {
         type: "p",
-        text: "Via HDMI gaan beeld en geluid samen naar het scherm, als beide apparaten dat ondersteunen. VGA geeft alleen beeld door. Het geluid komt dan uit je laptop, je pc of aparte speakers.",
+        text: "Via HDMI kan het geluid mee naar het scherm, als beide apparaten dat ondersteunen. VGA geeft alleen beeld door. Het geluid komt dan uit je laptop, je pc of aparte speakers.",
       },
-      { type: "h", text: "Let op de richting en de resolutie" },
+      { type: "h", text: "Let op de richting" },
       {
         type: "p",
-        text: "De kabels en adapters naar HDMI en VGA werken in één richting: van je laptop of pc naar het scherm. Bij elk product staat de maximale resolutie en het aantal hertz, bijvoorbeeld 4K 30Hz of 4K 60Hz. Je haalt dat alleen als je laptop of pc en je scherm het ook ondersteunen.",
+        text: "Al deze kabels en adapters werken in één richting: van je laptop of pc naar het scherm. Een spelcomputer of laptop met HDMI-uitgang sluit je er niet mee aan op een monitor met alleen DisplayPort.",
       },
       { type: "link", text: "Bekijk de DisplayPort-kabels", href: "/categories/displayport" },
       {

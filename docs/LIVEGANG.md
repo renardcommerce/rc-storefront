@@ -12,7 +12,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 - IndexNow (sinds 22-12, #113): de site meldt de adressen uit de sitemap zelf aan Bing, twee minuten na elke start van de server (dus na elke deploy), alleen op productie met indexering aan (`src/instrumentation.ts`, `src/lib/seo/indexnow.ts`). Het sleutelbestand staat in `public/` en is openbaar; de sleutel is geen geheim. Met de hand: `node scripts/indexnow.mjs` (`--dry` toont alleen wat er gemeld zou worden).
 - 166 producten, 14 bestelbaar. 18 categorieën, waarvan 2 nieuw sinds 21-12: Platte netwerkkabels (44 producten) en DisplayPort naar HDMI (17 producten).
 - Eigen tekst (ronde 2, live sinds 22-12): de 14 bestelbare productpagina's hebben een eigen specificatietabel, "Geschikt voor" en 4 vragen (`src/lib/content/product-texts.ts`, sleutel = handle); de homepage heeft een korte intro met links naar Netwerkkabels, Audio & Video en 7 subcategorieën (`home.ts`); 8 categorieën hebben tekst en FAQ. De 152 andere productpagina's zijn ongewijzigd.
-- Kennisbank: 10 koopgidsen. **9 gepubliceerd sinds 22-12** (gids 1 t/m 6 en 8 t/m 10: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). **Gids 7 (laptop aansluiten op tv of monitor) blijft concept** (noindex, niet in de sitemap, alleen bereikbaar via het adres). Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 10).
+- Kennisbank: 10 koopgidsen. **9 gepubliceerd sinds 22-12** (gids 1 t/m 6 en 8 t/m 10: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). **Gids 7 (`laptop-aansluiten-op-tv-of-monitor`) blijft concept**, is op 24-12 herschreven (#127) en gaat nu alleen over DisplayPort en Mini DisplayPort (noindex, niet in de sitemap, alleen bereikbaar via het adres). Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 10).
 - Merge op 22-12: #109 (ronde 2: productteksten, homepage-intro, koopgids 4 t/m 10 als concept, CAT6-nuance). Controle na de deploy op 22-12:
   - smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen (14 per land), redirect-check 34 van 34;
   - live nagelopen voor NL en BE: 28 productpagina's (blok aanwezig, 4 vragen, 1 `FAQPage`, 1 H1), 20 gidspagina's (noindex, CONCEPT-label), homepage (9 links), CAT6 en Netwerkkabels (nuance staat erin, tabel houdt 1000 Mbps); sitemap 64 URL's, geen gids erin;
@@ -80,19 +80,30 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
     - **rc-medusa deployt alleen handmatig, na het "ja" van R.** Auto deploy staat sinds 24-12 op "Manual deployments only" (gecontroleerd na herladen). Een merge naar `master` zet dus niets live.
   - **502 bij het wisselen (rc-storefront, 24-12, nog niets gewijzigd):** bij de deploy van #122 gaf één verzoek op `/nl` een 502, in dezelfde seconde waarin de oude container stopte (09:24:49 UTC). De healthcheck en rolling update werken al goed: de oude container blijft tot de nieuwe gezond is, plus 5 s. In die 5 s verdeelt Traefik (v3.6.14) het verkeer nog over beide containers; stopt de oude, dan kan een verzoek daar nog op uitkomen. Er is geen retry ingesteld. Voorstel: Traefik-retry via de labels van de app.
 
+- Vierde ronde 24-12 (blokken A t/m G, opdracht R):
+  - **A, 502 bij een deploy:** oorzaak en stappen staan in `docs/deploy/zero-downtime.md` (#124); meten kan met `node scripts/deploy-watch.mjs --sec 420 --wissel`. De code voor een nette stop zit in **#126 (open, wacht op R)** en doet niets zolang `NEXT_MANUAL_SIG_HANDLE` niet op `true` staat. Gemeten: #124 en #127 elk 0 × 502 en 1 verzoek zonder antwoord binnen 15 s; #125 1 × 502. In Coolify is niets gewijzigd.
+  - **B, Search Console:** 6 groepen productpagina's hadden dezelfde meta description; elk van de 14 bestelbare producten heeft nu een eigen tekst (veld `meta` in `product-texts.ts`). `/collections/alle-producten` heeft `/store` als canonical (#125). Nieuwe controle: `node scripts/seo-check.mjs` (sitemap, canonicals, hreflang, dubbele titels en omschrijvingen, interne links): 82 sitemap-adressen en 256 interne adressen, 0 fout. In de sitemap staan geen omleidende adressen. Over: `cdn.rcchoice.nl/` (server) en `/be`-pagina's waarvoor Google de NL-versie kiest (verwacht).
+  - **C en D, repo's en beveiliging:** onderzocht. Bevindingen staan bewust niet hier maar in het rapport aan R. Klaargezet: **#128 (Next.js 15.5.31, open, wacht op R)** en rc-medusa #28 (oude sjabloon-workflows weg, open, wacht op R).
+  - **E, SEO-rest:** gids 7 herschreven (#127, blijft concept). De 28 productpagina's (14 producten, NL en BE) hebben geldige structured data, "Geschikt voor" en zichtbare vragen. Rich Results Test op live (DisplayPort naar HDMI 4K 60Hz 3 m): 3 geldige items, alleen niet-kritieke meldingen.
+  - **F, talen:** neutrale basis in **#129 (open, niet mergen zonder "ja")**: `/fr` en `/en` als concept, taalschakelaar naast licht/donker. Zonder `NEXT_PUBLIC_LANG_PREVIEW` verandert er niets. Wat nog nodig is voor een taal live kan: `docs/i18n.md` in die PR.
+  - **G, status:** staffelkorting live nagemeten met een testmandje: 2, 4 en 8 stuks geven 4, 8 en 12%. Alle 166 producten hebben foto's (minstens 4). Geen Engelse zinnen gevonden in de shop of in de producten; wel vaktermen in de productdata: "Male"/"Female" en 120 keer "Plug & Play".
+  - Na elke merge smoke NL en BE groen (6 betaalmethodes).
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| Koopgids 7 (laptop aansluiten op tv of monitor) blijft concept: dekt alleen DisplayPort en Mini DisplayPort. Publiceren kan als er HDMI- of USB-C-producten bij komen, of na "ja" van R | R beslist | open |
+| #128 mergen (Next.js-update) | R beslist | open, eerst doen |
+| #126 mergen en daarna de stappen in Coolify (`docs/deploy/zero-downtime.md`) tegen de 502 bij een deploy | R beslist | open |
+| rc-medusa #28 mergen (alleen CI, geen redeploy nodig) | R beslist | open |
+| #129: eerste taal kiezen, daarna pas mergen | R beslist | open |
+| Koopgids 7 (herschreven 24-12) publiceren | R beslist | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
 | Merchant Center: status van de twee Renard Commerce-logo's lezen (geüpload 24-12, "Wordt beoordeeld") | C leest | vanaf 31-12-2026 |
 | Toegang tot de repo's op GitHub: plan van 24-12 (rapport aan R) | R beslist | open |
-| Vertalingen (voorstel: eerst Frans voor België) | R beslist | geparkeerd 24-12 |
-| rc-storefront: Traefik-retry tegen de 502 bij het wisselen | R beslist | open |
 | Klantenservicekanalen in Merchant Center: voorkeursmethode kiezen en op "Doorgaan" klikken (formulier is verder al ingevuld) | R zelf, of C na "ja" met de gekozen voorkeursmethode | open |
 | Bing Webmaster Tools: lezen of de sitemap op 82 URL's staat en of er pagina's geïndexeerd zijn (24-12 niet gelukt: niet ingelogd) | C leest | als R inlogt; op 24-12 besloten: laten staan |
 | `cdn.rcchoice.nl/` toont de standaardpagina van nginx en Google heeft die gezien. Netter: de root een 404 laten geven. Onschuldig; de foto's werken gewoon | R (server), of C na "ja" | open, geen haast |
@@ -146,7 +157,7 @@ Een akkoord geldt alleen voor dat punt. Nieuwe externe wijzigingen gaan opnieuw 
 
 ### Zo begin je een nieuwe sessie
 1. Lees `CLAUDE.md` en dit blok; bekijk `git log --oneline -10` van beide repo's.
-2. Nulmeting: `node scripts/smoke.mjs --index aan`, `node scripts/smoke.mjs --country be --index aan`, `node scripts/feed-check.mjs`, `node scripts/redirect-check.mjs`.
+2. Nulmeting: `node scripts/smoke.mjs --index aan`, `node scripts/smoke.mjs --country be --index aan`, `node scripts/feed-check.mjs`, `node scripts/redirect-check.mjs`, `node scripts/seo-check.mjs`.
 3. Tests lokaal op Windows: `shopt -s globstar && npx tsx --test src/lib/**/*.test.ts src/modules/**/*.test.ts` (het npm-script vindt daar geen tests) en `npx tsc --noEmit`.
 4. Preview: `.claude/launch.json` in `C:\TECH\rc-webshop` heeft de configuratie `rc-storefront` (poort 8000). Lokaal staan SEO en indexering uit; voor een preview met JSON-LD, sitemap en feed tijdelijk `.env.development.local` met `NEXT_PUBLIC_SEO_ENABLED=true`, `NEXT_PUBLIC_SITE_INDEXABLE=true` en `NEXT_PUBLIC_BASE_URL=https://rcchoice.nl`, en dat bestand daarna weer verwijderen.
 5. De categorielijst is op productie gecachet: een nieuwe categorie in Medusa verschijnt pas na een deploy van de storefront in menu en sitemap.

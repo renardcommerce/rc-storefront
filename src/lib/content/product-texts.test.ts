@@ -41,6 +41,20 @@ test("elke producttekst: tabel, geschikt voor en 3 of 4 vragen", () => {
   }
 })
 
+test("meta description: per product anders, 100 tot 155 tekens, klopt met de specs", () => {
+  const metas = PRODUCT_TEXT_HANDLES.map((h) => productText(h)!.meta)
+  assert.equal(new Set(metas).size, metas.length, "dubbele meta description")
+  for (const handle of PRODUCT_TEXT_HANDLES) {
+    const { meta } = productText(handle)!
+    assert.ok(meta.length >= 100 && meta.length <= 155, `${handle}: ${meta.length} tekens`)
+    assert.doesNotMatch(meta, /<|€|op voorraad|werkdag/i, handle)
+    const lengte = handle.match(/-(\d+(?:-\d)?)-meter/)?.[1].replace("-", ",")
+    if (lengte) assert.ok(meta.includes(`${lengte} meter`), `${handle}: lengte in meta`)
+    const hz = handle.match(/4k-(\d+)hz/)?.[1]
+    if (hz) assert.ok(meta.includes(`4K ${hz}Hz`), `${handle}: beeld in meta`)
+  }
+})
+
 test("specificaties gelijk aan de producttitel", () => {
   // De handle is de titel in kleine letters; elke waarde hieronder staat erin.
   for (const handle of PRODUCT_TEXT_HANDLES) {
