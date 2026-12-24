@@ -1,3 +1,4 @@
+import { useT } from "@lib/i18n/use-t"
 import { convertToLocale } from "@lib/util/money"
 import { getDisplayTotals } from "@lib/util/shipping"
 import { HttpTypes } from "@medusajs/types"
@@ -8,6 +9,7 @@ type OrderSummaryProps = {
 }
 
 const OrderSummary = ({ order }: OrderSummaryProps) => {
+  const t = useT()
   const getAmount = (amount?: number | null) => {
     if (!amount) {
       return
@@ -25,27 +27,27 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
 
   return (
     <div>
-      <h2 className="text-base-semi">Besteloverzicht</h2>
+      <h2 className="text-base-semi">{t("order.overview")}</h2>
       <div className="text-small-regular text-ink my-2">
         <div className="flex items-center justify-between text-base-regular text-ink mb-2">
-          <span>Subtotaal (incl. btw)</span>
+          <span>{t("order.subtotalTax")}</span>
           <span>{getAmount(display.subtotal)}</span>
         </div>
         <div className="flex flex-col gap-y-1">
           {display.discount > 0 && (
             <div className="flex items-center justify-between">
-              <span>Korting</span>
+              <span>{t("cart.discount")}</span>
               <span>- {getAmount(display.discount)}</span>
             </div>
           )}
           {order.gift_card_total > 0 && (
             <div className="flex items-center justify-between">
-              <span>Korting</span>
+              <span>{t("cart.discount")}</span>
               <span>- {getAmount(order.gift_card_total)}</span>
             </div>
           )}
           <div className="flex items-center justify-between">
-            <span>Verzending (incl. btw)</span>
+            <span>{t("order.shippingTax")}</span>
             <span>
               {convertToLocale({
                 amount: display.shipping,
@@ -54,13 +56,13 @@ const OrderSummary = ({ order }: OrderSummaryProps) => {
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span>Waarvan btw</span>
+            <span>{t("order.ofWhichTax")}</span>
             <span>{getAmount(order.tax_total)}</span>
           </div>
         </div>
         <div className="h-px w-full border-b border-line border-dashed my-4" />
         <div className="flex items-center justify-between text-base-regular text-ink mb-2">
-          <span>Totaal</span>
+          <span>{t("cart.total")}</span>
           <span>{getAmount(display.total)}</span>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { useT } from "@lib/i18n/use-t"
 import { Label } from "@medusajs/ui"
 import React, { useEffect, useImperativeHandle, useState } from "react"
 
@@ -17,6 +18,7 @@ type InputProps = Omit<
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ type, name, label, touched, required, topLabel, ...props }, ref) => {
+  const t = useT()
     const inputRef = React.useRef<HTMLInputElement>(null)
     const [showPassword, setShowPassword] = useState(false)
     const [inputType, setInputType] = useState(type)
@@ -63,7 +65,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
           {type === "password" && (
             <button
               type="button"
-              aria-label={showPassword ? "Wachtwoord verbergen" : "Wachtwoord tonen"}
+              aria-label={showPassword ? t("field.hidePassword") : t("field.showPassword")}
               aria-pressed={showPassword}
               onClick={() => setShowPassword(!showPassword)}
               className="text-ui-fg-subtle h-12 min-w-[44px] px-3 flex items-center justify-center focus:outline-none transition-all duration-150 outline-none focus:text-ui-fg-base absolute right-0 top-0"

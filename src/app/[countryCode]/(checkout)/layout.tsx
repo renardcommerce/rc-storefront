@@ -1,13 +1,18 @@
+import { getT, setMarket } from "@lib/i18n/server"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
 import RcLogo from "@modules/common/components/rc-logo"
-import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
+import { FREE_SHIPPING_THRESHOLD } from "@lib/util/shipping"
 
-export default function CheckoutLayout({
+export default async function CheckoutLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ countryCode: string }>
 }) {
+  setMarket((await params).countryCode)
+  const t = getT()
   return (
     <div className="w-full bg-paper relative small:min-h-screen">
       <div className="h-[3.75rem] border-b border-line bg-paper small:h-20">
@@ -18,8 +23,8 @@ export default function CheckoutLayout({
             data-testid="back-to-cart-link"
           >
             <ChevronDown className="rotate-90" size={16} />
-            <span className="hidden small:inline">Terug naar winkelwagen</span>
-            <span className="small:hidden">Terug</span>
+            <span className="hidden small:inline">{t("checkout.backToCart")}</span>
+            <span className="small:hidden">{t("checkout.back")}</span>
           </LocalizedClientLink>
           <LocalizedClientLink
             href="/"
@@ -35,7 +40,7 @@ export default function CheckoutLayout({
         {children}
       </div>
       <p className="content-container pb-8 text-center text-small text-muted">
-        {FREE_SHIPPING_TEXT} · Alle prijzen incl. btw
+        {t("nav.freeShipping", { bedrag: FREE_SHIPPING_THRESHOLD })} {t("checkout.pricesInclTax")}
       </p>
     </div>
   )

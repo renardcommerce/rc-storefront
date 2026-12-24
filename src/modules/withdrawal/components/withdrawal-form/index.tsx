@@ -1,5 +1,7 @@
 "use client"
 
+import { Known } from "@modules/i18n/t"
+import { useT } from "@lib/i18n/use-t"
 import { CheckCircle2, Mail, Printer, TriangleAlert } from "lucide-react"
 import { useActionState, useEffect, useId, useRef, useState } from "react"
 import { useFormStatus } from "react-dom"
@@ -20,6 +22,7 @@ type Props = {
 const initial: WithdrawalState = { status: "idle" }
 
 function ConfirmButton() {
+  const t = useT()
   const { pending } = useFormStatus()
   return (
     <button
@@ -28,7 +31,7 @@ function ConfirmButton() {
       className={buttonClass("primary", "lg", "w-full small:w-auto")}
       data-testid="withdrawal-confirm"
     >
-      {pending ? "Bezig met versturen…" : "Ontbinding bevestigen"}
+      {pending ? t("withdraw.sending") : t("withdraw.confirm")}
     </button>
   )
 }
@@ -54,6 +57,7 @@ function Field({
   textarea?: boolean
   autoComplete?: string
 }) {
+  const t = useT()
   const id = useId()
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`]
     .filter(Boolean)
@@ -76,7 +80,7 @@ function Field({
             *
           </span>
         ) : (
-          <span className="font-normal text-muted"> (niet verplicht)</span>
+          <span className="font-normal text-muted"> {t("withdraw.optional")}</span>
         )}
       </label>
       {hint && (
@@ -102,7 +106,8 @@ function Field({
       )}
       {error && (
         <p id={`${id}-error`} className="text-small font-medium text-danger">
-          {error}
+          <Known text={error} />
+
         </p>
       )}
     </div>
@@ -114,6 +119,7 @@ export default function WithdrawalForm({
   defaultEmail = "",
   serviceEmail,
 }: Props) {
+  const t = useT()
   const [state, action] = useActionState(submitWithdrawal, initial)
   // Stap 1: knop "Hier de overeenkomst ontbinden". Vanuit het account (bestelnummer
   // al bekend) staat het formulier meteen open.
@@ -147,24 +153,24 @@ export default function WithdrawalForm({
           tabIndex={-1}
           className="text-h2 text-ink focus:outline-none"
         >
-          We hebben je ontbinding ontvangen
+          {t("withdraw.received")}
         </h2>
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-body">
-          <dt className="text-muted">Ontvangen op</dt>
+          <dt className="text-muted">{t("withdraw.receivedOn")}</dt>
           <dd className="font-semibold text-ink">{state.receivedAt}</dd>
-          <dt className="text-muted">Kenmerk</dt>
+          <dt className="text-muted">{t("withdraw.reference")}</dt>
           <dd className="break-all font-semibold text-ink">
             {state.reference}
           </dd>
         </dl>
         <p className="text-body text-ink/90">
           {state.customerMailed
-            ? "Je krijgt een ontvangstbevestiging per e-mail. Daarin staat ook hoe je het product terugstuurt."
-            : `We konden de bevestiging niet naar je e-mailadres sturen. Je verzoek is wel bij ons binnen. Bewaar of print deze pagina; vragen kun je mailen naar ${serviceEmail}.`}
+            ? t("withdraw.mailYes")
+            : t("withdraw.mailNo", { email: serviceEmail })}
         </p>
         <details className="rounded-field bg-bone px-4 py-3">
           <summary className="cursor-pointer font-semibold text-ink">
-            Bekijk je verzoek en de vervolgstappen
+            {t("withdraw.view")}
           </summary>
           <pre className="mt-3 whitespace-pre-wrap font-sans text-small text-ink/90">
             {state.summary}
@@ -175,7 +181,7 @@ export default function WithdrawalForm({
           onClick={() => window.print()}
           className={buttonClass("secondary", "md", "w-fit print:hidden")}
         >
-          <Printer size={18} aria-hidden="true" /> Print of bewaar als pdf
+          <Printer size={18} aria-hidden="true" /> {t("withdraw.print")}
         </button>
       </section>
     )
@@ -185,9 +191,7 @@ export default function WithdrawalForm({
     return (
       <div className={cardClass(false, "flex flex-col gap-y-4 p-5 small:p-8")}>
         <p className="text-body text-ink/90">
-          Heb je online bij ons besteld en wil je binnen de bedenktijd van 14
-          dagen van je aankoop af? Dat kan hier, zonder opgave van reden. Je
-          hebt alleen je bestelnummer en e-mailadres nodig.
+          {t("withdraw.intro")}
         </p>
         <button
           type="button"
@@ -198,7 +202,7 @@ export default function WithdrawalForm({
           className={buttonClass("primary", "lg", "w-full small:w-fit")}
           data-testid="withdrawal-start"
         >
-          Hier de overeenkomst ontbinden
+          {t("order.withdrawHere")}
         </button>
       </div>
     )
@@ -221,12 +225,10 @@ export default function WithdrawalForm({
             className="flex items-center gap-2 text-h3 text-ink focus:outline-none"
           >
             <TriangleAlert size={20} className="text-danger" aria-hidden="true" />
-            Je verzoek is nog niet bij ons binnen
+            {t("withdraw.notReceived")}
           </h2>
           <p className="text-body text-ink/90">
-            Automatisch versturen lukt op dit moment niet. Mail je verzoek
-            daarom zelf: met de knop hieronder staat de e-mail al voor je
-            klaar. Of mail naar{" "}
+            {t("withdraw.mailSelf")}{" "}
             <a
               href={`mailto:${serviceEmail}`}
               className="font-semibold underline underline-offset-4"
@@ -239,7 +241,7 @@ export default function WithdrawalForm({
             href={state.mailto}
             className={buttonClass("primary", "md", "w-full small:w-fit")}
           >
-            <Mail size={18} aria-hidden="true" /> Verzoek mailen
+            <Mail size={18} aria-hidden="true" /> {t("withdraw.mailButton")}
           </a>
         </section>
       )}
@@ -257,17 +259,18 @@ export default function WithdrawalForm({
           tabIndex={-1}
           className="text-h3 text-ink focus:outline-none"
         >
-          Overeenkomst ontbinden
+          {t("withdraw.title")}
         </h2>
         {state.message && (
           <p role="alert" className="text-small font-medium text-danger">
-            {state.message}
+            <Known text={state.message} />
+
           </p>
         )}
         <Field
           name="order_number"
-          label="Bestelnummer"
-          hint="Staat in je bevestigingsmail, bijvoorbeeld 1042."
+          label={t("order.number")}
+          hint={t("withdraw.numberHint")}
           defaultValue={v.order_number ?? defaultOrder}
           error={e.orderNumber}
           required
@@ -275,8 +278,8 @@ export default function WithdrawalForm({
         <Field
           name="email"
           type="email"
-          label="E-mailadres"
-          hint="Het adres waarmee je hebt besteld. Hier sturen we de bevestiging naartoe."
+          label={t("field.emailAddress")}
+          hint={t("withdraw.emailHint")}
           defaultValue={v.email ?? defaultEmail}
           error={e.email}
           autoComplete="email"
@@ -284,7 +287,7 @@ export default function WithdrawalForm({
         />
         <Field
           name="name"
-          label="Naam"
+          label={t("field.name")}
           defaultValue={v.name}
           error={e.name}
           autoComplete="name"
@@ -292,15 +295,15 @@ export default function WithdrawalForm({
         />
         <Field
           name="products"
-          label="Welke producten?"
-          hint="Laat leeg als je de hele bestelling wilt ontbinden."
+          label={t("withdraw.which")}
+          hint={t("withdraw.whichHint")}
           defaultValue={v.products}
           textarea
         />
         <Field
           name="note"
-          label="Opmerking"
-          hint="Een reden opgeven hoeft niet."
+          label={t("withdraw.remark")}
+          hint={t("withdraw.remarkHint")}
           defaultValue={v.note}
           textarea
         />
@@ -312,8 +315,7 @@ export default function WithdrawalForm({
           </label>
         </div>
         <p className="text-small text-muted">
-          Na bevestigen ontvang je direct een ontvangstbevestiging met datum en
-          tijd per e-mail. Daarna stuur je het product binnen 14 dagen terug.
+          {t("withdraw.after")}
         </p>
         <ConfirmButton />
       </form>

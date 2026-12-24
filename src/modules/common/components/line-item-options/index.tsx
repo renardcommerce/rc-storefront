@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 import { HttpTypes } from "@medusajs/types"
 import { Text } from "@medusajs/ui"
 
@@ -22,7 +23,7 @@ const LineItemOptions = ({
       data-value={dataValue}
       className="inline-block txt-medium text-ui-fg-subtle w-full overflow-hidden text-ellipsis"
     >
-      Variant: {variant?.title}
+      <T k="cart.variant" /> {variant?.title}
     </Text>
   )
 }

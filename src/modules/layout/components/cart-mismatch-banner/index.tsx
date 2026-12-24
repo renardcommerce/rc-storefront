@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { transferCart } from "@lib/data/customer"
 import { ExclamationCircleSolid } from "@medusajs/icons"
 import { StoreCart, StoreCustomer } from "@medusajs/types"
@@ -10,9 +11,10 @@ function CartMismatchBanner(props: {
   customer: StoreCustomer
   cart: StoreCart
 }) {
+  const t = useT()
   const { customer, cart } = props
   const [isPending, setIsPending] = useState(false)
-  const [actionText, setActionText] = useState("Opnieuw proberen")
+  const [actionText, setActionText] = useState(t("common.retryAgain"))
 
   if (!customer || !!cart.customer_id) {
     return
@@ -21,11 +23,11 @@ function CartMismatchBanner(props: {
   const handleSubmit = async () => {
     try {
       setIsPending(true)
-      setActionText("Bezig…")
+      setActionText(t("common.busy"))
 
       await transferCart()
     } catch {
-      setActionText("Opnieuw proberen")
+      setActionText(t("common.retryAgain"))
       setIsPending(false)
     }
   }
@@ -35,7 +37,7 @@ function CartMismatchBanner(props: {
       <div className="flex flex-col small:flex-row small:gap-2 gap-1 items-center">
         <span className="flex items-center gap-1">
           <ExclamationCircleSolid className="inline" />
-          Het overzetten van je winkelwagen is niet gelukt
+          {t("cart.moveFailed")}
         </span>
 
         <span>·</span>

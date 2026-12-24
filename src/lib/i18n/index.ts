@@ -20,5 +20,17 @@ export function translator(lang: Lang): Translate {
 /** Vertaler bij een padsegment (/nl, /be, /fr …). Voor server-componenten; client: useT(). */
 export const translatorFor = (code: string | null | undefined): Translate => translator(langOf(code))
 
+const KEY_BY_DUTCH = new Map(Object.entries(nl).map(([key, text]) => [text, key as MessageKey]))
+
+/**
+ * Vertaalt een vaste Nederlandse tekst die niet als sleutel binnenkomt: een melding uit een server-actie,
+ * een status of een landnaam. Een onbekende tekst blijft zoals hij is.
+ */
+export function fromDutch(text: string, lang: Lang): string {
+  if (lang === "nl") return text
+  const key = KEY_BY_DUTCH.get(text)
+  return key ? translator(lang)(key) : text
+}
+
 export const missingKeys = (lang: Lang): string[] => Object.keys(nl).filter((k) => !(k in DICTS[lang]))
 export type { MessageKey }

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { clx } from "@medusajs/ui"
 import {
   ChevronLeft,
@@ -19,29 +20,29 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 const LINKS = [
   {
     href: "/account",
-    label: "Overzicht",
+    label: "account.overview",
     icon: LayoutGrid,
     testId: "overview-link",
   },
   {
     href: "/account/orders",
-    label: "Bestellingen",
+    label: "account.orders",
     icon: Package,
     testId: "orders-link",
   },
   {
     href: "/account/profile",
-    label: "Profiel",
+    label: "account.profile",
     icon: User,
     testId: "profile-link",
   },
   {
     href: "/account/addresses",
-    label: "Adressen",
+    label: "account.addresses",
     icon: MapPin,
     testId: "addresses-link",
   },
-]
+] as const
 
 const rowClass =
   "flex min-h-[3.25rem] w-full items-center justify-between gap-3 px-4 text-body text-ink transition-colors hover:bg-bone focus-visible:outline-none focus-visible:shadow-focus"
@@ -51,6 +52,7 @@ const AccountNav = ({
 }: {
   customer: HttpTypes.StoreCustomer | null
 }) => {
+  const t = useT()
   const route = usePathname()
   const { countryCode } = useParams() as { countryCode: string }
   const current = route.split(`/${countryCode}`)[1] || "/"
@@ -70,13 +72,13 @@ const AccountNav = ({
             data-testid="account-main-link"
           >
             <ChevronLeft size={16} aria-hidden="true" />
-            Mijn account
+            {t("account.mine")}
           </LocalizedClientLink>
         ) : (
           <>
-            <p className="eyebrow mb-2">Mijn account</p>
+            <p className="eyebrow mb-2">{t("account.mine")}</p>
             <p className="mb-4 text-h1 text-ink">
-              Hallo {customer?.first_name}
+              {t("account.hello")} {customer?.first_name}
             </p>
             <ul className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-inset ring-line">
               {LINKS.slice(1).map(({ href, label, icon: Icon, testId }) => (
@@ -92,7 +94,7 @@ const AccountNav = ({
                         aria-hidden="true"
                         className="text-muted"
                       />
-                      {label}
+                      {t(label)}
                     </span>
                     <ChevronRight
                       size={18}
@@ -115,7 +117,7 @@ const AccountNav = ({
                       aria-hidden="true"
                       className="text-muted"
                     />
-                    Uitloggen
+                    {t("account.logOut")}
                   </span>
                 </button>
               </li>
@@ -127,10 +129,10 @@ const AccountNav = ({
       {/* Desktop: vaste zijnavigatie */}
       <nav
         className="hidden small:block"
-        aria-label="Mijn account"
+        aria-label={t("account.mine")}
         data-testid="account-nav"
       >
-        <p className="eyebrow mb-3">Mijn account</p>
+        <p className="eyebrow mb-3">{t("account.mine")}</p>
         <ul className="flex flex-col gap-y-1">
           {LINKS.map(({ href, label, icon: Icon, testId }) => {
             const active = current === href
@@ -148,7 +150,7 @@ const AccountNav = ({
                   data-testid={testId}
                 >
                   <Icon size={18} aria-hidden="true" />
-                  {label}
+                  {t(label)}
                 </LocalizedClientLink>
               </li>
             )
@@ -161,7 +163,7 @@ const AccountNav = ({
               data-testid="logout-button"
             >
               <LogOut size={18} aria-hidden="true" />
-              Uitloggen
+              {t("account.logOut")}
             </button>
           </li>
         </ul>

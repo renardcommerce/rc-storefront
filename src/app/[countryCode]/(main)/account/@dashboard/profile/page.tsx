@@ -1,3 +1,5 @@
+import { getT, setMarket } from "@lib/i18n/server"
+import { translatorFor } from "@lib/i18n"
 import { Metadata } from "next"
 
 import ProfilePhone from "@modules/account//components/profile-phone"
@@ -10,12 +12,21 @@ import { notFound } from "next/navigation"
 import { listRegions } from "@lib/data/regions"
 import { retrieveCustomer } from "@lib/data/customer"
 
-export const metadata: Metadata = {
-  title: "Profiel",
-  description: "Bekijk en bewerk je RC Choice profiel.",
+export async function generateMetadata(props: {
+  params: Promise<{ countryCode: string }>
+}): Promise<Metadata> {
+  const t = translatorFor((await props.params).countryCode)
+  return {
+    title: t("account.profile"),
+    description: t("account.profileMeta"),
+  }
 }
 
-export default async function Profile() {
+export default async function Profile(props: {
+  params: Promise<{ countryCode: string }>
+}) {
+  setMarket((await props.params).countryCode)
+  const t = getT()
   const customer = await retrieveCustomer()
   const regions = await listRegions()
 
@@ -26,11 +37,9 @@ export default async function Profile() {
   return (
     <div className="w-full" data-testid="profile-page-wrapper">
       <div className="mb-8 flex flex-col gap-y-4">
-        <h1 className="text-2xl-semi">Profiel</h1>
+        <h1 className="text-2xl-semi">{t("account.profile")}</h1>
         <p className="text-base-regular">
-          Bekijk en wijzig je profielgegevens, zoals je naam, e-mailadres
-          en telefoonnummer. Je kunt ook je factuuradres aanpassen of je
-          wachtwoord wijzigen.
+          {t("account.profileText")}
         </p>
       </div>
       <div className="flex flex-col gap-y-8 w-full">

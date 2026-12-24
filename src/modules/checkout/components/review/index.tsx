@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { Heading, Text, clx } from "@medusajs/ui"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -8,6 +9,7 @@ import { useSearchParams } from "next/navigation"
 import { hasFullShippingAddress } from "@lib/util/cart-address"
 
 const Review = ({ cart }: { cart: any }) => {
+  const t = useT()
   const searchParams = useSearchParams()
 
   const isOpen = searchParams.get("step") === "review"
@@ -32,7 +34,7 @@ const Review = ({ cart }: { cart: any }) => {
             }
           )}
         >
-          <span className="mr-1 text-muted">4.</span>Controleren
+          <span className="mr-1 text-muted">4.</span>{t("checkout.review")}
         </Heading>
       </div>
       {isOpen && previousStepsCompleted && (
@@ -40,32 +42,31 @@ const Review = ({ cart }: { cart: any }) => {
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Door op de knop Bestelling plaatsen te klikken, bevestig je dat
-                je onze{" "}
+                {t("checkout.agree1")}{" "}
                 <LocalizedClientLink
                   href="/content/algemene-voorwaarden"
                   className="underline"
                   target="_blank"
                 >
-                  Algemene voorwaarden
+                  {t("checkout.terms")}
                 </LocalizedClientLink>{" "}
-                en het{" "}
+                {t("checkout.agree2")}{" "}
                 <LocalizedClientLink
                   href="/content/retourneren"
                   className="underline"
                   target="_blank"
                 >
-                  Retourbeleid
+                  {t("checkout.returnPolicy")}
                 </LocalizedClientLink>{" "}
-                hebt gelezen en accepteert, en dat je het{" "}
+                {t("checkout.agree3")}{" "}
                 <LocalizedClientLink
                   href="/content/privacybeleid"
                   className="underline"
                   target="_blank"
                 >
-                  Privacybeleid
+                  {t("checkout.privacy")}
                 </LocalizedClientLink>{" "}
-                van RC CHOICE hebt gelezen.
+                {t("checkout.agree4")}
               </Text>
             </div>
           </div>

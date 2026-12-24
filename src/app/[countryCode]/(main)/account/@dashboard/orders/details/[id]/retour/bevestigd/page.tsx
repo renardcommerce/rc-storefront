@@ -1,3 +1,5 @@
+import { getT, setMarket } from "@lib/i18n/server"
+import { translatorFor } from "@lib/i18n"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -9,16 +11,23 @@ import PrintButton from "@modules/returns/components/print-button"
 import ReturnSheet, { ReturnSheetItem } from "@modules/returns/components/return-sheet"
 
 type Props = {
-  params: Promise<{ id: string }>
+  params: Promise<{ id: string; countryCode: string }>
   searchParams: Promise<{ n?: string; reg?: string; i?: string | string[] }>
 }
 
-export const metadata: Metadata = {
-  title: "Retour aangemeld",
-  description: "Bevestiging van je retour en printbaar retourformulier.",
+export async function generateMetadata(props: {
+  params: Promise<{ countryCode: string }>
+}): Promise<Metadata> {
+  const t = translatorFor((await props.params).countryCode)
+  return {
+    title: t("return.registered"),
+    description: t("return.registeredMeta"),
+  }
 }
 
 export default async function ReturnConfirmedPage(props: Props) {
+  setMarket((await props.params).countryCode)
+  const t = getT()
   const { id } = await props.params
   const sp = await props.searchParams
 
@@ -58,14 +67,14 @@ export default async function ReturnConfirmedPage(props: Props) {
   return (
     <div className="flex flex-col gap-y-6" data-testid="return-confirmed">
       <div>
-        <p className="eyebrow mb-2">Bestelling #{ro.order.display_id}</p>
+        <p className="eyebrow mb-2">{t("order.hash")}{ro.order.display_id}</p>
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
-          {registered ? "Je retour is aangemeld" : "Je retourformulier staat klaar"}
+          {registered ? t("return.done") : t("return.ready")}
         </h1>
         <p className="mt-2 text-sm text-grey-70" data-testid="return-status-text">
           {registered
-            ? "We hebben je aanvraag ontvangen. Print het formulier, stop het bij het pakket en stuur het naar het retouradres."
-            : "Let op: deze aanvraag is nog niet automatisch bij ons geregistreerd. Mail het retournummer en dit formulier naar ons, dan verwerken we je retour."}
+            ? t("return.doneText")
+            : t("return.notRegistered")}
         </p>
       </div>
 
@@ -74,7 +83,7 @@ export default async function ReturnConfirmedPage(props: Props) {
       <div className="flex flex-wrap items-center gap-4 print:hidden">
         <PrintButton />
         <LocalizedClientLink href="/account/orders" className="text-sm text-grey-60 underline hover:text-ink">
-          Terug naar bestellingen
+          {t("return.backToOrders")}
         </LocalizedClientLink>
       </div>
     </div>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { useActionState } from "react"
 import Input from "@modules/common/components/input"
 import { LOGIN_VIEW } from "@modules/account/templates/login-template"
@@ -17,19 +18,20 @@ type Props = {
 }
 
 const Register = ({ setCurrentView }: Props) => {
+  const t = useT()
   const [message, formAction] = useActionState(signup, null)
 
   return (
     <div className="flex w-full flex-col" data-testid="register-page">
-      <p className="eyebrow mb-2">Account</p>
-      <h1 className="text-h1 text-ink">Account aanmaken</h1>
+      <p className="eyebrow mb-2">{t("account.title")}</p>
+      <h1 className="text-h1 text-ink">{t("account.create")}</h1>
       <p className="mb-6 mt-2 text-body text-muted">
-        Volg je bestellingen en reken de volgende keer sneller af.
+        {t("account.createText")}
       </p>
       <form className="w-full flex flex-col" action={formAction}>
         <div className="flex w-full flex-col gap-y-3">
           <Input
-            label="Voornaam"
+            label={t("field.firstName")}
             name="first_name"
             id="register-first-name"
             required
@@ -37,7 +39,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="first-name-input"
           />
           <Input
-            label="Achternaam"
+            label={t("field.lastName")}
             name="last_name"
             id="register-last-name"
             required
@@ -45,7 +47,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="last-name-input"
           />
           <Input
-            label="E-mail"
+            label={t("field.email")}
             name="email"
             id="register-email"
             required
@@ -54,7 +56,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="email-input"
           />
           <Input
-            label="Telefoon (optioneel)"
+            label={t("field.phoneOptional")}
             name="phone"
             id="register-phone"
             type="tel"
@@ -62,7 +64,7 @@ const Register = ({ setCurrentView }: Props) => {
             data-testid="phone-input"
           />
           <Input
-            label="Wachtwoord"
+            label={t("field.password")}
             name="password"
             id="register-password"
             required
@@ -76,36 +78,36 @@ const Register = ({ setCurrentView }: Props) => {
           data-testid="register-error"
         />
         <p className="mt-5 text-small text-muted">
-          Door een account aan te maken, ga je akkoord met het{" "}
+          {t("account.agree1")}{" "}
           <LocalizedClientLink
             href="/content/privacybeleid"
             className={HIT_AREA}
           >
-            Privacybeleid
+            {t("checkout.privacy")}
           </LocalizedClientLink>{" "}
-          en de{" "}
+          {t("account.agree2")}{" "}
           <LocalizedClientLink
             href="/content/algemene-voorwaarden"
             className={HIT_AREA}
           >
-            Algemene voorwaarden
+            {t("checkout.terms")}
           </LocalizedClientLink>{" "}
-          van RC Choice.
+          {t("account.agree3")}
         </p>
         <SubmitButton
           className="mt-4 w-full min-h-[3.25rem]"
           data-testid="register-button"
         >
-          Account aanmaken
+          {t("account.create")}
         </SubmitButton>
       </form>
       <p className="mt-6 border-t border-line pt-5 text-center text-small text-muted">
-        Al een account?{" "}
+        {t("account.haveAccount")}{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
           className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink -my-3 inline-flex min-h-tap items-center"
         >
-          Inloggen
+          {t("account.logIn")}
         </button>
       </p>
     </div>

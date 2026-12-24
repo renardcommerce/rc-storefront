@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 import Spinner from "@modules/common/icons/spinner"
 
 export default function Loading() {
@@ -7,7 +8,7 @@ export default function Loading() {
       role="status"
     >
       <Spinner size={32} />
-      <span className="sr-only">Laden…</span>
+      <span className="sr-only"><T k="common.loading" /></span>
     </div>
   )
 }

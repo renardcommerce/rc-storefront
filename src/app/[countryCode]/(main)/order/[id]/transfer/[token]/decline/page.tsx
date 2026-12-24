@@ -1,3 +1,4 @@
+import { getT, setMarket } from "@lib/i18n/server"
 import { declineTransferRequest } from "@lib/data/orders"
 import { Heading, Text } from "@medusajs/ui"
 import TransferImage from "@modules/order/components/transfer-image"
@@ -5,9 +6,11 @@ import TransferImage from "@modules/order/components/transfer-image"
 export default async function TransferPage({
   params,
 }: {
-  params: { id: string; token: string }
+  params: Promise<{ id: string; token: string; countryCode: string }>
 }) {
-  const { id, token } = params
+  const { id, token, countryCode } = await params
+  setMarket(countryCode)
+  const t = getT()
 
   const { success, error } = await declineTransferRequest(id, token)
 
@@ -18,20 +21,20 @@ export default async function TransferPage({
         {success && (
           <>
             <Heading level="h1" className="text-xl text-zinc-900">
-              Koppeling geweigerd!
+              {t("order.declinedTitle")}
             </Heading>
             <Text className="text-zinc-600">
-              Transfer of order {id} has been successfully declined.
+              {t("order.transferDeclined", { id })}
             </Text>
           </>
         )}
         {!success && (
           <>
             <Text className="text-zinc-600">
-              Er ging iets mis bij het weigeren. Probeer het opnieuw.
+              {t("order.declineFailed")}
             </Text>
             {error && (
-              <Text className="text-red-500">Error message: {error}</Text>
+              <Text className="text-red-500">{t("common.errorDetail", { fout: String(error) })}</Text>
             )}
           </>
         )}

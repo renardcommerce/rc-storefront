@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { clx } from "@medusajs/ui"
 import { useEffect } from "react"
 
@@ -22,6 +23,7 @@ const CheckoutBar = ({
   label: string
   total: string
 }) => {
+  const t = useT()
   // Ruimte onderaan de pagina zodat de balk niets afdekt (zie globals.css).
   useEffect(() => {
     document.body.classList.add("has-buy-bar")
@@ -50,7 +52,7 @@ const CheckoutBar = ({
           className={buttonClass("primary", "lg", "shrink-0")}
           tabIndex={show ? undefined : -1}
         >
-          Naar afrekenen
+          {t("cart.checkout")}
         </LocalizedClientLink>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { useT } from "@lib/i18n/use-t"
 import { convertToLocale } from "@lib/util/money"
 import {
   getFreeShippingProgress,
@@ -15,6 +16,7 @@ const FreeShippingNotice = ({
   itemTotal,
   currencyCode,
 }: FreeShippingNoticeProps) => {
+  const t = useT()
   const { isFree, remaining } = getFreeShippingStatus(itemTotal)
 
   const progress = getFreeShippingProgress(itemTotal)
@@ -26,16 +28,15 @@ const FreeShippingNotice = ({
     >
       <p className="text-sm font-medium text-ink">
         {isFree
-          ? "Je krijgt gratis verzending (NL & BE)"
-          : `Nog ${convertToLocale({
-              amount: remaining,
-              currency_code: currencyCode,
-            })} tot gratis verzending`}
+          ? t("cart.freeShippingYes")
+          : t("cart.freeShippingLeft", {
+              bedrag: convertToLocale({ amount: remaining, currency_code: currencyCode }),
+            })}
       </p>
       <div
         className="mt-2 h-1.5 overflow-hidden rounded-circle bg-white"
         role="progressbar"
-        aria-label="Voortgang gratis verzending"
+        aria-label={t("cart.freeShippingProgress")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={progress}

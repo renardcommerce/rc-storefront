@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { RadioGroup } from "@headlessui/react"
 import { isMollie, isStripeLike, paymentInfoMap } from "@lib/constants"
 import {
@@ -24,6 +25,7 @@ const Payment = ({
   cart: any
   availablePaymentMethods: any[]
 }) => {
+  const t = useT()
   const activeSession = cart.payment_collection?.payment_sessions?.find(
     (paymentSession: any) => paymentSession.status === "pending"
   )
@@ -135,7 +137,7 @@ const Payment = ({
             }
           )}
         >
-          <span className="mr-1 text-muted">3.</span>Betaling
+          <span className="mr-1 text-muted">3.</span>{t("checkout.payment")}
           {!isOpen && paymentReady && <CheckCircleSolid />}
         </Heading>
         {!isOpen && paymentReady && (
@@ -145,7 +147,7 @@ const Payment = ({
               className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
               data-testid="edit-payment-button"
             >
-              Wijzigen
+              {t("common.edit")}
             </button>
           </Text>
         )}
@@ -157,8 +159,7 @@ const Payment = ({
               className="txt-medium text-ui-fg-subtle"
               data-testid="no-payment-methods"
             >
-              Online betalen is op dit moment nog niet beschikbaar. Bestellen
-              kan binnenkort; je winkelwagen blijft bewaard.
+              {t("checkout.noPayment")}
             </Text>
           )}
 
@@ -195,13 +196,13 @@ const Payment = ({
           {paidByGiftcard && (
             <div className="flex flex-col w-1/3">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Betaalmethode
+                {t("checkout.paymentMethod")}
               </Text>
               <Text
                 className="txt-medium text-ui-fg-subtle"
                 data-testid="payment-method-summary"
               >
-                Cadeaukaart
+                {t("checkout.giftCard")}
               </Text>
             </div>
           )}
@@ -223,8 +224,8 @@ const Payment = ({
             data-testid="submit-payment-button"
           >
             {!activeSession && isStripeLike(selectedPaymentMethod)
-              ? " Voer kaartgegevens in"
-              : "Verder naar controleren"}
+              ? t("checkout.enterCard")
+              : t("checkout.toReview")}
           </Button>
         </div>
 
@@ -233,7 +234,7 @@ const Payment = ({
             <div className="flex items-start gap-x-1 w-full">
               <div className="flex flex-col w-1/3">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Betaalmethode
+                  {t("checkout.paymentMethod")}
                 </Text>
                 <Text
                   className="txt-medium text-ui-fg-subtle"
@@ -245,7 +246,7 @@ const Payment = ({
               </div>
               <div className="flex flex-col w-1/3">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                  Betaalgegevens
+                  {t("checkout.paymentDetails")}
                 </Text>
                 <div
                   className="flex gap-2 txt-medium text-ui-fg-subtle items-center"
@@ -259,7 +260,7 @@ const Payment = ({
                   <Text>
                     {isStripeLike(selectedPaymentMethod) && cardBrand
                       ? cardBrand
-                      : "Er verschijnt nog een stap"}
+                      : t("checkout.oneMoreStep")}
                   </Text>
                 </div>
               </div>
@@ -267,13 +268,13 @@ const Payment = ({
           ) : paidByGiftcard ? (
             <div className="flex flex-col w-1/3">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                Betaalmethode
+                {t("checkout.paymentMethod")}
               </Text>
               <Text
                 className="txt-medium text-ui-fg-subtle"
                 data-testid="payment-method-summary"
               >
-                Cadeaukaart
+                {t("checkout.giftCard")}
               </Text>
             </div>
           ) : null}
