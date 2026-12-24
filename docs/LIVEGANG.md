@@ -74,6 +74,11 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
     | Container | rolling updates, netwerk `coolify` | rolling updates, netwerk `coolify`, geen opslag |
     | Git | submodules en LFS aan, shallow clone | submodules en LFS aan, shallow clone |
 
+  - **Uitkomst: beide apps staan sinds 24-12 op de GitHub App**, geen onderbreking gemeten:
+    - rc-storefront: één redeploy geslaagd, smoke NL en BE groen. Auto-deploy getest met de merge van #121: de App startte precies één deploy; de oude webhook op de repo antwoordde "skipped, already queued". Die webhook staat er nog en doet geen kwaad.
+    - rc-medusa: één redeploy geslaagd (`c48f43e`). Live stond `84773f2`, dus #27 (terugvaladressen naar rcchoice.nl, geen databasewijziging) ging mee. Health en admin 200, smoke NL en BE tot en met de betaalstap groen, feed-check en redirect-check groen.
+    - **Let op:** rc-medusa staat op "Deploy on push" en hangt nu aan de App. Een merge naar `master` kan dus vanzelf live gaan (niet getest); vroeger was altijd een Redeploy met de hand nodig. Tot R beslist: niets naar `master` mergen zonder dat dit mee mag.
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
@@ -86,6 +91,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Merchant Center: status van de twee Renard Commerce-logo's lezen (geüpload 24-12, "Wordt beoordeeld") | C leest | vanaf 31-12-2026 |
 | Toegang tot de repo's op GitHub: plan van 24-12 (rapport aan R) | R beslist | open |
 | Vertalingen (voorstel: eerst Frans voor België) | R beslist | geparkeerd 24-12 |
+| rc-medusa: automatisch deployen uitzetten in Coolify, of zo laten | R beslist | open |
 | Klantenservicekanalen in Merchant Center: voorkeursmethode kiezen en op "Doorgaan" klikken (formulier is verder al ingevuld) | R zelf, of C na "ja" met de gekozen voorkeursmethode | open |
 | Bing Webmaster Tools: lezen of de sitemap op 82 URL's staat en of er pagina's geïndexeerd zijn (24-12 niet gelukt: niet ingelogd) | C leest | als R inlogt; op 24-12 besloten: laten staan |
 | `cdn.rcchoice.nl/` toont de standaardpagina van nginx en Google heeft die gezien. Netter: de root een 404 laten geven. Onschuldig; de foto's werken gewoon | R (server), of C na "ja" | open, geen haast |
@@ -134,7 +140,7 @@ Een akkoord geldt alleen voor dat punt. Nieuwe externe wijzigingen gaan opnieuw 
 - Google (Search Console, Merchant Center 767180961, Ads 658-260-6395, Analytics, Tag Manager, Bedrijfsprofiel): alleen `account@renardcommerce.com`; rechtsboven controleren. Bing Webmaster Tools: inloggen via Google met hetzelfde account.
 - Ads 658-260-6395 is het enige Ads-account dat aan Merchant Center gekoppeld blijft (het verzoek naar 803-991-5982 is ingetrokken).
 - Coolify (`coolify.renardcommerce.nl`) en de Medusa-admin (`api.rcchoice.nl/app`): R logt zelf in in het browserpaneel na `LOG IN: <site>`. Nooit "Restart Proxy"; andere apps niet aanraken.
-- GitHub: `gh --repo renardcommerce/rc-storefront` en `renardcommerce/rc-medusa`. Storefront `main` deployt automatisch; rc-medusa `master` deployt R met de hand.
+- GitHub: `gh --repo renardcommerce/rc-storefront` en `renardcommerce/rc-medusa`. Storefront `main` deployt automatisch; rc-medusa `master`: sinds 24-12 kan een merge vanzelf deployen (zie de derde ronde van 24-12); vroeger deployde R met de hand.
 - ChannelDock: alleen lezen. Mollie, Resend en DNS (Namecheap): niet aanraken zonder akkoord. Geen keys of wachtwoorden in chat, commits of PR's.
 
 ### Zo begin je een nieuwe sessie
