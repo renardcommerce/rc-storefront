@@ -116,6 +116,10 @@ Gids 3 sluit aan op de enige inhoudelijke zoekopdracht die Search Console nu laa
 
 **Kanttekening bij gids 7** (laptop aansluiten op tv): de gids behandelt alleen DisplayPort en Mini DisplayPort, omdat we alleen daar bestelbare producten voor hebben. De meeste laptops hebben HDMI of USB-C. De gids zegt dat nu eerlijk, maar sluit daardoor minder goed aan op het zoekwoord. Advies: als laatste publiceren, of pas als er HDMI- of USB-C-kabels op voorraad zijn.
 
+**Gids 7 herschreven op 24-12-2026 (#127):** de titel is nu "Laptop of pc met DisplayPort aansluiten op een tv of monitor" en de gids noemt alleen producten die we verkopen. Titel en inhoud passen nu bij elkaar; het adres is gelijk gebleven. Hij staat nog op concept en kan na "ja" van R gepubliceerd worden.
+
+**Meta descriptions (24-12-2026, #125):** elk van de 14 bestelbare producten heeft een eigen omschrijving (veld `meta` in `product-texts.ts`). `node scripts/seo-check.mjs` meldt dubbele titels en omschrijvingen.
+
 ## 5a. Productpagina's en homepage (ronde 2)
 
 - **Productpagina's:** de 14 bestelbare producten hebben een eigen specificatietabel, een blok "Geschikt voor" (met "Niet geschikt voor") en 3 of 4 vragen. Tekst: `src/lib/content/product-texts.ts`, sleutel = de handle van het product. Elke waarde komt uit de titel of de omschrijving van dat product in Medusa; wat daar niet staat (kleur van een DisplayPort-kabel, lengte van een adapter) staat ook niet in de tabel. Een product zonder blok houdt de afgeleide specificaties en krijgt geen FAQ. Wordt een ander product bestelbaar, dan komt er een blok bij.
