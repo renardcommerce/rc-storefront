@@ -96,6 +96,6 @@ test("alle service- en juridische pagina's, zelfde blokken, links en getallen", 
 
 test("een taal mag niet live zolang de juridische teksten een concept zijn", () => {
   assert.equal(isLegalConcept("algemene-voorwaarden", "nl"), false)
-  assert.equal(isLegalConcept("algemene-voorwaarden", "fr"), true)
+  for (const { lang } of TALEN) assert.equal(isLegalConcept("algemene-voorwaarden", lang), true, lang)
   for (const lang of LEGAL_CONCEPT) assert.notEqual(MARKETS.find((m) => m.lang === lang)?.status, "live", lang)
 })
