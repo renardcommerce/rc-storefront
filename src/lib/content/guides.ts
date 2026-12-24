@@ -8,7 +8,8 @@
 //   maar staat niet in de sitemap, is noindex en wordt nergens gelinkt.
 //   Publiceren = concept op false zetten (akkoord R). De gids staat dan in de
 //   sitemap en onder "Koopgidsen" op de categorieën in `categories`.
-// - Stand 24-12-2026: alle 10 gidsen gepubliceerd (akkoord R; gids 7 herschreven in #127).
+// - Stand 24-12-2026: gids 1 t/m 10 gepubliceerd (akkoord R; gids 7 herschreven in #127).
+//   Gids 11 (geen beeld) en 12 (maximale lengte) zijn concept.
 import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 import { EXTRA_GUIDES } from "./guide-texts"
 import type { ContentPage } from "./pages"
@@ -314,6 +315,8 @@ export const GUIDE_PRODUCTS: Record<string, string[]> = {
   "mini-displayport-naar-hdmi-waar-op-letten": [MINI_DP_HDMI],
   "displayport-naar-vga-oude-monitor-of-beamer": [DP_VGA],
   "wifi-of-kabel": [CAT6_PLAT_2, `${CAT8_PLAT}-3-meter`],
+  "displayport-naar-hdmi-geen-beeld": [`${DP_HDMI}-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male`, DP_HDMI_COMPACT_60],
+  "maximale-lengte-netwerkkabel": [CAT6_PLAT_2, `${CAT8_PLAT}-3-meter`],
 }
 
 /** Slugs van gepubliceerde gidsen (voor de sitemap en voor links). */

@@ -79,6 +79,7 @@ const zelfdeBlokken = (slug: string, lang: Lang) => {
 test("alle koopgidsen, zelfde blokken, links en getallen", () => {
   for (const [slug, nl] of Object.entries(GUIDES)) {
     assert.equal(localPage(slug, "nl"), nl)
+    if (nl.concept) continue // pas vertalen na akkoord op de Nederlandse tekst
     for (const { lang } of TALEN) {
       zelfdeBlokken(slug, lang)
       const x = localPage(slug, lang)!
