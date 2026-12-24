@@ -237,6 +237,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Staffelkorting live nagerekend** in winkelwagen en checkout: 1 stuk 0%, 2 en 3 stuks 4%, 4 stuks 8%, 8 stuks 12% (NL en BE). Klopt op de cent.
   - **Koopgidsen 11 en 12** als concept in #159, **loginlimiet 5** als voorstel in rc-medusa #37.
   - **Lighthouse mobiel opnieuw, één meting:** home 93, categorie 100, product 100, winkelwagen 100, checkout 100. Toegankelijkheid overal 100 (checkout was 96).
+  - **Testklant** `checkout-test@example.invalid` verwijderd (akkoord R; geen bestellingen). Weer 9 klanten. Ingelogd in de admin laden ook bestellingen (9), producten (166) en voorraad (166) op 2.25.
   - De back-up van 15:12 UTC is na de terugzettest van de pc verwijderd, net als de tijdelijke databases.
 
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
@@ -244,7 +245,6 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| Testklant `checkout-test@example.invalid` verwijderen in de Medusa-admin (akkoord R 24-12) | C, zodra R is ingelogd in de admin | open |
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | rc-medusa #37: loginlimiet van 10 naar 5 pogingen per kwartier. Gelukte logins tellen ook mee | R beslist | open |
 | Indexering van gids 7 aanvragen in Search Console | R beslist | open |
