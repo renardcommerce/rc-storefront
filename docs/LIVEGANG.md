@@ -4,6 +4,14 @@
 
 Volgorde: 0 → A → B → C. Eén stap tegelijk; pas verder als de test groen is. R klikt in Coolify, C meet en test. Kies een rustig moment, reken op ongeveer een uur. Nooit "Restart Proxy". Knopnamen komen uit de Coolify-docs en kunnen iets anders heten. Klopt een scherm niet: stoppen en melden.
 
+### Start hier (nieuwe chat)
+- **Startzin van R:** "start draaiboek". Lees dan `CLAUDE.md`, dit draaiboek en het blok OVERDRACHT, en begin bij stap 0.
+- **Nog niets van 0, A, B of C is gedaan.** In Coolify is voor dit draaiboek niets gewijzigd; de knopnamen en het terugzetten van een back-up zijn nooit uitgeprobeerd.
+- **R klikt zelf in Coolify.** C geeft één stap tegelijk, wacht op R, test en meldt de uitkomst.
+- **Open PR's, alle met groene CI:** rc-medusa #36 (stap C), #147 en #149. #147 en #149 horen niet bij dit draaiboek en zijn niet goedgekeurd (R 24-12): niet mergen zonder nieuw "ja", zie Open punten.
+- **Beslissing nog van R:** eerst een proef met terugzetten (stap 0.5), ja of nee. Advies: ja.
+- Controles na elke stap: `node scripts/smoke.mjs --index aan`, hetzelfde met `--country be`, `node scripts/redirect-check.mjs`, `node scripts/feed-check.mjs`, `node scripts/seo-check.mjs`.
+
 ### 0. Vooraf
 1. R zegt "start draaiboek". C draait smoke NL en BE, redirects en feed. Alles groen, anders niet beginnen.
 2. R maakt een back-up: Coolify → de Postgres van rc-medusa → **Backups** → bij het bestaande schema **Back up now**.
@@ -38,7 +46,7 @@ Achtergrond: `docs/deploy/zero-downtime.md`.
 **Test A**
 - R: shop openen op de telefoon, product in het mandje.
 - C: `/nl`, `/be` en `/api/health` geven 200, http gaat naar https, smoke NL en BE, redirects 34 van 34, checkout tot de betaalstap.
-- C meet de twee volgende deploys met `node scripts/deploy-watch.mjs --sec 600 --wissel` (bijvoorbeeld #147 en #149, na "ja"). Klaar bij 0 fouten. De redeploy van stap 7 zelf mag nog een fout geven.
+- C meet de twee volgende deploys met `node scripts/deploy-watch.mjs --sec 600 --wissel` (een docs-PR is genoeg: elke merge naar `main` deployt). Klaar bij 0 fouten. De redeploy van stap 7 zelf mag nog een fout geven.
 
 **Terug:** Container labels → **Reset to defaults** → **Managed by Coolify** → `NEXT_MANUAL_SIG_HANDLE` weg → Save → Redeploy.
 
@@ -199,7 +207,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Gemerged, één voor één, elk live gecontroleerd:** #140 (kleine beveiligingsfixes, `cf2ec61`), #144 (pakketten, `04b3de9`; Dependabot #132 t/m #137 zijn daarna gesloten), #142 (Frans: winkelwagen, afrekenen, account, `5bbf68d`) en #143 (Frans: juridisch, concept, `9faad1d`). Na elke merge: smoke NL en BE groen (6 betaalmethodes), redirects 34 van 34, SEO- en feedcontrole goed, checkout met testgegevens tot en met de betaalstap. Na #142 en #143: tekst van 91 pagina's en canonical/hreflang van 84 adressen gelijk aan ervoor.
   - **Extra bij #140:** cookiebanner werkt, zonder toestemming laadt er niets van Google, na akkoord stuurt GA4 `G-NVK7MCYD1W` een `page_view`; doorsturen naar `pay.ideal.nl` werkt (niet betaald, de open betaling verloopt vanzelf). Eén CSP-melding in de console: een meetpixel van Google op het landdomein van de bezoeker (`www.google.la` bij de test). Alleen `.com`, `.nl` en `.be` zijn toegestaan; dat was vóór #140 al zo. Bezoekers uit NL en BE raakt het niet.
   - **Engels (concept, achter dezelfde flag):** #146 gemerged (winkel, 14 producten, categorieën, 10 gidsen, `d418ee9`) en #148 (juridisch als concept, plus de Franse klantenservice en betaalmethodes, `b46ae69`). Na beide: dezelfde controles groen, 91 pagina's gelijk, `/fr` en `/en` niet bereikbaar op live en niet in de sitemap. Open: #149 (winkelwagen, afrekenen, account). Nalezen: `engels-nalezen.html` en `frans-nalezen-juridisch.html` in de projectmap van R. Duits wordt niet gebouwd (R 24-12).
-  - **Open, wacht op R:** #147 (FAQ en voorwaarden noemen alle zes betaalmethodes; zichtbaar en juridisch), #149, en rc-medusa #36 samen met de stappen in Coolify.
+  - **Niet gemerged:** R gaf op 24-12 "ja" op #147 en #149, alleen als ze volledig achter de taal-flag zitten en NL/BE ongewijzigd laten. Geen van beide voldoet, dus ze staan nog open. #147 wijzigt de FAQ en artikel 6 van de voorwaarden in het Nederlands en heeft geen flag. #149 is Engels achter de flag, maar wijzigt ook één Nederlandse zin in het account (`account.linkMailed` in `messages/nl.ts`: "Transfer request email sent to" wordt "E-mail met koppelverzoek verstuurd naar").
+  - rc-medusa #36 wacht op stap C van het draaiboek.
   - Deploys: bij elke wissel gingen 1 of 2 verzoeken mis, tot de stappen in Coolify gedaan zijn. Bij #150 waren het er 9: 8 kregen geen antwoord in een venster van 5 seconden, ruim vóór de wissel. Oorzaak onbekend; daarna 40 van 40 verzoeken goed.
   - **Search Console, alleen gelezen op 24-12 (rapport van Google nog van 21-12):** 56 geïndexeerd, 82 niet; niets veranderd sinds vanochtend. De drie redenen: "Pagina met omleiding" 17, "Google heeft een andere canonieke pagina gekozen" 11, "Dubbele pagina zonder canonieke versie" 1. De eerste is in de code opgelost (#115; voorbeeld live nagelopen: 301 naar het product), de tweede is verwacht (`/be` lijkt op `/nl`), de derde is `cdn.rcchoice.nl/` (later). Verder: gevonden maar nog niet gelezen 24, gecrawld 13, 404 15 (validatie loopt), alternatief 1. Sitemap gelezen op 24-12: Succesvol, 82 pagina's; de 2 adressen van gids 7 kwamen er daarna bij.
   - **Gids 7 live gecontroleerd (NL en BE):** 200, geen noindex, geen conceptlabel, canonical op zichzelf, hreflang NL, BE en x-default, in de sitemap, gelinkt vanaf DisplayPort en Mini DisplayPort. Google kent het adres nog niet ("URL is onbekend bij Google"); normaal op de dag van publicatie. Indexering is niet aangevraagd.
@@ -212,7 +221,10 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Stappen in Coolify tegen de 502 bij een deploy (draaiboek bovenaan, A); daarna meet C de volgende deploy | R (Coolify) | open, akkoord 24-12 |
 | Headers op `api.rcchoice.nl` via labels (draaiboek bovenaan, B), na het punt hierboven | R (Coolify) | open, akkoord 24-12 |
 | rc-medusa #36 (Medusa 2.25.4): back-up, merge, redeploy, controle (draaiboek bovenaan, C) | R beslist | open |
-| #147 (betaalmethodes in FAQ en voorwaarden) en #149 (Engels afrekenen en account) mergen | R beslist | open |
+| #147: alle zes betaalmethodes in de FAQ en artikel 6 van de voorwaarden. Zichtbaar en juridisch, niet achter de flag | R beslist | open; 24-12 niet gemerged (voldeed niet aan de voorwaarde) |
+| #149: Engels in winkelwagen, afrekenen en account. Kan achter de flag als de ene Nederlandse zin eruit gaat; of R keurt die zin goed | R beslist | open; 24-12 niet gemerged (voldeed niet aan de voorwaarde) |
+| Indexering van gids 7 aanvragen in Search Console | R beslist | open |
+| Klantenservice per e-mail ook in het Engels beloven (Frans is al akkoord) | R beslist | open, vóór Engels live gaat |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
