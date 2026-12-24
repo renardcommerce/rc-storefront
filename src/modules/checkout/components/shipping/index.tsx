@@ -172,11 +172,8 @@ const Shipping: React.FC<ShippingProps> = ({
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row items-baseline gap-x-2 text-h3 text-ink",
-            {
-              "opacity-50 pointer-events-none select-none":
-                !isOpen && cart.shipping_methods?.length === 0,
-            }
+            "flex flex-row items-baseline gap-x-2 text-h3",
+            !isOpen && cart.shipping_methods?.length === 0 ? "pointer-events-none select-none text-muted" : "text-ink"
           )}
         >
           <span className="mr-1 text-muted">2.</span>{t("cart.shipping")}

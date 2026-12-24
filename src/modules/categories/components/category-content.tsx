@@ -47,7 +47,13 @@ export default function CategoryContent({
           ))}
 
           {content.table && (
-            <div className="mt-6 overflow-x-auto rounded-card ring-1 ring-inset ring-line">
+            // Op een telefoon schuift de tabel opzij: met tabIndex kan dat ook met het toetsenbord.
+            <div
+              role="region"
+              aria-label={content.table.caption}
+              tabIndex={0}
+              className="mt-6 overflow-x-auto rounded-card ring-1 ring-inset ring-line focus-visible:outline-none focus-visible:shadow-focus"
+            >
               <table className="w-full min-w-[28rem] border-collapse text-left text-small">
                 <caption className="sr-only">{content.table.caption}</caption>
                 <thead className="bg-bone text-ink">
