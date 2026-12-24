@@ -229,7 +229,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
   // Herschreven 24-12-2026: alleen kabels en adapters die te bestellen zijn (DisplayPort en
   // Mini DisplayPort naar HDMI, DisplayPort naar VGA). Bron: product-texts.ts en de productdata.
   "laptop-aansluiten-op-tv-of-monitor": {
-    concept: true,
+    concept: false,
     categories: ["displayport", "mini-displayport"],
     keyword: "laptop met displayport aansluiten op tv",
     title: "Laptop of pc met DisplayPort aansluiten op een tv of monitor",

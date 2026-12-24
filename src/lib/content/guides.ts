@@ -8,8 +8,7 @@
 //   maar staat niet in de sitemap, is noindex en wordt nergens gelinkt.
 //   Publiceren = concept op false zetten (akkoord R). De gids staat dan in de
 //   sitemap en onder "Koopgidsen" op de categorieën in `categories`.
-// - Stand 22-12-2026: gids 1 t/m 6 en 8 t/m 10 gepubliceerd (akkoord R); gids 7
-//   (laptop aansluiten) blijft concept tot er HDMI- of USB-C-kabels op voorraad zijn.
+// - Stand 24-12-2026: alle 10 gidsen gepubliceerd (akkoord R; gids 7 herschreven in #127).
 import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 import { EXTRA_GUIDES } from "./guide-texts"
 import type { ContentPage } from "./pages"
