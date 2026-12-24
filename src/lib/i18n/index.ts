@@ -1,3 +1,4 @@
+import { frSpaces } from "./spaces"
 import { langOf, Lang } from "./markets"
 import { en } from "./messages/en"
 import { fr } from "./messages/fr"
@@ -10,7 +11,10 @@ export type Translate = (key: MessageKey, vars?: Record<string, string | number>
 /** Vertaler voor een taal. Ontbreekt een tekst, dan de Nederlandse. */
 export function translator(lang: Lang): Translate {
   return (key, vars = {}) =>
-    (DICTS[lang][key] ?? nl[key]).replace(/\{(\w+)\}/g, (heel, naam) => String(vars[naam] ?? heel))
+    (lang === "fr" ? frSpaces(DICTS.fr[key] ?? nl[key]) : DICTS[lang][key] ?? nl[key]).replace(
+      /\{(\w+)\}/g,
+      (heel, naam) => String(vars[naam] ?? heel)
+    )
 }
 
 /** Vertaler bij een padsegment (/nl, /be, /fr …). Voor server-componenten; client: useT(). */

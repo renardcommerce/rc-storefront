@@ -1,4 +1,6 @@
-import { LEVERTIJD } from "@lib/content/pages"
+import { getT } from "@lib/i18n/server"
+import { levertijdTekst } from "@lib/util/levering"
+import { getLang } from "@lib/i18n/server"
 import {
   FREE_SHIPPING_THRESHOLD,
   SHIPPING_COST_TEXT,
@@ -8,20 +10,22 @@ import { Clock, RotateCcw, Truck } from "lucide-react"
 
 /** Levering & retour: alleen claims die elders in de shop ook staan. */
 const DeliveryBlock = () => {
+  const t = getT()
+
   const items = [
     {
       icon: Truck,
-      title: `Gratis verzending vanaf € ${FREE_SHIPPING_THRESHOLD}`,
-      text: `Daaronder ${SHIPPING_COST_TEXT}. Naar Nederland en België.`,
+      title: t("usp.freeShipping", { bedrag: FREE_SHIPPING_THRESHOLD }),
+      text: t("delivery.cost", { kosten: SHIPPING_COST_TEXT }),
     },
     {
       icon: Clock,
-      title: `Levertijd ${LEVERTIJD}`,
-      text: "Je krijgt bericht zodra je pakket onderweg is.",
+      title: t("delivery.time", { tijd: levertijdTekst(undefined, getLang()) }),
+      text: t("delivery.notice"),
     },
     {
       icon: RotateCcw,
-      title: "14 dagen bedenktijd",
+      title: t("usp.returns"),
       text: null,
     },
   ]
@@ -29,7 +33,7 @@ const DeliveryBlock = () => {
     <section
       className="rounded-card bg-bone/60 p-4 small:p-5"
       data-testid="delivery-block"
-      aria-label="Levering en retour"
+      aria-label={t("delivery.label")}
     >
       <ul className="flex flex-col gap-y-3.5">
         {items.map(({ icon: Icon, title, text }) => (
@@ -43,12 +47,12 @@ const DeliveryBlock = () => {
                 <p className="text-muted">{text}</p>
               ) : (
                 <p className="text-muted">
-                  Na ontvangst.{" "}
+                  {t("delivery.afterReceipt")}{" "}
                   <LocalizedClientLink
                     href="/content/retourneren"
                     className="font-semibold text-ink underline underline-offset-2 hover:text-gold-ink"
                   >
-                    Retourvoorwaarden
+                    {t("delivery.returnTerms")}
                   </LocalizedClientLink>
                 </p>
               )}

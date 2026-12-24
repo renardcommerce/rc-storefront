@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import Image from "next/image"
 import { ArrowRight, ChevronRight } from "lucide-react"
 
@@ -23,6 +24,8 @@ export default async function Categories({
 }: {
   region: HttpTypes.StoreRegion
 }) {
+  const t = getT()
+
   const [all, orderable] = await Promise.all([
     listCategories(),
     listOrderableCategoryIds(),
@@ -65,12 +68,12 @@ export default async function Categories({
   return (
     <section className="bg-paper" aria-labelledby="home-categories-title">
       <div className="content-container py-10 small:py-20">
-        <p className="eyebrow mb-2">Categorieën</p>
+        <p className="eyebrow mb-2">{t("home.categories")}</p>
         <h2
           id="home-categories-title"
           className="mb-5 text-h2 text-ink small:mb-10"
         >
-          Shop op categorie
+          {t("home.shopByCategory")}
         </h2>
         {/* Mobiel: compacte rijen met kleine foto. Vanaf small: tegels. */}
         {/* Kolommen volgen het aantal zichtbare categorieën (max. 3): geen leeg vak */}
@@ -109,7 +112,7 @@ export default async function Categories({
                       </span>
                       {count !== null && (
                         <span className="mt-0.5 block text-small text-muted">
-                          {count} {count === 1 ? "product" : "producten"}
+                          {t(count === 1 ? "count.one" : "count.many", { aantal: count })}
                         </span>
                       )}
                     </div>

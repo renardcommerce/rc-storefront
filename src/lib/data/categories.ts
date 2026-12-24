@@ -1,3 +1,5 @@
+import { localCategory } from "@lib/i18n/catalog"
+import { getLang } from "@lib/i18n/server"
 import { sdk } from "@lib/config"
 import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
@@ -26,7 +28,7 @@ export const listCategories = async (query?: Record<string, any>) => {
         cache: "force-cache",
       }
     )
-    .then(({ product_categories }) => product_categories)
+    .then(({ product_categories }) => product_categories.map((c) => localCategory(c, getLang())))
 }
 
 export const getCategoryByHandle = async (categoryHandle: string[]) => {
@@ -50,7 +52,7 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
         cache: "force-cache",
       }
     )
-    .then(({ product_categories }) => product_categories[0])
+    .then(({ product_categories }) => localCategory(product_categories[0], getLang()))
 }
 
 /**

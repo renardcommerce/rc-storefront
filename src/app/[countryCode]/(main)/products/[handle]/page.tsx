@@ -1,3 +1,4 @@
+import { getLang, getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { listProducts } from "@lib/data/products"
@@ -9,7 +10,7 @@ import { countryOf } from "@lib/i18n/markets"
 import { breadcrumbJsonLd, Crumb, withSeo } from "@lib/seo"
 import { productJsonLd } from "@lib/seo/product-jsonld"
 import { faqJsonLd } from "@lib/content/categories"
-import { productText } from "@lib/content/product-texts"
+import { localProductText } from "@lib/content/local"
 import JsonLd from "@modules/seo/json-ld"
 
 type Props = {
@@ -78,6 +79,7 @@ function getImagesForVariant(
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
+  setMarket(params.countryCode)
   const { handle } = params
   const region = await getRegion(params.countryCode)
 
@@ -113,7 +115,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
 function metaDescription(product: HttpTypes.StoreProduct) {
   // Eigen tekst als die er is: anders krijgen kabels die alleen in lengte verschillen dezelfde description.
-  const own = productText(product.handle)?.meta
+  const own = localProductText(product.handle, getLang())?.meta
   if (own) return own
   const text = (product.description || product.subtitle || product.title || "")
     .replace(/<[^>]*>/g, " ")
@@ -128,7 +130,7 @@ function metaDescription(product: HttpTypes.StoreProduct) {
 }
 
 function productCrumbs(product: HttpTypes.StoreProduct, countryCode: string): Crumb[] {
-  const crumbs: Crumb[] = [{ name: "Home", path: `/${countryCode}` }]
+  const crumbs: Crumb[] = [{ name: getT()("nav.home"), path: `/${countryCode}` }]
   const category = product.categories?.[0]
   if (category?.handle) {
     crumbs.push({
@@ -145,6 +147,7 @@ function productCrumbs(product: HttpTypes.StoreProduct, countryCode: string): Cr
 
 export default async function ProductPage(props: Props) {
   const params = await props.params
+  setMarket(params.countryCode)
   const region = await getRegion(params.countryCode)
   const searchParams = await props.searchParams
 
@@ -166,7 +169,7 @@ export default async function ProductPage(props: Props) {
 
   const images = getImagesForVariant(pricedProduct, selectedVariantId) ?? []
   // FAQPage alleen waar de FAQ zichtbaar op de pagina staat.
-  const faq = productText(pricedProduct.handle)?.faq
+  const faq = localProductText(pricedProduct.handle, getLang())?.faq
 
   return (
     <>

@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import { Suspense } from "react"
 
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
@@ -21,6 +22,8 @@ const StoreTemplate = ({
   filters?: ProductFilters
 }) => {
   const pageNumber = page ? parseInt(page) : 1
+  const t = getT()
+
   const sort = sortBy || "created_at"
 
   return (
@@ -29,8 +32,8 @@ const StoreTemplate = ({
       data-testid="category-container"
     >
       <PageHeader
-        eyebrow={q ? "Zoekresultaten" : "Assortiment"}
-        title={q ? `Resultaten voor “${q}”` : "Alle producten"}
+        eyebrow={t(q ? "store.results" : "store.range")}
+        title={q ? t("store.resultsFor", { q }) : t("nav.allProducts")}
         titleTestId="store-page-title"
       />
       <Suspense fallback={<SkeletonProductGrid />}>

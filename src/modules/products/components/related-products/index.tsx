@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import { listProducts } from "@lib/data/products"
 import { hasProductPhoto } from "@lib/util/product-photo"
 import { orderableFirst } from "@lib/util/stock"
@@ -14,6 +15,8 @@ export default async function RelatedProducts({
   product,
   countryCode,
 }: RelatedProductsProps) {
+  const t = getT()
+
   const region = await getRegion(countryCode)
 
   if (!region) {
@@ -49,9 +52,9 @@ export default async function RelatedProducts({
   return (
     <div className="product-page-constraint">
       <div className="mb-8 small:mb-10">
-        <p className="eyebrow mb-2">Gerelateerde producten</p>
+        <p className="eyebrow mb-2">{t("product.related")}</p>
         <p className="text-2xl small:text-3xl font-semibold tracking-tight text-ink">
-          Misschien ook interessant voor jou.
+          {t("product.relatedText")}
         </p>
       </div>
 

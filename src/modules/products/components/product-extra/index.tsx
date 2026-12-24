@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import { Check, ChevronDown, X } from "lucide-react"
 
 import type { ProductText } from "@lib/content/product-texts"
@@ -6,10 +7,11 @@ import type { ProductText } from "@lib/content/product-texts"
 // en veelgestelde vragen. Server-componenten zonder JavaScript.
 
 export function ProductSuitableFor({ text }: { text: ProductText }) {
+  const t = getT()
+
   return (
     <section data-testid="suitable-block" aria-labelledby="suitable-title">
-      <h2 id="suitable-title" className="text-h3 text-ink">
-        Geschikt voor
+      <h2 id="suitable-title" className="text-h3 text-ink">{t("product.suitable")}
       </h2>
       <ul className="mt-4 flex flex-col gap-y-2.5 text-small text-ink">
         {text.suitableFor.map((item) => (
@@ -26,7 +28,7 @@ export function ProductSuitableFor({ text }: { text: ProductText }) {
       {text.notFor.length > 0 && (
         <>
           <h3 className="mt-6 text-small font-semibold text-ink">
-            Niet geschikt voor
+            {t("product.notSuitable")}
           </h3>
           <ul className="mt-3 flex flex-col gap-y-2.5 text-small text-muted">
             {text.notFor.map((item) => (
@@ -43,10 +45,12 @@ export function ProductSuitableFor({ text }: { text: ProductText }) {
 }
 
 export function ProductFaq({ text }: { text: ProductText }) {
+  const t = getT()
+
   return (
     <section data-testid="product-faq" aria-labelledby="product-faq-title">
       <h2 id="product-faq-title" className="text-h3 text-ink">
-        Veelgestelde vragen over dit product
+        {t("product.faq")}
       </h2>
       <div className="mt-4 max-w-[68ch] divide-y divide-line rounded-card bg-surface ring-1 ring-inset ring-line">
         {text.faq.map((f) => (

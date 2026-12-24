@@ -3,16 +3,19 @@
 // "4 In situatie - …"). Dat soort zetten we achter de producttitel, zodat elke foto een
 // eigen, beschrijvende alt heeft. Onbekend soort: "afbeelding n van N".
 
-const SOORT: Record<string, string> = {
-  vooraanzicht: "vooraanzicht",
-  "unique selling point": "kenmerken",
-  detail: "detail",
-  "in situatie": "in gebruik",
-  "in verpakking": "in de verpakking",
+import { translator, Translate } from "@lib/i18n"
+import type { MessageKey } from "@lib/i18n"
+
+const SOORT: Record<string, MessageKey> = {
+  vooraanzicht: "photo.front",
+  "unique selling point": "photo.features",
+  detail: "photo.detail",
+  "in situatie": "photo.inUse",
+  "in verpakking": "photo.packaged",
 }
 
 /** Soort foto uit de bestandsnaam, of null als die niet te herkennen is. */
-export function imageKind(url?: string | null): string | null {
+export function imageKind(url?: string | null, t: Translate = translator("nl")): string | null {
   if (!url) return null
   let name = url.split("?")[0].split("/").pop() || ""
   try {
@@ -21,18 +24,21 @@ export function imageKind(url?: string | null): string | null {
     // ongeldige %-codering: de ruwe naam gebruiken
   }
   const m = name.match(/^\d+\s+([^-]+?)\s+-\s/)
-  return m ? SOORT[m[1].trim().toLowerCase()] ?? null : null
+  const key = m && SOORT[m[1].trim().toLowerCase()]
+  return key ? t(key) : null
 }
 
 export function productImageAlt(
   title: string | null | undefined,
   url: string | null | undefined,
   index: number,
-  total: number
+  total: number,
+  t: Translate = translator("nl")
 ): string {
-  const kind = imageKind(url)
-  const suffix = kind ?? `afbeelding ${index + 1} van ${total}`
-  return title ? `${title} – ${suffix}` : `Productafbeelding ${index + 1} van ${total}`
+  const kind = imageKind(url, t)
+  const vars = { nr: index + 1, totaal: total }
+  const suffix = kind ?? t("photo.nr", vars)
+  return title ? `${title} – ${suffix}` : t("photo.product", vars)
 }
 
 /**
@@ -41,12 +47,13 @@ export function productImageAlt(
  */
 export function galleryAlts(
   title: string | null | undefined,
-  urls: (string | null | undefined)[]
+  urls: (string | null | undefined)[],
+  t: Translate = translator("nl")
 ): string[] {
   const seen = new Set<string>()
   return urls.map((url, i) => {
-    let alt = productImageAlt(title, url, i, urls.length)
-    if (seen.has(alt)) alt = `${alt} (${i + 1} van ${urls.length})`
+    let alt = productImageAlt(title, url, i, urls.length, t)
+    if (seen.has(alt)) alt = `${alt} (${t("gallery.of", { nr: i + 1, totaal: urls.length })})`
     seen.add(alt)
     return alt
   })

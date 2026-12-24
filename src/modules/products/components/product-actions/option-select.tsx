@@ -1,3 +1,4 @@
+import { useT } from "@lib/i18n/use-t"
 import { HttpTypes } from "@medusajs/types"
 import { clx } from "@medusajs/ui"
 import React from "react"
@@ -20,10 +21,12 @@ const OptionSelect: React.FC<OptionSelectProps> = ({
   disabled,
 }) => {
   const filteredOptions = (option.values ?? []).map((v) => v.value)
+  const t = useT()
+
 
   return (
     <div className="flex flex-col gap-y-3">
-      <span className="text-sm">Selecteer {title}</span>
+      <span className="text-sm">{t("product.selectOption", { optie: title })}</span>
       <div
         className="flex flex-wrap justify-between gap-2"
         data-testid={dataTestId}

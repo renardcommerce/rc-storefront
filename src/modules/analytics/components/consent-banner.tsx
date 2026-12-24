@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { useEffect, useId, useRef, useState } from "react"
 
 import {
@@ -17,6 +18,8 @@ import { readConsent, saveConsent } from "../lib/gtag"
 // Google-script. Blokkeert de pagina niet.
 export default function ConsentBanner({ id }: { id: string }) {
   const [open, setOpen] = useState(false)
+  const t = useT()
+
   const [details, setDetails] = useState(false)
   const [choice, setChoice] = useState<ConsentChoice>(CONSENT_NONE)
   const titleId = useId()
@@ -57,31 +60,26 @@ export default function ConsentBanner({ id }: { id: string }) {
     >
       <div className="rounded-2xl border border-line bg-paper p-5 text-ink shadow-lg">
         <h2 id={titleId} className="text-body font-semibold">
-          Cookies op RC Choice
+          {t("cookie.title")}
         </h2>
         <p className="mt-2 text-small text-muted">
-          We gebruiken altijd functionele cookies, zodat je winkelwagen en
-          account werken. Met je toestemming meten we ook hoe de webshop wordt
-          gebruikt (Google Analytics) en of onze advertenties bij Google tot een
-          bestelling leiden. Je kunt je keuze altijd wijzigen via
-          &ldquo;Cookie-instellingen&rdquo; onderaan de pagina. Meer in ons{" "}
+          {t("cookie.text")}{" "}
           <LocalizedClientLink
             href="/content/privacybeleid"
             className="underline underline-offset-4 hover:text-ink"
-          >
-            privacybeleid
+          >{t("cookie.privacyLink")}
           </LocalizedClientLink>
           .
         </p>
 
         {details && (
           <fieldset className="mt-4 flex flex-col gap-3" data-testid="consent-details">
-            <legend className="sr-only">Kies welke cookies je toestaat</legend>
+            <legend className="sr-only">{t("cookie.legend")}</legend>
             <label className="flex items-start gap-3 text-small">
               <input type="checkbox" checked disabled className="mt-1 h-4 w-4" />
               <span>
-                <span className="font-semibold">Functioneel</span> (altijd aan):
-                winkelwagen, inloggen, je cookiekeuze.
+                <span className="font-semibold">{t("cookie.functional")}</span>{" "}
+                {t("cookie.functionalText")}
               </span>
             </label>
             <label className="flex items-start gap-3 text-small">
@@ -93,9 +91,7 @@ export default function ConsentBanner({ id }: { id: string }) {
                 data-testid="consent-analytics"
               />
               <span>
-                <span className="font-semibold">Analyse</span>: Google Analytics
-                meet welke pagina&rsquo;s bezocht worden en welke bestellingen er
-                zijn.
+                <span className="font-semibold">{t("cookie.analytics")}</span>{t("cookie.analyticsText")}
               </span>
             </label>
             <label className="flex items-start gap-3 text-small">
@@ -107,9 +103,7 @@ export default function ConsentBanner({ id }: { id: string }) {
                 data-testid="consent-marketing"
               />
               <span>
-                <span className="font-semibold">Marketing</span>: Google Ads meet
-                of een klik op onze advertentie tot een bestelling leidt, en mag
-                advertenties daarop afstemmen.
+                <span className="font-semibold">{t("cookie.marketing")}</span>{t("cookie.marketingText")}
               </span>
             </label>
           </fieldset>
@@ -117,18 +111,17 @@ export default function ConsentBanner({ id }: { id: string }) {
 
         <div className="mt-4 flex flex-col gap-2 xsmall:flex-row xsmall:flex-wrap">
           <button type="button" className={btn} onClick={() => decide(CONSENT_ALL)} data-testid="consent-accept">
-            Alles accepteren
+            {t("cookie.accept")}
           </button>
           <button type="button" className={btn} onClick={() => decide(CONSENT_NONE)} data-testid="consent-reject">
-            Alleen noodzakelijk
+            {t("cookie.reject")}
           </button>
           {details ? (
             <button type="button" className={ghost} onClick={() => decide(choice)} data-testid="consent-save">
-              Keuze opslaan
+              {t("cookie.save")}
             </button>
           ) : (
-            <button type="button" className={ghost} onClick={() => setDetails(true)} data-testid="consent-settings">
-              Instellingen
+            <button type="button" className={ghost} onClick={() => setDetails(true)} data-testid="consent-settings">{t("cookie.settings")}
             </button>
           )}
         </div>

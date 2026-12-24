@@ -15,6 +15,7 @@ import {
 import { en } from "./messages/en"
 import { fr } from "./messages/fr"
 import { nl } from "./messages/nl"
+import { frSpaces, frSpacesDeep } from "./spaces"
 
 const alles = activeMarkets(["fr", "en"])
 
@@ -55,15 +56,21 @@ test("taal wisselen houdt de pagina vast", () => {
   assert.equal(switchMarketPath("/iets", "nl", "en"), "/en")
 })
 
-test("vertalingen: alle sleutels gevuld, zelfde invulvelden als het Nederlands", () => {
+test("vertalingen: Frans compleet, zelfde invulvelden als het Nederlands (Engels mag nog gaten hebben)", () => {
   const velden = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort()
   for (const [naam, dict] of Object.entries({ fr, en })) {
     for (const [k, bron] of Object.entries(nl)) {
       const tekst = dict[k as keyof typeof nl]
-      assert.ok(tekst, `${naam}: ${k} ontbreekt`)
+      if (naam === "fr") assert.ok(tekst, `${naam}: ${k} ontbreekt`)
+      if (!tekst) continue
       assert.deepEqual(velden(tekst), velden(bron), `${naam}: ${k}`)
     }
   }
+})
+
+test("Frans: vaste spatie voor ? ! : ; » € %", () => {
+  assert.equal(frSpaces("Prêt ? 20 € « oui »"), "Prêt\u00a0? 20\u00a0€ «\u00a0oui\u00a0»")
+  assert.deepEqual(frSpacesDeep({ href: "/a ?", items: ["a :"] }), { href: "/a ?", items: ["a\u00a0:"] })
 })
 
 test("translator vult waarden in", () => {

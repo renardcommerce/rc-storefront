@@ -1,3 +1,4 @@
+import { getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { resolvePageOrRedirect } from "@lib/data/pagination-redirect"
@@ -54,6 +55,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function CollectionPage(props: Props) {
   const searchParams = await props.searchParams
   const params = await props.params
+  setMarket(params.countryCode)
   const { sortBy } = searchParams
 
   const collection = await getCollectionByHandle(params.handle).then(
@@ -75,7 +77,7 @@ export default async function CollectionPage(props: Props) {
     <>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Home", path: `/${params.countryCode}` },
+          { name: getT()("nav.home"), path: `/${params.countryCode}` },
           {
             name: collection.title,
             path: `/${params.countryCode}/collections/${params.handle}`,

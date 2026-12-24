@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import Image from "next/image"
 import { ArrowRight } from "lucide-react"
 
@@ -12,6 +13,8 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 // Mobiel: compact (tekst + kleine productkaart), zodat categorieën en
 // producten snel in beeld komen. Desktop: grote productfoto rechts.
 const Hero = ({ product }: { product?: HttpTypes.StoreProduct }) => {
+  const t = getT()
+
   const photo = product ? getProductPhoto(product) : null
   const price = product ? getProductPrice({ product }).cheapestPrice : null
 
@@ -20,16 +23,15 @@ const Hero = ({ product }: { product?: HttpTypes.StoreProduct }) => {
       <div className="content-container grid items-center gap-8 py-10 small:grid-cols-[1.1fr_0.9fr] small:gap-16 small:py-20">
         <div className="max-w-2xl">
           <p className="text-eyebrow font-semibold uppercase tracking-[0.18em] text-gold">
-            RC Choice · Kabels &amp; adapters
+            {t("home.heroEyebrow")}
           </p>
           <h1 className="mt-3 text-display font-semibold leading-[1.05] tracking-tight small:mt-4">
-            De juiste kabel.
+            {t("home.heroTitle1")}
             <br />
-            Meteen geregeld.
+            {t("home.heroTitle2")}
           </h1>
           <p className="mt-4 max-w-xl text-body text-paper/75 small:mt-6 small:text-lg">
-            Betrouwbare HDMI-, DisplayPort-, USB- en netwerkkabels voor thuis en
-            kantoor.
+            {t("home.heroText")}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 small:mt-8">
             <LocalizedClientLink
@@ -37,11 +39,11 @@ const Hero = ({ product }: { product?: HttpTypes.StoreProduct }) => {
               className="inline-flex min-h-[3.25rem] items-center gap-2 rounded-full bg-paper px-7 text-body font-semibold text-ink transition-colors duration-200 hover:bg-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
               data-testid="hero-cta"
             >
-              Bekijk alle producten
+              {t("shop.viewAllProducts")}
               <ArrowRight size={18} aria-hidden="true" />
             </LocalizedClientLink>
             <span className="text-small text-paper/75">
-              Gratis verzending vanaf € {FREE_SHIPPING_THRESHOLD} · NL &amp; BE
+              {t("home.freeShipping", { bedrag: FREE_SHIPPING_THRESHOLD })}
             </span>
           </div>
         </div>
@@ -65,7 +67,7 @@ const Hero = ({ product }: { product?: HttpTypes.StoreProduct }) => {
             </div>
             <div className="min-w-0 small:mt-4 small:flex small:items-center small:justify-between small:gap-4">
               <p className="text-eyebrow font-semibold uppercase tracking-[0.18em] text-gold small:hidden">
-                Uitgelicht
+                {t("home.featured")}
               </p>
               <p className="mt-1 line-clamp-2 text-small font-medium text-paper small:mt-0">
                 {product.title}

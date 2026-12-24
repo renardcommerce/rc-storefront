@@ -16,9 +16,9 @@ const StatusPage = ({
 }: {
   /** Groot decoratief getal, bv. "404". */
   code?: string
-  eyebrow: string
-  title: string
-  text: string
+  eyebrow: ReactNode
+  title: ReactNode
+  text: ReactNode
   /** Knoppen (gebruik primaryButtonClass / secondaryButtonClass). */
   children?: ReactNode
   testId?: string

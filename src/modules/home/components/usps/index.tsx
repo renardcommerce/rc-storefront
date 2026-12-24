@@ -1,35 +1,38 @@
+import { getT } from "@lib/i18n/server"
+import type { Translate } from "@lib/i18n"
 import { Headset, LucideIcon, RotateCcw, Truck } from "lucide-react"
 
 import { FREE_SHIPPING_THRESHOLD } from "@lib/util/shipping"
 
 // Alleen claims die kloppen. Levertijd bewust niet genoemd tot die bekend is.
-const usps: { icon: LucideIcon; title: string; text: string }[] = [
+const usps = (t: Translate): { icon: LucideIcon; title: string; text: string }[] => [
   {
     icon: Truck,
-    title: `Gratis verzending vanaf € ${FREE_SHIPPING_THRESHOLD}`,
-    text: "Naar Nederland en België.",
+    title: t("usp.freeShipping", { bedrag: FREE_SHIPPING_THRESHOLD }),
+    text: t("usp.toCountries"),
   },
   {
     icon: RotateCcw,
-    title: "14 dagen bedenktijd",
-    text: "Niet tevreden? Herroep binnen 14 dagen.",
+    title: t("usp.returns"),
+    text: t("usp.returnsText"),
   },
   {
     icon: Headset,
-    title: "Nederlandse klantenservice",
-    text: "Vragen? Wij helpen je in het Nederlands.",
+    title: t("usp.service"),
+    text: t("usp.serviceText"),
   },
 ]
 
 // Compacte strip direct onder de hero: op mobiel één regel per belofte.
 const Usps = () => {
+  const t = getT()
   return (
     <section
-      aria-label="Onze beloftes"
+      aria-label={t("usp.label")}
       className="border-b border-line bg-bone"
     >
       <ul className="content-container grid grid-cols-1 gap-y-3 py-5 small:grid-cols-3 small:gap-x-8 small:py-6">
-        {usps.map(({ icon: Icon, title, text }) => (
+        {usps(t).map(({ icon: Icon, title, text }) => (
           <li key={title} className="flex items-center gap-3 small:items-start">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface ring-1 ring-inset ring-line">
               <Icon size={18} className="text-gold-ink" aria-hidden="true" />

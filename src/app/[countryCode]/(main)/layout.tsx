@@ -1,3 +1,4 @@
+import { setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 
 import { retrieveCart } from "@lib/data/cart"
@@ -11,7 +12,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
 }
 
-export default async function PageLayout(props: { children: React.ReactNode }) {
+export default async function PageLayout(props: {
+  children: React.ReactNode
+  params: Promise<{ countryCode: string }>
+}) {
+  setMarket((await props.params).countryCode)
   const customer = await retrieveCustomer()
   const cart = await retrieveCart()
 

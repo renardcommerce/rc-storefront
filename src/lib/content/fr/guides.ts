@@ -1,0 +1,726 @@
+// CONCEPT: Franse koopgidsen, nog niet nagelezen door een Franstalige.
+// Sleutel = slug uit ../guides.ts. Zelfde blokken, volgorde en links als de Nederlandse gidsen.
+import type { ContentPage } from "../pages"
+
+const LONGUEURS = "0,5, 1, 1,5, 2, 3, 5, 10, 15, 20, 25 et 30 mètres"
+
+// Zie CAT6_10G_STANDAARD en CAT6_10G_ONZE_KABELS in ../category-texts.ts.
+const CAT6_10G_NORME =
+  "Le CAT6 atteint 1 Gbps. Sur une courte distance, jusqu'à environ 55 mètres, la norme CAT6 permet aussi d'aller jusqu'à 10 Gbps, si les appareils des deux côtés le prennent en charge."
+const CAT6_10G_NOS_CABLES =
+  "Nos câbles CAT6 sont indiqués jusqu'à 1000 Mbps : basez votre choix sur cette valeur."
+
+export const frGuides: Record<string, ContentPage> = {
+  "welke-netwerkkabel-heb-ik-nodig": {
+    title: "Quel câble réseau me faut-il ?",
+    description:
+      "Le bon câble réseau en trois étapes : la catégorie (CAT6, CAT7 ou CAT8), plat ou rond, et la longueur. Avec une aide rapide pour choisir.",
+    blocks: [
+      {
+        type: "p",
+        text: "Un câble réseau se choisit en trois étapes : la catégorie, la forme et la longueur. Vous n'avez pas à choisir le connecteur. Tous les câbles réseau de notre boutique ont un connecteur RJ45 des deux côtés, la connexion standard des modems, routeurs, switchs, PC, ordinateurs portables, téléviseurs connectés, consoles de jeux et points d'accès.",
+      },
+      { type: "h", text: "Étape 1 : choisissez la catégorie" },
+      {
+        type: "p",
+        text: "La catégorie (CAT) indique la vitesse maximale que le câble prend en charge.",
+      },
+      {
+        type: "ul",
+        items: [
+          "CAT6 : jusqu'à 1000 Mbps. Pour Internet, le streaming, les jeux et le télétravail.",
+          "CAT7 : jusqu'à 10 Gbps. Pour ceux qui veulent plus de marge que 1 Gbps.",
+          "CAT8 : jusqu'à 40 Gbps. Le câble le plus rapide de notre gamme.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Un câble plus rapide n'accélère pas automatiquement votre connexion Internet. La vitesse obtenue dépend de votre abonnement, de votre modem ou routeur et de l'appareil que vous raccordez. Il faut seulement que le câble ne soit pas le maillon faible.",
+      },
+      { type: "h", text: "Étape 2 : plat ou rond" },
+      {
+        type: "ul",
+        items: [
+          "Plat : fin et souple. Facile à poser discrètement le long d'une plinthe, d'un mur ou derrière un bureau. Les câbles plats existent en CAT6, CAT7 et CAT8.",
+          "Rond : la forme classique, pour une place fixe près de votre routeur, de votre switch ou de votre bureau. Le câble rond existe en CAT8.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Chez nous, la forme ne change rien à la vitesse : les câbles CAT8 plat et rond prennent tous les deux en charge jusqu'à 40 Gbps.",
+      },
+      { type: "h", text: "Étape 3 : la longueur" },
+      {
+        type: "p",
+        text: `Mesurez le trajet réel du câble : le long de la plinthe, autour de l'encadrement de la porte, puis jusqu'à l'appareil. C'est presque toujours plus long que la ligne droite. Prenez ensuite la première longueur au-dessus. Nos câbles existent en ${LONGUEURS}.`,
+      },
+      {
+        type: "p",
+        text: "Un câble trop tendu tire sur les connecteurs et sur les ports de vos appareils. Mieux vaut un demi-mètre de trop que dix centimètres de moins. Les câbles sont prévus pour l'intérieur.",
+      },
+      { type: "h", text: "Choisir rapidement" },
+      {
+        type: "ul",
+        items: [
+          "Relier un téléviseur, une console de jeux ou un PC au modem : un CAT6 plat, dans la longueur mesurée.",
+          "Un câble que vous dissimulez pour des années : CAT7 ou CAT8, pour garder de la marge si votre réseau devient plus rapide.",
+          "Un câble court entre le modem, le routeur et le switch : un CAT8 de 0,5 ou 1 mètre.",
+          "Des plinthes ou des encadrements de porte blancs : un CAT6 blanc.",
+        ],
+      },
+      { type: "h", text: "Le câble est quand même trop court ?" },
+      {
+        type: "p",
+        text: "Avec un coupleur RJ45 1 vers 1, vous raccordez deux câbles réseau l'un à l'autre. Il ne faut ni alimentation ni logiciel.",
+      },
+      { type: "link", text: "Voir tous les câbles réseau", href: "/categories/netwerkkabels" },
+      {
+        type: "link",
+        text: "Voir les coupleurs",
+        href: "/categories/rj45-koppelstukken",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "verschil-cat6-cat7-cat8": {
+    title: "CAT6, CAT7 ou CAT8 : quelle est la différence ?",
+    description:
+      "CAT6, CAT7 et CAT8 comparés : la vitesse, la forme et quand choisir chaque catégorie. Le même connecteur RJ45, mais une autre vitesse maximale.",
+    blocks: [
+      {
+        type: "p",
+        text: "CAT6, CAT7 et CAT8 sont des catégories de câbles réseau. Plus le chiffre est élevé, plus la vitesse maximale prise en charge par le câble est élevée. Le connecteur est le même pour les trois : RJ45. Vous les branchez donc sur les mêmes appareils et vous pouvez les combiner.",
+      },
+      { type: "h", text: "Les différences en bref" },
+      {
+        type: "ul",
+        items: [
+          "CAT6 : jusqu'à 1000 Mbps. Plat, en noir ou blanc.",
+          "CAT7 : jusqu'à 10 Gbps. Plat, en noir.",
+          "CAT8 : jusqu'à 40 Gbps. Plat ou rond, en noir.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Les trois existent dans des longueurs de 0,5 à 30 mètres.",
+      },
+      { type: "h", text: "Le CAT6 et les 10 Gbps" },
+      { type: "p", text: CAT6_10G_NORME },
+      {
+        type: "p",
+        text: `${CAT6_10G_NOS_CABLES} Si vous voulez être certain de dépasser 1 Gbps, choisissez un câble CAT7 ou CAT8.`,
+      },
+      { type: "h", text: "Qu'est-ce que cela change pour vous ?" },
+      {
+        type: "p",
+        text: "Un réseau est aussi rapide que son maillon le plus lent. Ce maillon est le plus souvent votre abonnement Internet, votre modem ou l'appareil lui-même, et non le câble. Avec un abonnement jusqu'à 1 Gbps, un câble CAT6 n'est pas le facteur limitant. Un câble CAT8 n'y change rien.",
+      },
+      {
+        type: "p",
+        text: "Les catégories supérieures deviennent intéressantes si vos appareils vont au-delà de 1 Gbps, par exemple un routeur, un switch ou un PC avec un port réseau plus rapide. Là aussi, vous n'obtenez la vitesse élevée que si les appareils des deux côtés du câble la prennent en charge.",
+      },
+      { type: "h", text: "Quand choisir quelle catégorie ?" },
+      {
+        type: "ul",
+        items: [
+          "CAT6 : Internet, streaming, jeux et télétravail sur un réseau jusqu'à 1 Gbps. C'est aussi le bon choix si vous voulez un câble blanc.",
+          "CAT7 : vous voulez de la marge au-delà de 1 Gbps, ou vous dissimulez le câble et voulez le laisser en place longtemps.",
+          "CAT8 : vous voulez le câble le plus rapide, ou vous voulez un câble rond.",
+        ],
+      },
+      { type: "h", text: "Peut-on combiner les catégories ?" },
+      {
+        type: "p",
+        text: "Oui. Comme le connecteur est le même, vous pouvez poser un câble CAT6 vers le téléviseur et un câble CAT8 vers votre PC. Chaque connexion fonctionne à la vitesse que le câble et les appareils des deux côtés permettent.",
+      },
+      { type: "h", text: "Une erreur fréquente" },
+      {
+        type: "p",
+        text: "« Avec un câble CAT8, mon wifi sera plus rapide. » C'est faux. Un câble réseau remplace le wifi pour le seul appareil que vous y raccordez. Cet appareil reçoit une connexion filaire et stable. Pour les appareils qui restent en wifi, rien ne change.",
+      },
+      { type: "link", text: "Voir tous les câbles réseau", href: "/categories/netwerkkabels" },
+      { type: "link", text: "Voir les câbles CAT6", href: "/categories/cat6", variant: "secondary" },
+      {
+        type: "link",
+        text: "Voir les câbles CAT8",
+        href: "/categories/cat8",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "netwerkkabel-verlengen": {
+    title: "Prolonger un câble réseau : l'utilité d'un coupleur",
+    description:
+      "Câble réseau trop court ? Un coupleur RJ45 relie deux câbles l'un à l'autre. Voici comment faire, et la différence entre 1 vers 1 et 1 vers 2.",
+    blocks: [
+      {
+        type: "p",
+        text: "Votre câble Internet est juste trop court, ou le téléviseur a changé de côté dans la pièce. Vous avez alors deux possibilités : poser un câble plus long, ou prolonger le câble existant avec un coupleur. La deuxième solution est vite faite : enclenchez les câbles, c'est prêt.",
+      },
+      { type: "h", text: "Comment prolonger un câble réseau" },
+      {
+        type: "ul",
+        items: [
+          "Enclenchez bien le câble existant dans un côté du coupleur.",
+          "Enclenchez un deuxième câble réseau dans l'autre côté.",
+          "Branchez l'extrémité du deuxième câble sur votre appareil.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Vous avez alors une seule connexion, plus longue. Il ne faut ni alimentation ni logiciel.",
+      },
+      { type: "h", text: "De quoi avez-vous besoin ?" },
+      {
+        type: "ul",
+        items: [
+          "Un coupleur RJ45 1 vers 1.",
+          "Un deuxième câble réseau pour la longueur qui vous manque.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Nos coupleurs sont compacts et noirs, et sont livrés par lot de 2 pièces. C'est pratique pour un deuxième endroit dans la maison ou comme réserve. Ils sont conçus pour les câbles réseau RJ45 standard ; tous nos câbles CAT6, CAT7 et CAT8 s'y branchent.",
+      },
+      { type: "h", text: "1 vers 1 ou 1 vers 2 ?" },
+      {
+        type: "p",
+        text: "Pour prolonger un câble, il vous faut le coupleur 1 vers 1 : il relie deux câbles l'un à l'autre. Le coupleur 1 vers 2 sert à ranger vos câbles. Ce n'est pas un switch réseau et il ne transforme pas un port Internet en deux connexions Internet simultanées. Pour raccorder deux appareils en même temps sur un seul port, il vous faut un switch réseau.",
+      },
+      { type: "h", text: "Prolonger ou prendre un câble plus long ?" },
+      {
+        type: "ul",
+        items: [
+          "Prolonger est pratique si le premier câble est déjà dissimulé et qu'il ne vous manque que le dernier bout.",
+          `Un nouveau câble plus long est plus net si vous refaites de toute façon le trajet : un seul câble, sans raccord. Nos câbles existent en ${LONGUEURS}.`,
+        ],
+      },
+      { type: "h", text: "Trois conseils" },
+      {
+        type: "ul",
+        items: [
+          "Placez le coupleur à un endroit accessible, par exemple derrière le meuble TV ou dans l'armoire du modem.",
+          "Prenez le deuxième câble un peu plus long que nécessaire, pour que les connecteurs ne soient pas sous tension.",
+          "Pour le deuxième câble, choisissez de préférence la même catégorie que le premier. La connexion fonctionne à la vitesse du câble le plus lent.",
+        ],
+      },
+      { type: "link", text: "Voir les coupleurs", href: "/categories/rj45-koppelstukken" },
+      {
+        type: "link",
+        text: "Voir tous les câbles réseau",
+        href: "/categories/netwerkkabels",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "platte-of-ronde-netwerkkabel": {
+    title: "Câble réseau plat ou rond : lequel choisir ?",
+    description:
+      "Plat ou rond : chez nous, la vitesse est la même. Découvrez quand choisir un câble réseau plat, quand choisir un rond, et comment le poser discrètement.",
+    blocks: [
+      {
+        type: "p",
+        text: "Un câble réseau existe en deux formes : plat et rond. Pour nos câbles, cela ne change rien à la vitesse. Le choix dépend de l'endroit où vous posez le câble.",
+      },
+      { type: "h", text: "Quelle est la différence ?" },
+      {
+        type: "ul",
+        items: [
+          "Plat : fin et souple. Le câble reste à plat contre une plinthe ou un mur et suit facilement les angles.",
+          "Rond : la forme classique, pour une place fixe près de votre bureau, routeur, switch ou autre équipement réseau.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Le connecteur est le même pour les deux : RJ45. Un câble plat et un câble rond conviennent donc aux mêmes modems, routeurs, switchs, PC, ordinateurs portables, téléviseurs connectés, consoles de jeux et points d'accès.",
+      },
+      { type: "h", text: "Un câble plat est-il aussi rapide qu'un câble rond ?" },
+      {
+        type: "p",
+        text: "Chez nous, oui. C'est la catégorie qui détermine la vitesse maximale, pas la forme. Nos câbles CAT8 plat et rond prennent tous les deux en charge jusqu'à 40 Gbps. Vous n'obtenez cette vitesse que si votre modem, votre routeur, votre switch et l'appareil raccordé la prennent aussi en charge.",
+      },
+      { type: "h", text: "Quand choisir un câble plat ?" },
+      {
+        type: "ul",
+        items: [
+          "Vous voulez poser le câble discrètement le long d'une plinthe ou d'un mur.",
+          "Le câble passe derrière un bureau ou un meuble, ou dans une goulotte.",
+          "Vous voulez un câble blanc le long d'une plinthe blanche ou d'un encadrement de porte blanc : le câble CAT6 plat existe en blanc et en noir.",
+          "Vous voulez choisir entre CAT6, CAT7 et CAT8 : les trois existent en câble plat.",
+        ],
+      },
+      { type: "h", text: "Quand choisir un câble rond ?" },
+      {
+        type: "ul",
+        items: [
+          "Le câble reçoit une place fixe près de votre bureau, de votre routeur ou de votre switch.",
+          "Vous reliez des équipements réseau placés côte à côte, comme un routeur avec un switch ou un point d'accès.",
+          "Vous voulez du CAT8 : le câble rond existe en CAT8, en noir.",
+        ],
+      },
+      { type: "h", text: "Quelles catégories et couleurs existent ?" },
+      {
+        type: "ul",
+        items: [
+          "CAT6 : jusqu'à 1000 Mbps. Plat, en noir ou blanc.",
+          "CAT7 : jusqu'à 10 Gbps. Plat, en noir.",
+          "CAT8 : jusqu'à 40 Gbps. Plat ou rond, en noir.",
+        ],
+      },
+      {
+        type: "p",
+        text: `Toutes les versions existent en ${LONGUEURS}.`,
+      },
+      { type: "h", text: "Comment poser le câble discrètement" },
+      {
+        type: "ul",
+        items: [
+          "Mesurez le trajet réel du câble, donc le long de la plinthe et dans les angles, et prenez la première longueur au-dessus.",
+          "Évitez les plis serrés et veillez à ce que le câble ne soit coincé nulle part.",
+          "Ne laissez pas le câble longtemps sous une porte ou sous des meubles lourds.",
+          "Veillez à ce que les connecteurs ne soient pas sous tension.",
+          "Les câbles sont prévus pour l'intérieur.",
+        ],
+      },
+      { type: "link", text: "Voir les câbles réseau plats", href: "/categories/platte-netwerkkabels" },
+      { type: "link", text: "Voir les câbles CAT8", href: "/categories/cat8", variant: "secondary" },
+    ],
+  },
+
+  "displayport-naar-hdmi-kabel-of-adapter": {
+    title: "DisplayPort vers HDMI : câble ou adaptateur ?",
+    description:
+      "PC ou portable avec DisplayPort, écran avec HDMI : câble, adaptateur compact ou câble adaptateur ? Les différences et les points à vérifier.",
+    blocks: [
+      {
+        type: "p",
+        text: "Votre PC, ordinateur portable ou carte graphique a une sortie DisplayPort et votre écran, téléviseur ou projecteur a une entrée HDMI. Vous pouvez les relier de trois manières : avec un câble, avec un adaptateur compact ou avec un câble adaptateur. Les trois sont plug & play : il n'est généralement pas nécessaire d'installer un logiciel.",
+      },
+      { type: "h", text: "Les trois possibilités" },
+      {
+        type: "ul",
+        items: [
+          "Câble : DisplayPort mâle vers HDMI mâle. Un seul câble de votre PC à votre écran.",
+          "Adaptateur compact : DisplayPort mâle vers HDMI femelle. Un petit raccord dans lequel vous branchez votre propre câble HDMI.",
+          "Câble adaptateur : les mêmes connexions que l'adaptateur, avec un petit câble court et souple entre les deux.",
+        ],
+      },
+      { type: "h", text: "Quand choisir un câble ?" },
+      {
+        type: "p",
+        text: "Choisissez un câble si vous n'avez pas encore de câble HDMI, ou si vous préférez un seul câble sans raccord séparé. Le côté DisplayPort va dans votre PC ou ordinateur portable, le côté HDMI dans l'écran. Les câbles existent en 1, 1,8, 2 et 3 mètres.",
+      },
+      { type: "h", text: "Quand choisir un adaptateur ?" },
+      {
+        type: "p",
+        text: "Choisissez un adaptateur si vous avez déjà un câble HDMI, par exemple un câble qui va déjà jusqu'à votre téléviseur ou projecteur. Avec un adaptateur, il vous faut toujours un câble HDMI séparé.",
+      },
+      {
+        type: "ul",
+        items: [
+          "L'adaptateur compact est un seul petit bloc.",
+          "Le câble adaptateur est souple. Il y a donc moins de pression sur le port de votre PC ou ordinateur portable.",
+        ],
+      },
+      { type: "h", text: "Attention au sens" },
+      {
+        type: "p",
+        text: "Un câble ou un adaptateur DisplayPort vers HDMI fonctionne dans un seul sens : d'une source DisplayPort vers un écran HDMI. Pour l'inverse, une source HDMI sur un écran DisplayPort, il vous faut un câble HDMI vers DisplayPort ou un adaptateur actif. Le câble et le câble adaptateur actifs sont alimentés par USB.",
+      },
+      { type: "h", text: "Résolution et hertz" },
+      {
+        type: "p",
+        text: "L'image maximale est indiquée pour chaque produit. Les câbles existent pour la 4K 30Hz, la 4K 60Hz, la 4K 120Hz et la 8K 60Hz. L'adaptateur compact existe pour la 4K 30Hz et la 4K 60Hz, le câble adaptateur pour la 4K 30Hz, la 4K 60Hz et la 8K 60Hz.",
+      },
+      {
+        type: "p",
+        text: "Vous n'obtenez cette résolution que si votre source, votre écran et les réglages la prennent en charge. Avec un adaptateur, votre câble HDMI doit aussi le permettre.",
+      },
+      { type: "h", text: "Image et son" },
+      {
+        type: "p",
+        text: "Par HDMI, l'image et le son vont ensemble vers votre écran, si les deux appareils le permettent.",
+      },
+      { type: "h", text: "Est-ce compatible avec votre PC ou ordinateur portable ?" },
+      {
+        type: "p",
+        text: "Ces câbles et adaptateurs ont un connecteur DisplayPort classique. Il n'entre pas dans un port USB-C ou Mini DisplayPort. Si votre ordinateur portable a un Mini DisplayPort, la petite version, il existe des câbles et adaptateurs spécifiques.",
+      },
+      { type: "link", text: "Voir DisplayPort vers HDMI", href: "/categories/displayport-naar-hdmi" },
+      {
+        type: "link",
+        text: "Voir Mini DisplayPort",
+        href: "/categories/mini-displayport",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "4k-30hz-of-60hz-displayport-naar-hdmi": {
+    title: "4K à 30Hz ou 60Hz : quel câble DisplayPort vers HDMI ?",
+    description:
+      "La 4K 30Hz et la 4K 60Hz ont la même résolution, mais pas le même nombre d'images par seconde. Ce que cela change et quel câble ou adaptateur choisir.",
+    blocks: [
+      {
+        type: "p",
+        text: "Sur un câble DisplayPort vers HDMI, vous lisez par exemple 4K 30Hz ou 4K 60Hz. La résolution est la même : 4K. La différence se trouve dans le nombre de hertz.",
+      },
+      { type: "h", text: "Que signifie hertz ?" },
+      {
+        type: "p",
+        text: "Le hertz (Hz) est le nombre d'images par seconde que votre écran affiche. À 30Hz, il y en a 30 ; à 60Hz, il y en a 60. Plus il y a d'images par seconde, plus les mouvements paraissent fluides.",
+      },
+      { type: "h", text: "Quelle différence voyez-vous ?" },
+      {
+        type: "p",
+        text: "À 60Hz, la souris, le sport et les jeux sont plus fluides qu'à 30Hz. Sur une image fixe, comme une diapositive dans une présentation, vous ne voyez pas la différence : l'image est tout aussi nette.",
+      },
+      { type: "h", text: "Quand choisir 60Hz ?" },
+      {
+        type: "ul",
+        items: [
+          "Vous travaillez toute la journée sur l'écran avec une souris et un clavier.",
+          "Vous regardez du sport ou vous jouez à des jeux vidéo.",
+          "Votre écran et votre PC ou ordinateur portable prennent en charge la 4K 60Hz et vous voulez en profiter.",
+        ],
+      },
+      { type: "h", text: "Toute la chaîne compte" },
+      {
+        type: "p",
+        text: "Vous n'obtenez la 4K 60Hz que si votre source, le câble ou l'adaptateur, l'écran et les réglages la prennent tous en charge. Si vous utilisez un adaptateur avec un câble HDMI séparé, ce câble HDMI doit aussi le permettre.",
+      },
+      {
+        type: "p",
+        text: "Le maillon le plus faible détermine l'image. Un câble 4K 30Hz limite un écran 4K 60Hz à 30 images par seconde. Un câble prévu pour une résolution plus élevée fonctionne aussi sur un écran avec une résolution plus basse.",
+      },
+      { type: "h", text: "Quelles versions existent ?" },
+      {
+        type: "ul",
+        items: [
+          "Câble 4K 30Hz : 1,8 et 3 mètres.",
+          "Câble 4K 60Hz : 1,8 et 3 mètres.",
+          "Câble 4K 120Hz et 8K 60Hz : 1, 2 et 3 mètres, avec une gaine en nylon solide et souple.",
+          "Adaptateur compact : 4K 30Hz ou 4K 60Hz.",
+          "Câble adaptateur : 4K 30Hz, 4K 60Hz ou 8K 60Hz.",
+        ],
+      },
+      { type: "h", text: "Vous hésitez ?" },
+      {
+        type: "p",
+        text: "Vérifiez dans les caractéristiques de votre écran et de votre PC ou ordinateur portable quelle image ils prennent en charge. Si vous n'êtes pas sûr, la 4K 60Hz vous laisse plus de marge : ce câble fonctionne aussi sur un écran aux capacités plus limitées.",
+      },
+      { type: "h", text: "Et le sens ?" },
+      {
+        type: "p",
+        text: "Toutes les versions fonctionnent d'une source DisplayPort vers un écran HDMI, pas l'inverse. Pour une source HDMI sur un écran DisplayPort, il existe un câble ou un câble adaptateur actif HDMI vers DisplayPort avec alimentation USB, jusqu'à 4K 60Hz.",
+      },
+      { type: "link", text: "Voir DisplayPort vers HDMI", href: "/categories/displayport-naar-hdmi" },
+      {
+        type: "link",
+        text: "Voir tous les câbles DisplayPort",
+        href: "/categories/displayport",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "laptop-aansluiten-op-tv-of-monitor": {
+    title: "Relier un ordinateur avec DisplayPort à une TV ou un écran",
+    description:
+      "Votre PC ou portable a une sortie DisplayPort ou Mini DisplayPort ? Choisissez le bon câble ou adaptateur vers un écran, une TV ou un projecteur HDMI ou VGA.",
+    blocks: [
+      {
+        type: "p",
+        text: "Un deuxième écran, une présentation sur le projecteur ou un film sur le téléviseur : un seul câble ou adaptateur suffit pour raccorder votre ordinateur portable ou votre PC. Ce guide concerne les ordinateurs portables et les PC avec une sortie DisplayPort ou Mini DisplayPort. Si le vôtre a uniquement une sortie HDMI ou USB-C, il vous faut un autre câble.",
+      },
+      { type: "h", text: "Étape 1 : quelle sortie a votre ordinateur portable ou PC ?" },
+      {
+        type: "ul",
+        items: [
+          "DisplayPort : présent sur beaucoup de PC et de cartes graphiques, sur des stations d'accueil et sur une partie des ordinateurs portables.",
+          "Mini DisplayPort : la petite version du DisplayPort. Un connecteur DisplayPort classique n'y entre pas.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Attention : le Mini DisplayPort n'est pas la même chose que l'USB-C. Regardez bien le port avant de commander. Les câbles et adaptateurs de ce guide n'entrent pas dans un port USB-C.",
+      },
+      { type: "h", text: "Étape 2 : quelle entrée a votre écran ?" },
+      {
+        type: "ul",
+        items: [
+          "HDMI : la connexion des téléviseurs et de beaucoup d'écrans et de projecteurs.",
+          "VGA : présente sur les écrans et projecteurs plus anciens.",
+        ],
+      },
+      { type: "h", text: "Étape 3 : choisissez le câble ou l'adaptateur" },
+      {
+        type: "ul",
+        items: [
+          "DisplayPort vers HDMI, sans pièce séparée : un câble avec DisplayPort d'un côté et HDMI de l'autre. Pour la 4K 60Hz, vous choisissez 1,8 ou 3 mètres ; pour la 4K 30Hz, il existe un câble de 3 mètres.",
+          "DisplayPort vers HDMI avec votre propre câble HDMI : un adaptateur compact pour la 4K 60Hz, ou un câble adaptateur pour la 4K 30Hz.",
+          "DisplayPort vers VGA : un câble adaptateur pour le Full HD à 60Hz. Il vous faut en plus un câble VGA séparé.",
+          "Mini DisplayPort vers HDMI : un câble adaptateur pour la 4K 30Hz. Vous l'utilisez avec votre propre câble HDMI.",
+        ],
+      },
+      { type: "h", text: "Câble ou adaptateur : qu'est-ce qui est plus pratique ?" },
+      {
+        type: "p",
+        text: "Avec un câble, tout est prêt en une fois : DisplayPort dans votre ordinateur portable ou PC, HDMI dans l'écran. Un adaptateur est pratique si vous avez déjà un câble HDMI, ou si un câble HDMI fixe sort du projecteur ou du bureau. Le câble adaptateur a un petit câble court et souple. Il y a donc moins de pression sur le port de votre ordinateur portable qu'avec un bloc rigide.",
+      },
+      { type: "h", text: "4K 30Hz ou 4K 60Hz ?" },
+      {
+        type: "p",
+        text: "À 60Hz, votre écran reçoit deux fois plus d'images par seconde qu'à 30Hz. La souris, le sport et les jeux sont alors plus fluides. Vous n'obtenez la 4K 60Hz que si votre ordinateur portable ou PC, votre écran et les réglages la prennent aussi en charge. Si vous utilisez un adaptateur, cela vaut aussi pour votre câble HDMI.",
+      },
+      { type: "h", text: "Comment faire le branchement" },
+      {
+        type: "ul",
+        items: [
+          "Branchez le câble ou l'adaptateur sur la sortie de votre ordinateur portable ou PC.",
+          "Raccordez l'autre côté à votre écran. Avec un adaptateur, utilisez pour cela votre propre câble HDMI ou VGA.",
+          "Sur l'écran, choisissez l'entrée dans laquelle vous avez branché le câble.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Les câbles et adaptateurs sont plug & play : il n'est généralement pas nécessaire d'installer un logiciel ou des pilotes.",
+      },
+      { type: "h", text: "Avez-vous aussi le son ?" },
+      {
+        type: "p",
+        text: "Par HDMI, le son peut aller vers l'écran avec l'image, si les deux appareils le permettent. Le VGA transmet uniquement l'image. Le son sort alors de votre ordinateur portable, de votre PC ou de haut-parleurs séparés.",
+      },
+      { type: "h", text: "Attention au sens" },
+      {
+        type: "p",
+        text: "Tous ces câbles et adaptateurs fonctionnent dans un seul sens : de votre ordinateur portable ou PC vers l'écran. Ils ne permettent pas de relier une console de jeux ou un ordinateur portable avec sortie HDMI à un écran qui a uniquement une entrée DisplayPort.",
+      },
+      { type: "link", text: "Voir les câbles DisplayPort", href: "/categories/displayport" },
+      {
+        type: "link",
+        text: "Voir Mini DisplayPort",
+        href: "/categories/mini-displayport",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "mini-displayport-naar-hdmi-waar-op-letten": {
+    title: "Mini DisplayPort vers HDMI : à quoi faire attention ?",
+    description:
+      "Mini DisplayPort vers HDMI : vérifiez d'abord votre port, choisissez entre un câble et un câble adaptateur, et regardez si c'est 4K 30Hz ou 4K 60Hz.",
+    blocks: [
+      {
+        type: "p",
+        text: "Avec un câble ou un câble adaptateur Mini DisplayPort vers HDMI, vous reliez un ordinateur portable, un PC ou un Mac avec Mini DisplayPort à un écran, un téléviseur ou un projecteur HDMI. Voici cinq points à vérifier avant de commander.",
+      },
+      { type: "h", text: "1. Avez-vous vraiment un Mini DisplayPort ?" },
+      {
+        type: "p",
+        text: "Le Mini DisplayPort est la petite version du DisplayPort. Le connecteur n'entre pas dans un port DisplayPort classique, et l'inverse non plus. Ce n'est pas non plus de l'USB-C. Vérifiez donc quelle sortie a votre ordinateur portable ou PC.",
+      },
+      { type: "h", text: "2. Câble ou câble adaptateur ?" },
+      {
+        type: "ul",
+        items: [
+          "Câble : vous allez directement de votre ordinateur portable à l'écran. Les câbles existent en 1,8 et 3 mètres.",
+          "Câble adaptateur : avec une prise HDMI (Mini DisplayPort mâle vers HDMI femelle). Vous y branchez un câble HDMI séparé. Pratique si vous avez déjà un câble HDMI.",
+        ],
+      },
+      { type: "h", text: "3. 4K 30Hz ou 4K 60Hz ?" },
+      {
+        type: "p",
+        text: "La résolution est 4K dans les deux cas. La différence est le nombre d'images par seconde : 30 ou 60. À 60Hz, la souris, le sport et les jeux sont plus fluides. Le câble adaptateur pour la 4K 60Hz a une gaine en nylon solide et souple.",
+      },
+      {
+        type: "p",
+        text: "Vous n'obtenez la 4K 30Hz ou la 4K 60Hz que si votre appareil, votre écran et votre câble HDMI la prennent en charge.",
+      },
+      { type: "h", text: "4. Cela fonctionne dans un seul sens" },
+      {
+        type: "p",
+        text: "Le signal va de Mini DisplayPort vers HDMI, pas l'inverse. Vous ne pouvez donc pas relier une source HDMI à un écran Mini DisplayPort.",
+      },
+      { type: "h", text: "5. Image et son" },
+      {
+        type: "p",
+        text: "Les câbles et adaptateurs conviennent à l'image et au son, si votre appareil prend en charge l'audio via Mini DisplayPort.",
+      },
+      { type: "h", text: "Comment faire le branchement" },
+      {
+        type: "ul",
+        items: [
+          "Branchez le connecteur Mini DisplayPort sur votre ordinateur portable ou PC.",
+          "Raccordez le côté HDMI à votre écran. Avec le câble adaptateur, utilisez pour cela un câble HDMI séparé.",
+          "Sur l'écran, choisissez la bonne entrée HDMI.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Il ne faut ni pilote ni logiciel.",
+      },
+      { type: "h", text: "Un écran avec DisplayPort ?" },
+      {
+        type: "p",
+        text: "Si votre écran a une entrée DisplayPort, il existe un câble Mini DisplayPort vers DisplayPort de 1, 2 ou 3 mètres.",
+      },
+      { type: "link", text: "Voir Mini DisplayPort", href: "/categories/mini-displayport" },
+      {
+        type: "link",
+        text: "Voir tous les câbles DisplayPort",
+        href: "/categories/displayport",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "displayport-naar-vga-oude-monitor-of-beamer": {
+    title: "Ancien écran ou projecteur : DisplayPort vers VGA",
+    description:
+      "Relier un ancien écran ou projecteur VGA à un PC ou portable avec DisplayPort : ce qu'il vous faut, le branchement et ce que le VGA ne fait pas.",
+    blocks: [
+      {
+        type: "p",
+        text: "Vous avez un ancien écran ou un projecteur avec uniquement une entrée VGA, et un PC, un ordinateur portable ou une carte graphique avec DisplayPort. Avec un câble adaptateur DisplayPort vers VGA, vous continuez à utiliser cet écran, sans devoir en acheter un nouveau.",
+      },
+      { type: "h", text: "De quoi avez-vous besoin ?" },
+      {
+        type: "ul",
+        items: [
+          "Un câble adaptateur DisplayPort vers VGA : DisplayPort mâle vers VGA femelle, environ 0,15 mètre de long.",
+          "Un câble VGA séparé entre l'adaptateur et l'écran. Il n'est pas fourni.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Le câble adaptateur est compact et noir, et existe aussi avec une gaine en nylon solide et souple. D'un côté se trouve le connecteur DisplayPort pour votre PC ou ordinateur portable, de l'autre la prise VGA dans laquelle vous branchez le câble VGA de votre écran. C'est donc votre propre câble VGA qui couvre la distance jusqu'à l'écran.",
+      },
+      { type: "h", text: "Comment faire le branchement" },
+      {
+        type: "ul",
+        items: [
+          "Branchez le connecteur DisplayPort sur votre PC, ordinateur portable ou carte graphique.",
+          "Raccordez le câble VGA de votre écran ou projecteur à l'adaptateur.",
+          "Sur l'écran, choisissez l'entrée VGA.",
+        ],
+      },
+      {
+        type: "p",
+        text: "L'adaptateur est plug & play : il ne faut ni logiciel ni pilote.",
+      },
+      { type: "h", text: "Quelle qualité d'image obtenez-vous ?" },
+      {
+        type: "p",
+        text: "L'adaptateur prend en charge le Full HD 1080p à 60Hz. Vous l'obtenez si votre appareil, votre écran et votre câble VGA le prennent aussi en charge.",
+      },
+      { type: "h", text: "Et le son ?" },
+      {
+        type: "p",
+        text: "Le VGA transmet uniquement l'image, pas le son. Le son passe par votre PC, votre ordinateur portable ou des haut-parleurs séparés. Tenez-en compte pour une présentation avec vidéo.",
+      },
+      { type: "h", text: "Attention au sens" },
+      {
+        type: "p",
+        text: "L'adaptateur fonctionne uniquement de DisplayPort vers VGA. Il ne permet pas de relier une source VGA à un écran DisplayPort. Ce n'est pas non plus un adaptateur HDMI, USB-C ou Mini DisplayPort.",
+      },
+      { type: "h", text: "Quand est-ce pratique ?" },
+      {
+        type: "ul",
+        items: [
+          "Un ancien écran VGA comme écran supplémentaire à votre poste de travail.",
+          "Une présentation avec un projecteur VGA.",
+          "Réutiliser un écran que vous avez encore avec un PC ou une carte graphique moderne.",
+        ],
+      },
+      { type: "h", text: "Votre écran a aussi une entrée HDMI ?" },
+      {
+        type: "p",
+        text: "Dans ce cas, DisplayPort vers HDMI est un meilleur choix : par HDMI, l'image et le son vont ensemble vers l'écran, si les deux appareils le permettent. Les câbles et adaptateurs DisplayPort vers HDMI existent à partir de la 4K 30Hz.",
+      },
+      { type: "link", text: "Voir les câbles DisplayPort", href: "/categories/displayport" },
+      {
+        type: "link",
+        text: "Voir DisplayPort vers HDMI",
+        href: "/categories/displayport-naar-hdmi",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "wifi-of-kabel": {
+    title: "Wifi ou câble pour jouer, streamer et télétravailler ?",
+    description:
+      "Le wifi est pratique, un câble réseau est fixe et stable. Découvrez pour quels appareils un câble vaut la peine et quel câble choisir dans ce cas.",
+    blocks: [
+      {
+        type: "p",
+        text: "Le wifi est pratique : pas de câbles, et vous vous installez où vous voulez. Un câble réseau donne à un seul appareil une connexion filaire et stable. Pour quels appareils un câble vaut-il la peine ?",
+      },
+      { type: "h", text: "Quelle est la différence ?" },
+      {
+        type: "ul",
+        items: [
+          "Wifi : sans fil. Pratique pour les appareils que vous emportez, comme votre téléphone, votre tablette et votre ordinateur portable.",
+          "Câble : une connexion directe entre votre modem ou routeur et un seul appareil. Cet appareil ne dépend alors plus du wifi.",
+        ],
+      },
+      { type: "h", text: "Jouer" },
+      {
+        type: "p",
+        text: "Une console de jeux ou un PC de jeu a le plus souvent une place fixe. S'il y a un port réseau, vous reliez l'appareil directement au modem ou au routeur avec un câble.",
+      },
+      { type: "h", text: "Streamer" },
+      {
+        type: "p",
+        text: "Un téléviseur connecté ou un lecteur multimédia a aussi une place fixe, souvent près du modem. Avec un câble réseau, vous le raccordez directement. Un câble plat se pose discrètement le long de la plinthe ou derrière le meuble TV.",
+      },
+      { type: "h", text: "Télétravailler" },
+      {
+        type: "p",
+        text: "Si vous travaillez chez vous à un bureau fixe, vous pouvez raccorder votre PC ou ordinateur portable avec un câble réseau. Il faut pour cela que l'appareil ait un port réseau RJ45.",
+      },
+      { type: "h", text: "Quand le wifi suffit-il ?" },
+      {
+        type: "ul",
+        items: [
+          "Pour les téléphones et les tablettes : ils n'ont généralement pas de port réseau.",
+          "Pour les appareils que vous déplacez dans la maison.",
+          "Aux endroits où vous ne pouvez pas ou ne voulez pas poser de câble.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Vous n'êtes pas obligé de choisir. Vous pouvez utiliser les deux : un câble pour les appareils qui ne bougent pas et le wifi pour le reste.",
+      },
+      { type: "h", text: "Quel câble choisir ?" },
+      {
+        type: "ul",
+        items: [
+          "CAT6 : jusqu'à 1000 Mbps. Pour Internet, le streaming, les jeux et le télétravail.",
+          "CAT7 : jusqu'à 10 Gbps. Pour ceux qui veulent plus de marge que 1 Gbps.",
+          "CAT8 : jusqu'à 40 Gbps. Le câble le plus rapide de notre gamme.",
+        ],
+      },
+      {
+        type: "p",
+        text: `Mesurez le trajet du câble et prenez la première longueur au-dessus. Les câbles existent en ${LONGUEURS}.`,
+      },
+      { type: "h", text: "Internet est-il plus rapide avec un câble ?" },
+      {
+        type: "p",
+        text: "Un câble ne rend pas votre abonnement Internet plus rapide. La vitesse obtenue dépend de votre abonnement, de votre modem ou routeur et de l'appareil que vous raccordez. Le câble assure une connexion filaire et, dans la bonne catégorie, il n'est pas le maillon faible.",
+      },
+      { type: "link", text: "Voir tous les câbles réseau", href: "/categories/netwerkkabels" },
+      {
+        type: "link",
+        text: "Voir les câbles réseau plats",
+        href: "/categories/platte-netwerkkabels",
+        variant: "secondary",
+      },
+    ],
+  },
+}

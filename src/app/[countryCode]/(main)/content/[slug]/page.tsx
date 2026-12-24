@@ -1,3 +1,6 @@
+import { langOf } from "@lib/i18n/markets"
+import { localPage, localTitles } from "@lib/content/local"
+import { getLang, getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -22,7 +25,7 @@ type Props = {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug, countryCode } = await props.params
-  const page = CONTENT_PAGES[slug] ?? GUIDES[slug]
+  const page = localPage(slug, langOf(countryCode))
 
   if (!page) {
     return {}
@@ -113,8 +116,11 @@ const Block = ({ block }: { block: ContentBlock }) => {
 }
 
 export default async function ContentPage(props: Props) {
-  const { slug } = await props.params
-  const page = CONTENT_PAGES[slug] ?? GUIDES[slug]
+  const { slug, countryCode } = await props.params
+  setMarket(countryCode)
+  const t = getT()
+  const lang = getLang()
+  const page = localPage(slug, lang)
 
   if (!page) {
     notFound()
@@ -122,7 +128,7 @@ export default async function ContentPage(props: Props) {
 
   const isService = SERVICE.includes(slug)
   const guide = GUIDES[slug]
-  const moreGuides = relatedGuides(slug)
+  const moreGuides = localTitles(relatedGuides(slug), lang)
   const faq = slug === "faq" ? toSections(page.blocks) : null
 
   return (
@@ -146,7 +152,7 @@ export default async function ContentPage(props: Props) {
         )}
         <div>
           <p className="eyebrow mb-2">
-            {guide ? "Kennisbank" : isService ? "Klantenservice" : "Juridisch"}
+            {t(guide ? "content.guides" : isService ? "footer.service" : "content.legal")}
           </p>
           <h1 className="text-h1 text-ink">{page.title}</h1>
         </div>
@@ -180,12 +186,12 @@ export default async function ContentPage(props: Props) {
         )}
         {moreGuides.length > 0 && (
           <nav
-            aria-label="Meer uit de kennisbank"
+            aria-label={t("content.moreGuides")}
             className="mt-10 border-t border-line pt-6 print:hidden"
             data-testid="guide-links"
           >
             <p className="eyebrow mb-3">
-              {guide?.concept ? "Alle koopgidsen (concept)" : "Meer uit de kennisbank"}
+              {guide?.concept ? "Alle koopgidsen (concept)" : t("content.moreGuides")}
             </p>
             <ul className="flex flex-col gap-y-1">
               {moreGuides.map((g) => (
@@ -202,10 +208,10 @@ export default async function ContentPage(props: Props) {
           </nav>
         )}
         <nav
-          aria-label="Klantenservice en juridisch"
+          aria-label={t("content.navLabel")}
           className="mt-10 border-t border-line pt-6 print:hidden"
         >
-          <p className="eyebrow mb-3">Meer informatie</p>
+          <p className="eyebrow mb-3">{t("content.moreInfo")}</p>
           <ul className="flex flex-wrap gap-2">
             {Object.entries(CONTENT_PAGES).map(([key, p]) => (
               <li key={key}>
@@ -214,7 +220,7 @@ export default async function ContentPage(props: Props) {
                   aria-current={key === slug ? "page" : undefined}
                   className="inline-flex min-h-tap items-center rounded-full bg-bone px-4 text-small font-medium text-ink transition-colors hover:bg-line focus-visible:outline-none focus-visible:shadow-focus aria-[current=page]:bg-ink aria-[current=page]:text-paper"
                 >
-                  {p.title}
+                  {localPage(key, lang)?.title ?? p.title}
                 </LocalizedClientLink>
               </li>
             ))}
@@ -223,7 +229,7 @@ export default async function ContentPage(props: Props) {
                 href="/herroepen"
                 className="inline-flex min-h-tap items-center rounded-full bg-bone px-4 text-small font-medium text-ink transition-colors hover:bg-line focus-visible:outline-none focus-visible:shadow-focus"
               >
-                Bestelling ontbinden
+                {t("content.withdraw")}
               </LocalizedClientLink>
             </li>
           </ul>

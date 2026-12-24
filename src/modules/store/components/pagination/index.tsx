@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { clx } from "@medusajs/ui"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 
@@ -12,6 +13,8 @@ export function Pagination({
   totalPages: number
   "data-testid"?: string
 }) {
+  const t = useT()
+
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -42,7 +45,7 @@ export function Pagination({
       )}
       disabled={isCurrent}
       aria-current={isCurrent ? "page" : undefined}
-      aria-label={`Pagina ${p}`}
+      aria-label={t("page.nr", { nr: p })}
       onClick={() => handlePageChange(p)}
     >
       {label}
@@ -112,7 +115,7 @@ export function Pagination({
 
   // Render the component
   return (
-    <nav aria-label="Paginering" className="mt-12 flex w-full justify-center">
+    <nav aria-label={t("page.label")} className="mt-12 flex w-full justify-center">
       <div className="flex items-center gap-1" data-testid={dataTestid}>
         {renderPageButtons()}
       </div>

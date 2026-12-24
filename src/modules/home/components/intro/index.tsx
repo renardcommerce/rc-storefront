@@ -1,11 +1,15 @@
+import { getLang, getT } from "@lib/i18n/server"
 import { ArrowRight } from "lucide-react"
 
-import { HOME_INTRO } from "@lib/content/home"
+import { homeIntro } from "@lib/content/home"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 // Korte intro met tekstlinks naar de hoofdcategorieën en hun subcategorieën.
 // Staat onder de producten: wie wil kopen ziet eerst tegels en producten.
 const Intro = () => {
+  const t = getT()
+  const intro = homeIntro(getLang())
+
   return (
     <section
       className="border-t border-line bg-bone"
@@ -14,18 +18,18 @@ const Intro = () => {
     >
       <div className="content-container flex flex-col gap-y-8 py-10 small:gap-y-10 small:py-16">
         <div className="max-w-2xl">
-          <p className="eyebrow mb-2">Over RC Choice</p>
+          <p className="eyebrow mb-2">{t("home.about")}</p>
           <h2 id="home-intro-title" className="text-h2 text-ink">
-            {HOME_INTRO.heading}
+            {intro.heading}
           </h2>
-          {HOME_INTRO.paragraphs.map((p) => (
+          {intro.paragraphs.map((p) => (
             <p key={p} className="mt-4 text-body text-muted">
               {p}
             </p>
           ))}
         </div>
         <ul className="grid gap-4 small:grid-cols-2 small:gap-6">
-          {HOME_INTRO.groups.map((g) => (
+          {intro.groups.map((g) => (
             <li
               key={g.href}
               className="rounded-card bg-surface p-5 ring-1 ring-inset ring-line small:p-6"

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { HttpTypes } from "@medusajs/types"
@@ -11,7 +12,7 @@ import { useParams, usePathname, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
 import ProductPrice from "../product-price"
 import TierDiscount from "../tier-discount"
-import { FREE_SHIPPING_TEXT } from "@lib/util/shipping"
+import { FREE_SHIPPING_THRESHOLD } from "@lib/util/shipping"
 import { maxOrderable } from "@lib/util/stock"
 import { Check } from "lucide-react"
 import AddedToCartToast, {
@@ -51,6 +52,8 @@ export default function ProductActions({
   const [status, setStatus] = useState<AddToCartStatus>(null)
   const statusTimer = useRef<any>(null)
   const countryCode = useParams().countryCode as string
+  const t = useT()
+
 
   // If there is only 1 variant, preselect the options
   useEffect(() => {
@@ -163,7 +166,7 @@ export default function ProductActions({
           : { type: "success", quantity }
       )
     } catch {
-      setStatus({ type: "error", message: "Probeer het opnieuw." })
+      setStatus({ type: "error", message: t("common.tryAgain") })
     } finally {
       setIsAdding(false)
       statusTimer.current = setTimeout(() => setStatus(null), 6000)
@@ -200,7 +203,7 @@ export default function ProductActions({
 
         <div className="flex items-end justify-between gap-3">
           <ProductPrice product={product} variant={selectedVariant} />
-          <span className="pb-1 text-small text-muted">incl. btw</span>
+          <span className="pb-1 text-small text-muted">{t("product.inclVat")}</span>
         </div>
 
         <TierDiscount />
@@ -209,14 +212,14 @@ export default function ProductActions({
           <div
             className="flex items-center rounded-full bg-paper ring-1 ring-inset ring-line"
             role="group"
-            aria-label="Aantal"
+            aria-label={t("product.quantity")}
           >
             <button
               type="button"
               className="flex h-[3.25rem] w-11 items-center justify-center rounded-l-full text-lg text-ink hover:bg-bone disabled:opacity-40"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               disabled={!!disabled || isAdding || quantity <= 1}
-              aria-label="Minder"
+              aria-label={t("product.less")}
               data-testid="quantity-decrease"
             >
               −
@@ -234,7 +237,7 @@ export default function ProductActions({
                 )
               }}
               disabled={!!disabled || isAdding}
-              aria-label="Aantal"
+              aria-label={t("product.quantity")}
               className="h-[3.25rem] w-9 bg-transparent text-center text-body font-semibold text-ink [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               data-testid="quantity-input"
             />
@@ -243,7 +246,7 @@ export default function ProductActions({
               className="flex h-[3.25rem] w-11 items-center justify-center rounded-r-full text-lg text-ink hover:bg-bone disabled:opacity-40"
               onClick={() => setQuantity((q) => Math.min(maxQuantity, q + 1))}
               disabled={!!disabled || isAdding || quantity >= maxQuantity}
-              aria-label="Meer"
+              aria-label={t("product.more")}
               data-testid="quantity-increase"
             >
               +
@@ -264,24 +267,24 @@ export default function ProductActions({
             data-testid="add-product-button"
           >
             {!selectedVariant && !options
-              ? "Selecteer variant"
+              ? t("product.selectVariant")
               : !inStock || !isValidVariant
-              ? "Niet op voorraad"
-              : "In winkelwagen"}
+              ? t("product.outOfStock")
+              : t("product.addToCart")}
           </Button>
         </div>
 
         {limitedByStock && quantity >= maxQuantity && (
           <p className="text-small text-muted" aria-live="polite" data-testid="stock-limit">
             {maxQuantity === 1
-              ? "Er is er nog 1 op voorraad."
-              : `Er zijn er nog ${maxQuantity} op voorraad.`}
+              ? t("product.lastOne")
+              : t("product.lastFew", { aantal: maxQuantity })}
           </p>
         )}
 
         <p className="flex items-center gap-2 text-small text-muted" data-testid="product-usps">
           <Check size={16} className="shrink-0 text-success" aria-hidden="true" />
-          {FREE_SHIPPING_TEXT}
+          {t("nav.freeShipping", { bedrag: FREE_SHIPPING_THRESHOLD })}
         </p>
         <AddedToCartToast
           status={status}

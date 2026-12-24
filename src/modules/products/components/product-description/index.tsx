@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { ChevronDown } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
@@ -9,6 +10,8 @@ import { useEffect, useRef, useState } from "react"
  */
 export default function ProductDescription({ html }: { html: string }) {
   const ref = useRef<HTMLDivElement>(null)
+  const t = useT()
+
   const [open, setOpen] = useState(false)
   const [needsToggle, setNeedsToggle] = useState(true)
 
@@ -44,7 +47,7 @@ export default function ProductDescription({ html }: { html: string }) {
           aria-controls="product-description"
           className="mt-3 inline-flex min-h-tap items-center gap-1.5 text-small font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
         >
-          {open ? "Minder tonen" : "Lees de volledige omschrijving"}
+          {t(open ? "product.readLess" : "product.readMore")}
           <ChevronDown
             size={16}
             aria-hidden="true"

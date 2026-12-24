@@ -1,3 +1,5 @@
+import { translatorFor } from "@lib/i18n"
+import { getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 
 import { resolvePageOrRedirect } from "@lib/data/pagination-redirect"
@@ -22,24 +24,26 @@ type Params = {
   }>
 }
 
-const BASE_METADATA: Metadata = {
-  title: "Alle producten",
-  description: "Bekijk alle RC Choice producten.",
-}
+
 
 export async function generateMetadata(props: Params): Promise<Metadata> {
   const { countryCode } = await props.params
   const searchParams = await props.searchParams
 
-  return withSeo(BASE_METADATA, () => {
+  const t = translatorFor(countryCode)
+  const base: Metadata = {
+    title: t("nav.allProducts"),
+    description: t("store.metaShort"),
+  }
+  return withSeo(base, () => {
     const q = searchParams.q?.trim().slice(0, 100)
     const page = seoPage(searchParams.page)
     const filtered = hasFilters(parseFilters(searchParams))
     return {
-      title: seoTitle(q ? `Zoekresultaten voor “${q}”` : "Alle producten", page),
+      title: seoTitle(q ? t("store.metaSearch", { q }) : t("nav.allProducts"), page),
       description: q
-        ? `Zoekresultaten voor “${q}” bij RC Choice.`
-        : "Bekijk alle RC Choice producten: kabels, adapters en accessoires.",
+        ? t("store.metaSearchText", { q })
+        : t("store.meta"),
       // sortering, filters en zoekterm horen niet in de canonical; zoek- en
       // filterresultaten niet indexeren (dunne/dubbele pagina's)
       alternates: { canonical: canonicalPath(`/${countryCode}/store`, q || filtered ? 1 : page) },
@@ -49,7 +53,9 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
 }
 
 export default async function StorePage(props: Params) {
-  const params = await props.params;
+  const params = await props.params
+  setMarket(params.countryCode)
+  const t = getT()
   const searchParams = await props.searchParams;
   const { sortBy } = searchParams
   const q = searchParams.q?.trim().slice(0, 100) || undefined
@@ -68,8 +74,8 @@ export default async function StorePage(props: Params) {
     <>
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "Home", path: `/${params.countryCode}` },
-          { name: "Alle producten", path: `/${params.countryCode}/store` },
+          { name: getT()("nav.home"), path: `/${params.countryCode}` },
+          { name: t("nav.allProducts"), path: `/${params.countryCode}/store` },
         ])}
       />
       <StoreTemplate

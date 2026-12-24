@@ -1,3 +1,4 @@
+import { getLang, getT } from "@lib/i18n/server"
 import React, { Suspense } from "react"
 
 import { clx } from "@medusajs/ui"
@@ -12,7 +13,7 @@ import {
   ProductFaq,
   ProductSuitableFor,
 } from "@modules/products/components/product-extra"
-import { productText } from "@lib/content/product-texts"
+import { localProductText } from "@lib/content/local"
 import { sanitizeDescription } from "@lib/util/sanitize-description"
 import RelatedProducts from "@modules/products/components/related-products"
 import ProductInfo from "@modules/products/templates/product-info"
@@ -38,9 +39,11 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
   if (!product || !product.id) {
     return notFound()
   }
+  const t = getT()
+
 
   // Eigen tekst (geschikt voor + FAQ) voor de producten die er een hebben.
-  const text = productText(product.handle)
+  const text = localProductText(product.handle, getLang())
 
   return (
     <>
@@ -83,7 +86,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
         >
           <section aria-labelledby="omschrijving-title" className="min-w-0">
             <h2 id="omschrijving-title" className="text-h3 text-ink">
-              Over dit product
+              {t("product.about")}
             </h2>
             <div className="mt-4 max-w-[68ch]">
               <ProductDescription html={sanitizeDescription(product.description)} />

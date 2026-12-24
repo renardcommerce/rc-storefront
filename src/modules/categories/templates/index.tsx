@@ -1,3 +1,5 @@
+import { localTitles } from "@lib/content/local"
+import { getLang, getT } from "@lib/i18n/server"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
@@ -30,6 +32,8 @@ export default function CategoryTemplate({
   content?: Content | null
 }) {
   const pageNumber = page ? parseInt(page) : 1
+  const t = getT()
+
   const sort = sortBy || "created_at"
 
   if (!category || !countryCode) notFound()
@@ -52,7 +56,7 @@ export default function CategoryTemplate({
     >
       <PageHeader
         eyebrow={
-          parents.length ? parents.map((p) => p.name).join(" / ") : "Categorie"
+          parents.length ? parents.map((p) => p.name).join(" / ") : t("filter.categorie")
         }
         title={stripBrand(category.name)}
         titleTestId="category-page-title"
@@ -100,7 +104,7 @@ export default function CategoryTemplate({
         <CategoryContent
           name={stripBrand(category.name)}
           content={content}
-          guides={guidesForCategory(category.handle)}
+          guides={localTitles(guidesForCategory(category.handle), getLang())}
         />
       )}
     </div>

@@ -1,3 +1,4 @@
+import { setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
@@ -24,6 +25,7 @@ export default async function CountryLayout(props: {
   params: Promise<{ countryCode: string }>
 }) {
   const { countryCode } = await props.params
+  setMarket(countryCode)
 
   if (!isShopCountry(countryCode)) {
     notFound()

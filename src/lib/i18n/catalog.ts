@@ -1,0 +1,65 @@
+// Vertaalde namen uit de catalogus. De bron blijft Medusa (Nederlands): daar wijzigen we niets.
+// Sleutel = handle. Ontbreekt een vertaling, dan blijft de Nederlandse naam staan.
+import type { HttpTypes } from "@medusajs/types"
+
+import { frProducts } from "@lib/content/fr/products"
+import { frSpacesDeep } from "./spaces"
+import type { Lang } from "./markets"
+
+const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
+  // CONCEPT: nog niet nagelezen door een Franstalige.
+  fr: {
+    netwerkkabels: "Câbles réseau",
+    "platte-netwerkkabels": "Câbles réseau plats",
+    "rj45-koppelstukken": "Coupleurs et répartiteurs",
+    cat6: "CAT6",
+    cat7: "CAT7",
+    cat8: "CAT8",
+    "audio-video": "Audio et vidéo",
+    displayport: "DisplayPort",
+    "displayport-naar-hdmi": "DisplayPort vers HDMI",
+    "mini-displayport": "Mini DisplayPort",
+    hdmi: "HDMI",
+    "mini-hdmi": "Mini HDMI",
+    "micro-hdmi": "Micro HDMI",
+    "usb-c-video": "USB-C vidéo",
+    "usb-kabels": "Câbles USB",
+    "usb-3": "USB 3.0",
+    "usb-c": "USB-C",
+  },
+}
+
+export function categoryName(handle: string | null | undefined, name: string, lang: Lang): string {
+  return CATEGORY_NAMES[lang]?.[handle ?? ""] ?? name
+}
+
+type Category = {
+  handle?: string | null
+  name?: string | null
+  description?: string | null
+  parent_category?: Category | null
+  category_children?: Category[] | null
+}
+
+/** Categorie met vertaalde naam, ook voor ouders en kinderen. Een Nederlandse omschrijving valt dan weg. */
+export function localCategory<T extends Category | null | undefined>(c: T, lang: Lang): T {
+  if (!c || lang === "nl") return c
+  return {
+    ...c,
+    name: categoryName(c.handle, c.name ?? "", lang),
+    ...(c.description ? { description: "" } : {}),
+    ...(c.parent_category ? { parent_category: localCategory(c.parent_category, lang) } : {}),
+    ...(c.category_children ? { category_children: c.category_children.map((k) => localCategory(k, lang)) } : {}),
+  }
+}
+
+/** Product met vertaalde titel, omschrijving en categorienamen. */
+export function localProduct<T extends HttpTypes.StoreProduct>(p: T, lang: Lang): T {
+  if (lang === "nl") return p
+  const own = lang === "fr" ? frProducts[p.handle ?? ""] : undefined
+  return {
+    ...p,
+    ...(own ? frSpacesDeep({ title: own.title, ...(p.description ? { description: own.description } : {}) }) : {}),
+    ...(p.categories ? { categories: p.categories.map((c) => localCategory(c, lang)) } : {}),
+  }
+}

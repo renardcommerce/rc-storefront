@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import {
   CategoryContent as Content,
   nameInSentence,
@@ -17,10 +18,12 @@ export default function CategoryContent({
   /** Gepubliceerde koopgidsen bij deze categorie. */
   guides?: { slug: string; title: string }[]
 }) {
+  const t = getT()
+
   return (
     <section
       className="mt-12 border-t border-line pt-10 small:mt-16 small:pt-12"
-      aria-label={`Meer over ${name}`}
+      aria-label={t("category.more", { naam: name })}
       data-testid="category-content"
     >
       <div className="grid gap-x-16 gap-y-10 small:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -79,7 +82,7 @@ export default function CategoryContent({
         </div>
 
         <div className="min-w-0">
-          <h2 className="text-h3 text-ink">Veelgestelde vragen over {nameInSentence(name)}</h2>
+          <h2 className="text-h3 text-ink">{t("category.faq", { naam: nameInSentence(name) })}</h2>
           <div className="mt-4 divide-y divide-line rounded-card bg-surface ring-1 ring-inset ring-line">
             {content.faq.map((f) => (
               <details key={f.q} className="group px-5" data-testid="category-faq-item">
@@ -99,8 +102,8 @@ export default function CategoryContent({
       </div>
 
       {content.links.length > 0 && (
-        <nav className="mt-10" aria-label={`Verder kijken bij ${name}`}>
-          <p className="eyebrow mb-3">Verder kijken</p>
+        <nav className="mt-10" aria-label={t("category.exploreOn", { naam: name })}>
+          <p className="eyebrow mb-3">{t("category.explore")}</p>
           <ul className="flex flex-wrap gap-2">
             {content.links.map((l) => (
               <li key={l.href}>
@@ -117,8 +120,8 @@ export default function CategoryContent({
       )}
 
       {guides.length > 0 && (
-        <nav className="mt-8" aria-label={`Koopgidsen bij ${name}`} data-testid="category-guides">
-          <p className="eyebrow mb-3">Koopgidsen</p>
+        <nav className="mt-8" aria-label={t("category.guidesOn", { naam: name })} data-testid="category-guides">
+          <p className="eyebrow mb-3">{t("category.guides")}</p>
           <ul className="flex flex-col gap-y-1">
             {guides.map((g) => (
               <li key={g.slug}>
