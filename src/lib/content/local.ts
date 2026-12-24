@@ -5,6 +5,7 @@ import type { Lang } from "../i18n/markets"
 import { categoryContent, type CategoryContent } from "./categories"
 import { enCategories } from "./en/categories"
 import { enGuides } from "./en/guides"
+import { enPages } from "./en/pages"
 import { enProducts } from "./en/products"
 import { frCategories } from "./fr/categories"
 import { frGuides } from "./fr/guides"
@@ -33,14 +34,14 @@ export function localCategoryContent(handle: string | undefined | null, lang: La
 
 const PAGES: Partial<Record<Lang, Record<string, ContentPage>>> = {
   fr: { ...frGuides, ...frPages },
-  en: enGuides,
+  en: { ...enGuides, ...enPages },
 }
 
 /**
  * Talen waarin de klantenservice- en juridische pagina's een concept zijn: vertaald, niet nagelezen.
  * Zolang een taal hier staat, staat er een label boven die pagina's en mag de taal niet live (zie local.test.ts).
  */
-export const LEGAL_CONCEPT: Lang[] = ["fr"]
+export const LEGAL_CONCEPT: Lang[] = ["fr", "en"]
 
 export const isLegalConcept = (slug: string, lang: Lang): boolean => LEGAL_CONCEPT.includes(lang) && slug in CONTENT_PAGES
 
