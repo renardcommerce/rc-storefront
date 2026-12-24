@@ -58,7 +58,7 @@ export const fr: Messages = {
   "usp.returns": "14 jours pour changer d'avis",
   "usp.returnsText": "Pas satisfait ? Rétractez-vous dans les 14 jours.",
   "usp.service": "Service client par e-mail",
-  "usp.serviceText": "Une question ? Écrivez-nous, nous vous répondons.",
+  "usp.serviceText": "Une question ? Écrivez-nous, nous vous répondons en français.",
   "usp.label": "Nos engagements",
   "sort.label": "Trier",
   "filter.reset": "Effacer",
