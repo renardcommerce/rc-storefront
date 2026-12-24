@@ -52,6 +52,8 @@ test("zonder cookie op /nl/...: pagina renderen en cookie zetten, geen redirect"
   const setCookie = res.headers.get("set-cookie") ?? ""
   assert.match(setCookie, /_medusa_cache_id=[0-9a-f-]{36}/)
   assert.match(setCookie, /Max-Age=86400/)
+  assert.match(setCookie, /HttpOnly/i)
+  assert.match(setCookie, /SameSite=lax/i)
 })
 
 test("zonder cookie: het cache-id is ook zichtbaar voor de server-componenten van hetzelfde verzoek", async () => {
