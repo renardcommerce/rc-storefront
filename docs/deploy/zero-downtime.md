@@ -8,8 +8,10 @@ Stand 24-12-2026: voorbereid, **nog niets gewijzigd**. Uitvoeren pas na "ja" van
 |---|---|
 | #122 (24-12) | 1 × 502 op `/nl`, in de seconde waarin de oude container stopte |
 | #124 (24-12) | 522 verzoeken: 0 × 502, wel 1 verzoek op `/nl` zonder antwoord binnen 15 s, 8 s nadat de nieuwe container begon te antwoorden |
+| #125 (24-12) | 498 verzoeken: 1 × 502 op `/api/health`, 10 s nadat de nieuwe container begon te antwoorden |
+| #127 (24-12) | 341 verzoeken: 0 × 502, wel 1 verzoek op `/api/health` zonder antwoord binnen 15 s |
 
-Het hangende verzoek is niet verklaard (serverlogs niet gelezen). Was het al verstuurd naar de oude container, dan helpt een retry niet. Daarom deel 2 hieronder.
+De hangende verzoeken zijn niet verklaard (serverlogs niet gelezen). Waren ze al verstuurd naar de oude container, dan helpt een retry niet. Daarom deel 2 hieronder.
 
 ## Oorzaak
 
