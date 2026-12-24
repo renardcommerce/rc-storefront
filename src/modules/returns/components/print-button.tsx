@@ -1,5 +1,5 @@
-import T from "@modules/i18n/t"
 "use client"
+import T from "@modules/i18n/t"
 
 const PrintButton = () => (
   <button
