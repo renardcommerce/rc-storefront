@@ -1,22 +1,16 @@
-// Licht/donker-modus. Zonder eigen keuze volgt de shop het apparaat
-// (prefers-color-scheme); de knop overschrijft dat en wordt onthouden
-// (localStorage). Het script hieronder draait vóór de eerste paint (in <head>),
+// Licht/donker-modus. Zonder eigen keuze is de shop altijd licht, ook als het
+// apparaat op donker staat. De knop in de header wisselt en de keuze wordt
+// onthouden in localStorage (alleen in deze browser, geen cookie, geen tracking). Het script hieronder draait vóór de eerste paint (in <head>),
 // zodat de pagina niet eerst licht flitst.
 
 export type Theme = "light" | "dark"
 
 export const THEME_STORAGE_KEY = "rc-theme"
-/** Standaard zonder eigen keuze: "system" = volgt het apparaat, "light" = altijd licht. */
-export const THEME_DEFAULT: Theme | "system" = "system"
+/** Standaard voor bezoekers die nog niets gekozen hebben. */
+export const THEME_DEFAULT: Theme = "light"
 
-export function resolveTheme(
-  stored: unknown,
-  systemPrefersDark: boolean,
-  fallback: Theme | "system" = THEME_DEFAULT
-): Theme {
-  if (stored === "light" || stored === "dark") return stored
-  if (fallback === "system") return systemPrefersDark ? "dark" : "light"
-  return fallback
+export function resolveTheme(stored: unknown): Theme {
+  return stored === "light" || stored === "dark" ? stored : THEME_DEFAULT
 }
 
 export function nextTheme(current: Theme): Theme {
@@ -26,6 +20,4 @@ export function nextTheme(current: Theme): Theme {
 /** Inline-script voor <head>: zet data-mode vóór de eerste paint. Faalt stil. */
 export const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem(${JSON.stringify(
   THEME_STORAGE_KEY
-)});var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;var f=${JSON.stringify(
-  THEME_DEFAULT
-)};var t=s==="light"||s==="dark"?s:f==="system"?(d?"dark":"light"):f;document.documentElement.setAttribute("data-mode",t);}catch(e){}})();`
+)});var t=s==="light"||s==="dark"?s:${JSON.stringify(THEME_DEFAULT)};document.documentElement.setAttribute("data-mode",t);}catch(e){}})();`

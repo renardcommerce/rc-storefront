@@ -3,12 +3,11 @@ import assert from "node:assert/strict"
 import vm from "node:vm"
 import { THEME_INIT_SCRIPT, THEME_STORAGE_KEY, nextTheme, resolveTheme } from "./theme"
 
-test("eigen keuze wint, anders de standaard", () => {
-  assert.equal(resolveTheme("dark", false), "dark")
-  assert.equal(resolveTheme("light", true), "light")
-  assert.equal(resolveTheme(null, true, "light"), "light")
-  assert.equal(resolveTheme(null, true, "system"), "dark")
-  assert.equal(resolveTheme("rommel", false, "system"), "light")
+test("eigen keuze wint, anders licht", () => {
+  assert.equal(resolveTheme("dark"), "dark")
+  assert.equal(resolveTheme("light"), "light")
+  assert.equal(resolveTheme(null), "light")
+  assert.equal(resolveTheme("rommel"), "light")
 })
 
 test("wisselen", () => {
@@ -25,7 +24,7 @@ function runInit(stored: string | null, throws = false) {
         return k === THEME_STORAGE_KEY ? stored : null
       },
     },
-    window: { matchMedia: () => ({ matches: true }) },
+    window: { matchMedia: () => ({ matches: true }) }, // apparaat staat op donker
     document: { documentElement: { setAttribute: (k: string, v: string) => (attrs[k] = v) } },
   }
   vm.runInNewContext(THEME_INIT_SCRIPT, ctx)
@@ -35,8 +34,9 @@ function runInit(stored: string | null, throws = false) {
 test("init-script zet data-mode vóór de eerste paint", () => {
   assert.equal(runInit("dark"), "dark")
   assert.equal(runInit("light"), "light")
-  // Geen keuze: volgt het apparaat (in deze test donker)
-  assert.equal(runInit(null), "dark")
-  // localStorage geblokkeerd (privémodus): geen fout, attribuut blijft staan
+  // Geen keuze: licht, ook als het apparaat op donker staat
+  assert.equal(runInit(null), "light")
+  assert.equal(runInit("rommel"), "light")
+  // localStorage geblokkeerd (privémodus): geen fout, attribuut blijft staan (licht, uit de server-HTML)
   assert.equal(runInit(null, true), undefined)
 })

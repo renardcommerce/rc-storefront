@@ -13,8 +13,7 @@ export default function ThemeSync() {
     try {
       stored = localStorage.getItem(THEME_STORAGE_KEY)
     } catch {}
-    const dark = !!window.matchMedia?.("(prefers-color-scheme: dark)").matches
-    const t = resolveTheme(stored, dark)
+    const t = resolveTheme(stored)
     if (document.documentElement.getAttribute("data-mode") !== t) {
       document.documentElement.setAttribute("data-mode", t)
     }
