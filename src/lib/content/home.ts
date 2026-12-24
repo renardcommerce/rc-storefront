@@ -3,7 +3,8 @@
 // 21-12-2026); dezelfde regels als de categorieteksten: eigen tekst,
 // specificaties uit onze productdata, geen prijzen of voorraad.
 import type { Lang } from "../i18n/markets"
-import { frSpacesDeep } from "../i18n/spaces"
+import { localSpaces } from "../i18n/spaces"
+import { EN_HOME_INTRO } from "./en/home"
 import { FR_HOME_INTRO } from "./fr/home"
 import type { CategoryLink } from "./categories"
 
@@ -20,7 +21,8 @@ export type HomeIntro = {
   groups: HomeIntroGroup[]
 }
 
-export const homeIntro = (lang: Lang): HomeIntro => (lang === "fr" ? frSpacesDeep(FR_HOME_INTRO) : HOME_INTRO)
+export const homeIntro = (lang: Lang): HomeIntro =>
+  localSpaces({ nl: HOME_INTRO, fr: FR_HOME_INTRO, en: EN_HOME_INTRO }[lang], lang)
 
 export const HOME_INTRO: HomeIntro = {
   heading: "Netwerkkabels en DisplayPort-kabels voor thuis en kantoor",

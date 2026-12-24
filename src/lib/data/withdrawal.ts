@@ -12,6 +12,7 @@
 import { headers } from "next/headers"
 
 import { COMPANY, RETURN_ADDRESS } from "@lib/content/pages"
+import { clientIp, createLimiter } from "@lib/util/rate-limit"
 import {
   buildWithdrawalMails,
   formatReceivedAt,
@@ -37,19 +38,11 @@ export type WithdrawalState = {
   message?: string
 }
 
-// Eenvoudige rem tegen misbruik: max. 5 verzoeken per IP per 10 minuten (per serverproces).
-const WINDOW_MS = 10 * 60 * 1000
-const MAX_PER_WINDOW = 5
-const hits = new Map<string, number[]>()
-
-function rateLimited(ip: string): boolean {
-  const now = Date.now()
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS)
-  recent.push(now)
-  hits.set(ip, recent)
-  if (hits.size > 5000) hits.clear()
-  return recent.length > MAX_PER_WINDOW
-}
+// Rem tegen misbruik: max. 5 verzoeken per IP per 10 minuten. Daarnaast max. 3 bevestigingen per
+// e-mailadres per uur, zodat niemand via dit formulier de mailbox van een ander kan vullen. Het
+// verzoek zelf komt dan nog steeds bij ons binnen: het recht om te ontbinden blijft altijd open.
+const ipLimited = createLimiter(5, 10 * 60 * 1000)
+const recipientLimited = createLimiter(3, 60 * 60 * 1000)
 
 async function sendMail(
   to: string,
@@ -109,8 +102,7 @@ export async function submitWithdrawal(
   }
 
   const h = await headers()
-  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0].trim() || "onbekend"
-  if (rateLimited(ip)) {
+  if (ipLimited(clientIp(h.get("x-forwarded-for")))) {
     return {
       status: "invalid",
       values,
@@ -136,7 +128,9 @@ export async function submitWithdrawal(
     }
   }
 
-  const customerMailed = await sendMail(input.email, toCustomer, COMPANY.email)
+  const customerMailed =
+    !recipientLimited(input.email.toLowerCase()) &&
+    (await sendMail(input.email, toCustomer, COMPANY.email))
   console.info(`[herroeping] verzoek ontvangen: ${reference}`)
 
   return {

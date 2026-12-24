@@ -1,3 +1,4 @@
+import { getT, setMarket } from "@lib/i18n/server"
 import { acceptTransferRequest } from "@lib/data/orders"
 import { Heading, Text } from "@medusajs/ui"
 import TransferImage from "@modules/order/components/transfer-image"
@@ -5,9 +6,11 @@ import TransferImage from "@modules/order/components/transfer-image"
 export default async function TransferPage({
   params,
 }: {
-  params: { id: string; token: string }
+  params: Promise<{ id: string; token: string; countryCode: string }>
 }) {
-  const { id, token } = params
+  const { id, token, countryCode } = await params
+  setMarket(countryCode)
+  const t = getT()
 
   const { success, error } = await acceptTransferRequest(id, token)
 
@@ -18,20 +21,20 @@ export default async function TransferPage({
         {success && (
           <>
             <Heading level="h1" className="text-xl text-zinc-900">
-              Bestelling gekoppeld!
+              {t("order.linkedTitle")}
             </Heading>
             <Text className="text-zinc-600">
-              Order {id} has been successfully transfered to the new owner.
+              {t("order.transferred", { id })}
             </Text>
           </>
         )}
         {!success && (
           <>
             <Text className="text-zinc-600">
-              Er ging iets mis bij het accepteren. Probeer het opnieuw.
+              {t("order.acceptFailed")}
             </Text>
             {error && (
-              <Text className="text-red-500">Error message: {error}</Text>
+              <Text className="text-red-500">{t("common.errorDetail", { fout: String(error) })}</Text>
             )}
           </>
         )}

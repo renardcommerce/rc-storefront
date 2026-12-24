@@ -1,5 +1,7 @@
 "use client"
 
+import { Known } from "@modules/i18n/t"
+import { useKnown, useT } from "@lib/i18n/use-t"
 import { FormEvent, startTransition, useActionState } from "react"
 
 import { submitReturn, ReturnReasonOption } from "@lib/data/returns"
@@ -18,6 +20,8 @@ const ReturnForm = ({
   reasons: ReturnReasonOption[]
   countryCode: string
 }) => {
+  const t = useT()
+  const known = useKnown()
   const [state, formAction, pending] = useActionState(submitReturn, { error: null })
 
   // Eigen submit i.p.v. action={...}: React 19 leegt het formulier na elke actie,
@@ -49,7 +53,7 @@ const ReturnForm = ({
             </label>
             <div className="mt-3 grid grid-cols-1 gap-3 small:grid-cols-[120px_1fr]">
               <label className="text-xs text-grey-60">
-                Aantal
+                {t("cart.quantity")}
                 <select name={`qty_${item.id}`} defaultValue={item.quantity} className={`${field} mt-1`}>
                   {Array.from({ length: item.quantity }, (_, i) => i + 1).map((n) => (
                     <option key={n} value={n}>
@@ -59,14 +63,14 @@ const ReturnForm = ({
                 </select>
               </label>
               <label className="text-xs text-grey-60">
-                Reden
+                {t("return.reason")}
                 <select name={`reason_${item.id}`} defaultValue="" className={`${field} mt-1`}>
                   <option value="" disabled>
-                    Kies een reden
+                    {t("return.chooseReason")}
                   </option>
                   {reasons.map((r) => (
                     <option key={r.value} value={r.value}>
-                      {r.label}
+                      {known(r.label)}
                     </option>
                   ))}
                 </select>
@@ -77,7 +81,7 @@ const ReturnForm = ({
       </ul>
 
       <label className="text-xs text-grey-60">
-        Toelichting (optioneel)
+        {t("return.note")}
         <textarea name="note" rows={3} maxLength={500} className={`${field} mt-1 h-auto py-2`} />
       </label>
 
@@ -85,7 +89,8 @@ const ReturnForm = ({
 
       {state.error && (
         <p role="alert" className="text-sm text-rose-600" data-testid="return-error">
-          {state.error}
+          <Known text={state.error} />
+
         </p>
       )}
 
@@ -95,7 +100,7 @@ const ReturnForm = ({
         className="inline-flex h-12 w-fit items-center rounded-circle bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-grey-80 disabled:opacity-60"
         data-testid="return-submit"
       >
-        {pending ? "Bezig…" : "Retour aanmelden"}
+        {pending ? t("common.busy") : t("return.register")}
       </button>
     </form>
   )

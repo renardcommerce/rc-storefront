@@ -1,3 +1,4 @@
+import { useT } from "@lib/i18n/use-t"
 import { HttpTypes } from "@medusajs/types"
 import { countryOf } from "@lib/i18n/markets"
 import { Container } from "@medusajs/ui"
@@ -21,6 +22,7 @@ const ShippingAddress = ({
   checked: boolean
   onChange: () => void
 }) => {
+  const t = useT()
   const params = useParams<{ countryCode?: string }>()
   const countryCode = params.countryCode && countryOf(params.countryCode)
   const defaultCountry =
@@ -106,7 +108,7 @@ const ShippingAddress = ({
       {customer && (addressesInRegion?.length || 0) > 0 && (
         <Container className="mb-6 flex flex-col gap-y-4 p-5">
           <p className="text-small-regular">
-            {`Hoi ${customer.first_name}, wil je een van je opgeslagen adressen gebruiken?`}
+            {t("checkout.useSaved", { naam: customer.first_name ?? "" })}
           </p>
           <AddressSelect
             addresses={customer.addresses}
@@ -121,11 +123,11 @@ const ShippingAddress = ({
       )}
       <div className="mb-4 flex flex-col gap-y-1">
         <Input
-          label="E-mail"
+          label={t("field.email")}
           name="email"
           type="email"
           inputMode="email"
-          title="Voer een geldig e-mailadres in."
+          title={t("field.emailInvalid")}
           autoComplete="email"
           value={formData.email}
           onChange={handleChange}
@@ -133,12 +135,12 @@ const ShippingAddress = ({
           data-testid="shipping-email-input"
         />
         <p className="px-1 text-small text-muted">
-          Hier sturen we je orderbevestiging en track &amp; trace naartoe.
+          {t("checkout.emailHint")}
         </p>
       </div>
       <div className="grid grid-cols-2 gap-3 small:gap-4">
         <Input
-          label="Voornaam"
+          label={t("field.firstName")}
           name="shipping_address.first_name"
           autoComplete="given-name"
           value={formData["shipping_address.first_name"]}
@@ -147,7 +149,7 @@ const ShippingAddress = ({
           data-testid="shipping-first-name-input"
         />
         <Input
-          label="Achternaam"
+          label={t("field.lastName")}
           name="shipping_address.last_name"
           autoComplete="family-name"
           value={formData["shipping_address.last_name"]}
@@ -157,7 +159,7 @@ const ShippingAddress = ({
         />
         <div className="col-span-2">
           <Input
-            label="Straat en huisnummer"
+            label={t("field.street")}
             name="shipping_address.address_1"
             autoComplete="address-line1"
             value={formData["shipping_address.address_1"]}
@@ -167,7 +169,7 @@ const ShippingAddress = ({
           />
         </div>
         <Input
-          label="Postcode"
+          label={t("field.postcode")}
           name="shipping_address.postal_code"
           autoComplete="postal-code"
           autoCapitalize="characters"
@@ -177,7 +179,7 @@ const ShippingAddress = ({
           data-testid="shipping-postal-code-input"
         />
         <Input
-          label="Plaats"
+          label={t("field.city")}
           name="shipping_address.city"
           autoComplete="address-level2"
           value={formData["shipping_address.city"]}
@@ -198,7 +200,7 @@ const ShippingAddress = ({
         </div>
         <div className="col-span-2">
           <Input
-            label="Bedrijfsnaam (optioneel)"
+            label={t("field.companyOptional")}
             name="shipping_address.company"
             autoComplete="organization"
             value={formData["shipping_address.company"]}
@@ -214,7 +216,7 @@ const ShippingAddress = ({
         />
         <div className="col-span-2">
           <Input
-            label="Telefoon (optioneel)"
+            label={t("field.phoneOptional")}
             name="shipping_address.phone"
             type="tel"
             autoComplete="tel"
@@ -226,7 +228,7 @@ const ShippingAddress = ({
       </div>
       <div className="mt-6">
         <Checkbox
-          label="Factuuradres is hetzelfde als verzendadres"
+          label={t("checkout.billingSame")}
           name="same_as_billing"
           checked={checked}
           onChange={onChange}

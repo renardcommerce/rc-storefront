@@ -1,12 +1,12 @@
+import { Known, OrderDate } from "@modules/i18n/t"
+import { getT } from "@lib/i18n/server"
 import { Container } from "@medusajs/ui"
 
 import ChevronDown from "@modules/common/icons/chevron-down"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
-import {
-  formatOrderDate,
-  orderDisplayTotal,
+import {  orderDisplayTotal,
   orderListStatus,
 } from "@lib/util/order-display"
 
@@ -16,15 +16,16 @@ type OverviewProps = {
 }
 
 const Overview = ({ customer, orders }: OverviewProps) => {
+  const t = getT()
   return (
     <div data-testid="overview-page-wrapper">
       <div className="hidden small:block">
         <div className="text-h2 text-ink flex justify-between items-center mb-4">
           <span data-testid="welcome-message" data-value={customer?.first_name}>
-            Hallo {customer?.first_name}
+            {t("account.hello")} {customer?.first_name}
           </span>
           <span className="text-small-regular text-ink">
-            Ingelogd als:{" "}
+            {t("account.loggedInAs")}{" "}
             <span
               className="font-semibold"
               data-testid="customer-email"
@@ -38,7 +39,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
           <div className="flex flex-col gap-y-4 h-full col-span-1 row-span-2 flex-1">
             <div className="flex items-start gap-x-16 mb-6">
               <div className="flex flex-col gap-y-4">
-                <h3 className="text-h3 text-ink">Profiel</h3>
+                <h3 className="text-h3 text-ink">{t("account.profile")}</h3>
                 <div className="flex items-end gap-x-2">
                   <span
                     className="text-3xl-semi leading-none"
@@ -48,13 +49,13 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                     {getProfileCompletion(customer)}%
                   </span>
                   <span className="uppercase text-base-regular text-muted">
-                    Voltooid
+                    {t("account.complete")}
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-y-4">
-                <h3 className="text-h3 text-ink">Adressen</h3>
+                <h3 className="text-h3 text-ink">{t("account.addresses")}</h3>
                 <div className="flex items-end gap-x-2">
                   <span
                     className="text-3xl-semi leading-none"
@@ -64,7 +65,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                     {customer?.addresses?.length || 0}
                   </span>
                   <span className="uppercase text-base-regular text-muted">
-                    Opgeslagen
+                    {t("account.saved")}
                   </span>
                 </div>
               </div>
@@ -72,7 +73,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
 
             <div className="flex flex-col gap-y-4">
               <div className="flex items-center gap-x-2">
-                <h3 className="text-h3 text-ink">Recente bestellingen</h3>
+                <h3 className="text-h3 text-ink">{t("account.recentOrders")}</h3>
               </div>
               <ul
                 className="flex flex-col gap-y-4"
@@ -91,16 +92,16 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                         >
                           <Container className="bg-bone flex justify-between items-center p-4">
                             <div className="grid grid-cols-4 grid-rows-2 text-small-regular gap-x-4 flex-1">
-                              <span className="font-semibold">Besteldatum</span>
+                              <span className="font-semibold">{t("order.date")}</span>
                               <span className="font-semibold">
-                                Bestelnummer
+                                {t("order.number")}
                               </span>
                               <span className="font-semibold">
-                                Totaalbedrag
+                                {t("order.total")}
                               </span>
-                              <span className="font-semibold">Status</span>
+                              <span className="font-semibold">{t("order.status")}</span>
                               <span data-testid="order-created-date">
-                                {formatOrderDate(order.created_at)}
+                                <OrderDate value={order.created_at} />
                               </span>
                               <span
                                 data-testid="order-id"
@@ -115,7 +116,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                                 })}
                               </span>
                               <span data-testid="order-status">
-                                {orderListStatus(order)}
+                                <Known text={orderListStatus(order)} />
                               </span>
                             </div>
                             <button
@@ -123,7 +124,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                               data-testid="open-order-button"
                             >
                               <span className="sr-only">
-                                Ga naar bestelling #{order.display_id}
+                                {t("account.goToOrder")}{order.display_id}
                               </span>
                               <ChevronDown className="-rotate-90" />
                             </button>
@@ -133,7 +134,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                     )
                   })
                 ) : (
-                  <span data-testid="no-orders-message">Geen recente bestellingen</span>
+                  <span data-testid="no-orders-message">{t("account.noRecent")}</span>
                 )}
               </ul>
             </div>

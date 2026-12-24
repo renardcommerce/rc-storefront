@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 import { Metadata } from "next"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
@@ -15,16 +16,16 @@ export default function NotFound() {
   return (
     <StatusPage
       code="404"
-      eyebrow="Pagina niet gevonden"
-      title="Deze pagina bestaat niet (meer)"
-      text="De pagina die je zoekt bestaat niet. Ga terug naar de winkelwagen of de homepage."
+      eyebrow={<T k="checkout.pageNotFound" />}
+      title={<T k="checkout.pageGone" />}
+      text={<T k="checkout.pageGoneText" />}
       testId="not-found-page"
     >
       <LocalizedClientLink href="/cart" className={primaryButtonClass}>
-        Naar de winkelwagen
+        <T k="checkout.toCart" />
       </LocalizedClientLink>
       <LocalizedClientLink href="/" className={secondaryButtonClass}>
-        Naar de homepage
+        <T k="common.toHomepage" />
       </LocalizedClientLink>
     </StatusPage>
   )

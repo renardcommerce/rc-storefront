@@ -1,5 +1,7 @@
 "use client"
 
+import { Known } from "@modules/i18n/t"
+import { useT } from "@lib/i18n/use-t"
 import { Plus } from "@medusajs/icons"
 import { Button, Heading } from "@medusajs/ui"
 import { useEffect, useState, useActionState } from "react"
@@ -19,6 +21,7 @@ const AddAddress = ({
   region: HttpTypes.StoreRegion
   addresses: HttpTypes.StoreCustomerAddress[]
 }) => {
+  const t = useT()
   const [successState, setSuccessState] = useState(false)
   const { state, open, close: closeModal } = useToggleState(false)
 
@@ -53,27 +56,27 @@ const AddAddress = ({
         onClick={open}
         data-testid="add-address-button"
       >
-        <span className="text-base-semi">Nieuw adres</span>
+        <span className="text-base-semi">{t("account.newAddress")}</span>
         <Plus />
       </button>
 
       <Modal isOpen={state} close={close} data-testid="add-address-modal">
         <Modal.Title>
-          <Heading className="mb-2">Adres toevoegen</Heading>
+          <Heading className="mb-2">{t("account.addAddress")}</Heading>
         </Modal.Title>
         <form action={formAction}>
           <Modal.Body>
             <div className="flex flex-col gap-y-2">
               <div className="grid grid-cols-2 gap-x-2">
                 <Input
-                  label="Voornaam"
+                  label={t("field.firstName")}
                   name="first_name"
                   required
                   autoComplete="given-name"
                   data-testid="first-name-input"
                 />
                 <Input
-                  label="Achternaam"
+                  label={t("field.lastName")}
                   name="last_name"
                   required
                   autoComplete="family-name"
@@ -81,34 +84,34 @@ const AddAddress = ({
                 />
               </div>
               <Input
-                label="Bedrijf"
+                label={t("field.company")}
                 name="company"
                 autoComplete="organization"
                 data-testid="company-input"
               />
               <Input
-                label="Adres"
+                label={t("field.address")}
                 name="address_1"
                 required
                 autoComplete="address-line1"
                 data-testid="address-1-input"
               />
               <Input
-                label="Appartement, unit, etc."
+                label={t("field.apartment")}
                 name="address_2"
                 autoComplete="address-line2"
                 data-testid="address-2-input"
               />
               <div className="grid grid-cols-[144px_1fr] gap-x-2">
                 <Input
-                  label="Postcode"
+                  label={t("field.postcode")}
                   name="postal_code"
                   required
                   autoComplete="postal-code"
                   data-testid="postal-code-input"
                 />
                 <Input
-                  label="Plaats"
+                  label={t("field.city")}
                   name="city"
                   required
                   autoComplete="locality"
@@ -116,7 +119,7 @@ const AddAddress = ({
                 />
               </div>
               <Input
-                label="Provincie"
+                label={t("field.province")}
                 name="province"
                 autoComplete="address-level1"
                 data-testid="state-input"
@@ -129,7 +132,7 @@ const AddAddress = ({
                 data-testid="country-select"
               />
               <Input
-                label="Telefoon"
+                label={t("field.phone")}
                 name="phone"
                 autoComplete="phone"
                 data-testid="phone-input"
@@ -140,7 +143,8 @@ const AddAddress = ({
                 className="text-rose-500 text-small-regular py-2"
                 data-testid="address-error"
               >
-                {formState.error}
+                <Known text={formState.error} />
+
               </div>
             )}
           </Modal.Body>
@@ -153,9 +157,9 @@ const AddAddress = ({
                 className="h-10"
                 data-testid="cancel-button"
               >
-                Annuleren
+                {t("common.cancel")}
               </Button>
-              <SubmitButton data-testid="save-button">Opslaan</SubmitButton>
+              <SubmitButton data-testid="save-button">{t("common.save")}</SubmitButton>
             </div>
           </Modal.Footer>
         </form>

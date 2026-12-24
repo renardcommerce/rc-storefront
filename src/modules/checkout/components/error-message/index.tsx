@@ -1,3 +1,5 @@
+import { Known } from "@modules/i18n/t"
+
 const ErrorMessage = ({ error, 'data-testid': dataTestid }: { error?: string | null, 'data-testid'?: string }) => {
   if (!error) {
     return null
@@ -5,7 +7,7 @@ const ErrorMessage = ({ error, 'data-testid': dataTestid }: { error?: string | n
 
   return (
     <div className="pt-2 text-rose-500 text-small-regular" data-testid={dataTestid}>
-      <span>{error}</span>
+      <span><Known text={error} /></span>
     </div>
   )
 }

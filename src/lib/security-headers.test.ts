@@ -26,11 +26,11 @@ test("alleen in productie, en uit te zetten met SECURITY_HEADERS=off", () => {
   }
 })
 
-test("CSP: geen framing, geen plugins, beelden van eigen CDN en bol", () => {
+test("CSP: geen framing, geen plugins, beelden alleen van eigen CDN", () => {
   assert.match(CSP, /frame-ancestors 'none'/)
   assert.match(CSP, /object-src 'none'/)
   assert.match(CSP, /img-src [^;]*https:\/\/cdn\.rcchoice\.nl/)
-  assert.match(CSP, /img-src [^;]*https:\/\/media\.s-bol\.com/)
+  assert.doesNotMatch(CSP, /s-bol\.com/)
   assert.doesNotMatch(CSP, /unsafe-eval/)
 })
 

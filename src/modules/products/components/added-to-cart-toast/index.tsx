@@ -1,5 +1,6 @@
 "use client"
 
+import { Known } from "@modules/i18n/t"
 import { useT } from "@lib/i18n/use-t"
 import { Check, X } from "lucide-react"
 
@@ -59,7 +60,7 @@ const AddedToCartToast = ({
             ) : (
               <>
                 <p className="font-semibold">{t("cart.addFailed")}</p>
-                <p className="mt-0.5 text-bone/80">{status.message}</p>
+                <p className="mt-0.5 text-bone/80"><Known text={status.message} /></p>
               </>
             )}
           </div>

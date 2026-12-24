@@ -1,3 +1,4 @@
+import { getT } from "@lib/i18n/server"
 import { Heading } from "@medusajs/ui"
 import { cookies as nextCookies } from "next/headers"
 
@@ -20,6 +21,7 @@ type OrderCompletedTemplateProps = {
 export default async function OrderCompletedTemplate({
   order,
 }: OrderCompletedTemplateProps) {
+  const t = getT()
   const cookies = await nextCookies()
 
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
@@ -38,12 +40,12 @@ export default async function OrderCompletedTemplate({
             level="h1"
             className="flex flex-col gap-y-3 text-ink text-3xl mb-4"
           >
-            <span>Bedankt!</span>
-            <span>Je bestelling is geplaatst.</span>
+            <span>{t("order.thanks")}</span>
+            <span>{t("order.placed")}</span>
           </Heading>
           <OrderDetails order={order} />
           <Heading level="h2" className="flex flex-row text-3xl-regular">
-            Overzicht
+            {t("cart.summary")}
           </Heading>
           <Items order={order} />
           <CartTotals totals={order} />

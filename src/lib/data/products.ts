@@ -175,6 +175,7 @@ export const listProductsWithSort = async ({
     facets: facets && {
       ...facets,
       categorie: facets.categorie.map((o) => ({ ...o, label: categoryName(o.value, o.label, lang) })),
+      lengte: facets.lengte.map((o) => ({ ...o, label: specValue(o.label, lang) })),
       aansluiting: facets.aansluiting.map((o) => ({ ...o, label: specValue(o.label, lang) })),
     },
 

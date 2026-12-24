@@ -1,3 +1,5 @@
+import { Known, OrderDate } from "@modules/i18n/t"
+import { useT } from "@lib/i18n/use-t"
 import { Button } from "@medusajs/ui"
 import { useMemo } from "react"
 
@@ -5,9 +7,7 @@ import Thumbnail from "@modules/products/components/thumbnail"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
-import {
-  formatOrderDate,
-  orderDisplayTotal,
+import {  orderDisplayTotal,
   orderListStatus,
 } from "@lib/util/order-display"
 
@@ -16,6 +16,7 @@ type OrderCardProps = {
 }
 
 const OrderCard = ({ order }: OrderCardProps) => {
+  const t = useT()
   const numberOfLines = useMemo(() => {
     return (
       order.items?.reduce((acc, item) => {
@@ -35,7 +36,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
       </div>
       <div className="flex flex-wrap items-center gap-y-1 divide-x divide-gray-200 text-small-regular text-ink">
         <span className="pr-2 whitespace-nowrap" data-testid="order-created-at">
-          {formatOrderDate(order.created_at)}
+          <OrderDate value={order.created_at} />
         </span>
         <span className="px-2 whitespace-nowrap" data-testid="order-amount">
           {convertToLocale({
@@ -43,11 +44,9 @@ const OrderCard = ({ order }: OrderCardProps) => {
             currency_code: order.currency_code,
           })}
         </span>
-        <span className="px-2 whitespace-nowrap">{`${numberOfLines} ${
-          numberOfLines > 1 ? "artikelen" : "artikel"
-        }`}</span>
+        <span className="px-2 whitespace-nowrap">{t(numberOfLines > 1 ? "cart.itemMany" : "cart.itemOne", { aantal: numberOfLines })}</span>
         <span className="pl-2" data-testid="order-card-status">
-          {orderListStatus(order)}
+          <Known text={orderListStatus(order)} />
         </span>
       </div>
       <div className="grid grid-cols-2 small:grid-cols-4 gap-4 my-4">
@@ -78,7 +77,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
               + {numberOfProducts - 3}
             </span>
             <span className="text-small-regular text-ink">
-              {numberOfProducts - 3 === 1 ? "ander product" : "andere producten"}
+              {numberOfProducts - 3 === 1 ? t("account.otherProduct") : t("account.otherProducts")}
             </span>
           </div>
         )}
@@ -86,7 +85,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
       <div className="flex justify-end">
         <LocalizedClientLink href={`/account/orders/details/${order.id}`}>
           <Button data-testid="order-details-link" variant="secondary">
-            Bekijk details
+            {t("account.viewDetails")}
           </Button>
         </LocalizedClientLink>
       </div>

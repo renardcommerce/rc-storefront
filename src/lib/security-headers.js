@@ -8,7 +8,6 @@
 
 const IMG_HOSTS = [
   "https://cdn.rcchoice.nl",
-  "https://media.s-bol.com",
   "https://api.rcchoice.nl",
 ]
 

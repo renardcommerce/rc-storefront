@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { clx } from "@medusajs/ui"
 import { ChevronDown } from "lucide-react"
 import { useState } from "react"
@@ -15,6 +16,7 @@ import CartTotals from "@modules/common/components/cart-totals"
  * je afrekent.
  */
 const CheckoutSummary = ({ cart }: { cart: any }) => {
+  const t = useT()
   const [open, setOpen] = useState(false)
   const count: number =
     cart.items?.reduce(
@@ -34,7 +36,7 @@ const CheckoutSummary = ({ cart }: { cart: any }) => {
           data-testid="checkout-summary-toggle"
         >
           <span className="text-small font-medium text-ink">
-            {open ? "Verberg" : "Bekijk"} bestelling ({count})
+            {open ? t("checkout.hide") : t("checkout.show")} {t("checkout.orderCount")}{count})
             <ChevronDown
               size={16}
               aria-hidden="true"
@@ -59,12 +61,12 @@ const CheckoutSummary = ({ cart }: { cart: any }) => {
           )}
         >
           <h2 className="hidden text-h3 text-ink small:block">
-            In je winkelwagen
+            {t("checkout.inCart")}
           </h2>
           <ItemsPreviewTemplate cart={cart} />
           <DiscountCode cart={cart} />
           <div className="h-px w-full bg-line" />
-          <CartTotals totals={cart} pendingShippingText="Nog te kiezen" />
+          <CartTotals totals={cart} pendingShippingText={t("checkout.toChoose")} />
         </div>
       </div>
     </div>

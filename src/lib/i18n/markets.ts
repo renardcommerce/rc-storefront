@@ -55,6 +55,16 @@ export function langOf(code: string | null | undefined, active = ACTIVE): Lang {
   return marketFor(code, active)?.lang ?? DEFAULT_MARKET.lang
 }
 
+/**
+ * Adres waar een klant verdergaat als het verzendland bekend is (checkout, bestelling).
+ * Nederlands: het land zelf (/nl of /be). Een andere taal blijft in die taal, ook bij verzending naar het andere land.
+ */
+export function marketForCountry(current: unknown, country: string, active = ACTIVE): string {
+  const here = typeof current === "string" ? marketFor(current, active) : null
+  if (!here || here.lang === DEFAULT_MARKET.lang) return country
+  return active.find((m) => m.lang === here.lang && m.country === country)?.code ?? here.code
+}
+
 /** Keuzes voor de taalschakelaar vanaf een adres: één per taal, bij voorkeur hetzelfde land. */
 export function languageChoices(code: string, active = ACTIVE): Market[] {
   const here = marketFor(code, active) ?? DEFAULT_MARKET

@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { Trash } from "lucide-react"
 import { clx } from "@medusajs/ui"
 import { deleteLineItem, updateLineItem } from "@lib/data/cart"
@@ -22,6 +23,7 @@ type ItemProps = {
 const MAX_QUANTITY = 10
 
 const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
+  const t = useT()
   const [updating, setUpdating] = useState(false)
   const [deleting, setDeleting] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -38,7 +40,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         if (result?.error) setError(result.error)
       })
       .catch(() => {
-        setError("Dat is niet gelukt. Probeer het opnieuw.")
+        setError(t("common.failed"))
       })
       .finally(() => {
         setUpdating(false)
@@ -60,7 +62,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       <LocalizedClientLink
         href={`/products/${item.product_handle}`}
         className={clx("shrink-0", isFull ? "w-20 small:w-24" : "w-16")}
-        aria-label={item.product_title ?? "Bekijk product"}
+        aria-label={item.product_title ?? t("cart.viewProduct")}
       >
         <Thumbnail
           thumbnail={item.thumbnail}
@@ -87,7 +89,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                   className="mt-0.5 text-small text-muted"
                   data-testid="product-variant"
                 >
-                  Variant: {item.variant.title}
+                  {t("cart.variant")} {item.variant.title}
                 </p>
               )}
             {isFull && item.quantity > 1 && (
@@ -97,7 +99,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
                   style="tight"
                   currencyCode={currencyCode}
                 />
-                <span>per stuk</span>
+                <span>{t("cart.perPiece")}</span>
               </div>
             )}
           </div>
@@ -118,7 +120,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         {isFull && (
           <div className="flex items-center gap-x-4">
             <label className="sr-only" htmlFor={`qty-${item.id}`}>
-              Aantal
+              {t("cart.quantity")}
             </label>
             <select
               id={`qty-${item.id}`}
@@ -150,7 +152,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
               data-testid="product-delete-button"
             >
               {deleting ? <Spinner /> : <Trash size={16} aria-hidden="true" />}
-              Verwijderen
+              {t("common.delete")}
             </button>
             {updating && <Spinner />}
           </div>

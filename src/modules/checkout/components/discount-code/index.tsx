@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { Badge, Heading, Input, Label, Text } from "@medusajs/ui"
 import React from "react"
 
@@ -18,6 +19,7 @@ type DiscountCodeProps = {
 }
 
 const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
+  const t = useT()
   const [isOpen, setIsOpen] = React.useState(false)
   const [errorMessage, setErrorMessage] = React.useState("")
 
@@ -70,7 +72,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
               className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted focus-visible:outline-none focus-visible:shadow-focus"
               data-testid="add-discount-button"
             >
-              Kortingscode toevoegen
+              {t("discount.add")}
             </button>
 
             {/* <Tooltip content="You can add multiple promotion codes">
@@ -93,7 +95,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
                   variant="secondary"
                   data-testid="discount-apply-button"
                 >
-                  Toepassen
+                  {t("discount.apply")}
                 </SubmitButton>
               </div>
 
@@ -110,8 +112,8 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
             <div className="flex flex-col w-full">
               <Heading className="txt-medium mb-2">
                 {promotions.some((p) => !p.is_automatic)
-                  ? "Toegepaste korting(en):"
-                  : "Toegepaste korting:"}
+                  ? t("discount.many")
+                  : t("discount.one")}
               </Heading>
 
               {promotions.map((promotion) => {
@@ -167,7 +169,7 @@ const DiscountCode: React.FC<DiscountCodeProps> = ({ cart }) => {
                       >
                         <Trash size={14} />
                         <span className="sr-only">
-                          Kortingscode verwijderen van bestelling
+                          {t("discount.remove")}
                         </span>
                       </button>
                     )}

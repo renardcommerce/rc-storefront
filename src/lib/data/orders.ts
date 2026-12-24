@@ -1,5 +1,7 @@
 "use server"
 
+import { localItems } from "@lib/i18n/catalog"
+import { getLang } from "@lib/i18n/server"
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
 import { getAuthHeaders, getCacheOptions } from "./cookies"
@@ -25,7 +27,7 @@ export const retrieveOrder = async (id: string) => {
       next,
       cache: "force-cache",
     })
-    .then(({ order }) => order)
+    .then(({ order }) => localItems(order, getLang()))
     .catch((err) => medusaError(err))
 }
 
@@ -56,7 +58,7 @@ export const listOrders = async (
       next,
       cache: "force-cache",
     })
-    .then(({ orders }) => orders)
+    .then(({ orders }) => orders.map((o) => localItems(o, getLang())))
     .catch((err) => medusaError(err))
 }
 

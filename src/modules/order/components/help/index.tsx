@@ -1,3 +1,4 @@
+import T from "@modules/i18n/t"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import React from "react"
 
@@ -12,16 +13,16 @@ const Help = ({ orderNumber }: { orderNumber?: string | number }) => {
 
   return (
     <div className="mt-6 border-t border-line pt-6">
-      <h2 className="text-h3 text-ink">Hulp nodig?</h2>
+      <h2 className="text-h3 text-ink"><T k="order.help" /></h2>
       <ul className="mt-2 flex flex-col text-body">
         <li>
           <LocalizedClientLink href="/content/contact" className={linkClass}>
-            Contact
+            <T k="checkout.contact" />
           </LocalizedClientLink>
         </li>
         <li>
           <LocalizedClientLink href="/content/retourneren" className={linkClass}>
-            Retourneren &amp; herroeping
+            <T k="link.returns2" />
           </LocalizedClientLink>
         </li>
         <li>
@@ -30,7 +31,7 @@ const Help = ({ orderNumber }: { orderNumber?: string | number }) => {
             className={linkClass}
             data-testid="help-withdrawal-link"
           >
-            Bestelling ontbinden (binnen 14 dagen)
+            <T k="order.withdraw14" />
           </LocalizedClientLink>
         </li>
       </ul>

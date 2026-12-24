@@ -1,3 +1,4 @@
+import { setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
 
 import { retrieveCustomer } from "@lib/data/customer"
@@ -12,10 +13,13 @@ export const metadata: Metadata = {
 export default async function AccountPageLayout({
   dashboard,
   login,
+  params,
 }: {
   dashboard?: React.ReactNode
   login?: React.ReactNode
+  params: Promise<{ countryCode: string }>
 }) {
+  setMarket((await params).countryCode)
   const customer = await retrieveCustomer().catch(() => null)
 
   return (

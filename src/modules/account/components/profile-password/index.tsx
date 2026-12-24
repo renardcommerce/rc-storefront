@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import React, { useEffect, useActionState } from "react"
 import Input from "@modules/common/components/input"
 import AccountInfo from "../account-info"
@@ -11,11 +12,12 @@ type MyInformationProps = {
 }
 
 const ProfilePassword: React.FC<MyInformationProps> = ({ customer }) => {
+  const t = useT()
   const [successState, setSuccessState] = React.useState(false)
 
   // TODO: Add support for password updates
   const updatePassword = async () => {
-    toast.info("Wachtwoord wijzigen is nog niet beschikbaar")
+    toast.info(t("account.passwordSoon"))
   }
 
   const clearState = () => {
@@ -29,9 +31,9 @@ const ProfilePassword: React.FC<MyInformationProps> = ({ customer }) => {
       className="w-full"
     >
       <AccountInfo
-        label="Wachtwoord"
+        label={t("field.password")}
         currentInfo={
-          <span>Je wachtwoord wordt om veiligheidsredenen niet getoond</span>
+          <span>{t("account.passwordHidden")}</span>
         }
         isSuccess={successState}
         isError={false}
@@ -41,21 +43,21 @@ const ProfilePassword: React.FC<MyInformationProps> = ({ customer }) => {
       >
         <div className="grid grid-cols-2 gap-4">
           <Input
-            label="Huidig wachtwoord"
+            label={t("account.currentPassword")}
             name="old_password"
             required
             type="password"
             data-testid="old-password-input"
           />
           <Input
-            label="Nieuw wachtwoord"
+            label={t("account.newPassword")}
             type="password"
             name="new_password"
             required
             data-testid="new-password-input"
           />
           <Input
-            label="Bevestig wachtwoord"
+            label={t("account.confirmPassword")}
             type="password"
             name="confirm_password"
             required

@@ -1,10 +1,11 @@
+import T from "@modules/i18n/t"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
 
 // Laadstaat voor winkel- en categoriepagina's: kop, filterbalk en raster.
 const SkeletonListing = () => (
   <div className="content-container py-6 small:py-12" aria-busy="true">
     <span className="sr-only" role="status">
-      Producten laden…
+      <T k="products.loading" />
     </span>
     <div
       className="mb-5 motion-safe:animate-pulse small:mb-8"

@@ -117,7 +117,7 @@ const CartDropdown = ({
             data-testid="nav-cart-dropdown"
           >
             <div className="px-5 pt-5 pb-3">
-              <h3 className="text-lg font-semibold">Winkelwagen</h3>
+              <h3 className="text-lg font-semibold">{t("cart.title")}</h3>
             </div>
             {cartState && cartState.items?.length ? (
               <>
@@ -166,7 +166,7 @@ const CartDropdown = ({
                                   data-testid="cart-item-quantity"
                                   data-value={item.quantity}
                                 >
-                                  Aantal: {item.quantity}
+                                  {t("cart.quantityColon")} {item.quantity}
                                 </span>
                               </div>
                               <div className="flex justify-end">
@@ -183,7 +183,7 @@ const CartDropdown = ({
                             className="mt-1"
                             data-testid="cart-item-remove-button"
                           >
-                            Verwijderen
+                            {t("common.delete")}
                           </DeleteButton>
                         </div>
                       </div>
@@ -196,7 +196,7 @@ const CartDropdown = ({
                   />
                   <div className="flex items-center justify-between">
                     <span className="font-semibold">
-                      Subtotaal <span className="font-normal">(incl. btw)</span>
+                      {t("cart.subtotal")} <span className="font-normal">{t("cart.inclTax")}</span>
                     </span>
                     <span
                       className="text-lg font-semibold"
@@ -214,21 +214,21 @@ const CartDropdown = ({
                     className={buttonClass("primary", "lg", "w-full")}
                     data-testid="go-to-cart-button"
                   >
-                    Naar winkelwagen
+                    {t("cart.goTo")}
                   </LocalizedClientLink>
                 </div>
               </>
             ) : (
               <div>
                 <div className="flex py-16 flex-col gap-y-4 items-center justify-center">
-                  <span className="font-semibold">Je winkelwagen is leeg</span>
+                  <span className="font-semibold">{t("cart.emptyTitle")}</span>
                   <div>
                     <LocalizedClientLink
                       href="/store"
                       onClick={close}
                       className={buttonClass("primary")}
                     >
-                      Bekijk alle producten
+                      {t("shop.viewAll")}
                     </LocalizedClientLink>
                   </div>
                 </div>

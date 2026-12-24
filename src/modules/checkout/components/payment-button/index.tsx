@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { isManual, isMollie, isStripeLike } from "@lib/constants"
 import { initiatePaymentSession, placeOrder } from "@lib/data/cart"
 import {
@@ -23,6 +24,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
   cart,
   "data-testid": dataTestId,
 }) => {
+  const t = useT()
   const notReady =
     !cart ||
     !hasFullShippingAddress(cart) ||
@@ -55,7 +57,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
         <ManualTestPaymentButton notReady={notReady} data-testid={dataTestId} />
       )
     default:
-      return <Button disabled>Selecteer een betaalmethode</Button>
+      return <Button disabled>{t("checkout.selectPayment")}</Button>
   }
 }
 
@@ -68,6 +70,7 @@ const StripePaymentButton = ({
   notReady: boolean
   "data-testid"?: string
 }) => {
+  const t = useT()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -156,7 +159,7 @@ const StripePaymentButton = ({
         isLoading={submitting}
         data-testid={dataTestId}
       >
-        Bestelling plaatsen
+        {t("checkout.placeOrder")}
       </Button>
       <ErrorMessage
         error={errorMessage}
@@ -180,11 +183,12 @@ const MolliePaymentButton = ({
   providerId: string
   "data-testid"?: string
 }) => {
+  const t = useT()
   const searchParams = useSearchParams()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(
     searchParams.get("betaling") === "mislukt"
-      ? "Je betaling is niet gelukt of nog niet bevestigd. Probeer het opnieuw of kies een andere betaalmethode. Is er toch geld afgeschreven? Neem dan contact met ons op."
+      ? t("checkout.paymentFailed")
       : null
   )
 
@@ -202,12 +206,12 @@ const MolliePaymentButton = ({
       )
       if (!url) {
         throw new Error(
-          "Betalen is nu niet mogelijk. Probeer het over een paar minuten opnieuw."
+          t("checkout.paymentImpossible")
         )
       }
       window.location.assign(url)
     } catch (err: any) {
-      setErrorMessage(err?.message ?? "Er ging iets mis bij het starten van de betaling.")
+      setErrorMessage(err?.message ?? t("checkout.paymentStartFailed"))
       setSubmitting(false)
     }
   }
@@ -221,7 +225,7 @@ const MolliePaymentButton = ({
         size="large"
         data-testid={dataTestId ?? "submit-order-button"}
       >
-        Betalen en bestelling plaatsen
+        {t("checkout.payAndOrder")}
       </Button>
       <ErrorMessage
         error={errorMessage}
@@ -232,6 +236,7 @@ const MolliePaymentButton = ({
 }
 
 const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
+  const t = useT()
   const [submitting, setSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -260,7 +265,7 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
         size="large"
         data-testid="submit-order-button"
       >
-        Bestelling plaatsen
+        {t("checkout.placeOrder")}
       </Button>
       <ErrorMessage
         error={errorMessage}

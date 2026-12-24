@@ -34,6 +34,7 @@ export function levertijdDagen(l: Levering = LEVERING): { min: number; max: numb
 export function levertijdTekst(l: Levering = LEVERING, lang: Lang = "nl"): string {
   const { min, max } = levertijdDagen(l)
   if (lang === "fr") return min === max ? `${min} ${min === 1 ? "jour ouvrable" : "jours ouvrables"}` : `${min} à ${max} jours ouvrables`
+  if (lang === "en") return min === max ? `${min} working ${min === 1 ? "day" : "days"}` : `${min} to ${max} working days`
   if (min === max) return `${min} ${min === 1 ? "werkdag" : "werkdagen"}`
   return `${min} tot ${max} werkdagen`
 }

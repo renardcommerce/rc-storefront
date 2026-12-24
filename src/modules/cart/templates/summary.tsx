@@ -1,5 +1,6 @@
 "use client"
 
+import { useT } from "@lib/i18n/use-t"
 import { useRef } from "react"
 
 import { HttpTypes } from "@medusajs/types"
@@ -30,6 +31,7 @@ function getCheckoutStep(cart: HttpTypes.StoreCart) {
 }
 
 const Summary = ({ cart }: SummaryProps) => {
+  const t = useT()
   const href = "/checkout?step=" + getCheckoutStep(cart)
   const buttonRef = useRef<HTMLDivElement>(null)
   const inView = useIntersection(buttonRef, "0px")
@@ -39,7 +41,7 @@ const Summary = ({ cart }: SummaryProps) => {
 
   return (
     <div className="flex flex-col gap-y-5">
-      <h2 className="text-h3 text-ink">Overzicht</h2>
+      <h2 className="text-h3 text-ink">{t("cart.summary")}</h2>
       <FreeShippingNotice
         itemTotal={cart.item_total}
         currencyCode={cart.currency_code}
@@ -52,13 +54,13 @@ const Summary = ({ cart }: SummaryProps) => {
           className={buttonClass("primary", "lg", "w-full")}
           data-testid="checkout-button"
         >
-          Naar afrekenen
+          {t("cart.checkout")}
         </LocalizedClientLink>
       </div>
       <CheckoutBar
         show={inView === false}
         href={href}
-        label={shippingPending ? "Totaal excl. verzending" : "Totaal"}
+        label={shippingPending ? t("cart.totalExShipping") : t("cart.total")}
         total={convertToLocale({
           amount: cart.total ?? 0,
           currency_code: cart.currency_code,
