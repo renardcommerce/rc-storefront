@@ -45,9 +45,10 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - Sitemap opnieuw ingediend in Search Console: Succesvol, 82 pagina's, gelezen op 24-12. "Oplossing valideren" niet aangeklikt: de vier adressen blijven een omleiding (nu naar het product), dus Google zou de validatie afkeuren. De validatie van de 15 404's loopt nog (sinds 21-12).
   - Bing: `site:rcchoice.nl` geeft op 24-12 nog geen resultaten. Webmaster Tools niet gelezen (Bing vroeg om opnieuw in te loggen), dus of de 82 adressen verwerkt zijn is niet bekend.
 - Tweede ronde 24-12:
-  - Thema: tot nu toe volgde de shop zonder eigen keuze het apparaat (`prefers-color-scheme`). #117 maakt licht de standaard voor iedereen die nog niets gekozen heeft; de knop in de header bewaart de keuze in localStorage (`rc-theme`, geen cookie, geen tracking). **#117 is open en wacht op "ja" van R.** In de preview gecontroleerd op homepage en productpagina, licht en donker.
+  - Thema: licht is sinds #117 (`f173309`, akkoord R) de standaard voor iedereen die nog niets gekozen heeft; eerst volgde de shop het apparaat. De knop in de header bewaart de keuze in localStorage (`rc-theme`, geen cookie, geen tracking). Smoke NL en BE groen; op live gecontroleerd op 375 px in licht en donker (homepage, productpagina, categorie Netwerkkabels) en de winkelwagen in donker: geen horizontaal scrollen, keuze blijft na herladen.
   - Winkelnaam en logo (alleen gelezen): Merchant Center 767180961 heeft als bedrijfsnaam **Renard Commerce**. Dat is ook de winkelnaam die klanten zien bij gratis vermeldingen en advertenties; de site, het logo en de sitenaam heten RC Choice. Google: de bedrijfsnaam mag de bedrijfsnaam of de websitenaam zijn (answer/12159159); een logo wordt afgekeurd als het bij een ander bedrijf hoort of niet bij de huidige merkuitstraling past (answer/15098801).
-  - Advies: geen Renard Commerce-logo uploaden, maar de bedrijfsnaam in Merchant Center op "RC Choice" zetten en daar het RC Choice-logo bij houden. Het Organization-schema blijft zoals het is: `name` RC Choice (Google wil dezelfde naam als de sitenaam), `legalName` Renard Commerce. Niets gewijzigd.
+  - **Besluit R 24-12: de naam in Merchant Center blijft "Renard Commerce" (KvK-naam)**; niet wijzigen. Daar hoort dan het Renard Commerce-logo bij. In deze projectmap stond het niet; het origineel komt van renardcommerce.com. Klaar in `C:\TECH\rc-webshop\merk` (naast de repo), **niet geüpload**: vierkant `renard-commerce-logo-vierkant-512.png` (512×512, het icoon van de site, ongewijzigd) en rechthoekig `renard-commerce-logo-2x1.png` (1000×500, het liggende logo van 717×348 vergroot op een transparant vlak, ontwerp gelijk). Kanttekening: de site rcchoice.nl toont het RC Choice-logo; Google kan een logo afkeuren dat niet bij de huidige merkuitstraling past. Het Organization-schema blijft: `name` RC Choice, `legalName` Renard Commerce.
+  - Logostatus in Merchant Center op 24-12 (`/mc/branding`): vierkant (RC Choice) "wordt beoordeeld", rechthoekig (RC Choice) "niet goedgekeurd" (tekst te klein).
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
@@ -57,9 +58,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
-| #117 (licht als standaardthema) mergen | C, na "ja" van R | open |
-| Merchant Center: bedrijfsnaam "Renard Commerce" wijzigen in "RC Choice" (dan passen naam, site en logo bij elkaar). Google waarschuwt voor tijdelijke schommelingen; zichtbaar na de volgende feedverwerking | C, na "ja" van R | open, vóór de logo-upload |
-| Merchant Center: vierkant logo staat op "wordt beoordeeld"; rechthoekig logo is afgekeurd (22-12). Nieuw bestand staat klaar: `merk/rc-choice-logo-2x1-horizontaal.png` (naast de repo) | uploaden na "ja" van R | vierkant: lezen vanaf 30-12-2026 |
+| Merchant Center: Renard Commerce-logo's uploaden (vierkant en 2:1, klaar in `merk/`). Vervangt het vierkante RC Choice-logo dat nog beoordeeld wordt en het afgekeurde rechthoekige | C, na "ja" van R | open; anders status van het vierkante logo lezen vanaf 30-12-2026 |
 | Klantenservicekanalen in Merchant Center: voorkeursmethode kiezen en op "Doorgaan" klikken (formulier is verder al ingevuld) | R zelf, of C na "ja" met de gekozen voorkeursmethode | open |
 | Bing Webmaster Tools: lezen of de sitemap op 82 URL's staat en of er pagina's geïndexeerd zijn (24-12 niet gelukt: niet ingelogd) | C leest | als R inlogt; op 24-12 besloten: laten staan |
 | `cdn.rcchoice.nl/` toont de standaardpagina van nginx en Google heeft die gezien. Netter: de root een 404 laten geven. Onschuldig; de foto's werken gewoon | R (server), of C na "ja" | open, geen haast |
@@ -91,7 +90,10 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | IndexNow-PR mergen | ja (22-12) | gemerged (#113, `701dffe`), sleutelbestand live, melding met de hand gaf 202 |
 | Sitemap opnieuw indienen in Search Console en Bing | ja (22-12) | gedaan 22-12; Search Console toont 82 pagina's, Bing verwerkt nog |
 | Search Console koppelen aan Merchant Center 767180961 | ja (22-12) | gekoppeld 22-12 |
-| Nieuw rechthoekig logo uploaden in Merchant Center | nog niet (22-12, 24-12) | bestand klaar, niet geüpload |
+| Rechthoekig RC Choice-logo (`rc-choice-logo-2x1-horizontaal.png`) uploaden | nog niet (22-12, 24-12) | vervallen zolang de naam Renard Commerce blijft |
+| Licht als standaardthema (#117) | ja (24-12) | gemerged (`f173309`), smoke groen, 375 px gecontroleerd |
+| Naam in Merchant Center wijzigen in "RC Choice" | nee (24-12) | blijft "Renard Commerce" |
+| Renard Commerce-logo's uploaden | wacht | bestanden klaar, niet geüpload |
 | Klantenservicekanalen valideren | alleen uitzoeken | bekeken 22-12, niets ingevuld of verstuurd |
 | Fouten uit Search Console en de 404 in de root oplossen en mergen | ja (24-12) | gemerged (#115, `1b50569`), smoke NL en BE groen |
 | Sitemap opnieuw indienen in Search Console | ja (24-12) | gedaan 24-12, 82 pagina's |
@@ -201,7 +203,7 @@ Op de livegang-dag zelf: volg daarnaast **E. Draaiboek livegang-dag** hieronder.
 - [x] Inloggen/registreren met gevulde of afgerekende winkelwagen (#65) + vaste integratietest (rc-medusa #18)
 - [x] Orderbevestigingsmail met juiste regelbedragen, aantallen en btw (rc-medusa #19 + #20, getest met #6 op 8-12)
 - [x] Annuleren + terugbetalen per methode: #3 Creditcard, #4 PayPal, #5 Google Pay, #6 iDEAL staan op Refunded (8-12)
-- [x] Donkere modus, volgt standaard het apparaat; knop in de header (#67, live 8-12)
+- [x] Donkere modus, volgde standaard het apparaat (sinds 24-12 is licht de standaard, #117); knop in de header (#67, live 8-12)
 - [x] Redis aan: `MEDUSA_REDIS_MODULES=true`; volgens R in de logs event-bus, cache, locking en workflow-engine verbonden (8-12)
 - [x] Mijn account: geannuleerde orders tonen het echte totaal, statuskolom, datum in NL-tijd (#68, live 9-12)
 - [x] Echte 404 (geen soft 404) voor onbekende producten/categorieën (#70, live 9-12)
