@@ -34,3 +34,7 @@ jobs:
           MEDUSA_BACKEND_URL: http://localhost:9000
       # Stopsignaal op de echte build: health 503, shop blijft antwoorden, daarna exit 0.
       - run: node scripts/drain-check.mjs
+      # Zoals Coolify start (bash -l -c). Ter vergelijking eerst het oude commando; dat mag mislukken.
+      - run: node scripts/drain-check.mjs --start "yarn start"
+        continue-on-error: true
+      - run: node scripts/drain-check.mjs --start "node node_modules/next/dist/bin/next start -p 8000"
