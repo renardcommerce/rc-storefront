@@ -2,7 +2,7 @@
 // Zelfde regels als guides.ts: eigen tekst, specificaties alleen uit onze
 // productdata in Medusa (nagelezen tegen de data op 22-12-2026), geen prijzen of voorraad.
 // Gepubliceerd op 22-12-2026 (akkoord R), behalve gids 7 (laptop aansluiten).
-import { LENGTES } from "./category-texts"
+import { CAT6_10G_ONZE_KABELS, LENGTES } from "./category-texts"
 import type { Guide } from "./guides"
 
 export const EXTRA_GUIDES: Record<string, Guide> = {
@@ -532,6 +532,147 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
         type: "link",
         text: "Platte netwerkkabels bekijken",
         href: "/categories/platte-netwerkkabels",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  // Gids 11 en 12: gepubliceerd op 25-12-2026 (opdracht R), nagelezen tegen de productdata.
+  // Algemene grenswaarden komen uit de ethernet-standaard (openbare bronnen in #159).
+  "displayport-naar-hdmi-geen-beeld": {
+    concept: false,
+    categories: ["displayport-naar-hdmi"],
+    keyword: "displayport naar hdmi geen beeld",
+    title: "DisplayPort naar HDMI: geen beeld?",
+    description:
+      "Zwart scherm of 'geen signaal' met een DisplayPort naar HDMI-kabel of adapter? Loop deze zeven punten na, van snel te checken tot instellingen.",
+    blocks: [
+      {
+        type: "p",
+        text: "Je hebt je pc of laptop met DisplayPort aangesloten op een HDMI-scherm, maar het blijft zwart of je leest 'geen signaal'. Vaak zit het in iets kleins. Loop de punten hieronder in deze volgorde na en kijk na elke stap of er beeld is.",
+      },
+      { type: "h", text: "1. Staat het scherm op de juiste ingang?" },
+      {
+        type: "p",
+        text: "Een tv of monitor heeft vaak meer HDMI-ingangen. Kies met de afstandsbediening of de menuknop precies de ingang waar de kabel in zit, bijvoorbeeld HDMI 2.",
+      },
+      { type: "h", text: "2. Klopt de richting?" },
+      {
+        type: "p",
+        text: "Onze DisplayPort naar HDMI-kabels en -adapters werken in één richting: van een DisplayPort-bron naar een HDMI-scherm. Sluit je een HDMI-bron aan op een DisplayPort-scherm, dan krijg je geen beeld. Daarvoor heb je een HDMI naar DisplayPort-kabel of een actieve adapter nodig.",
+      },
+      { type: "h", text: "3. Gebruik je de goede uitgang van je pc?" },
+      {
+        type: "p",
+        text: "Een pc met een losse videokaart heeft soms ook beeldaansluitingen op het moederbord. Die staan dan vaak uit. Sluit de kabel aan op de videokaart zelf: dat zijn meestal de aansluitingen die lager en dwars op de achterkant zitten.",
+      },
+      { type: "h", text: "4. Zitten beide stekkers goed vast?" },
+      {
+        type: "ul",
+        items: [
+          "Haal beide kanten los en steek ze opnieuw stevig in.",
+          "Gebruik je een adapter? Controleer dan ook je eigen HDMI-kabel. Probeer een andere HDMI-kabel als je die hebt.",
+          "Probeer een andere HDMI-ingang op het scherm.",
+        ],
+      },
+      { type: "h", text: "5. Stuurt je computer wel beeld naar dit scherm?" },
+      {
+        type: "p",
+        text: "Druk in Windows op de Windows-toets en P. Kies 'Dupliceren' om hetzelfde beeld op beide schermen te zien, of 'Uitbreiden' voor een extra scherm. Staat er 'Alleen pc-scherm', dan blijft het tweede scherm zwart.",
+      },
+      { type: "h", text: "6. Is de resolutie of het aantal hertz te hoog?" },
+      {
+        type: "p",
+        text: "Valt het beeld weg of knippert het, zet dan de resolutie of de verversing lager in de beeldinstellingen, bijvoorbeeld van 60Hz naar 30Hz. Je pc, het scherm en de kabel moeten de instelling alle drie aankunnen. Een kabel voor 4K 30Hz haalt geen 4K 60Hz. Bij elk product staat het maximale beeld.",
+      },
+      { type: "h", text: "7. Zoek uit welk onderdeel het is" },
+      {
+        type: "ul",
+        items: [
+          "Start je computer opnieuw op met de kabel aangesloten.",
+          "Sluit een ander scherm aan op dezelfde kabel.",
+          "Sluit een andere computer aan op dezelfde kabel.",
+          "Werk de software van je videokaart bij via de site van de maker.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Werkt de kabel op een andere computer wel, dan zit het in de eerste computer of de instellingen. Werkt hij nergens, dan is de kabel of adapter waarschijnlijk het probleem. Heb je hem bij ons gekocht, neem dan contact met ons op.",
+      },
+      { type: "h", text: "Past de stekker niet?" },
+      {
+        type: "p",
+        text: "Dan heeft je laptop misschien geen gewone DisplayPort. Mini DisplayPort is kleiner en USB-C is een andere aansluiting. Voor Mini DisplayPort hebben we aparte kabels en adapters.",
+      },
+      { type: "link", text: "Bekijk DisplayPort naar HDMI", href: "/categories/displayport-naar-hdmi" },
+      {
+        type: "link",
+        text: "Mini DisplayPort bekijken",
+        href: "/categories/mini-displayport",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "maximale-lengte-netwerkkabel": {
+    concept: false,
+    categories: ["netwerkkabels"],
+    keyword: "maximale lengte netwerkkabel",
+    title: "Hoe lang mag een netwerkkabel zijn?",
+    description:
+      "Een netwerkverbinding mag volgens de standaard 100 meter lang zijn. Bij hoge snelheden is dat korter. Per categorie, met tips voor langere afstanden.",
+    blocks: [
+      {
+        type: "p",
+        text: "Een netwerkverbinding met een koperen kabel mag volgens de standaard maximaal 100 meter lang zijn. Dat geldt voor de hele route tussen twee apparaten, dus van router tot pc, met alle tussenstukken erbij. In een gewoon huis kom je daar bijna nooit aan.",
+      },
+      { type: "h", text: "Hoe sneller, hoe korter" },
+      {
+        type: "p",
+        text: "Bij 1 Gbps mag je de volle 100 meter gebruiken. Wil je hogere snelheden, dan hangt de afstand af van de categorie. Dit zegt de standaard:",
+      },
+      {
+        type: "ul",
+        items: [
+          "CAT6: 1 Gbps tot 100 meter. 10 Gbps tot ongeveer 55 meter, en korter als er veel kabels strak naast elkaar liggen.",
+          "CAT7: 10 Gbps tot 100 meter.",
+          "CAT8: 40 Gbps tot 30 meter. Daarboven werkt de verbinding op een lagere snelheid.",
+        ],
+      },
+      { type: "p", text: CAT6_10G_ONZE_KABELS },
+      { type: "h", text: "Wordt je internet trager door een langere kabel?" },
+      {
+        type: "p",
+        text: "Niet merkbaar, zolang je onder de maximale lengte blijft. Een kabel van 20 meter geeft dezelfde snelheid als een kabel van 2 meter. Ga je over de grens, dan kan de verbinding terugvallen naar een lagere snelheid of wegvallen.",
+      },
+      { type: "h", text: "Welke lengte heb je nodig?" },
+      {
+        type: "ul",
+        items: [
+          "Meet de route die de kabel echt aflegt: langs de plint, om de hoek en omhoog naar het apparaat.",
+          "Neem daarna de eerstvolgende lengte die langer is, zodat er geen spanning op de stekkers staat.",
+          "Neem niet veel meer dan nodig. Een grote rol overtollige kabel ligt vooral in de weg.",
+        ],
+      },
+      {
+        type: "p",
+        text: `Onze netwerkkabels zijn er in ${LENGTES}. Ze blijven dus allemaal ruim binnen de 100 meter.`,
+      },
+      { type: "h", text: "Twee kabels aan elkaar" },
+      {
+        type: "p",
+        text: "Met een RJ45-koppelstuk maak je van twee kabels één langere. Tel de lengtes dan bij elkaar op: samen mogen ze niet langer zijn dan de maximale lengte hierboven. De verbinding werkt op de snelheid van de langzaamste kabel.",
+      },
+      { type: "h", text: "Verder dan 100 meter?" },
+      {
+        type: "p",
+        text: "Zet dan een netwerkswitch halverwege. Die geeft het signaal opnieuw door, zodat je daarna weer maximaal 100 meter kunt. Een koppelstuk doet dat niet: dat verbindt alleen de kabels. Voor lange afstanden buiten of tussen gebouwen is glasvezel meestal de betere keuze. Onze netwerkkabels zijn bedoeld voor gebruik binnen.",
+      },
+      { type: "link", text: "Bekijk alle netwerkkabels", href: "/categories/netwerkkabels" },
+      {
+        type: "link",
+        text: "Bekijk de koppelstukken",
+        href: "/categories/rj45-koppelstukken",
         variant: "secondary",
       },
     ],

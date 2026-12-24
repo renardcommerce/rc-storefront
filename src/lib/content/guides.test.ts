@@ -8,9 +8,9 @@ import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 
 test("koopgidsen: vorm en lengte", () => {
   const slugs = Object.keys(GUIDES)
-  assert.equal(slugs.length, 10)
-  assert.equal(new Set(Object.values(GUIDES).map((g) => g.title)).size, 10, "dubbele titel")
-  assert.equal(new Set(Object.values(GUIDES).map((g) => g.keyword)).size, 10, "dubbel zoekwoord")
+  assert.equal(slugs.length, 12)
+  assert.equal(new Set(Object.values(GUIDES).map((g) => g.title)).size, slugs.length, "dubbele titel")
+  assert.equal(new Set(Object.values(GUIDES).map((g) => g.keyword)).size, slugs.length, "dubbel zoekwoord")
   for (const slug of slugs) {
     const g = GUIDES[slug]
     assert.match(slug, /^[a-z0-9-]+$/)
@@ -36,10 +36,11 @@ test("koopgidsen: vorm en lengte", () => {
 
 const GIDS_7 = "laptop-aansluiten-op-tv-of-monitor"
 
-test("koopgidsen: alle 10 gepubliceerd", () => {
-  // Akkoord R 22-12-2026 (gids 1 t/m 6 en 8 t/m 10) en 24-12-2026 (gids 7).
+test("koopgidsen: alle 12 gepubliceerd", () => {
+  // Akkoord R 22-12-2026 (gids 1 t/m 6 en 8 t/m 10), 24-12-2026 (gids 7) en 25-12-2026 (11 en 12).
   for (const g of Object.values(GUIDES)) assert.equal(g.concept, false, g.title)
-  assert.equal(publishedGuideSlugs().length, 10)
+  assert.equal(publishedGuideSlugs().length, 12)
+  assert.ok(guidesForCategory("displayport-naar-hdmi").some((g) => g.slug === "displayport-naar-hdmi-geen-beeld"))
   assert.ok(guidesForCategory("displayport").some((g) => g.slug === GIDS_7))
 })
 
@@ -58,6 +59,7 @@ test("koopgidsen op de categorie: alleen gepubliceerd, alleen categorieën met t
     "netwerkkabel-verlengen",
     "platte-of-ronde-netwerkkabel",
     "wifi-of-kabel",
+    "maximale-lengte-netwerkkabel",
   ])
   assert.deepEqual(guidesForCategory("mini-displayport").map((g) => g.slug), [GIDS_7, "mini-displayport-naar-hdmi-waar-op-letten"])
   assert.deepEqual(guidesForCategory("bestaat-niet"), [])
@@ -79,7 +81,7 @@ test("koopgidsen op het product: elk bestelbaar product heeft er 2 of 3, passend
 })
 
 test("producten bij de gids: elke gids 1 tot 3 bekende producten, geen dubbele", () => {
-  assert.deepEqual(Object.keys(GUIDE_PRODUCTS).sort(), publishedGuideSlugs().sort())
+  assert.deepEqual(Object.keys(GUIDE_PRODUCTS).sort(), Object.keys(GUIDES).sort())
   for (const [slug, handles] of Object.entries(GUIDE_PRODUCTS)) {
     assert.ok(handles.length >= 1 && handles.length <= 3, slug)
     assert.equal(new Set(handles).size, handles.length, slug)
@@ -92,7 +94,7 @@ test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepublice
   // uitgangspunt voor deze test: alles op concept; daarna de echte stand terugzetten
   const was = Object.fromEntries(Object.entries(GUIDES).map(([s, g]) => [s, g.concept]))
   for (const g of Object.values(GUIDES)) g.concept = true
-  assert.equal(relatedGuides(first).length, 9)
+  assert.equal(relatedGuides(first).length, 11)
   assert.ok(!relatedGuides(first).some((g) => g.slug === first))
   assert.deepEqual(relatedGuides("bestaat-niet"), [])
   // gepubliceerde gids: geen links naar concepten
@@ -102,13 +104,13 @@ test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepublice
     GUIDES[second].concept = false
     assert.deepEqual(relatedGuides(first).map((g) => g.slug), [second])
     // een concept blijft alles tonen, ook de gepubliceerde
-    assert.equal(relatedGuides(Object.keys(GUIDES)[2]).length, 9)
+    assert.equal(relatedGuides(Object.keys(GUIDES)[2]).length, 11)
   } finally {
     for (const [s, g] of Object.entries(GUIDES)) g.concept = was[s]
   }
-  // echte stand: elke gids toont de 9 andere
-  assert.equal(relatedGuides(first).length, 9)
-  assert.equal(relatedGuides(GIDS_7).length, 9)
+  // echte stand: elke gids toont de 11 andere
+  assert.equal(relatedGuides(first).length, 11)
+  assert.equal(relatedGuides(GIDS_7).length, 11)
 })
 
 test("CAT6-nuance: standaard en eigen opgave staan naast elkaar", () => {

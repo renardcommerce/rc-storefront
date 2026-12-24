@@ -723,4 +723,137 @@ export const frGuides: Record<string, ContentPage> = {
       },
     ],
   },
+
+  "displayport-naar-hdmi-geen-beeld": {
+    title: "DisplayPort vers HDMI : pas d'image ?",
+    description:
+      "Écran noir ou « aucun signal » avec un câble ou un adaptateur DisplayPort vers HDMI ? Sept points à vérifier, du plus rapide aux réglages.",
+    blocks: [
+      {
+        type: "p",
+        text: "Vous avez raccordé votre PC ou ordinateur portable avec DisplayPort à un écran HDMI, mais l'écran reste noir ou affiche « aucun signal ». La cause est souvent simple. Suivez les points ci-dessous dans cet ordre et vérifiez après chaque étape si l'image apparaît.",
+      },
+      { type: "h", text: "1. L'écran est-il sur la bonne entrée ?" },
+      {
+        type: "p",
+        text: "Un téléviseur ou un moniteur a souvent plusieurs entrées HDMI. Avec la télécommande ou le bouton de menu, choisissez exactement l'entrée où le câble est branché, par exemple HDMI 2.",
+      },
+      { type: "h", text: "2. Le sens est-il le bon ?" },
+      {
+        type: "p",
+        text: "Nos câbles et adaptateurs DisplayPort vers HDMI fonctionnent dans un seul sens : d'une source DisplayPort vers un écran HDMI. Si vous raccordez une source HDMI à un écran DisplayPort, vous n'aurez pas d'image. Il vous faut alors un câble HDMI vers DisplayPort ou un adaptateur actif.",
+      },
+      { type: "h", text: "3. Utilisez-vous la bonne sortie de votre PC ?" },
+      {
+        type: "p",
+        text: "Un PC avec une carte graphique séparée a parfois aussi des sorties vidéo sur la carte mère. Celles-ci sont alors souvent désactivées. Branchez le câble sur la carte graphique elle-même : ce sont en général les sorties situées plus bas, perpendiculaires aux autres, à l'arrière du PC.",
+      },
+      { type: "h", text: "4. Les deux connecteurs sont-ils bien enfoncés ?" },
+      {
+        type: "ul",
+        items: [
+          "Débranchez les deux côtés et rebranchez-les fermement.",
+          "Vous utilisez un adaptateur ? Vérifiez alors aussi votre propre câble HDMI. Essayez un autre câble HDMI si vous en avez un.",
+          "Essayez une autre entrée HDMI de l'écran.",
+        ],
+      },
+      { type: "h", text: "5. Votre ordinateur envoie-t-il l'image vers cet écran ?" },
+      {
+        type: "p",
+        text: "Sous Windows, appuyez sur la touche Windows et P. Choisissez « Dupliquer » pour voir la même image sur les deux écrans, ou « Étendre » pour un écran supplémentaire. Si « Écran du PC uniquement » est sélectionné, le deuxième écran reste noir.",
+      },
+      { type: "h", text: "6. La résolution ou la fréquence est-elle trop élevée ?" },
+      {
+        type: "p",
+        text: "Si l'image disparaît ou clignote, réduisez la résolution ou la fréquence dans les paramètres d'affichage, par exemple de 60Hz à 30Hz. Votre PC, l'écran et le câble doivent tous les trois prendre en charge ce réglage. Un câble 4K 30Hz n'atteint pas la 4K 60Hz. L'image maximale est indiquée pour chaque produit.",
+      },
+      { type: "h", text: "7. Trouvez l'élément en cause" },
+      {
+        type: "ul",
+        items: [
+          "Redémarrez votre ordinateur avec le câble branché.",
+          "Raccordez un autre écran au même câble.",
+          "Raccordez un autre ordinateur au même câble.",
+          "Mettez à jour le logiciel de votre carte graphique sur le site du fabricant.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Si le câble fonctionne avec un autre ordinateur, le problème vient du premier ordinateur ou de ses réglages. S'il ne fonctionne nulle part, le câble ou l'adaptateur est probablement en cause. Vous l'avez acheté chez nous ? Contactez-nous.",
+      },
+      { type: "h", text: "Le connecteur n'entre pas ?" },
+      {
+        type: "p",
+        text: "Votre ordinateur portable n'a peut-être pas de port DisplayPort classique. Le Mini DisplayPort est plus petit et l'USB-C est une autre connexion. Pour le Mini DisplayPort, nous avons des câbles et adaptateurs spécifiques.",
+      },
+      { type: "link", text: "Voir DisplayPort vers HDMI", href: "/categories/displayport-naar-hdmi" },
+      {
+        type: "link",
+        text: "Voir Mini DisplayPort",
+        href: "/categories/mini-displayport",
+        variant: "secondary",
+      },
+    ],
+  },
+
+  "maximale-lengte-netwerkkabel": {
+    title: "Quelle longueur maximale pour un câble réseau ?",
+    description:
+      "Selon la norme, une liaison réseau peut mesurer 100 mètres. À haute vitesse, c'est moins. Par catégorie, avec des conseils pour aller plus loin.",
+    blocks: [
+      {
+        type: "p",
+        text: "Selon la norme, une liaison réseau avec un câble en cuivre peut mesurer 100 mètres au maximum. Cela vaut pour tout le trajet entre deux appareils, donc du routeur au PC, y compris tous les éléments intermédiaires. Dans une maison ordinaire, vous n'y arrivez presque jamais.",
+      },
+      { type: "h", text: "Plus c'est rapide, plus c'est court" },
+      {
+        type: "p",
+        text: "À 1 Gbps, vous pouvez utiliser les 100 mètres. Pour des vitesses plus élevées, la distance dépend de la catégorie. Voici ce que dit la norme :",
+      },
+      {
+        type: "ul",
+        items: [
+          "CAT6 : 1 Gbps jusqu'à 100 mètres. 10 Gbps jusqu'à environ 55 mètres, et moins si beaucoup de câbles sont serrés les uns contre les autres.",
+          "CAT7 : 10 Gbps jusqu'à 100 mètres.",
+          "CAT8 : 40 Gbps jusqu'à 30 mètres. Au-delà, la liaison fonctionne à une vitesse plus basse.",
+        ],
+      },
+      { type: "p", text: CAT6_10G_NOS_CABLES },
+      { type: "h", text: "Un câble plus long ralentit-il Internet ?" },
+      {
+        type: "p",
+        text: "Pas de façon perceptible, tant que vous restez sous la longueur maximale. Un câble de 20 mètres offre la même vitesse qu'un câble de 2 mètres. Si vous dépassez la limite, la liaison peut passer à une vitesse plus basse ou se couper.",
+      },
+      { type: "h", text: "Quelle longueur vous faut-il ?" },
+      {
+        type: "ul",
+        items: [
+          "Mesurez le trajet réel du câble : le long de la plinthe, dans les angles, puis jusqu'à l'appareil.",
+          "Prenez ensuite la première longueur au-dessus, pour ne pas tirer sur les connecteurs.",
+          "Ne prenez pas beaucoup plus que nécessaire. Un gros rouleau de câble en trop est surtout encombrant.",
+        ],
+      },
+      {
+        type: "p",
+        text: `Nos câbles réseau existent en ${LONGUEURS}. Ils restent donc tous largement sous les 100 mètres.`,
+      },
+      { type: "h", text: "Raccorder deux câbles" },
+      {
+        type: "p",
+        text: "Avec un coupleur RJ45, deux câbles n'en font plus qu'un, plus long. Additionnez alors les longueurs : ensemble, elles ne doivent pas dépasser la longueur maximale indiquée ci-dessus. La liaison fonctionne à la vitesse du câble le plus lent.",
+      },
+      { type: "h", text: "Plus de 100 mètres ?" },
+      {
+        type: "p",
+        text: "Placez alors un switch réseau à mi-chemin. Il retransmet le signal, et vous disposez à nouveau de 100 mètres au maximum. Un coupleur ne le fait pas : il relie seulement les câbles. Pour les longues distances à l'extérieur ou entre des bâtiments, la fibre optique est généralement le meilleur choix. Nos câbles réseau sont prévus pour l'intérieur.",
+      },
+      { type: "link", text: "Voir tous les câbles réseau", href: "/categories/netwerkkabels" },
+      {
+        type: "link",
+        text: "Voir les coupleurs",
+        href: "/categories/rj45-koppelstukken",
+        variant: "secondary",
+      },
+    ],
+  },
 }
