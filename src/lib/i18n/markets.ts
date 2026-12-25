@@ -1,4 +1,4 @@
-// Eén bron voor de adressen van de shop: het eerste deel van het pad (/nl, /be, /fr, /en).
+// Eén bron voor de adressen van de shop: het eerste deel van het pad (/nl, /be, /fr, /en, /de).
 // Een "markt" = adres + taal + land. Het land bepaalt regio, btw en verzendland; de taal de teksten.
 //
 // Stand van een markt:
@@ -6,7 +6,7 @@
 // - "concept": bestaat alleen als NEXT_PUBLIC_LANG_PREVIEW het adres noemt (bv. "fr,en").
 //              Dan bereikbaar en zichtbaar in de taalschakelaar, maar noindex en niet in sitemap of hreflang.
 // Een taal live zetten = stand op "live", na akkoord van R. Zie docs/i18n.md.
-export type Lang = "nl" | "fr" | "en"
+export type Lang = "nl" | "fr" | "en" | "de"
 
 export type Market = {
   /** Eerste deel van het pad. */
@@ -23,11 +23,13 @@ export const MARKETS: Market[] = [
   { code: "be", lang: "nl", country: "be", hreflang: "nl-BE", status: "live" },
   { code: "fr", lang: "fr", country: "be", hreflang: "fr-BE", status: "live" },
   { code: "en", lang: "en", country: "nl", hreflang: "en", status: "live" },
+  // Duits voor Duitstalig België: we leveren niet in Duitsland. Komt dat er wel, dan land "de" en hreflang "de".
+  { code: "de", lang: "de", country: "be", hreflang: "de-BE", status: "concept" },
 ]
 
 export const DEFAULT_MARKET = MARKETS[0]
 
-export const LANG_NAMES: Record<Lang, string> = { nl: "Nederlands", fr: "Français", en: "English" }
+export const LANG_NAMES: Record<Lang, string> = { nl: "Nederlands", fr: "Français", en: "English", de: "Deutsch" }
 
 /** Adressen uit NEXT_PUBLIC_LANG_PREVIEW ("fr,en"). */
 export function previewCodes(raw: string | undefined): string[] {
@@ -72,7 +74,7 @@ export function liveLangs(all: Market[] = MARKETS): Lang | Lang[] {
 }
 
 /** Notatie van datums (Intl). Engels: dag eerst, zoals in Nederland en België. */
-export const DATE_LOCALES: Record<Lang, string> = { nl: "nl-NL", fr: "fr-BE", en: "en-GB" }
+export const DATE_LOCALES: Record<Lang, string> = { nl: "nl-NL", fr: "fr-BE", en: "en-GB", de: "de-BE" }
 
 /** Keuzes voor de taalschakelaar vanaf een adres: één per taal, bij voorkeur hetzelfde land. */
 export function languageChoices(code: string, active = ACTIVE): Market[] {

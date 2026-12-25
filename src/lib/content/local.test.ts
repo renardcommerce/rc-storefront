@@ -3,6 +3,7 @@ import { test } from "node:test"
 
 import { MARKETS, type Lang } from "../i18n/markets"
 import { CATEGORY_CONTENT_HANDLES, categoryContent } from "./categories"
+import { deProducts } from "./de/products"
 import { enProducts } from "./en/products"
 import { frProducts } from "./fr/products"
 import { GUIDES } from "./guides"
@@ -16,6 +17,7 @@ const getallen = (s: string) => (s.match(/\d+(?:[.,]\d+)?/g) ?? []).map((n) => n
 const TALEN = [
   { lang: "fr", products: frProducts },
   { lang: "en", products: enProducts },
+  { lang: "de", products: deProducts },
 ] as const
 
 test("Nederlands blijft precies de bron", () => {
@@ -38,7 +40,7 @@ for (const { lang, products } of TALEN) {
       assert.equal(x.faq.length, nl.faq.length, `${h}: vragen`)
       assert.ok(x.meta.length >= 100 && x.meta.length <= 160, `${h}: meta ${x.meta.length} tekens`)
       metas.add(x.meta)
-      assert.doesNotMatch(JSON.stringify(x), /\b(de|het|een|kabel|naar|voor|niet)\b(?! )/i, `${h}: Nederlands woord`)
+      assert.doesNotMatch(JSON.stringify(x), lang === "de" ? /\b(het|een|naar|voor|niet)\b/i : /\b(de|het|een|kabel|naar|voor|niet)\b(?! )/i, `${h}: Nederlands woord`)
       // titel en omschrijving: zelfde getallen in elke taal
       assert.deepEqual(getallen(products[h].title), getallen(frProducts[h].title), `${h}: titel`)
       assert.deepEqual(getallen(products[h].description), getallen(frProducts[h].description), `${h}: omschrijving`)

@@ -20,7 +20,8 @@ const STOP = new Set(
   (
     "kabel kabels snoer snoeren draad naar voor met en of van een de het in op tot to met koop kopen " +
     "bestellen goedkoop goedkope lange lang korte male female rc choice " +
-    "cable cables cordon cordons for with the a an and de du des le la les pour avec vers et"
+    "cable cables cordon cordons for with the a an and de du des le la les pour avec vers et " +
+    "auf fur und oder mit von zu nach ein eine einen der die das den dem kaufen gunstig langes stecker buchse"
   ).split(" ")
 )
 
@@ -65,6 +66,28 @@ const SYNONYMS: Record<string, string> = {
   koppeling: "koppelstuk",
   verbinder: "koppelstuk",
   coupler: "koppelstuk",
+  coupleur: "koppelstuk",
+  netzwerk: "netwerk",
+  flach: "plat",
+  flache: "plat",
+  flaches: "plat",
+  rund: "rond",
+  runde: "rond",
+  rundes: "rond",
+  schwarz: "zwart",
+  schwarze: "zwart",
+  schwarzes: "zwart",
+  weiss: "wit",
+  weisse: "wit",
+  weisses: "wit",
+  verlangerung: "verlengkabel",
+  verlangerungs: "verlengkabel",
+  drucker: "printerkabel",
+  konverter: "adapter",
+  wandler: "adapter",
+  kupplung: "koppelstuk",
+  kupplungen: "koppelstuk",
+  verteiler: "splitter",
   splitters: "splitter",
   uhd: "4k",
   fullhd: "1080p",
@@ -75,6 +98,7 @@ const strip = (s: string) =>
     .toLowerCase()
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "")
+    .replace(/ß/g, "ss")
 
 /** "2.0" → "2", "1.50" → "1.5" */
 const num = (n: number) => String(Math.round(n * 1000) / 1000)

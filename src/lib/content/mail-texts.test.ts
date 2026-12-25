@@ -16,9 +16,9 @@ const retour = {
   note: "x",
 }
 const herroep = { orderNumber: "1042", email: "a@b.be", name: "Jean" }
-const NEDERLANDS = /bestelling|Beste|retouraanvraag|Vragen|Artikelen|Naam|Kenmerk|Ontvangen|Toelichting|naar|Niet meer|Stuur|binnen|juni/
+const NEDERLANDS = /bestelling|Beste\b|retouraanvraag|Vragen|Artikelen|Naam|Kenmerk|Ontvangen|Toelichting|naar|Niet meer|Stuur|binnen|juni/
 
-for (const lang of ["fr", "en"] as const) {
+for (const lang of ["fr", "en", "de"] as const) {
   test(`${lang}: klantmails volledig vertaald, met alle gegevens en het retouradres`, () => {
     const r = buildReturnMails(retour, shop, lang).toCustomer
     const h = buildWithdrawalMails(herroep, nu, shop, lang).toCustomer
@@ -34,7 +34,7 @@ for (const lang of ["fr", "en"] as const) {
   test(`${lang}: de klantenservice krijgt Nederlands, met de taal van de klant`, () => {
     for (const m of [buildReturnMails(retour, shop, lang).toShop, buildWithdrawalMails(herroep, nu, shop, lang).toShop]) {
       assert.match(m.text, /Bestelnummer: 1042/)
-      assert.match(m.text, /Taal van de klant: (Français|English)/)
+      assert.match(m.text, /Taal van de klant: (Français|English|Deutsch)/)
     }
     assert.match(buildReturnMails(retour, shop, lang).toShop.text, /Niet meer nodig/)
   })

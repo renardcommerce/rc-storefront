@@ -3,6 +3,10 @@
 import { localSpaces } from "../i18n/spaces"
 import type { Lang } from "../i18n/markets"
 import { categoryContent, type CategoryContent } from "./categories"
+import { deCategories } from "./de/categories"
+import { deGuides } from "./de/guides"
+import { dePages } from "./de/pages"
+import { deProducts } from "./de/products"
 import { enCategories } from "./en/categories"
 import { enGuides } from "./en/guides"
 import { enPages } from "./en/pages"
@@ -15,8 +19,8 @@ import { GUIDES } from "./guides"
 import { CONTENT_PAGES, type ContentPage } from "./pages"
 import { productText, type ProductText } from "./product-texts"
 
-const PRODUCTS = { fr: frProducts, en: enProducts }
-const CATEGORIES = { fr: frCategories, en: enCategories }
+const PRODUCTS = { fr: frProducts, en: enProducts, de: deProducts }
+const CATEGORIES = { fr: frCategories, en: enCategories, de: deCategories }
 
 /** Eigen tekst in de taal, of undefined: dan geldt het Nederlands. */
 function own<T>(perLang: Partial<Record<Lang, Record<string, T>>>, key: string | undefined | null, lang: Lang): T | undefined {
@@ -35,13 +39,14 @@ export function localCategoryContent(handle: string | undefined | null, lang: La
 const PAGES: Partial<Record<Lang, Record<string, ContentPage>>> = {
   fr: { ...frGuides, ...frPages },
   en: { ...enGuides, ...enPages },
+  de: { ...deGuides, ...dePages },
 }
 
 /**
  * Talen waarin de klantenservice- en juridische pagina's een concept zijn: vertaald, niet nagelezen.
  * Zolang een taal hier staat, staat er een label boven die pagina's en mag de taal niet live (zie local.test.ts).
  */
-export const LEGAL_CONCEPT: Lang[] = []
+export const LEGAL_CONCEPT: Lang[] = ["de"]
 
 export const isLegalConcept = (slug: string, lang: Lang): boolean => LEGAL_CONCEPT.includes(lang) && slug in CONTENT_PAGES
 

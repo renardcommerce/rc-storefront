@@ -4,6 +4,7 @@
 // specificaties uit onze productdata, geen prijzen of voorraad.
 import type { Lang } from "../i18n/markets"
 import { localSpaces } from "../i18n/spaces"
+import { DE_HOME_INTRO } from "./de/home"
 import { EN_HOME_INTRO } from "./en/home"
 import { FR_HOME_INTRO } from "./fr/home"
 import type { CategoryLink } from "./categories"
@@ -22,7 +23,7 @@ export type HomeIntro = {
 }
 
 export const homeIntro = (lang: Lang): HomeIntro =>
-  localSpaces({ nl: HOME_INTRO, fr: FR_HOME_INTRO, en: EN_HOME_INTRO }[lang], lang)
+  localSpaces({ nl: HOME_INTRO, fr: FR_HOME_INTRO, en: EN_HOME_INTRO, de: DE_HOME_INTRO }[lang], lang)
 
 export const HOME_INTRO: HomeIntro = {
   heading: "Netwerkkabels en DisplayPort-kabels voor thuis en kantoor",

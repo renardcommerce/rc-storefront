@@ -21,8 +21,8 @@ const args = Object.fromEntries(
 const SHOP = (args.shop || "https://rcchoice.nl").replace(/\/$/, "")
 const API = (args.api || "https://api.rcchoice.nl").replace(/\/$/, "")
 const CC = args.country || "nl" // deel van het adres: nl, be, fr of en
-const LAND = { fr: "be", en: "nl" }[CC] ?? CC // land in Medusa, zie src/lib/i18n/markets.ts
-const TAAL = ["fr", "en"].includes(CC) ? CC : "nl"
+const LAND = { fr: "be", en: "nl", de: "be" }[CC] ?? CC // land in Medusa, zie src/lib/i18n/markets.ts
+const TAAL = ["fr", "en", "de"].includes(CC) ? CC : "nl"
 const EXPECT_INDEX = (args.index || "uit").toLowerCase() === "aan"
 const MANDJE = args.mandje
 const SLEUTEL_OPTIONEEL = args.sleutel === "optioneel"
@@ -88,7 +88,7 @@ await step("Homepage", async () => {
   ok(r.status === 200, `status ${r.status}`)
   ok(/<title>[^<]*RC Choice/.test(r.text), "titel zonder 'RC Choice'")
   if (TAAL === "nl") ok(/<html[^>]*lang="nl"/.test(r.text), "geen lang=nl")
-  else ok(r.text.includes({ fr: "Tous les produits", en: "All products" }[TAAL]), `menu niet in ${TAAL}`)
+  else ok(r.text.includes({ fr: "Tous les produits", en: "All products", de: "Alle Produkte" }[TAAL]), `menu niet in ${TAAL}`)
 })
 await step("Account (inlogpagina)", async () => {
   const r = await http(`${SHOP}/${CC}/account`)
@@ -265,7 +265,7 @@ if (haveKey) {
     await step("Checkoutpagina laadt met deze winkelwagen", async () => {
       const r = await http(`${SHOP}/${CC}/checkout?step=address`, { headers: { cookie: `_medusa_cart_id=${cart.id}` } })
       ok(r.status === 200, `status ${r.status}`)
-      const woorden = { nl: ["Afrekenen", "Verzendadres"], fr: ["Adresse de livraison"], en: ["Delivery address"] }[TAAL]
+      const woorden = { nl: ["Afrekenen", "Verzendadres"], fr: ["Adresse de livraison"], en: ["Delivery address"], de: ["Lieferadresse"] }[TAAL]
       ok(woorden.some((w) => r.text.includes(w)), "checkout-inhoud ontbreekt")
     })
   }

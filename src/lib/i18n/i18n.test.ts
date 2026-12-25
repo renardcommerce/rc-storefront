@@ -1,4 +1,5 @@
 import assert from "node:assert/strict"
+import { readFileSync } from "node:fs"
 import { test } from "node:test"
 
 import { FALLBACK_RETURN_REASONS, RETURN_COST_TEXT } from "../content/returns"
@@ -106,7 +107,7 @@ test("bekende Nederlandse teksten van de server worden vertaald, de rest blijft 
   assert.equal(fromDutch("Bezorgd", "nl"), "Bezorgd")
   assert.equal(fromDutch("Onbekende melding", "fr"), "Onbekende melding")
   for (const tekst of [...Object.values(STATUS_LABELS), ...Object.values(AUTH_MESSAGES), ...Object.values(RESET_MESSAGES), ...FALLBACK_RETURN_REASONS, RETURN_COST_TEXT, STOCK_ERROR_MESSAGE, CART_UPDATE_FAILED]) {
-    for (const lang of ["fr", "en"] as const) assert.notEqual(fromDutch(tekst, lang), tekst, `${lang} ontbreekt: ${tekst}`)
+    for (const lang of ["fr", "en", "de"] as const) assert.notEqual(fromDutch(tekst, lang), tekst, `${lang} ontbreekt: ${tekst}`)
   }
 })
 
@@ -115,9 +116,20 @@ test("elke bestelstatus in de lijst heeft Frans, en de datum volgt de taal", () 
     for (const payment_status of ["captured", "refunded", "partially_refunded", "not_paid"])
       for (const fulfillment_status of ["not_fulfilled", "shipped", "delivered"]) {
         const label = orderListStatus({ status, payment_status, fulfillment_status })
-        for (const lang of ["fr", "en"] as const) assert.notEqual(fromDutch(label, lang), label, `${lang} ontbreekt: ${label}`)
+        for (const lang of ["fr", "en", "de"] as const) assert.notEqual(fromDutch(label, lang), label, `${lang} ontbreekt: ${label}`)
       }
   assert.equal(formatOrderDate("2026-12-07T12:00:00Z"), "7-12-2026")
   assert.match(formatOrderDate("2026-12-07T12:00:00Z", "fr"), /^0?7\/12\/2026$/)
   assert.equal(formatOrderDate("2026-12-07T12:00:00Z", "en"), "07/12/2026")
+})
+
+test("Duits: concept, dus nergens zichtbaar en niet in de productiebundel; live vraagt een gewone import", () => {
+  const de = MARKETS.find((m) => m.code === "de")!
+  const bron = readFileSync("src/lib/i18n/index.ts", "utf8")
+  const voorwaardelijk = /process\.env\.NEXT_PUBLIC_LANG_PREVIEW/.test(bron)
+  assert.equal(voorwaardelijk, de.status === "concept", "zet de import van messages/de in index.ts om")
+  if (de.status === "concept") {
+    assert.equal(marketFor("de", activeMarkets([])), null)
+    assert.ok(!activeMarkets([]).some((m) => m.lang === "de"))
+  }
 })

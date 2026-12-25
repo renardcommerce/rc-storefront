@@ -67,3 +67,19 @@ test("woorden", () => {
   assert.deepEqual(searchTokens("Platte CAT 6 kabel 0,5 meter"), ["plat", "cat6", "len:0.5"])
   assert.deepEqual(searchTokens("USB 3.0 verlengkabel 100cm"), ["usb", "usb3.0", "verlengkabel", "len:1"])
 })
+
+test("Duitse en Franse woorden vinden hetzelfde als de Nederlandse", () => {
+  for (const [nl, anders] of [
+    ["netwerkkabel", "Netzwerkkabel"],
+    ["platte kabel zwart", "flaches Kabel schwarz"],
+    ["ronde witte kabel", "rundes Kabel weiß"],
+    ["displayport naar hdmi", "DisplayPort auf HDMI"],
+    ["verlengkabel", "Verlängerungskabel"],
+    ["printerkabel", "Druckerkabel"],
+    ["koppelstuk", "Kupplung für Netzwerkkabel"],
+    ["koppelstuk", "coupleur"],
+  ]) {
+    const [a, b] = [searchTokens(nl), searchTokens(anders)]
+    assert.ok(a.every((w) => b.includes(w)), `${anders}: ${b.join(" ")} mist ${a.join(" ")}`)
+  }
+})

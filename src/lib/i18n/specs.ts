@@ -4,6 +4,7 @@ import type { Lang } from "./markets"
 const LABELS: Partial<Record<Lang, Record<string, string>>> = {
   fr: { Aansluiting: "Connectique", Lengte: "Longueur", Versie: "Version", Merk: "Marque" },
   en: { Aansluiting: "Connection", Lengte: "Length", Versie: "Version", Merk: "Brand" },
+  de: { Aansluiting: "Anschluss", Lengte: "Länge", Versie: "Version", Merk: "Marke" },
 }
 
 const VALUES: Partial<Record<Lang, [RegExp, string][]>> = {
@@ -18,6 +19,12 @@ const VALUES: Partial<Record<Lang, [RegExp, string][]>> = {
     [/\bToslink \(optisch\)/, "Toslink (optical)"],
     [/RCA \(tulp\)/, "RCA"],
     [/(\d),(\d)/g, "$1.$2"],
+  ],
+  de: [
+    [/ naar /g, " auf "],
+    [/\bToslink \(optisch\)/, "Toslink (optisch)"],
+    [/3,5 mm jack/, "3,5-mm-Klinke"],
+    [/RCA \(tulp\)/, "Cinch"],
   ],
 }
 
