@@ -6,11 +6,11 @@ import type { CategoryContent, CategoryFaq } from "../categories"
 
 const verzendVraag = (wat: string): CategoryFaq => ({
   q: `How much does delivery cost and how soon will I get my ${wat}?`,
-  a: `Delivery to the Netherlands and Belgium costs €${SHIPPING_COST.toFixed(2)} and is free from €${FREE_SHIPPING_THRESHOLD}. The delivery time is ${levertijdTekst(undefined, "en")}. You have a 14-day cooling-off period.`,
+  a: `Delivery to the Netherlands and Belgium costs €${SHIPPING_COST.toFixed(2)} and is free for orders of €${FREE_SHIPPING_THRESHOLD} or more. The delivery time is ${levertijdTekst(undefined, "en")}. You have a 14-day cooling-off period.`,
 })
 
 const CAT6_10G =
-  "CAT6 runs at 1 Gbps. Over short distances, up to about 55 metres, the CAT6 standard can also handle up to 10 Gbps, if the devices on both ends support it. Our CAT6 cables are rated up to 1000 Mbps: use that figure when you choose."
+  "CAT6 delivers 1 Gbps. Over short distances, up to about 55 metres, the CAT6 standard can also handle up to 10 Gbps, if the devices at both ends support it. Our CAT6 cables are rated for up to 1000 Mbps: use that figure when you choose."
 
 const LENGTES = "0.5, 1, 1.5, 2, 3, 5, 10, 15, 20, 25 and 30 metres"
 const LENGTE_TIP =
@@ -22,7 +22,7 @@ const RJ45_VRAAG: CategoryFaq = {
 }
 const HERTZ_VRAAG: CategoryFaq = {
   q: "What is the difference between 4K 30Hz and 4K 60Hz?",
-  a: "The resolution is the same (4K). The difference is the number of frames per second: 30 or 60. At 60Hz, the mouse, sport and games move more smoothly. You only get this if your source and your display also support it.",
+  a: "The resolution is the same (4K). The difference is the number of frames per second: 30 or 60. At 60Hz, mouse movements, sport and games look smoother. You only get this if your source and your display also support it.",
 }
 const DRIVER_VRAAG: CategoryFaq = {
   q: "Do I need software or drivers?",
@@ -64,7 +64,7 @@ export const enCategories: Record<string, CategoryContent> = {
         heading: "Choosing the right length",
         paragraphs: [
           "Measure the route the cable will take, so along the skirting board and around corners, not in a straight line. Then choose the next length up: a cable that is pulled tight puts strain on the plugs.",
-          "Is a cable just too short? With a 1 to 1 coupler you can join two network cables together.",
+          "Is a cable slightly too short? With a 1 to 1 coupler you can join two network cables together.",
         ],
       },
     ],
@@ -175,7 +175,7 @@ export const enCategories: Record<string, CategoryContent> = {
         heading: "When is CAT6 enough?",
         paragraphs: [
           "Our CAT6 cables support speeds up to 1000 Mbps (1 Gbps). For internet, streaming, gaming, video calls and working from home, that is a logical choice.",
-          "The speed you actually get depends on your equipment and your internet subscription. If you want more room than 1 Gbps, look at CAT7 or CAT8.",
+          "The speed you actually get depends on your equipment and your internet subscription. If you want more headroom than 1 Gbps, look at CAT7 or CAT8.",
         ],
       },
       {
@@ -278,7 +278,7 @@ export const enCategories: Record<string, CategoryContent> = {
       },
       RJ45_VRAAG,
       {
-        q: "What can I do if the cable is just too short?",
+        q: "What can I do if the cable is slightly too short?",
         a: "With a 1 to 1 RJ45 coupler you can join two network cables together. You do not need a power supply or software.",
       },
       verzendVraag("cable"),
@@ -305,7 +305,7 @@ export const enCategories: Record<string, CategoryContent> = {
       {
         heading: "1 to 1 or 1 to 2?",
         items: [
-          "1 to 1: joins two network cables into one longer cable. Handy if an Ethernet cable is just too short.",
+          "1 to 1: joins two network cables into one longer cable. Handy if an Ethernet cable is slightly too short.",
           "1 to 2: a compact RJ45 connection for cable management. Please note: this is not a network switch and does not turn one internet port into two simultaneous internet connections.",
         ],
       },
@@ -564,7 +564,7 @@ export const enCategories: Record<string, CategoryContent> = {
       {
         heading: "Check resolution, hertz and direction",
         paragraphs: [
-          "Each product states the highest picture it supports, such as 4K 30Hz or 4K 60Hz. Your computer and your display must support that too.",
+          "Each product shows the highest picture quality it supports, such as 4K 30Hz or 4K 60Hz. Your computer and your display must support that too.",
           "The cables work in one direction: from the computer to the display. So check which end is DisplayPort and which end is HDMI or VGA.",
         ],
       },

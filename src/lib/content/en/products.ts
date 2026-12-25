@@ -144,7 +144,7 @@ const KOPPELSTUK_1_NAAR_2: LocalProductText = {
       "Supplied as a set of 2 pieces.",
     ],
     [
-      "This product is not a switch, router or amplifier.",
+      "This product is not a switch, router or signal booster.",
       "To get two devices online at the same time, use a network switch.",
       "The final speed depends on your cables, devices and subscription.",
       "Check that the RJ45 plugs are firmly clicked into place.",
@@ -170,7 +170,7 @@ const KOPPELSTUK_1_NAAR_2: LocalProductText = {
   faq: [
     {
       q: "Can I use this to get two devices online at the same time on one port?",
-      a: "No. This coupler is not a network switch, router or amplifier. It does not turn one internet port into two simultaneous internet connections. To connect two devices by cable at the same time, use a network switch.",
+      a: "No. This coupler is not a network switch, router or signal booster. It does not turn one internet port into two simultaneous internet connections. To connect two devices by cable at the same time, use a network switch.",
     },
     {
       q: "So what do you use a 1 to 2 coupler for?",
@@ -201,7 +201,7 @@ const anderePoortVraag = (wat: Wat): CategoryFaq => ({
 })
 const HZ_30_VRAAG: CategoryFaq = {
   q: "What does 4K 30Hz mean?",
-  a: "Your display receives a 4K picture at 30 frames per second. With the 4K 60Hz version it is 60, so the mouse, sport and games move more smoothly. You only get 4K 30Hz if your source and your display support it.",
+  a: "Your display receives a 4K picture at 30 frames per second. With the 4K 60Hz version it is 60, so mouse movements, sport and games look smoother. You only get 4K 30Hz if your source and your display support it.",
 }
 const hz60Vraag = (wat: Wat, metKabel: boolean): CategoryFaq => ({
   q: `Will I always get 4K 60Hz with this ${wat}?`,

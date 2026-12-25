@@ -6,6 +6,8 @@ import { enProducts } from "@lib/content/en/products"
 import { frProducts, type LocalProductText } from "@lib/content/fr/products"
 import { localSpaces } from "./spaces"
 import type { Lang } from "./markets"
+import { titleParts, translateTitle } from "./titles"
+import { getProductSpecs } from "@lib/util/product-specs"
 
 const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
   // CONCEPT: nog niet nagelezen door een Franstalige.
@@ -36,7 +38,7 @@ const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
     cat6: "CAT6",
     cat7: "CAT7",
     cat8: "CAT8",
-    "audio-video": "Audio and video",
+    "audio-video": "Audio & Video",
     displayport: "DisplayPort",
     "displayport-naar-hdmi": "DisplayPort to HDMI",
     "mini-displayport": "Mini DisplayPort",
@@ -82,12 +84,27 @@ type WithItems = { items?: { title?: string | null; product_title?: string | nul
 export function localItems<T extends WithItems | null>(order: T, lang: Lang): T {
   if (lang === "nl" || !order?.items) return order
   const items = order.items.map((i) => {
-    const title = PRODUCTS[lang]?.[i.product_handle ?? ""]?.title
+    const title = PRODUCTS[lang]?.[i.product_handle ?? ""]?.title ?? translateTitle(i.product_title ?? "", lang)
     if (!title) return i
     // title is de productnaam, tenzij de regel een eigen variantnaam heeft
     return { ...i, product_title: title, title: i.title === i.product_title ? title : i.title }
   })
   return { ...order, items }
+}
+
+/**
+ * Product zonder eigen vertaling: naam per deel vertaald. De Nederlandse omschrijving valt weg; in de
+ * plaats komen dezelfde kenmerken als lijstje. De specificaties komen uit de Nederlandse titel.
+ */
+function fromTitle(p: HttpTypes.StoreProduct, lang: Lang) {
+  const parts = titleParts(p.title ?? "", lang)
+  if (!parts) return {}
+  const spec = Object.fromEntries(getProductSpecs(p).map((s) => [s.label.toLowerCase(), s.value]))
+  return {
+    title: parts.join(" - "),
+    ...(p.description ? { description: `<ul>${parts.map((d) => `<li>${d}</li>`).join("")}</ul>` } : {}),
+    metadata: { ...p.metadata, ...spec },
+  }
 }
 
 /** Product met vertaalde titel, omschrijving en categorienamen. */
@@ -96,7 +113,7 @@ export function localProduct<T extends HttpTypes.StoreProduct>(p: T, lang: Lang)
   const own = PRODUCTS[lang]?.[p.handle ?? ""]
   return {
     ...p,
-    ...(own ? localSpaces({ title: own.title, ...(p.description ? { description: own.description } : {}) }, lang) : {}),
+    ...(own ? localSpaces({ title: own.title, ...(p.description ? { description: own.description } : {}) }, lang) : fromTitle(p, lang)),
     ...(p.categories ? { categories: p.categories.map((c) => localCategory(c, lang)) } : {}),
   }
 }

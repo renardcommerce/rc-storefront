@@ -8,7 +8,7 @@ const LONGUEURS = "0,5, 1, 1,5, 2, 3, 5, 10, 15, 20, 25 et 30 mètres"
 const CAT6_10G_NORME =
   "Le CAT6 atteint 1 Gbps. Sur une courte distance, jusqu'à environ 55 mètres, la norme CAT6 permet aussi d'aller jusqu'à 10 Gbps, si les appareils des deux côtés le prennent en charge."
 const CAT6_10G_NOS_CABLES =
-  "Nos câbles CAT6 sont indiqués jusqu'à 1000 Mbps : basez votre choix sur cette valeur."
+  "Nos câbles CAT6 sont spécifiés jusqu'à 1000 Mbps : basez votre choix sur cette valeur."
 
 export const frGuides: Record<string, ContentPage> = {
   "welke-netwerkkabel-heb-ik-nodig": {
@@ -29,7 +29,7 @@ export const frGuides: Record<string, ContentPage> = {
         type: "ul",
         items: [
           "CAT6 : jusqu'à 1000 Mbps. Pour Internet, le streaming, les jeux et le télétravail.",
-          "CAT7 : jusqu'à 10 Gbps. Pour ceux qui veulent plus de marge que 1 Gbps.",
+          "CAT7 : jusqu'à 10 Gbps. Pour ceux qui veulent de la marge au-delà de 1 Gbps.",
           "CAT8 : jusqu'à 40 Gbps. Le câble le plus rapide de notre gamme.",
         ],
       },
@@ -56,7 +56,7 @@ export const frGuides: Record<string, ContentPage> = {
       },
       {
         type: "p",
-        text: "Un câble trop tendu tire sur les connecteurs et sur les ports de vos appareils. Mieux vaut un demi-mètre de trop que dix centimètres de moins. Les câbles sont prévus pour l'intérieur.",
+        text: "Un câble trop tendu tire sur les connecteurs et sur les ports de vos appareils. Mieux vaut un câble trop long d'un demi-mètre que trop court de dix centimètres. Les câbles sont prévus pour l'intérieur.",
       },
       { type: "h", text: "Choisir rapidement" },
       {
@@ -151,13 +151,13 @@ export const frGuides: Record<string, ContentPage> = {
   },
 
   "netwerkkabel-verlengen": {
-    title: "Prolonger un câble réseau : l'utilité d'un coupleur",
+    title: "Prolonger un câble réseau : comment fonctionne un coupleur",
     description:
       "Câble réseau trop court ? Un coupleur RJ45 relie deux câbles l'un à l'autre. Voici comment faire, et la différence entre 1 vers 1 et 1 vers 2.",
     blocks: [
       {
         type: "p",
-        text: "Votre câble Internet est juste trop court, ou le téléviseur a changé de côté dans la pièce. Vous avez alors deux possibilités : poser un câble plus long, ou prolonger le câble existant avec un coupleur. La deuxième solution est vite faite : enclenchez les câbles, c'est prêt.",
+        text: "Votre câble Internet est un peu trop court, ou le téléviseur a changé de côté dans la pièce. Vous avez alors deux possibilités : poser un câble plus long, ou prolonger le câble existant avec un coupleur. La deuxième solution est vite faite : enclenchez les câbles, c'est prêt.",
       },
       { type: "h", text: "Comment prolonger un câble réseau" },
       {
@@ -182,7 +182,7 @@ export const frGuides: Record<string, ContentPage> = {
       },
       {
         type: "p",
-        text: "Nos coupleurs sont compacts et noirs, et sont livrés par lot de 2 pièces. C'est pratique pour un deuxième endroit dans la maison ou comme réserve. Ils sont conçus pour les câbles réseau RJ45 standard ; tous nos câbles CAT6, CAT7 et CAT8 s'y branchent.",
+        text: "Nos coupleurs sont compacts et noirs, et sont livrés par lot de 2 pièces. C'est pratique pour un deuxième endroit dans la maison ou pour en garder un en réserve. Ils sont conçus pour les câbles réseau RJ45 standard ; tous nos câbles CAT6, CAT7 et CAT8 s'y branchent.",
       },
       { type: "h", text: "1 vers 1 ou 1 vers 2 ?" },
       {
@@ -202,7 +202,7 @@ export const frGuides: Record<string, ContentPage> = {
         type: "ul",
         items: [
           "Placez le coupleur à un endroit accessible, par exemple derrière le meuble TV ou dans l'armoire du modem.",
-          "Prenez le deuxième câble un peu plus long que nécessaire, pour que les connecteurs ne soient pas sous tension.",
+          "Prenez le deuxième câble un peu plus long que nécessaire, pour qu'il ne tire pas sur les connecteurs.",
           "Pour le deuxième câble, choisissez de préférence la même catégorie que le premier. La connexion fonctionne à la vitesse du câble le plus lent.",
         ],
       },
@@ -256,8 +256,8 @@ export const frGuides: Record<string, ContentPage> = {
       {
         type: "ul",
         items: [
-          "Le câble reçoit une place fixe près de votre bureau, de votre routeur ou de votre switch.",
-          "Vous reliez des équipements réseau placés côte à côte, comme un routeur avec un switch ou un point d'accès.",
+          "Le câble a une place fixe près de votre bureau, de votre routeur ou de votre switch.",
+          "Vous reliez des équipements réseau regroupés au même endroit, comme un routeur avec un switch ou un point d'accès.",
           "Vous voulez du CAT8 : le câble rond existe en CAT8, en noir.",
         ],
       },
@@ -281,7 +281,7 @@ export const frGuides: Record<string, ContentPage> = {
           "Mesurez le trajet réel du câble, donc le long de la plinthe et dans les angles, et prenez la première longueur au-dessus.",
           "Évitez les plis serrés et veillez à ce que le câble ne soit coincé nulle part.",
           "Ne laissez pas le câble longtemps sous une porte ou sous des meubles lourds.",
-          "Veillez à ce que les connecteurs ne soient pas sous tension.",
+          "Veillez à ce que le câble ne tire pas sur les connecteurs.",
           "Les câbles sont prévus pour l'intérieur.",
         ],
       },
@@ -305,7 +305,7 @@ export const frGuides: Record<string, ContentPage> = {
         items: [
           "Câble : DisplayPort mâle vers HDMI mâle. Un seul câble de votre PC à votre écran.",
           "Adaptateur compact : DisplayPort mâle vers HDMI femelle. Un petit raccord dans lequel vous branchez votre propre câble HDMI.",
-          "Câble adaptateur : les mêmes connexions que l'adaptateur, avec un petit câble court et souple entre les deux.",
+          "Câble adaptateur : les mêmes connexions que l'adaptateur, avec un morceau de câble court et souple entre les deux.",
         ],
       },
       { type: "h", text: "Quand choisir un câble ?" },
@@ -469,7 +469,7 @@ export const frGuides: Record<string, ContentPage> = {
       { type: "h", text: "Câble ou adaptateur : qu'est-ce qui est plus pratique ?" },
       {
         type: "p",
-        text: "Avec un câble, tout est prêt en une fois : DisplayPort dans votre ordinateur portable ou PC, HDMI dans l'écran. Un adaptateur est pratique si vous avez déjà un câble HDMI, ou si un câble HDMI fixe sort du projecteur ou du bureau. Le câble adaptateur a un petit câble court et souple. Il y a donc moins de pression sur le port de votre ordinateur portable qu'avec un bloc rigide.",
+        text: "Avec un câble, tout est prêt en une fois : DisplayPort dans votre ordinateur portable ou PC, HDMI dans l'écran. Un adaptateur est pratique si vous avez déjà un câble HDMI, ou si un câble HDMI fixe sort du projecteur ou du bureau. Le câble adaptateur a un morceau de câble court et souple. Il y a donc moins de pression sur le port de votre ordinateur portable qu'avec un bloc rigide.",
       },
       { type: "h", text: "4K 30Hz ou 4K 60Hz ?" },
       {
@@ -534,7 +534,7 @@ export const frGuides: Record<string, ContentPage> = {
       { type: "h", text: "3. 4K 30Hz ou 4K 60Hz ?" },
       {
         type: "p",
-        text: "La résolution est 4K dans les deux cas. La différence est le nombre d'images par seconde : 30 ou 60. À 60Hz, la souris, le sport et les jeux sont plus fluides. Le câble adaptateur pour la 4K 60Hz a une gaine en nylon solide et souple.",
+        text: "La résolution est la même dans les deux cas : 4K. La différence est le nombre d'images par seconde : 30 ou 60. À 60Hz, la souris, le sport et les jeux sont plus fluides. Le câble adaptateur pour la 4K 60Hz a une gaine en nylon solide et souple.",
       },
       {
         type: "p",
@@ -701,7 +701,7 @@ export const frGuides: Record<string, ContentPage> = {
         type: "ul",
         items: [
           "CAT6 : jusqu'à 1000 Mbps. Pour Internet, le streaming, les jeux et le télétravail.",
-          "CAT7 : jusqu'à 10 Gbps. Pour ceux qui veulent plus de marge que 1 Gbps.",
+          "CAT7 : jusqu'à 10 Gbps. Pour ceux qui veulent de la marge au-delà de 1 Gbps.",
           "CAT8 : jusqu'à 40 Gbps. Le câble le plus rapide de notre gamme.",
         ],
       },
@@ -762,10 +762,10 @@ export const frGuides: Record<string, ContentPage> = {
         type: "p",
         text: "Sous Windows, appuyez sur la touche Windows et P. Choisissez « Dupliquer » pour voir la même image sur les deux écrans, ou « Étendre » pour un écran supplémentaire. Si « Écran du PC uniquement » est sélectionné, le deuxième écran reste noir.",
       },
-      { type: "h", text: "6. La résolution ou la fréquence est-elle trop élevée ?" },
+      { type: "h", text: "6. La résolution ou le taux de rafraîchissement est-il trop élevé ?" },
       {
         type: "p",
-        text: "Si l'image disparaît ou clignote, réduisez la résolution ou la fréquence dans les paramètres d'affichage, par exemple de 60Hz à 30Hz. Votre PC, l'écran et le câble doivent tous les trois prendre en charge ce réglage. Un câble 4K 30Hz n'atteint pas la 4K 60Hz. L'image maximale est indiquée pour chaque produit.",
+        text: "Si l'image disparaît ou clignote, réduisez la résolution ou le taux de rafraîchissement dans les paramètres d'affichage, par exemple de 60Hz à 30Hz. Votre PC, l'écran et le câble doivent tous les trois prendre en charge ce réglage. Un câble 4K 30Hz n'atteint pas la 4K 60Hz. L'image maximale est indiquée pour chaque produit.",
       },
       { type: "h", text: "7. Trouvez l'élément en cause" },
       {
@@ -799,11 +799,11 @@ export const frGuides: Record<string, ContentPage> = {
   "maximale-lengte-netwerkkabel": {
     title: "Quelle longueur maximale pour un câble réseau ?",
     description:
-      "Selon la norme, une liaison réseau peut mesurer 100 mètres. À haute vitesse, c'est moins. Par catégorie, avec des conseils pour aller plus loin.",
+      "Selon la norme, une liaison réseau peut mesurer jusqu'à 100 mètres. À haute vitesse, c'est moins. Par catégorie, avec des conseils pour aller plus loin.",
     blocks: [
       {
         type: "p",
-        text: "Selon la norme, une liaison réseau avec un câble en cuivre peut mesurer 100 mètres au maximum. Cela vaut pour tout le trajet entre deux appareils, donc du routeur au PC, y compris tous les éléments intermédiaires. Dans une maison ordinaire, vous n'y arrivez presque jamais.",
+        text: "Selon la norme, une liaison réseau avec un câble en cuivre peut mesurer 100 mètres au maximum. Cela vaut pour tout le trajet entre deux appareils, donc du routeur au PC, y compris tous les éléments intermédiaires. Dans une maison ordinaire, vous n'atteignez presque jamais cette longueur.",
       },
       { type: "h", text: "Plus c'est rapide, plus c'est court" },
       {
@@ -879,7 +879,7 @@ export const frGuides: Record<string, ContentPage> = {
       { type: "h", text: "À quoi sert alors un coupleur 1 vers 2 ?" },
       {
         type: "p",
-        text: "Il sert à laisser les câbles bien en place. Par exemple, vous avez un ordinateur portable et une console au même endroit, et vous ne les utilisez jamais en même temps avec le câble. Vous n'avez alors plus à vous glisser derrière le meuble. Le coupleur n'a besoin ni d'alimentation ni de logiciel.",
+        text: "Il sert à laisser les câbles bien en place. Par exemple, vous avez un ordinateur portable et une console au même endroit, et vous ne les utilisez jamais en même temps avec le câble. Vous n'avez alors pas à vous glisser chaque fois derrière le meuble. Le coupleur n'a besoin ni d'alimentation ni de logiciel.",
       },
       { type: "h", text: "Quelle solution vous convient ?" },
       {
@@ -902,12 +902,12 @@ export const frGuides: Record<string, ContentPage> = {
       },
       {
         type: "p",
-        text: "Les appareils se partagent la vitesse de ce câble unique vers votre routeur. Pour naviguer, regarder des vidéos et jouer à la maison, cela ne pose généralement pas de problème. Nous ne proposons pas de switch ; les câbles réseau pour le raccorder, si.",
+        text: "Les appareils se partagent la vitesse de ce câble unique vers votre routeur. Pour naviguer, regarder des vidéos et jouer à la maison, cela ne pose généralement pas de problème. Les switchs ne font pas partie de notre gamme ; les câbles réseau pour les raccorder, oui.",
       },
       { type: "h", text: "À vérifier avant l'achat" },
       {
         type: "p",
-        text: "Les coupleurs sont souvent appelés répartiteurs. Ce mot ne dit pas si vous obtenez deux connexions. Lisez donc toujours la description. Chez nous, c'est indiqué : le coupleur 1 vers 2 n'est pas un switch réseau. Il est livré par 2 pièces, en noir.",
+        text: "Les coupleurs sont souvent appelés répartiteurs. Ce mot ne dit pas si vous obtenez deux connexions. Lisez donc toujours la description. Chez nous, c'est indiqué : le coupleur 1 vers 2 n'est pas un switch réseau. Il est livré par lot de 2 pièces, en noir.",
       },
       { type: "link", text: "Voir les coupleurs", href: "/categories/rj45-koppelstukken" },
       { type: "link", text: "Voir tous les câbles réseau", href: "/categories/netwerkkabels", variant: "secondary" },
@@ -975,7 +975,7 @@ export const frGuides: Record<string, ContentPage> = {
         type: "ul",
         items: [
           "Suivez les bords de la pièce : le long de la plinthe, derrière les armoires et le meuble TV.",
-          "Faites plutôt un détour que de traverser un passage.",
+          "Mieux vaut faire un détour que traverser un passage.",
           "Gardez les connecteurs accessibles, pour pouvoir changer d'appareil plus tard.",
         ],
       },
@@ -1056,7 +1056,7 @@ export const frGuides: Record<string, ContentPage> = {
         type: "p",
         text: "La plupart des ordinateurs le font, mais pas tous. C'est indiqué dans le mode d'emploi de votre ordinateur ou de votre carte graphique. Si ce n'est pas possible, utilisez la sortie audio de votre ordinateur pour des enceintes séparées.",
       },
-      { type: "h", text: "6. Écartez le câble" },
+      { type: "h", text: "6. Vérifiez si le câble est en cause" },
       {
         type: "p",
         text: "Testez l'écran avec un autre appareil, ou le câble sur un autre écran avec haut-parleurs. Vous saurez ainsi quel élément est en cause. Avec un adaptateur, essayez aussi un autre câble HDMI. Si vous avez acheté le câble ou l'adaptateur chez nous et qu'il ne transmet le son nulle part, contactez-nous.",

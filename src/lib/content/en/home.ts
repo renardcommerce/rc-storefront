@@ -22,7 +22,7 @@ export const EN_HOME_INTRO: HomeIntro = {
     {
       label: "Audio & Video",
       href: "/categories/audio-video",
-      text: "Cables and adapters for your monitor: from DisplayPort to HDMI, VGA or DisplayPort, and from Mini DisplayPort to HDMI.",
+      text: "Cables and adapters for your display: from DisplayPort to HDMI, VGA or DisplayPort, and from Mini DisplayPort to HDMI.",
       links: [
         { label: "DisplayPort", href: "/categories/displayport" },
         { label: "DisplayPort to HDMI", href: "/categories/displayport-naar-hdmi" },

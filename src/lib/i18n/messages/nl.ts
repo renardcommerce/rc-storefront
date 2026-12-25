@@ -182,6 +182,7 @@ export const nl = {
   "content.moreInfo": "Meer informatie",
   "content.guides": "Kennisbank",
   "content.legal": "Juridisch",
+  "content.dutchPrevails": "Bij verschil is de Nederlandse tekst leidend.",
   "content.moreGuides": "Meer uit de kennisbank",
   "page.suffix": "pagina {nr}",
   "nav.home": "Home",

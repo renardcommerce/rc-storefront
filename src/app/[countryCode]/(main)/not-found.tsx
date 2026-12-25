@@ -1,3 +1,4 @@
+import LocalTitle from "@modules/i18n/local-title"
 import T from "@modules/i18n/t"
 import { Metadata } from "next"
 
@@ -21,6 +22,7 @@ export default function NotFound() {
       text={<T k="notFound.text" />}
       testId="not-found-page"
     >
+      <LocalTitle k="notFound.eyebrow" />
       <LocalizedClientLink href="/store" className={primaryButtonClass}><T k="nav.allProducts" />
       </LocalizedClientLink>
       <LocalizedClientLink href="/" className={secondaryButtonClass}>

@@ -1,7 +1,6 @@
 // CONCEPT: Engelse klantenservice- en juridische teksten, nog niet nagelezen door een moedertaalspreker. Niet juridisch gecontroleerd: niet publiceren zonder controle.
 // Zelfde slugs, volgorde en blokken als CONTENT_PAGES in ../pages.ts. Wijzigt daar een tekst, wijzig hem dan ook hier.
 // Herroepingsteksten volgen de Engelse tekst van bijlage I bij Richtlijn 2011/83/EU waar de Nederlandse bron dat ook doet.
-// Bewuste afwijking van de bron: de FAQ en artikel 6 van de voorwaarden noemen alle actieve betaalmethoden, niet alleen iDEAL.
 import { levertijdTekst } from "../../util/levering"
 import {
   COMPANY,
@@ -17,7 +16,6 @@ const BUTTON = "Withdraw from contract here"
 
 // Alle betaalmethoden die live actief zijn. Verandert dat in Mollie, pas het dan hier aan.
 const PAYMENT_METHODS = "iDEAL, Bancontact, credit card, PayPal, Apple Pay and Google Pay"
-const PAYMENT_NOTE = "The methods available to you are shown at checkout; Apple Pay and Google Pay depend on your device."
 
 const companyBlock: ContentBlock = {
   type: "ul",
@@ -53,11 +51,11 @@ export const enPages: Record<string, ContentPage> = {
       { type: "h", text: "What is the delivery time?" },
       { type: "p", text: `The delivery time is ${DELIVERY_TIME}. As soon as your parcel is on its way, you will receive a message from us.` },
       { type: "h", text: "How can I pay?" },
-      { type: "p", text: `You can pay with ${PAYMENT_METHODS}. ${PAYMENT_NOTE}` },
+      { type: "p", text: `You can pay with ${PAYMENT_METHODS}. The methods available on your device are shown at checkout.` },
       { type: "h", text: "Can I return my order?" },
       { type: "p", text: `Yes. You have a cooling-off period of 14 days from receipt of your order. You bear the cost of returning the goods. You can withdraw online using the "${BUTTON}" button on the Withdraw from an order page or with your order in your account. The Returns and withdrawal page explains exactly how it works. The return address is ${RETURN_ADDRESS}.` },
       { type: "h", text: "What if my product is defective?" },
-      { type: "p", text: "Contact us, preferably with your order number and a photo. Under Dutch law you have a legal guarantee: a product must work as you can reasonably expect it to." },
+      { type: "p", text: "Contact us, preferably with your order number and a photo. Under Dutch law you have a legal guarantee of conformity: a product must work as you can reasonably expect it to." },
     ],
   },
   contact: {
@@ -104,17 +102,17 @@ export const enPages: Record<string, ContentPage> = {
       { type: "p", text: `Send the product back as soon as possible, and no later than 14 days after the day on which you withdrew from the contract. You are in time if you send the product before those 14 days have expired. Returns (from the Netherlands and Belgium) go to: ${RETURN_ADDRESS}. Include your order number or return number in or on the parcel. Do not send returns to our correspondence address in Fochteloo.` },
       { type: "link", text: "Register a return in your account", href: "/account/orders", variant: "secondary" },
       { type: "h", text: "Cost of returning the product" },
-      { type: "p", text: "You bear the direct cost of returning the product. Preferably send your parcel with tracking and keep the proof of postage." },
+      { type: "p", text: "You bear the direct cost of returning the product. We recommend sending your parcel with tracking and keeping the proof of postage." },
       { type: "h", text: "Refund" },
       { type: "p", text: "If you withdraw from the contract, we will refund all payments you have made up to that point, including the cost of standard delivery. We will do this as soon as possible, and no later than 14 days after we receive your withdrawal. If you chose a more expensive type of delivery than the least expensive standard delivery we offer, we will not refund those extra costs. We will refund you using the same payment method you used to pay, unless you expressly agree to something else; you will not be charged any fees for the refund. We may withhold the refund until we have received the product back or until you have supplied evidence of having sent it back, whichever is the earliest." },
       { type: "h", text: "Condition of the product" },
-      { type: "p", text: "You may unpack and inspect the product as you would in a shop, to establish its nature, characteristics and functioning. You are only liable for any diminished value that results from using the product more than is necessary for this. Preferably send the product back in its original packaging." },
+      { type: "p", text: "You may unpack and inspect the product as you would in a shop, to establish its nature, characteristics and functioning. You are only liable for any diminished value that results from using the product more than is necessary for this. If possible, send the product back in its original packaging." },
       { type: "h", text: "Defective product" },
-      { type: "p", text: "Have you received a defective or incorrect product? Contact us. Under Dutch law you are always entitled to a product that works as you can reasonably expect it to (legal guarantee). This is separate from your cooling-off period." },
+      { type: "p", text: "Have you received a defective or incorrect product? Contact us. Under Dutch law you are always entitled to a product that works as you can reasonably expect it to (legal guarantee of conformity). This is separate from your cooling-off period." },
     ],
   },
   "modelformulier-herroeping": {
-    title: "Withdrawal form",
+    title: "Model withdrawal form",
     description: `The statutory model form for withdrawing from your purchase at ${COMPANY.brand}. Print it or save it as a PDF.`,
     blocks: [
       { type: "p", text: "Only complete and return this form if you wish to withdraw from the contract. You do not have to use this form: you can also withdraw online or send an ordinary email." },
@@ -153,13 +151,13 @@ export const enPages: Record<string, ContentPage> = {
       { type: "h", text: "5. The contract" },
       { type: "p", text: "The contract is concluded as soon as you have placed your order. You will receive confirmation of this by email. We may refuse an order if there is a valid reason to do so, for example if a product is no longer available; in that case we will refund any amounts already paid." },
       { type: "h", text: "6. Payment" },
-      { type: "p", text: `You pay when you place your order. You can pay with ${PAYMENT_METHODS}. ${PAYMENT_NOTE} Payments are processed by our payment service provider Mollie. We do not see or receive your full bank or card details.` },
+      { type: "p", text: `You pay when you place your order. You can pay with ${PAYMENT_METHODS}. The available payment methods are shown at checkout. Payments are processed by our payment service provider Mollie. We do not see or receive your full bank or card details.` },
       { type: "h", text: "7. Delivery" },
       { type: "p", text: `We deliver to consumers in the Netherlands and Belgium, to the address you provide with your order. The delivery time is ${DELIVERY_TIME}. If we cannot deliver within the agreed or statutory period, we will let you know. The risk of damage or loss passes to you at the moment you receive the product.` },
       { type: "h", text: "8. Right of withdrawal (cooling-off period)" },
       { type: "p", text: `You can withdraw from the contract within 14 days of receiving the product without giving any reason. You can do this online using the "${BUTTON}" button (on the Withdraw from an order page and with your order in your account), by email or by post, using the model withdrawal form if you wish. After withdrawing online, you will immediately receive an acknowledgement of receipt by email. You must send the product back within 14 days of your withdrawal to ${RETURN_ADDRESS}. You bear the direct cost of returning the product. We will refund the purchase price, including the cost of standard delivery, no later than 14 days after we receive your withdrawal; we may wait until we have received the product back or you have supplied evidence of having sent it back. The full procedure is set out on the Returns and withdrawal page.` },
       { type: "h", text: "9. Guarantee" },
-      { type: "p", text: "Our products conform to the contract and to what you can reasonably expect. Your legal guarantee under Dutch law always remains in force." },
+      { type: "p", text: "Our products conform to the contract and to what you can reasonably expect. Your legal guarantee of conformity under Dutch law always remains in force." },
       { type: "h", text: "10. Complaints" },
       { type: "p", text: `If you have a complaint, report it as soon as possible after discovering the problem, preferably by email to ${COMPANY.email}. If we cannot resolve it together, you can bring the matter before the competent court.` },
       { type: "h", text: "11. Personal data" },
@@ -173,7 +171,7 @@ export const enPages: Record<string, ContentPage> = {
     description: `How ${COMPANY.brand} handles your personal data.`,
     blocks: [
       { type: "p", text: "We handle your personal data with care and comply with the General Data Protection Regulation (GDPR). Below you can read which data we process, why, for how long and with whom we share it." },
-      { type: "h", text: "Controller" },
+      { type: "h", text: "Data controller" },
       companyBlock,
       { type: "h", text: "Which data we process" },
       { type: "ul", items: [

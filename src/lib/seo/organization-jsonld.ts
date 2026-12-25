@@ -1,5 +1,6 @@
 import { COMPANY } from "../content/pages"
 import { returnPolicyJsonLd } from "./product-jsonld"
+import { liveLangs } from "../i18n/markets"
 
 // schema.org Organization en WebSite voor de homepage. Puur, zodat het testbaar is.
 // - Organization: het bedrijf (Renard Commerce, KvK) met RC Choice als merk. Dezelfde @id en
@@ -41,7 +42,7 @@ export function organizationJsonLd(baseUrl: string) {
       contactType: "customer service",
       email: COMPANY.email,
       areaServed: ["NL", "BE"],
-      availableLanguage: "nl",
+      availableLanguage: liveLangs(),
     },
     hasMerchantReturnPolicy: returnPolicyJsonLd(["NL", "BE"]),
   }
@@ -55,7 +56,7 @@ export function websiteJsonLd(baseUrl: string) {
     "@id": `${base}/#website`,
     name: SITE_NAME,
     url: base,
-    inLanguage: "nl",
+    inLanguage: liveLangs(),
     publisher: { "@id": ORGANIZATION_ID },
   }
 }

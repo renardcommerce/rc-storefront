@@ -3,7 +3,7 @@ import { levertijdTekst } from "@lib/util/levering"
 import { getLang } from "@lib/i18n/server"
 import {
   FREE_SHIPPING_THRESHOLD,
-  SHIPPING_COST_TEXT,
+  SHIPPING_COST_TEXTS,
 } from "@lib/util/shipping"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Clock, RotateCcw, Truck } from "lucide-react"
@@ -16,7 +16,7 @@ const DeliveryBlock = () => {
     {
       icon: Truck,
       title: t("usp.freeShipping", { bedrag: FREE_SHIPPING_THRESHOLD }),
-      text: t("delivery.cost", { kosten: SHIPPING_COST_TEXT }),
+      text: t("delivery.cost", { kosten: SHIPPING_COST_TEXTS[getLang()] }),
     },
     {
       icon: Clock,
