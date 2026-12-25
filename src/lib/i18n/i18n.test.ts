@@ -24,12 +24,19 @@ import { fr } from "./messages/fr"
 import { nl } from "./messages/nl"
 import { frSpaces, frSpacesDeep } from "./spaces"
 
-const alles = activeMarkets(["fr", "en"])
+const alles = activeMarkets([])
+// Zo stond het vóór de livegang van Frans en Engels; terugzetten moet blijven werken.
+const concept = MARKETS.map((m) => (m.lang === "nl" ? m : { ...m, status: "concept" as const }))
 
-test("zonder instelling bestaan alleen /nl en /be", () => {
-  assert.deepEqual(activeMarkets([]).map((m) => m.code), ["nl", "be"])
-  assert.equal(marketFor("fr", activeMarkets([])), null)
-  assert.equal(languageChoices("nl", activeMarkets([])).length, 1)
+test("live: /nl, /be, /fr en /en", () => {
+  assert.deepEqual(alles.map((m) => m.code), ["nl", "be", "fr", "en"])
+})
+
+test("een taal in concept bestaat alleen als de preview hem noemt", () => {
+  assert.deepEqual(activeMarkets([], concept).map((m) => m.code), ["nl", "be"])
+  assert.deepEqual(activeMarkets(["fr"], concept).map((m) => m.code), ["nl", "be", "fr"])
+  assert.equal(marketFor("fr", activeMarkets([], concept)), null)
+  assert.equal(languageChoices("nl", activeMarkets([], concept)).length, 1)
 })
 
 test("elke code staat er één keer in en hoort bij NL of BE", () => {
@@ -89,8 +96,8 @@ test("na het adres: Nederlands volgt het land, Frans blijft Frans", () => {
     for (const hier of ["nl", "be", null, undefined, "", "xx"]) assert.equal(marketForCountry(hier, land, alles), land)
     assert.equal(marketForCountry("fr", land, alles), "fr")
     assert.equal(marketForCountry("en", land, alles), "en")
-    // Flag uit: een oude cookie of een verzonnen waarde verandert niets.
-    assert.equal(marketForCountry("fr", land, activeMarkets([])), land)
+    // Taal weer in concept: een oude cookie of een verzonnen waarde verandert niets.
+    assert.equal(marketForCountry("fr", land, activeMarkets([], concept)), land)
   }
 })
 

@@ -20,7 +20,9 @@ const args = Object.fromEntries(
 )
 const SHOP = (args.shop || "https://rcchoice.nl").replace(/\/$/, "")
 const API = (args.api || "https://api.rcchoice.nl").replace(/\/$/, "")
-const CC = args.country || "nl"
+const CC = args.country || "nl" // deel van het adres: nl, be, fr of en
+const LAND = { fr: "be", en: "nl" }[CC] ?? CC // land in Medusa, zie src/lib/i18n/markets.ts
+const TAAL = ["fr", "en"].includes(CC) ? CC : "nl"
 const EXPECT_INDEX = (args.index || "uit").toLowerCase() === "aan"
 const MANDJE = args.mandje
 const SLEUTEL_OPTIONEEL = args.sleutel === "optioneel"
@@ -85,7 +87,8 @@ await step("Homepage", async () => {
   const r = await http(`${SHOP}/${CC}`)
   ok(r.status === 200, `status ${r.status}`)
   ok(/<title>[^<]*RC Choice/.test(r.text), "titel zonder 'RC Choice'")
-  ok(/<html[^>]*lang="nl"/.test(r.text), "geen lang=nl")
+  if (TAAL === "nl") ok(/<html[^>]*lang="nl"/.test(r.text), "geen lang=nl")
+  else ok(r.text.includes({ fr: "Tous les produits", en: "All products" }[TAAL]), `menu niet in ${TAAL}`)
 })
 await step("Account (inlogpagina)", async () => {
   const r = await http(`${SHOP}/${CC}/account`)
@@ -127,11 +130,13 @@ await step(`Sitemap ${EXPECT_INDEX ? "gevuld (NL + BE, canonical op de shop)" : 
   ok(locs.length > 0 && locs.every((u) => u.startsWith(`${SHOP}/`)), "URL's niet allemaal op de shop (NEXT_PUBLIC_BASE_URL?)")
   const n = (k) => locs.filter((u) => u.includes(k)).length
   ok(n(`${SHOP}/nl/products/`) > 0 && n(`${SHOP}/nl/products/`) === n(`${SHOP}/be/products/`), "producten niet gelijk voor NL en BE")
+  if (TAAL !== "nl") ok(n(`${SHOP}/${CC}/products/`) === n(`${SHOP}/nl/products/`), `producten niet gelijk voor NL en ${CC.toUpperCase()}`)
   ok(n("/categories/") > 0, "geen categorieën")
   ok(/hreflang="nl-BE"/.test(r.text), "geen hreflang")
   return `${locs.length} URL's, ${n("/nl/products/")} producten, ${n("/nl/categories/")} categorieën per land`
 })
-await step(`Google-feed ${CC.toUpperCase()} ${EXPECT_INDEX ? "gevuld, gelijk aan de sitemap" : "leeg"}`, async () => {
+// De feeds zijn per land, niet per taal.
+if (TAAL === "nl") await step(`Google-feed ${CC.toUpperCase()} ${EXPECT_INDEX ? "gevuld, gelijk aan de sitemap" : "leeg"}`, async () => {
   const r = await http(`${SHOP}/feeds/google-${CC}.xml`)
   ok(r.status === 200, `status ${r.status}`)
   const links = new Set([...r.text.matchAll(/<g:link>([^<]+)<\/g:link>/g)].map((m) => m[1].replace(/&amp;/g, "&")))
@@ -154,8 +159,8 @@ const haveKey = (PK || !SLEUTEL_OPTIONEEL) && await step("Publishable key gevond
 if (haveKey) {
   await step(`Regio voor ${CC.toUpperCase()}`, async () => {
     const { regions } = await store("/store/regions")
-    region = regions.find((r) => r.countries?.some((c) => c.iso_2 === CC))
-    ok(region, `geen regio met land ${CC}`)
+    region = regions.find((r) => r.countries?.some((c) => c.iso_2 === LAND))
+    ok(region, `geen regio met land ${LAND}`)
     return `${region.name} (${region.currency_code})`
   })
   if (region) {
@@ -235,7 +240,7 @@ if (haveKey) {
   } else if (region && product) {
     await step("Winkelwagen maken + product toevoegen", async () => {
       // zoals de shop: winkelwagen meteen met verzendland (nodig voor btw)
-      ;({ cart } = await store("/store/carts", { method: "POST", body: { region_id: region.id, shipping_address: { country_code: CC } } }))
+      ;({ cart } = await store("/store/carts", { method: "POST", body: { region_id: region.id, shipping_address: { country_code: LAND } } }))
       ;({ cart } = await store(`/store/carts/${cart.id}/line-items`, { method: "POST", body: { variant_id: product.variants[0].id, quantity: 1 } }))
       ok(cart.items?.length === 1 && cart.total > 0, `totaal ${cart.total}`)
       ok(cart.tax_total > 0, "geen btw berekend")
@@ -260,7 +265,8 @@ if (haveKey) {
     await step("Checkoutpagina laadt met deze winkelwagen", async () => {
       const r = await http(`${SHOP}/${CC}/checkout?step=address`, { headers: { cookie: `_medusa_cart_id=${cart.id}` } })
       ok(r.status === 200, `status ${r.status}`)
-      ok(r.text.includes("Afrekenen") || r.text.includes("Verzendadres"), "checkout-inhoud ontbreekt")
+      const woorden = { nl: ["Afrekenen", "Verzendadres"], fr: ["Adresse de livraison"], en: ["Delivery address"] }[TAAL]
+      ok(woorden.some((w) => r.text.includes(w)), "checkout-inhoud ontbreekt")
     })
   }
 }
