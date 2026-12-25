@@ -21,14 +21,16 @@ De lagere positie komt waarschijnlijk doordat er meer pagina's meedoen; per pagi
 |---|---|---|---|---|---|
 | 1 | Productpagina's linken naar passende koopgidsen | Eigen meting: 0 van de 14 deed dat | Midden | C | Klaar (#154) |
 | 2 | Koopgidsen linken naar passende, bestelbare producten | Eigen meting: 0 van de 10 deed dat | Midden | C | Klaar (#155) |
-| 3 | Gids "DisplayPort naar HDMI: geen beeld?" (richting, juiste uitgang, losse HDMI-kabel, 30 of 60 Hz) | Search Console: 2 vertoningen; veel hulpvragen bij computermerken en forums | Hoog | C schrijft, R keurt | Concept klaar (#159) |
-| 4 | Gids "Hoe lang mag een netwerkkabel zijn?" | Terugkerende vraag; wij hebben lengtes van 0,5 tot 30 m | Midden | C schrijft, R keurt | Concept klaar (#159) |
-| 5 | Antwoord op "CAT6 snelheid" bovenaan de categorie CAT6 en in gids 2 | Search Console: 1 vertoning | Midden | C, tekst na ja van R | Voorstel |
-| 6 | Koppelstuk of splitter: een koppelstuk 1 naar 2 geeft geen twee verbindingen | Search Console: koppelstuk internetkabel; veel verwarring op forums | Midden | Staat al op de productpagina; in gids 3 duidelijker | Voorstel |
-| 7 | "Internetkabel" naast "netwerkkabel" in titel of intro van de categorie | Twee zoekopdrachten met "internet kabel"; onze categorietitel zegt alleen "Netwerkkabels" | Midden | C, tekst na ja van R | Voorstel |
+| 3 | Gids "DisplayPort naar HDMI: geen beeld?" (richting, juiste uitgang, losse HDMI-kabel, 30 of 60 Hz) | Search Console: 2 vertoningen; veel hulpvragen bij computermerken en forums | Hoog | C schrijft, R keurt | Klaar (#159) |
+| 4 | Gids "Hoe lang mag een netwerkkabel zijn?" | Terugkerende vraag; wij hebben lengtes van 0,5 tot 30 m | Midden | C schrijft, R keurt | Klaar (#159) |
+| 5 | Antwoord op "CAT6 snelheid" bovenaan de categorie CAT6 en in gids 2 | Search Console: 1 vertoning | Midden | C, tekst na ja van R | Klaar: eigen gids "Hoe snel is een CAT6-kabel?" (#167) |
+| 6 | Koppelstuk of splitter: een koppelstuk 1 naar 2 geeft geen twee verbindingen | Search Console: koppelstuk internetkabel; veel verwarring op forums | Midden | Staat al op de productpagina; in gids 3 duidelijker | Klaar: eigen gids "Netwerkkabel splitsen" (#167) |
+| 7 | "Internetkabel" naast "netwerkkabel" in titel of intro van de categorie | Twee zoekopdrachten met "internet kabel"; onze categorietitel zegt alleen "Netwerkkabels" | Midden | C, tekst na ja van R | Deels: de intro begint met "Internetkabels". De titel blijft tot 18-01-2027 (besluit R) |
 | 8 | Voorraad: 14 van de 166 producten zijn bestelbaar | Eigen productdata | Hoog | R | Open |
 | 9 | Kortere paginatitels bij netwerkkabels: nu 101 tot 104 tekens, Google toont er ongeveer 60 | Eigen meting | Midden | R (productdata) of C (alleen de paginatitel) | Voorstel |
 | 10 | Vermeldingen van buiten (Google Bedrijfsprofiel, reviews) | Nieuwe site zonder bekende verwijzingen | Hoog | R | Open |
+| 11 | Tekst en vragen op Audio & Video, de laatste categorie met bestelbare producten zonder uitleg | Eigen meting | Midden | C | Klaar (#167) |
+| 12 | Gidsen "Netwerkkabel netjes wegwerken" en "DisplayPort naar HDMI: geen geluid?" | Kans 3 en de niches uit `zichtbaarheid-plan.md` | Midden | C | Klaar (#167) |
 
 ## Wat we niet doen
 
