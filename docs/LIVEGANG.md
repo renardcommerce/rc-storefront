@@ -278,7 +278,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Terug als het misgaat:** Coolify, rc-storefront, Rollback, image `064bf67` (de laatste met Nixpacks, zolang Coolify hem bewaart). Of Build strategy weer op Nixpacks en Redeploy; laat `NIXPACKS_NODE_VERSION` daarvoor nog staan.
   - **Search Console:** renardcommerce.com geverifieerd en `https://renardcommerce.com/sitemap.xml` ingediend. Voor renardcommerce.nl gaven de nameservers van Namecheap het TXT-record om 14:32 UTC nog niet.
   - **Bewaking:** nog steeds geen geplande run. R zegt ja tegen een andere klok (geplande taak in Coolify), maar alleen als hij op 26-12 nog niet vanzelf start. R maakt de GitHub-token dan zelf: fijnmazig, alleen `rc-storefront`, alleen Actions (lezen en schrijven).
-  - **Gastklant verwijderen:** akkoord R. Vraagt een ingelogd Medusa-beheer (R logt in).
+  - **Gastklant `checkout-test@example.invalid` verwijderd** uit Medusa (akkoord R); had geen bestellingen. Elke volgende checkouttest in de browser maakt weer een gastklant aan.
 
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
@@ -291,7 +291,6 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | TXT-record voor renardcommerce.nl bij Namecheap (.com staat) | R | open |
 | Daarna: property renardcommerce.nl verifiëren; in Bing beide importeren uit Search Console (R logt in bij Bing) | C | na het TXT-record en de inlog |
 | `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
-| Gastklant `checkout-test@example.invalid` in Medusa verwijderen (akkoord R 25-12) | C, na inlog van R in Medusa | open |
 | Server herstarten (kernel); afstemmen met Codex | R | later |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
