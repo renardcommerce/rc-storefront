@@ -132,6 +132,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 - #176: de shop zoekt zelf (`src/lib/util/product-search.ts`) in plaats van via Medusa: synoniemen, lengtes, EAN, typefouten, sorteren op relevantie. Een nieuw synoniem komt in `SYNONYMS`. Te hoog paginanummer gaat ook met filters naar de laatste pagina.
 - #177: bestellingen kwamen uit de cache, waardoor een klant een oude status zag; nu altijd vers. Regio's en verzendopties verversen elke 5 minuten. Track & trace in het account. Het e-mailformulier in "Mijn gegevens" meldde succes maar wijzigde niets en is vervangen. Afrekenen zonder winkelwagen gaat naar de winkelwagen.
 - In rc-medusa zet niets een bestelling op "bezorgd". #178 rekent daarom vanaf de verzenddatum.
+- Na #177: smoke, redirects, feed en SEO groen, 324 verzoeken tijdens de wissel zonder fout. Checkout in de browser: BE goed; NL ging één keer mis bij het opslaan van het adres, daarna 2 van 2 goed. Waarschijnlijk omdat NL en BE in de test tegelijk hetzelfde e-mailadres gebruikten; niet bewezen. Draai ze na elkaar.
 
 **Docker en de cache (sinds 25-12, belangrijk):**
 - Verandert alleen `docs/`, `.github/` of de Dockerfile-uitleg, dan gebruikt Docker de vorige build opnieuw. Zo'n deploy duurt een halve minuut in plaats van ruim 2,5. Dat is goed, geen fout.
