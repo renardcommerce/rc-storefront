@@ -108,7 +108,7 @@ export default async function Categories({
                   </div>
                   <div className="flex min-w-0 grow items-center justify-between gap-2 p-3 small:items-end small:gap-4 small:p-6">
                     <div className="min-w-0">
-                      <span className="block text-h3 text-ink small:text-xl">
+                      <span className="block break-words text-[0.9375rem] font-semibold leading-tight text-ink min-[640px]:text-h3 small:text-xl">
                         {category.name}
                       </span>
                       {count !== null && (
@@ -119,7 +119,7 @@ export default async function Categories({
                     </div>
                     <ChevronRight
                       size={18}
-                      className="shrink-0 text-muted small:hidden"
+                      className="hidden shrink-0 text-muted min-[640px]:block small:hidden"
                       aria-hidden="true"
                     />
                     <span
