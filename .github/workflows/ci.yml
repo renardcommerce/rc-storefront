@@ -37,7 +37,7 @@ jobs:
       # Met het startcommando voor Coolify (bash -l -c). Met `yarn start` stopt de container meteen (docs/deploy/zero-downtime.md).
       - run: node scripts/drain-check.mjs --start "node node_modules/next/dist/bin/next start -p 8000"
 
-  # Bouwt het image uit Dockerfile en controleert het. Coolify bouwt nog met Nixpacks (docs/deploy/bouwen-zonder-nixpacks.md).
+  # Bouwt het image uit Dockerfile en controleert het. Coolify bouwt productie ermee (docs/deploy/bouwen-zonder-nixpacks.md).
   image:
     runs-on: ubuntu-latest
     timeout-minutes: 15

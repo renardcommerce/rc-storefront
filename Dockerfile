@@ -1,4 +1,4 @@
-# De shop als image. Coolify gebruikt dit bestand pas als "Build strategy" op Dockerfile staat (docs/deploy/bouwen-zonder-nixpacks.md).
+# De shop als image. Coolify bouwt productie met dit bestand (docs/deploy/bouwen-zonder-nixpacks.md).
 FROM node:22.24-alpine
 WORKDIR /app
 # curl voor de healthcheck van Coolify (node:alpine heeft standaard geen curl).

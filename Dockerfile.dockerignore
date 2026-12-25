@@ -1,4 +1,4 @@
-# Geldt alleen voor ons eigen Dockerfile (BuildKit). Bewust geen .dockerignore: die zou ook de huidige Nixpacks-build raken.
+# Geldt alleen voor ons eigen Dockerfile (BuildKit). Bewust geen .dockerignore: die zou ook een Nixpacks-build raken als we terug moeten.
 .git
 .github
 .claude
