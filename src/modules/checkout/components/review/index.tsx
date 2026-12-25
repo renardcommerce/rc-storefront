@@ -40,7 +40,8 @@ const Review = ({ cart }: { cart: any }) => {
           <div className="flex items-start gap-x-1 w-full mb-6">
             <div className="w-full">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
-                {t("checkout.agree1")}{" "}
+                {/* De zin noemt de knop letterlijk: zelfde tekst als in PaymentButton. */}
+                {t("checkout.agree1", { knop: t("checkout.payAndOrder") })}{" "}
                 <LocalizedClientLink
                   href="/content/algemene-voorwaarden"
                   className="underline"

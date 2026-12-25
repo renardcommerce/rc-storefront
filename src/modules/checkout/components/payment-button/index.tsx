@@ -160,7 +160,7 @@ const StripePaymentButton = ({
         isLoading={submitting}
         data-testid={dataTestId}
       >
-        {t("checkout.placeOrder")}
+        {t("checkout.payAndOrder")}
       </Button>
       <ErrorMessage
         error={errorMessage}
@@ -266,7 +266,7 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
         size="large"
         data-testid="submit-order-button"
       >
-        {t("checkout.placeOrder")}
+        {t("checkout.payAndOrder")}
       </Button>
       <ErrorMessage
         error={errorMessage}
