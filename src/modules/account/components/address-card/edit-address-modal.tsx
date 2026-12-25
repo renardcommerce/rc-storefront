@@ -70,7 +70,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
         className={clx(
           "border rounded-rounded p-5 min-h-[220px] h-full w-full flex flex-col justify-between transition-colors",
           {
-            "border-gray-900": isActive,
+            "border-ink": isActive,
           }
         )}
         data-testid="address-container"
@@ -106,7 +106,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
         </div>
         <div className="flex items-center gap-x-4">
           <button
-            className="text-small-regular text-ink flex items-center gap-x-2"
+            className="text-small-regular text-ink flex min-h-tap items-center gap-x-2"
             onClick={open}
             data-testid="address-edit-button"
           >
@@ -114,7 +114,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
             {t("account.editShort")}
           </button>
           <button
-            className="text-small-regular text-ink flex items-center gap-x-2"
+            className="text-small-regular text-ink flex min-h-tap items-center gap-x-2"
             onClick={removeAddress}
             data-testid="address-delete-button"
           >
@@ -208,13 +208,13 @@ const EditAddress: React.FC<EditAddressProps> = ({
               <Input
                 label={t("field.phone")}
                 name="phone"
-                autoComplete="phone"
+                autoComplete="tel"
                 defaultValue={address.phone || undefined}
                 data-testid="phone-input"
               />
             </div>
             {formState.error && (
-              <div className="text-rose-500 text-small-regular py-2">
+              <div className="text-danger text-small-regular py-2">
                 <Known text={formState.error} />
 
               </div>
@@ -226,7 +226,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
                 type="reset"
                 variant="secondary"
                 onClick={close}
-                className="h-10"
+                className="h-11"
                 data-testid="cancel-button"
               >
                 {t("common.cancel")}

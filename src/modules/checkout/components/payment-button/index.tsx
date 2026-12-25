@@ -157,6 +157,7 @@ const StripePaymentButton = ({
         disabled={disabled || notReady}
         onClick={handlePayment}
         size="large"
+        className="min-h-tap w-full !rounded-full small:w-auto"
         isLoading={submitting}
         data-testid={dataTestId}
       >
@@ -224,6 +225,7 @@ const MolliePaymentButton = ({
         isLoading={submitting}
         onClick={handlePayment}
         size="large"
+        className="min-h-tap w-full !rounded-full small:w-auto"
         data-testid={dataTestId ?? "submit-order-button"}
       >
         {t("checkout.payAndOrder")}
@@ -264,6 +266,7 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
         isLoading={submitting}
         onClick={handlePayment}
         size="large"
+        className="min-h-tap w-full !rounded-full small:w-auto"
         data-testid="submit-order-button"
       >
         {t("checkout.payAndOrder")}

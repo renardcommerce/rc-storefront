@@ -1,5 +1,4 @@
 import { getT } from "@lib/i18n/server"
-import { Heading } from "@medusajs/ui"
 import { cookies as nextCookies } from "next/headers"
 
 import CartTotals from "@modules/common/components/cart-totals"
@@ -33,20 +32,17 @@ export default async function OrderCompletedTemplate({
         {isOnboarding && <OnboardingCta orderId={order.id} />}
         {purchase && <PurchaseEvent purchase={purchase} />}
         <div
-          className="flex flex-col gap-4 max-w-4xl h-full bg-white w-full py-10"
+          className="flex flex-col gap-4 max-w-4xl h-full w-full py-10"
           data-testid="order-complete-container"
         >
-          <Heading
-            level="h1"
-            className="flex flex-col gap-y-3 text-ink text-3xl mb-4"
-          >
+          <h1 className="mb-4 flex flex-col gap-y-1 text-h1 text-ink" >
             <span>{t("order.thanks")}</span>
             <span>{t("order.placed")}</span>
-          </Heading>
+          </h1>
           <OrderDetails order={order} />
-          <Heading level="h2" className="flex flex-row text-3xl-regular">
+          <h2 className="text-h2">
             {t("cart.summary")}
-          </Heading>
+          </h2>
           <Items order={order} />
           <CartTotals totals={order} />
           <ShippingDetails order={order} />

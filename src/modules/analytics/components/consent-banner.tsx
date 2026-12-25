@@ -75,14 +75,14 @@ export default function ConsentBanner({ id }: { id: string }) {
         {details && (
           <fieldset className="mt-4 flex flex-col gap-3" data-testid="consent-details">
             <legend className="sr-only">{t("cookie.legend")}</legend>
-            <label className="flex items-start gap-3 text-small">
+            <label className="flex min-h-tap items-start gap-3 py-1 text-small">
               <input type="checkbox" checked disabled className="mt-1 h-4 w-4" />
               <span>
                 <span className="font-semibold">{t("cookie.functional")}</span>{" "}
                 {t("cookie.functionalText")}
               </span>
             </label>
-            <label className="flex items-start gap-3 text-small">
+            <label className="flex min-h-tap items-start gap-3 py-1 text-small">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4"
@@ -94,7 +94,7 @@ export default function ConsentBanner({ id }: { id: string }) {
                 <span className="font-semibold">{t("cookie.analytics")}</span>{t("cookie.analyticsText")}
               </span>
             </label>
-            <label className="flex items-start gap-3 text-small">
+            <label className="flex min-h-tap items-start gap-3 py-1 text-small">
               <input
                 type="checkbox"
                 className="mt-1 h-4 w-4"

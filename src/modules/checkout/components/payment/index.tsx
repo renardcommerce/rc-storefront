@@ -192,7 +192,7 @@ const Payment = ({
           )}
 
           {paidByGiftcard && (
-            <div className="flex flex-col w-1/3">
+            <div className="flex flex-col">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
                 {t("checkout.paymentMethod")}
               </Text>
@@ -212,7 +212,7 @@ const Payment = ({
 
           <Button
             size="large"
-            className="mt-6 w-full !rounded-full small:w-auto"
+            className="mt-6 min-h-tap w-full !rounded-full small:w-auto"
             onClick={handleSubmit}
             isLoading={isLoading}
             disabled={
@@ -229,8 +229,8 @@ const Payment = ({
 
         <div className={isOpen ? "hidden" : "block"}>
           {cart && paymentReady && activeSession ? (
-            <div className="flex items-start gap-x-1 w-full">
-              <div className="flex flex-col w-1/3">
+            <div className="flex w-full flex-wrap items-start gap-x-8 gap-y-3">
+              <div className="flex flex-col">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
                   {t("checkout.paymentMethod")}
                 </Text>
@@ -242,7 +242,7 @@ const Payment = ({
                     activeSession?.provider_id}
                 </Text>
               </div>
-              <div className="flex flex-col w-1/3">
+              <div className="flex flex-col">
                 <Text className="txt-medium-plus text-ui-fg-base mb-1">
                   {t("checkout.paymentDetails")}
                 </Text>
@@ -264,7 +264,7 @@ const Payment = ({
               </div>
             </div>
           ) : paidByGiftcard ? (
-            <div className="flex flex-col w-1/3">
+            <div className="flex flex-col">
               <Text className="txt-medium-plus text-ui-fg-base mb-1">
                 {t("checkout.paymentMethod")}
               </Text>

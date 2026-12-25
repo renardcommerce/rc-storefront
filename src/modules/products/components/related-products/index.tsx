@@ -58,7 +58,7 @@ export default async function RelatedProducts({
         </p>
       </div>
 
-      <ul className="grid grid-cols-2 medium:grid-cols-4 gap-x-4 small:gap-x-6 gap-y-10">
+      <ul className="grid grid-cols-2 small:grid-cols-4 gap-x-4 small:gap-x-6 gap-y-10">
         {products.map((product) => (
           <li key={product.id}>
             <Product region={region} product={product} />

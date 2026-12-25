@@ -1,11 +1,12 @@
 import { Known } from "@modules/i18n/t"
 import { DATE_LOCALES } from "@lib/i18n/markets"
 import { getLang, getT } from "@lib/i18n/server"
-import { Container, Heading, Text } from "@medusajs/ui"
+import { Container, Text } from "@medusajs/ui"
 
 import { isStripeLike, paymentInfoMap } from "@lib/constants"
 import Divider from "@modules/common/components/divider"
 import { convertToLocale } from "@lib/util/money"
+import { SHOP_TIME_ZONE } from "@lib/util/order-display"
 import { HttpTypes } from "@medusajs/types"
 
 type PaymentDetailsProps = {
@@ -18,13 +19,13 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
 
   return (
     <div>
-      <Heading level="h2" className="flex flex-row text-3xl-regular my-6">
+      <h2 className="my-6 text-h2">
         {t("checkout.payment")}
-      </Heading>
+      </h2>
       <div>
         {payment && (
-          <div className="flex items-start gap-x-1 w-full">
-            <div className="flex flex-col w-1/3">
+          <div className="flex w-full flex-wrap items-start gap-x-8 gap-y-3">
+            <div className="flex flex-col">
               <Text className="txt-medium-plus text-ink mb-1">
                 {t("checkout.paymentMethod")}
               </Text>
@@ -35,7 +36,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                 <Known text={paymentInfoMap[payment.provider_id].title} />
               </Text>
             </div>
-            <div className="flex flex-col w-2/3">
+            <div className="flex flex-col">
               <Text className="txt-medium-plus text-ink mb-1">
                 {t("checkout.paymentDetails")}
               </Text>
@@ -51,7 +52,7 @@ const PaymentDetails = ({ order }: PaymentDetailsProps) => {
                           amount: payment.amount,
                           currency_code: order.currency_code,
                         }),
-                        datum: new Date(payment.created_at ?? "").toLocaleString(DATE_LOCALES[getLang()]),
+                        datum: new Date(payment.created_at ?? "").toLocaleString(DATE_LOCALES[getLang()], { timeZone: SHOP_TIME_ZONE, dateStyle: "short", timeStyle: "short" }),
                       })}
                 </Text>
               </div>

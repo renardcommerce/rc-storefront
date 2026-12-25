@@ -30,7 +30,7 @@ export default async function Nav() {
   return (
     <div className="sticky top-0 inset-x-0 z-50">
       <header className="border-b border-line bg-paper/95 backdrop-blur">
-        <div className="content-container grid grid-cols-[1fr_auto] items-center gap-x-4 small:grid-cols-[auto_minmax(0,1fr)_auto] small:gap-x-10">
+        <div className="content-container grid grid-cols-[1fr_auto] items-center gap-x-4 min-[640px]:grid-cols-[auto_minmax(0,1fr)_auto] small:gap-x-10">
           <div className="flex h-[3.75rem] items-center small:h-20">
             <LocalizedClientLink
               href="/"
@@ -41,11 +41,11 @@ export default async function Nav() {
             </LocalizedClientLink>
           </div>
 
-          <div className="col-span-2 row-start-2 pb-3 small:col-span-1 small:col-start-2 small:row-start-1 small:w-full small:max-w-xl small:pb-0">
+          <div className="col-span-2 row-start-2 pb-3 min-[640px]:col-span-1 min-[640px]:col-start-2 min-[640px]:row-start-1 min-[640px]:w-full min-[640px]:max-w-xl min-[640px]:pb-0">
             <SearchBar />
           </div>
 
-          <div className="-mr-2.5 flex items-center gap-x-0.5 justify-self-end small:col-start-3 small:row-start-1 small:gap-x-1">
+          <div className="-mr-2.5 flex items-center gap-x-0.5 justify-self-end min-[640px]:col-start-3 min-[640px]:row-start-1 small:gap-x-1">
             <ThemeToggle />
             <LanguageSwitcher />
             <LocalizedClientLink

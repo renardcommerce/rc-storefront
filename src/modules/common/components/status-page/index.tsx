@@ -30,7 +30,7 @@ const StatusPage = ({
     {code && (
       <p
         aria-hidden="true"
-        className="mb-2 select-none text-[5.5rem] font-semibold leading-none tracking-tight text-line small:text-[10rem]"
+        className="mb-2 select-none text-[5.5rem] font-semibold leading-none tracking-tight text-muted/80 small:text-[10rem]"
       >
         {code}
       </p>

@@ -25,10 +25,10 @@ const legalLinks: FooterLink[] = [
   { k: "link.withdrawalForm", href: "/content/modelformulier-herroeping" },
 ]
 
-// Links in de footer: op mobiel 44 px hoog (tikdoel), op desktop compact.
+// Links in de footer: 44 px hoog (tikdoel) op telefoon en tablet, compact met een muis.
 const linkClass =
   "inline-flex min-h-tap items-center rounded-field text-small text-muted underline-offset-4 " +
-  "hover:text-ink hover:underline focus-visible:outline-none focus-visible:shadow-focus small:min-h-0 small:py-1"
+  "hover:text-ink hover:underline focus-visible:outline-none focus-visible:shadow-focus small:[@media(pointer:fine)]:min-h-0 small:[@media(pointer:fine)]:py-1"
 
 /** `k` = vaste tekst (vertaald), `name` = naam uit Medusa. */
 type FooterLink = { href: string; testId?: string } & ({ k: MessageKey; name?: never } | { name: string; k?: never })

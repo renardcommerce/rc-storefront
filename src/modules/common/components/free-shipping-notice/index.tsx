@@ -34,7 +34,7 @@ const FreeShippingNotice = ({
             })}
       </p>
       <div
-        className="mt-2 h-1.5 overflow-hidden rounded-circle bg-white"
+        className="mt-2 h-1.5 overflow-hidden rounded-circle bg-surface"
         role="progressbar"
         aria-label={t("cart.freeShippingProgress")}
         aria-valuemin={0}

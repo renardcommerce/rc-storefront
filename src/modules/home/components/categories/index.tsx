@@ -100,7 +100,7 @@ export default async function Categories({
                         alt=""
                         fill
                         quality={60}
-                        sizes="(max-width: 1024px) 80px, 460px"
+                        sizes="(max-width: 1023px) 80px, 460px"
                         className="object-contain object-center p-2 mix-blend-multiply transition-transform duration-500 group-hover:scale-105 small:p-8"
                       />
                     )}

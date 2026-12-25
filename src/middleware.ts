@@ -1,6 +1,6 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
-import { marketFor } from "@lib/i18n/markets"
+import { MARKET_HEADER, marketFor } from "@lib/i18n/markets"
 import { headersActive, pageCsp } from "@lib/security-headers"
 import { headScriptHashes, newNonce } from "@lib/util/inline-scripts"
 import {
@@ -29,11 +29,13 @@ function withRobotsHeader(res: NextResponse) {
  * op het binnenkomende verzoek en zet hem op zijn eigen inline-scripts.
  */
 async function renderPage(request: NextRequest) {
+  const headers = new Headers(request.headers)
+  // Voor de 404 buiten [countryCode]: die krijgt van Next geen params en weet anders de taal niet.
+  headers.set(MARKET_HEADER, request.nextUrl.pathname.split("/")[1] ?? "")
   if (!headersActive()) {
-    return withRobotsHeader(NextResponse.next({ request: { headers: request.headers } }))
+    return withRobotsHeader(NextResponse.next({ request: { headers } }))
   }
   const csp = pageCsp(newNonce(), await headScriptHashes())
-  const headers = new Headers(request.headers)
   headers.set("Content-Security-Policy", csp)
   const res = NextResponse.next({ request: { headers } })
   res.headers.set("Content-Security-Policy", csp)

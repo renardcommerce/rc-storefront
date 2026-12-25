@@ -1,5 +1,9 @@
 import { Metadata } from "next"
+import { headers } from "next/headers"
 import { connection } from "next/server"
+
+import { MARKET_HEADER } from "@lib/i18n/markets"
+import { setMarket } from "@lib/i18n/server"
 
 import StoreNotFound from "./[countryCode]/(main)/not-found"
 import Footer from "@modules/layout/templates/footer"
@@ -21,6 +25,8 @@ export const metadata: Metadata = {
 // in CI faalt dat, live zou de header (winkelwagen, menu) verouderd zijn.
 export default async function NotFound() {
   await connection()
+  // Categorienamen in header en footer in de taal van het adres (/fr/bestaat-niet).
+  setMarket((await headers()).get(MARKET_HEADER) ?? "nl")
   return (
     <>
       <Nav />

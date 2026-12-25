@@ -3,7 +3,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import React from "react"
 
 const linkClass =
-  "inline-flex min-h-tap items-center rounded-field font-medium text-ink underline underline-offset-4 hover:text-gold-ink focus-visible:outline-none focus-visible:shadow-focus small:min-h-0 small:py-1"
+  "inline-flex min-h-tap items-center rounded-field font-medium text-ink underline underline-offset-4 hover:text-gold-ink focus-visible:outline-none focus-visible:shadow-focus small:[@media(pointer:fine)]:min-h-0 small:py-1"
 
 /** Hulp-links onder een bestelling (accountdetail en bevestigingspagina). */
 const Help = ({ orderNumber }: { orderNumber?: string | number }) => {

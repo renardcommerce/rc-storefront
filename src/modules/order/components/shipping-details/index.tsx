@@ -1,7 +1,7 @@
-import T from "@modules/i18n/t"
+import T, { Known } from "@modules/i18n/t"
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
-import { Heading, Text } from "@medusajs/ui"
+import { Text } from "@medusajs/ui"
 
 import Divider from "@modules/common/components/divider"
 
@@ -12,9 +12,9 @@ type ShippingDetailsProps = {
 const ShippingDetails = ({ order }: ShippingDetailsProps) => {
   return (
     <div>
-      <Heading level="h2" className="flex flex-row text-3xl-regular my-6">
+      <h2 className="my-6 text-h2">
         <T k="order.delivery" />
-      </Heading>
+      </h2>
       <div className="flex flex-col small:flex-row items-start gap-x-8 gap-y-6">
         <div
           className="flex flex-col w-full small:w-1/3 min-w-0 break-words"
@@ -57,12 +57,11 @@ const ShippingDetails = ({ order }: ShippingDetailsProps) => {
         >
           <Text className="txt-medium-plus text-ink mb-1"><T k="checkout.shippingMethod" /></Text>
           <Text className="txt-medium text-muted">
-            {(order as any).shipping_methods[0]?.name} (
-            {convertToLocale({
-              amount: order.shipping_methods?.[0].total ?? 0,
+            <Known text={order.shipping_methods?.[0]?.name ?? ""} />{" "}
+            {`(${convertToLocale({
+              amount: order.shipping_methods?.[0]?.total ?? 0,
               currency_code: order.currency_code,
-            })}
-            )
+            })})`}
           </Text>
         </div>
       </div>

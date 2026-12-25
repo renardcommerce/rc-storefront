@@ -393,7 +393,7 @@ const Shipping: React.FC<ShippingProps> = ({
             />
             <Button
               size="large"
-              className="mt-6 w-full !rounded-full small:w-auto"
+              className="mt-6 min-h-tap w-full !rounded-full small:w-auto"
               onClick={handleSubmit}
               isLoading={isLoading}
               disabled={!cart.shipping_methods?.[0]}

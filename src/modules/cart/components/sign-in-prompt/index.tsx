@@ -9,7 +9,7 @@ const SignInPrompt = () => {
       {t("cart.haveAccount")}{" "}
       <LocalizedClientLink
         href="/account"
-        className="inline-flex min-h-tap items-center font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
+        className="py-3 font-semibold text-ink underline underline-offset-4 hover:text-gold-ink"
         data-testid="sign-in-button"
       >
         {t("cart.logIn")}

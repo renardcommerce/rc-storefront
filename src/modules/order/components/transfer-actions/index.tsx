@@ -77,7 +77,7 @@ const TransferActions = ({ id, token }: { id: string; token: string }) => {
         </div>
       )}
       {errorMessage && (
-        <Text className="text-red-500">
+        <Text className="text-danger">
           <Known text={errorMessage} />
         </Text>
       )}

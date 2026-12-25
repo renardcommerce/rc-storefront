@@ -16,7 +16,7 @@ const RetryButton = () => {
       type="button"
       onClick={() => startTransition(() => router.refresh())}
       disabled={pending}
-      className="mt-4 h-10 rounded-circle bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-grey-80 disabled:opacity-60"
+      className="mt-4 h-11 rounded-circle bg-ink px-6 text-sm font-medium text-paper transition-colors hover:bg-ink/85 disabled:opacity-60"
       data-testid="retry-button"
     >
       {t(pending ? "common.busy" : "common.retry")}

@@ -28,18 +28,18 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
   const t = useT()
   return (
     <div className="flex flex-col justify-center gap-y-4">
-      <div className="flex gap-2 justify-between items-center">
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
         <h1 className="text-2xl-semi">{t("order.details")}</h1>
         <LocalizedClientLink
           href="/account/orders"
-          className="flex gap-2 items-center text-muted hover:text-ink"
+          className="inline-flex min-h-tap items-center gap-2 text-muted hover:text-ink"
           data-testid="back-to-overview-button"
         >
           <XMark /> {t("order.backToOverview")}
         </LocalizedClientLink>
       </div>
       <div
-        className="flex flex-col gap-4 h-full bg-white w-full"
+        className="flex flex-col gap-4 h-full w-full"
         data-testid="order-details-container"
       >
         <OrderDetails order={order} showStatus tracking={tracking} />

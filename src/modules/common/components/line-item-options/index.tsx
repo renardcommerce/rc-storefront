@@ -1,6 +1,7 @@
 import T from "@modules/i18n/t"
 import { HttpTypes } from "@medusajs/types"
 import { Text } from "@medusajs/ui"
+import { hasVariantName } from "@lib/util/variant-name"
 
 type LineItemOptionsProps = {
   variant: HttpTypes.StoreProductVariant | undefined
@@ -13,7 +14,7 @@ const LineItemOptions = ({
   "data-testid": dataTestid,
   "data-value": dataValue,
 }: LineItemOptionsProps) => {
-  if (!variant?.title || variant.title === "Default") {
+  if (!hasVariantName(variant?.title)) {
     return null
   }
 
