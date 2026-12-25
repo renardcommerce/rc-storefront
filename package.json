@@ -64,7 +64,8 @@
   "resolutions": {
     "@types/react": "19.0.5",
     "@types/react-dom": "19.0.5",
-    "sharp": "0.35.6"
+    "sharp": "0.35.6",
+    "next/postcss": "8.5.35"
   },
   "overrides": {
     "react": "19.0.5",
