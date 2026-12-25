@@ -120,13 +120,24 @@ Bronnen: Coolify-docs [back-ups](https://coolify.io/docs/databases/backups), [te
 
 Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account, LOG IN-stops, AKKOORDLIJST, wat zelfstandig mag, vorm van berichten) staan in `CLAUDE.md` in de root van deze repo en gelden voor elke sessie. De secties A t/m N hieronder zijn het logboek per fase.
 
-### Start hier (stand 25-12-2026, avond)
-1. **Wat draait er:** rc-storefront `main` met #176 en #177, en rc-medusa `66065a8` (alleen met de hand). Audit per punt: `docs/100-punten.md` (70 van de 100).
-2. **Open PR #178 (retour aanmelden):** pas mergen na "ja" van R op de nieuwe klantmail (`buildReturnMails` in `src/lib/util/returns.ts`). Kijk eerst of `RESEND_API_KEY` en `MAIL_FROM` bij rc-storefront in Coolify staan (alleen de namen lezen); zonder die twee mailt de klant het formulier zelf, zoals nu.
-3. **renardcommerce.nl:** het TXT-record voor .nl staat bij Namecheap onder **renardcommerce.com** (gemeten 25-12). R zet dezelfde waarde onder renardcommerce.nl, zie Open punten. Controleren: `nslookup -type=TXT renardcommerce.nl dns1.registrar-servers.com`. Daarna in Search Console **Een website toevoegen** → Domein → `renardcommerce.nl` → Verifiëren, en in Bing **Add a site** → Import.
-4. **Bewaking:** `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Op 25-12 om 15:35 UTC nog leeg. Het rooster is in #176 vernieuwd. Nog leeg op 26-12: R maakt de token, zie "GitHub-token voor de bewaking".
-5. **Nog te doen door C, op volgorde:** Lighthouse mobiel op home, categorie, product, winkelwagen en checkout; axe per pagina één voor één (niet parallel: het thema springt dan over tussen tabs); rc-medusa #46, #47 en #48 bundelen; track & trace en de accountpagina's bekijken bij de eerste echte order.
-6. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE.
+### Start hier (stand 25-12-2026, nacht)
+1. **Wat draait er:** rc-storefront `main` met #178, en rc-medusa `66065a8` (alleen met de hand). Audit per punt: `docs/100-punten.md` (82 van de 100).
+2. **Talen, wacht op "ja" van R:** #180 (tweede vertaalcheck, vlaggen, producttitels; live verandert er niets) en daarna #181 (Frans en Engels aan). Volgorde: #180 squash-mergen, #181 overzetten (`git rebase --onto origin/main claude/talen-klaar claude/talen-live`, basis van de PR op `main`), CI, mergen, daarna smoke met `--country nl`, `be`, `fr` en `en`, plus feed, redirects en SEO. Zegt R alleen ja tegen één taal, zet de andere in #181 terug op `concept` en in `LEGAL_CONCEPT`.
+3. **rc-medusa, wacht op "ja" van R, CI groen:** #49 (browserslist, baseline-browser-mapping, @babel/core; vervangt #46, #47 en #48) en #50 (bestel-, verzend- en wachtwoordmail in het Frans en Engels). Samen mergen, dan één keer back-up en Redeploy door R. #50 mag vóór of na de talen live; zonder `metadata.market` op de bestelling blijft alles Nederlands.
+4. **renardcommerce.nl:** geverifieerd in Search Console, sitemap ingediend. Bing: **Add a site** → Import; R klikt zelf op "Doorgaan" in het Google-scherm. Daarna alleen renardcommerce.nl aanvinken en de sitemap controleren.
+5. **Bewaking:** `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Op 25-12 's nachts nog leeg. Nog leeg op 26-12: R maakt de token, zie "GitHub-token voor de bewaking".
+6. **Bij de eerste echte order:** track & trace en account bekijken, en na verzending de knop "Retour aanmelden".
+7. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE.
+
+**Taal in de mails (25-12, in #181 en rc-medusa #50):** de shop zet bij het opslaan van het adres `metadata.market` (`nl`, `be`, `fr` of `en`) op de winkelwagen; Medusa kopieert dat naar de bestelling. De wachtwoordaanvraag stuurt hetzelfde veld mee. Retour- en herroepingsmail stuurt de shop zelf, teksten in `src/lib/content/mail-texts.ts`; de andere drie in rc-medusa, `src/modules/resend/mail-texts.ts`. Getest: Nederlandse mails gelijk aan de vorige versie, adresstap in `/fr` en `/nl` zet de juiste waarde. Niet getest: een echte Franse of Engelse mail in een inbox.
+
+**Nachtronde 25-12:**
+- #178 live na een proef met een nagemaakte order: knop, formulier, bevestiging en klantmail (aangekomen bij R, retouradres klopt). De kopie aan de klantenservice is alleen als tekst bekeken. Tijdens de wissel 306 verzoeken, 0 fouten; daarna alle vaste controles groen.
+- Staffelkorting staat live en klopt op de cent; de audit had het mis.
+- Een lokale productiebuild met indexering aan meldt na 2 minuten adressen bij IndexNow. Start zo'n build daarom altijd met uitgaand verkeer geblokkeerd, behalve naar de API en het CDN.
+- Besluiten R: geen Sentry; niets doen aan afmetingen en voorraad.
+
+**Gevonden bij het nalezen, niet aangepast (R beslist):** CAT8-kabels heten "UTP", terwijl CAT8 volgens de standaard afgeschermd hoort te zijn (navragen bij de leverancier); de gids "Netwerkkabel verlengen" raadt een 1-op-1-koppelstuk aan maar toont het 1-naar-2-product; het account noemt "ruiling", dat nergens anders wordt aangeboden; de checkout noemt een knop "Bestelling plaatsen" die "Betalen en bestelling plaatsen" heet.
 
 **Avondronde 25-12:**
 - #176: de shop zoekt zelf (`src/lib/util/product-search.ts`) in plaats van via Medusa: synoniemen, lengtes, EAN, typefouten, sorteren op relevantie. Een nieuw synoniem komt in `SYNONYMS`. Te hoog paginanummer gaat ook met filters naar de laatste pagina.
@@ -312,15 +323,14 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| Nieuwe Dependabot-PR's in rc-medusa (#46, #47, #48): samen in één PR, zoals #45 | C, live na "ja" van R | open, geen haast |
+| rc-medusa #49 (gebundelde pakketupdates) en #50 (klantmails Frans en Engels) mergen, back-up en Redeploy | R zegt "ja" en klikt | open, geen haast |
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
-| Bewaking start niet vanzelf (25-12: 0 geplande runs). Zie "Start hier", punt 2 | C kijkt, R maakt zo nodig de token | 26-12 |
-| TXT-record staat nu onder .com; zet het bij Namecheap onder **renardcommerce.nl** → Advanced DNS: type `TXT Record`, host `@`, waarde `google-site-verification=1iIZ29txPfOFXZ0OkXbZfZNQhs7IVGd4fNA6NxcoK2c`; opslaan met het groene vinkje, de SPF-regel laten staan | R | open |
-| Daarna: renardcommerce.nl verifiëren in Search Console en importeren in Bing. De sitemap van .nl noemt alleen het adres op .com; heeft .nl dan al een 301, dan is indienen niet nodig | C (R logt in bij Bing) | na het TXT-record |
+| Bewaking start niet vanzelf (25-12: 0 geplande runs). Zie "Start hier", punt 5 | C kijkt, R maakt zo nodig de token | 26-12 |
+| Bing: renardcommerce.nl importeren; in het Google-scherm op "Doorgaan" klikken | R klikt, C maakt af | open |
 | `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
 | Server herstarten (kernel); afstemmen met Codex | R | later |
-| Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
+| Talen live: #180 en #181. De teksten zijn twee keer door AI nagelezen, niet door een moedertaalspreker of jurist | R beslist | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
@@ -368,6 +378,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | "Oplossing valideren" bij gefixte redenen | ja (24-12) | niet gedaan: geen reden waarbij het kan slagen (zie de controle van 24-12) |
 | Google Ads-campagne (Shopping, € 5 per dag) | nee, eerst alles wat gratis kan | niet gestart |
 | Interne modus / GA4-filter intern verkeer actief maken | nee | filter staat op "Testen" |
+
+**Akkoorden van 25-12, nacht (R):** #178 mergen na een proefmail: gedaan. renardcommerce.nl verifiëren met sitemap: gedaan in Search Console, Bing half. Sentry: nee. Talen: klaarmaken, nog niet live.
 
 **Akkoorden van 25-12 (R):** rc-medusa #45 live: gedaan. Coolify naar de Dockerfile: gedaan. Gastklant verwijderen: gedaan. Categorieën en collecties verversen: gedaan (#174). Bing-import en sitemaps: gedaan voor rcchoice.nl en renardcommerce.com. Andere klok voor de bewaking: ja, alleen als hij op 26-12 nog niet vanzelf start. Google Bedrijfsprofiel voor renardcommerce.com: niet aanmaken. Server herstarten: later.
 

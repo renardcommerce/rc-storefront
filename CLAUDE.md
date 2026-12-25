@@ -39,6 +39,11 @@ Vaste werkwijze voor elke sessie in deze repo. Renard (R) is de eigenaar; hij be
 ### Browserpaneel
 - Houd alleen de tabs van de huidige stap open; sluit de rest. Ruim previews en tijdelijke env-bestanden op als de stap klaar is.
 
+### Doorwerken en context (25-12-2026)
+- Niet stoppen bij 70% context: automatisch comprimeren doet zijn werk, werk gewoon door.
+- Werk de OVERDRACHT in `docs/LIVEGANG.md` bij na elk afgerond blok. Bij een Coolify-, backend- of deploystap: eerst de OVERDRACHT, dan pas de stap.
+- Controleer zoveel mogelijk met scripts of curl. Screenshots alleen voor previews die R moet zien.
+
 ### Vorm van berichten
 - Kort, gewoon Nederlands. Zeg wat gedaan is, wat gecontroleerd is en wat niet.
 - Onderaan elk bericht de stand: `BEZIG` of `KLAAR/WACHT`.
