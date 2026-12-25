@@ -238,7 +238,7 @@ export default function ProductActions({
               }}
               disabled={!!disabled || isAdding}
               aria-label={t("product.quantity")}
-              className="h-[3.25rem] w-9 bg-transparent text-center text-body font-semibold text-ink [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+              className="h-[3.25rem] w-11 bg-transparent text-center text-body font-semibold text-ink [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
               data-testid="quantity-input"
             />
             <button

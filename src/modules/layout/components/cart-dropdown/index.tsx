@@ -149,7 +149,7 @@ const CartDropdown = ({
                           <div className="flex flex-col flex-1">
                             <div className="flex items-start justify-between">
                               <div className="flex min-w-0 flex-col mr-4 flex-1 text-sm">
-                                <h3 className="font-medium line-clamp-2">
+                                <h3 className="font-medium">
                                   <LocalizedClientLink
                                     href={`/products/${item.product_handle}`}
                                     data-testid="product-link"

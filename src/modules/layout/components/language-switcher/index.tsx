@@ -25,17 +25,18 @@ export default function LanguageSwitcher() {
     <Menu as="div" className="relative">
       <MenuButton
         className={navIconClass}
-        aria-label={`${t("lang.label")}: ${LANG_NAMES[lang]}`}
         title={t("lang.label")}
         data-testid="language-switcher"
       >
         <Flag lang={lang} />
-        <span aria-hidden="true" className="hidden uppercase small:inline">
-          {lang}
+        <span className="sr-only">
+          {t("lang.label")}: {LANG_NAMES[lang]}
         </span>
+        <span className="hidden small:inline">{lang.toUpperCase()}</span>
       </MenuButton>
       <MenuItems
         anchor={{ to: "bottom end", gap: 4 }}
+        modal={false}
         className="z-[70] min-w-[11rem] rounded-card border border-line bg-surface p-1 shadow-card-hover focus:outline-none"
         data-testid="language-menu"
       >

@@ -77,9 +77,9 @@ const AccountNav = ({
         ) : (
           <>
             <p className="eyebrow mb-2">{t("account.mine")}</p>
-            <p className="mb-4 text-h1 text-ink">
+            <h1 className="mb-4 text-h1 text-ink">
               {t("account.hello")} {customer?.first_name}
-            </p>
+            </h1>
             <ul className="divide-y divide-line overflow-hidden rounded-card bg-surface ring-1 ring-inset ring-line">
               {LINKS.slice(1).map(({ href, label, icon: Icon, testId }) => (
                 <li key={href}>

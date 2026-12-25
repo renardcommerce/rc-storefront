@@ -63,7 +63,7 @@ const Login = ({ setCurrentView }: Props) => {
         {t("account.noAccount")}{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.REGISTER)}
-          className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink -my-3 inline-flex min-h-tap items-center"
+          className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink -my-3 inline-flex min-h-tap min-w-tap items-center"
           data-testid="register-button"
         >
           {t("account.create")}

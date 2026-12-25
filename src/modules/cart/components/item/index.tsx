@@ -12,6 +12,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import Spinner from "@modules/common/icons/spinner"
 import Thumbnail from "@modules/products/components/thumbnail"
 import { useState } from "react"
+import { hasVariantName } from "@lib/util/variant-name"
 import { maxOrderable } from "@lib/util/stock"
 
 type ItemProps = {
@@ -76,20 +77,18 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         <div className="flex items-start justify-between gap-x-3">
           <div className="min-w-0">
             <p
-              className="line-clamp-2 break-words text-small font-medium text-ink"
+              className="break-words text-small font-medium text-ink"
               data-testid="product-title"
             >
               {item.product_title}
             </p>
-            {item.variant?.title &&
-              !["default", "standaard", "default variant"].includes(
-                item.variant.title.toLowerCase()
-              ) && (
+            {hasVariantName(item.variant?.title) && (
+
                 <p
                   className="mt-0.5 text-small text-muted"
                   data-testid="product-variant"
                 >
-                  {t("cart.variant")} {item.variant.title}
+                  {t("cart.variant")} {item.variant?.title}
                 </p>
               )}
             {isFull && item.quantity > 1 && (
@@ -118,7 +117,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
         </div>
 
         {isFull && (
-          <div className="flex items-center gap-x-4">
+          <div className="flex items-center gap-x-1.5 xsmall:gap-x-4">
             <label className="sr-only" htmlFor={`qty-${item.id}`}>
               {t("cart.quantity")}
             </label>

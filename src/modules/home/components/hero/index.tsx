@@ -61,7 +61,7 @@ const Hero = ({ product }: { product?: HttpTypes.StoreProduct }) => {
                 fill
                 priority
                 quality={70}
-                sizes="(max-width: 1024px) 88px, 560px"
+                sizes="(max-width: 1023px) 88px, 560px"
                 className="object-contain object-center p-2 mix-blend-multiply transition-transform duration-500 group-hover:scale-105 small:p-12"
               />
             </div>
@@ -69,7 +69,7 @@ const Hero = ({ product }: { product?: HttpTypes.StoreProduct }) => {
               <p className="text-eyebrow font-semibold uppercase tracking-[0.18em] text-gold small:hidden">
                 {t("home.featured")}
               </p>
-              <p className="mt-1 line-clamp-2 text-small font-medium text-paper small:mt-0">
+              <p className="mt-1 line-clamp-3 text-small font-medium text-paper small:mt-0">
                 {product.title}
               </p>
               {price && (

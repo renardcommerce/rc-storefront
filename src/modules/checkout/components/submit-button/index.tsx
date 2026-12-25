@@ -20,7 +20,7 @@ export function SubmitButton({
   return (
     <Button
       size="large"
-      className={clx("!rounded-full", className)}
+      className={clx("min-h-tap !rounded-full", className)}
       type="submit"
       isLoading={pending}
       variant={variant || "primary"}

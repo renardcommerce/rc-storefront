@@ -35,7 +35,7 @@ const Items = ({ order }: ItemsProps) => {
                 return (
                   <Table.Row key={i}>
                     <Table.Cell>
-                      <div className="h-16 w-full bg-gray-200 animate-pulse" />
+                      <div className="h-16 w-full bg-bone animate-pulse" />
                     </Table.Cell>
                   </Table.Row>
                 )

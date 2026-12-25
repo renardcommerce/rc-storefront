@@ -65,7 +65,7 @@ const OrderDetails = ({ order, showStatus, tracking = [] }: OrderDetailsProps) =
                   href={tr.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-ink underline underline-offset-4"
+                  className="py-3.5 font-semibold text-ink underline underline-offset-4"
                 >
                   {tr.number}
                 </a>

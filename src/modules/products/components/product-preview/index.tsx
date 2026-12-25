@@ -1,4 +1,5 @@
-import { getT } from "@lib/i18n/server"
+import { cardLength } from "@lib/i18n/card-length"
+import { getLang, getT } from "@lib/i18n/server"
 import { getHoverPhoto } from "@lib/util/product-photo"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { isProductOrderable } from "@lib/util/stock"
@@ -23,7 +24,7 @@ export default async function ProductPreview({
   })
   const orderable = isProductOrderable(product)
   const t = getT()
-
+  const length = cardLength(product, getLang())
 
   return (
     <LocalizedClientLink
@@ -41,13 +42,22 @@ export default async function ProductPreview({
         />
         <div className="mt-3 px-0.5 small:mt-4">
           <p
-            className="line-clamp-2 min-h-[2.75em] text-small font-medium leading-[1.375] text-ink group-hover:underline group-hover:underline-offset-4"
+            className="line-clamp-3 min-h-[2.75em] text-small font-medium leading-[1.375] text-ink group-hover:underline group-hover:underline-offset-4"
             data-testid="product-title"
           >
             {product.title}
           </p>
-          <div className="mt-1.5 flex items-center gap-x-2">
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
+            {/* De lengte staat achteraan in de naam en valt daar vaak weg; juist die verschilt per product. */}
+            {length && (
+              <span
+                className="ml-auto whitespace-nowrap rounded-full bg-bone px-2 py-0.5 text-small text-ink"
+                data-testid="product-length"
+              >
+                {length}
+              </span>
+            )}
           </div>
           {!orderable && (
             <p

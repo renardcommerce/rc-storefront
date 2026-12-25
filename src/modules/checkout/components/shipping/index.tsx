@@ -189,7 +189,7 @@ const Shipping: React.FC<ShippingProps> = ({
             <Text>
               <button
                 onClick={handleEdit}
-                className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
+                className="inline-flex min-h-tap min-w-tap items-center justify-end text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
                 data-testid="edit-delivery-button"
               >
                 {t("common.edit")}
@@ -393,7 +393,7 @@ const Shipping: React.FC<ShippingProps> = ({
             />
             <Button
               size="large"
-              className="mt-6 w-full !rounded-full small:w-auto"
+              className="mt-6 min-h-tap w-full !rounded-full small:w-auto"
               onClick={handleSubmit}
               isLoading={isLoading}
               disabled={!cart.shipping_methods?.[0]}

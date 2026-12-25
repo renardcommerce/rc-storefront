@@ -5,10 +5,10 @@ const SkeletonRelatedProducts = () => {
   return (
     <div className="product-page-constraint">
       <div className="flex flex-col gap-8 items-center text-center mb-8">
-        <div className="w-20 h-6 animate-pulse bg-gray-100"></div>
+        <div className="w-20 h-6 animate-pulse bg-bone"></div>
         <div className="flex w-full flex-col gap-4 items-center text-center mb-16">
-          <div className="h-10 w-96 max-w-full animate-pulse bg-gray-100"></div>
-          <div className="w-48 h-10 animate-pulse bg-gray-100"></div>
+          <div className="h-10 w-96 max-w-full animate-pulse bg-bone"></div>
+          <div className="w-48 h-10 animate-pulse bg-bone"></div>
         </div>
       </div>
       <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8 flex-1">

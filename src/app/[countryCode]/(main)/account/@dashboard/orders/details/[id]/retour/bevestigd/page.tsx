@@ -71,7 +71,7 @@ export default async function ReturnConfirmedPage(props: Props) {
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
           {registered ? t("return.done") : t("return.ready")}
         </h1>
-        <p className="mt-2 text-sm text-grey-70" data-testid="return-status-text">
+        <p className="mt-2 text-sm text-ink" data-testid="return-status-text">
           {registered
             ? t("return.doneText")
             : t("return.notRegistered")}
@@ -82,7 +82,7 @@ export default async function ReturnConfirmedPage(props: Props) {
 
       <div className="flex flex-wrap items-center gap-4 print:hidden">
         <PrintButton />
-        <LocalizedClientLink href="/account/orders" className="text-sm text-grey-60 underline hover:text-ink">
+        <LocalizedClientLink href="/account/orders" className="text-sm text-muted underline hover:text-ink">
           {t("return.backToOrders")}
         </LocalizedClientLink>
       </div>

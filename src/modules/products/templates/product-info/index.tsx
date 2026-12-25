@@ -13,7 +13,7 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
       {category ? (
         <LocalizedClientLink
           href={`/categories/${category.handle}`}
-          className="eyebrow self-start hover:text-ink"
+          className="eyebrow -my-3.5 inline-flex min-h-tap min-w-tap items-center self-start hover:text-ink"
         >
           {category.name}
         </LocalizedClientLink>
@@ -21,7 +21,7 @@ const ProductInfo = ({ product }: ProductInfoProps) => {
         product.collection && (
           <LocalizedClientLink
             href={`/collections/${product.collection.handle}`}
-            className="eyebrow self-start hover:text-ink"
+            className="eyebrow -my-3.5 inline-flex min-h-tap min-w-tap items-center self-start hover:text-ink"
           >
             {product.collection.title}
           </LocalizedClientLink>

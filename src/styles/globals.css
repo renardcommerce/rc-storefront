@@ -6,9 +6,21 @@
 
 @layer base {
   html {
+    /* Hoogte van de vaste header: een sprong of tab-toets eindigt er niet onder. */
+    scroll-padding-top: 7.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+  @media (min-width: 640px) {
+    html {
+      scroll-padding-top: 5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 9rem;
+    }
   }
   /* Eén zichtbare focusstijl voor toetsenbordgebruikers (WCAG 2.4.7) */
   :focus-visible {
@@ -25,6 +37,12 @@
 }
 
 @layer utilities {
+  /* Medusa UI zet Inter op zijn tekstklassen (txt-…, h1-core): overal onze eigen letter. */
+  [class*="txt-"],
+  [class*="-core"] {
+    font-family: var(--rc-font) !important;
+  }
+
   /* Chrome, Safari and Opera */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
@@ -144,6 +162,13 @@
 /* Productbeschrijving (gesaniteerde HTML) */
 .product-description > * + * {
   margin-top: 0.75rem;
+}
+/* Vet tussenkopje boven een lijst: ruimte erboven, niet eronder */
+.product-description p:has(> strong:only-child):has(+ ul) {
+  margin-top: 1.25rem;
+}
+.product-description p:has(> strong:only-child) + ul {
+  margin-top: 0.375rem;
 }
 .product-description p {
   line-height: 1.6;

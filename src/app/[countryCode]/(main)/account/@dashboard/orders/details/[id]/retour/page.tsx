@@ -1,5 +1,6 @@
 import { Known } from "@modules/i18n/t"
-import { getT, setMarket } from "@lib/i18n/server"
+import { localItems } from "@lib/i18n/catalog"
+import { getLang, getT, setMarket } from "@lib/i18n/server"
 import { translatorFor } from "@lib/i18n"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -44,16 +45,16 @@ export default async function ReturnPage(props: Props) {
 
       {ro.eligible ? (
         <>
-          <p className="text-sm text-grey-70">
+          <p className="text-sm text-ink">
             {t("return.choose")}{" "}
             {RETURN_WINDOW_DAYS} {t("return.daysAfter")} <Known text={RETURN_COST_TEXT} />
           </p>
-          <ReturnForm order={ro.order} reasons={reasons} countryCode={countryCode} />
+          <ReturnForm order={localItems(ro.order, getLang())} reasons={reasons} countryCode={countryCode} />
         </>
       ) : (
-        <div className="rounded-large border border-grey-20 p-5" data-testid="return-not-eligible">
+        <div className="rounded-large border border-line p-5" data-testid="return-not-eligible">
           <p className="font-semibold text-ink">{t("return.notPossible")}</p>
-          <p className="mt-1 text-sm text-grey-70">
+          <p className="mt-1 text-sm text-ink">
             {ro.deliveredAt || ro.shippedAt
               ? t("return.expired", { dagen: RETURN_WINDOW_DAYS })
               : t("return.noDate")}{" "}
@@ -64,7 +65,7 @@ export default async function ReturnPage(props: Props) {
 
       <LocalizedClientLink
         href={`/account/orders/details/${id}`}
-        className="w-fit text-sm text-grey-60 underline hover:text-ink"
+        className="inline-flex min-h-tap w-fit items-center text-sm text-muted underline hover:text-ink"
       >
         {t("return.backToOrder")}
       </LocalizedClientLink>

@@ -18,7 +18,7 @@ const CheckboxWithLabel: React.FC<CheckboxProps> = ({
 }) => {
   const id = useId()
   return (
-    <div className="flex items-center space-x-2 ">
+    <div className="flex min-h-tap items-center">
       <Checkbox
         className="text-base-regular flex items-center gap-x-2"
         id={id}
@@ -29,7 +29,7 @@ const CheckboxWithLabel: React.FC<CheckboxProps> = ({
       />
       <Label
         htmlFor={id}
-        className="!transform-none !txt-medium"
+        className="!transform-none cursor-pointer py-3 pl-2 !txt-medium"
         size="large"
       >
         {label}

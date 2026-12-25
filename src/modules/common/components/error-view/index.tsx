@@ -54,7 +54,7 @@ const ErrorView = ({
         {t("common.toHome")}
       </a>
       {error.digest && (
-        <p className="mt-2 w-full text-xs text-grey-60">
+        <p className="mt-2 w-full text-xs text-muted">
           {t("error.code")} {error.digest}
         </p>
       )}

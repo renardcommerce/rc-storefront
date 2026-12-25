@@ -21,7 +21,7 @@ export default function ProductPrice({
   const selectedPrice = variant ? variantPrice : cheapestPrice
 
   if (!selectedPrice) {
-    return <div className="block w-32 h-9 bg-gray-100 animate-pulse" />
+    return <div className="block w-32 h-9 bg-bone animate-pulse" />
   }
 
   return (
@@ -42,7 +42,7 @@ export default function ProductPrice({
       {selectedPrice.price_type === "sale" && (
         <>
           <p>
-            <span className="text-grey-60">{t("product.was")} </span>
+            <span className="text-muted">{t("product.was")} </span>
             <span
               className="line-through"
               data-testid="original-product-price"

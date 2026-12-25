@@ -1,6 +1,6 @@
 import { Known, OrderDate } from "@modules/i18n/t"
 import { useT } from "@lib/i18n/use-t"
-import { Button } from "@medusajs/ui"
+import { buttonClass } from "@modules/common/components/ui/styles"
 import { useMemo } from "react"
 
 import Thumbnail from "@modules/products/components/thumbnail"
@@ -30,11 +30,11 @@ const OrderCard = ({ order }: OrderCardProps) => {
   }, [order])
 
   return (
-    <div className="bg-white flex flex-col" data-testid="order-card">
+    <div className="flex flex-col" data-testid="order-card">
       <div className="uppercase text-h3 text-ink mb-1">
         #<span data-testid="order-display-id">{order.display_id}</span>
       </div>
-      <div className="flex flex-wrap items-center gap-y-1 divide-x divide-gray-200 text-small-regular text-ink">
+      <div className="flex flex-wrap items-center gap-y-1 divide-x divide-line text-small-regular text-ink">
         <span className="pr-2 whitespace-nowrap" data-testid="order-created-at">
           <OrderDate value={order.created_at} />
         </span>
@@ -57,7 +57,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
               className="flex flex-col gap-y-2"
               data-testid="order-item"
             >
-              <Thumbnail thumbnail={i.thumbnail} images={[]} size="full" />
+              <Thumbnail thumbnail={i.thumbnail} images={[]} size="square" />
               <div className="flex items-center text-small-regular text-ink">
                 <span
                   className="text-ink font-semibold"
@@ -83,10 +83,12 @@ const OrderCard = ({ order }: OrderCardProps) => {
         )}
       </div>
       <div className="flex justify-end">
-        <LocalizedClientLink href={`/account/orders/details/${order.id}`}>
-          <Button data-testid="order-details-link" variant="secondary">
-            {t("account.viewDetails")}
-          </Button>
+        <LocalizedClientLink
+          href={`/account/orders/details/${order.id}`}
+          className={buttonClass("secondary")}
+          data-testid="order-details-link"
+        >
+          {t("account.viewDetails")}
         </LocalizedClientLink>
       </div>
     </div>

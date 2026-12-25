@@ -77,7 +77,7 @@ function SelectPill({
         {showValue && ":"}
       </span>
       {showValue && current && (
-        <span className="max-w-[10rem] truncate">
+        <span className="max-w-[12rem] truncate">
           {current.short ?? current.label}
         </span>
       )}

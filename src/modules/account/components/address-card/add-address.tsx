@@ -52,7 +52,7 @@ const AddAddress = ({
   return (
     <>
       <button
-        className="border border-ui-border-base rounded-rounded p-5 min-h-[220px] h-full w-full flex flex-col justify-between"
+        className="border border-ui-border-base rounded-rounded p-5 min-h-[7rem] small:min-h-[220px] h-full w-full flex flex-col items-start justify-between"
         onClick={open}
         data-testid="add-address-button"
       >
@@ -134,13 +134,13 @@ const AddAddress = ({
               <Input
                 label={t("field.phone")}
                 name="phone"
-                autoComplete="phone"
+                autoComplete="tel"
                 data-testid="phone-input"
               />
             </div>
             {formState.error && (
               <div
-                className="text-rose-500 text-small-regular py-2"
+                className="text-danger text-small-regular py-2"
                 data-testid="address-error"
               >
                 <Known text={formState.error} />
@@ -154,7 +154,7 @@ const AddAddress = ({
                 type="reset"
                 variant="secondary"
                 onClick={close}
-                className="h-10"
+                className="h-11"
                 data-testid="cancel-button"
               >
                 {t("common.cancel")}

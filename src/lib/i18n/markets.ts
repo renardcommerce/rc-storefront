@@ -44,6 +44,9 @@ export function activeMarkets(preview: string[], all: Market[] = MARKETS): Marke
 const ACTIVE = activeMarkets(previewCodes(process.env.NEXT_PUBLIC_LANG_PREVIEW))
 
 /** Markt bij een padsegment, of null als die niet (of nog niet) bestaat. */
+/** Interne kop van de middleware naar de pagina: het adres (nl, be, fr, en) uit de URL. */
+export const MARKET_HEADER = "x-rc-market"
+
 export function marketFor(code: string | null | undefined, active = ACTIVE): Market | null {
   return active.find((m) => m.code === code) ?? null
 }

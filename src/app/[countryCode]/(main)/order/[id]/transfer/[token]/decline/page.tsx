@@ -34,7 +34,7 @@ export default async function TransferPage({
               {t("order.declineFailed")}
             </Text>
             {error && (
-              <Text className="text-red-500">{t("common.errorDetail", { fout: String(error) })}</Text>
+              <Text className="text-danger">{t("common.errorDetail", { fout: String(error) })}</Text>
             )}
           </>
         )}

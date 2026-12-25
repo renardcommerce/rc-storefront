@@ -1,6 +1,7 @@
 "use client"
 
-import { useT } from "@lib/i18n/use-t"
+import { useKnown, useT } from "@lib/i18n/use-t"
+import { CHECKOUT_COUNTRIES } from "@lib/util/shipping"
 import React, { useEffect, useMemo, useActionState } from "react"
 
 import Input from "@modules/common/components/input"
@@ -20,13 +21,14 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
   regions,
 }) => {
   const t = useT()
+  const known = useKnown()
   const regionOptions = useMemo(() => {
     return (
       regions
         ?.map((region) => {
           return region.countries?.map((country) => ({
             value: country.iso_2,
-            label: country.display_name,
+            label: known(CHECKOUT_COUNTRIES[country.iso_2 ?? ""] ?? country.display_name ?? ""),
           }))
         })
         .flat() || []
@@ -128,8 +130,8 @@ const ProfileBillingAddress: React.FC<MyInformationProps> = ({
           <Input
             label={t("field.phone")}
             name="phone"
-            type="phone"
-            autoComplete="phone"
+            type="tel"
+            autoComplete="tel"
             required
             defaultValue={billingAddress?.phone ?? customer?.phone ?? ""}
             data-testid="billing-phone-input"

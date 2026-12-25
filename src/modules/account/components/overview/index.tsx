@@ -21,9 +21,9 @@ const Overview = ({ customer, orders }: OverviewProps) => {
     <div data-testid="overview-page-wrapper">
       <div className="hidden small:block">
         <div className="text-h2 text-ink flex justify-between items-center mb-4">
-          <span data-testid="welcome-message" data-value={customer?.first_name}>
+          <h1 data-testid="welcome-message" data-value={customer?.first_name}>
             {t("account.hello")} {customer?.first_name}
-          </span>
+          </h1>
           <span className="text-small-regular text-ink">
             {t("account.loggedInAs")}{" "}
             <span
@@ -39,7 +39,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
           <div className="flex flex-col gap-y-4 h-full col-span-1 row-span-2 flex-1">
             <div className="flex items-start gap-x-16 mb-6">
               <div className="flex flex-col gap-y-4">
-                <h3 className="text-h3 text-ink">{t("account.profile")}</h3>
+                <h2 className="text-h3 text-ink">{t("account.profile")}</h2>
                 <div className="flex items-end gap-x-2">
                   <span
                     className="text-3xl-semi leading-none"
@@ -55,7 +55,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
               </div>
 
               <div className="flex flex-col gap-y-4">
-                <h3 className="text-h3 text-ink">{t("account.addresses")}</h3>
+                <h2 className="text-h3 text-ink">{t("account.addresses")}</h2>
                 <div className="flex items-end gap-x-2">
                   <span
                     className="text-3xl-semi leading-none"
@@ -73,7 +73,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
 
             <div className="flex flex-col gap-y-4">
               <div className="flex items-center gap-x-2">
-                <h3 className="text-h3 text-ink">{t("account.recentOrders")}</h3>
+                <h2 className="text-h3 text-ink">{t("account.recentOrders")}</h2>
               </div>
               <ul
                 className="flex flex-col gap-y-4"
@@ -119,7 +119,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                                 <Known text={orderListStatus(order)} />
                               </span>
                             </div>
-                            <button
+                            <span
                               className="flex items-center justify-between"
                               data-testid="open-order-button"
                             >
@@ -127,7 +127,7 @@ const Overview = ({ customer, orders }: OverviewProps) => {
                                 {t("account.goToOrder")}{order.display_id}
                               </span>
                               <ChevronDown className="-rotate-90" />
-                            </button>
+                            </span>
                           </Container>
                         </LocalizedClientLink>
                       </li>

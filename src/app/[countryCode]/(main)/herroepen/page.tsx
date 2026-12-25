@@ -8,6 +8,7 @@ import {
   RETURN_ADDRESS,
   SHOW_CONCEPT_LABEL,
 } from "@lib/content/pages"
+import { LEGAL_CONCEPT } from "@lib/content/local"
 import { retrieveCustomer } from "@lib/data/customer"
 import { withSeo } from "@lib/seo"
 import { normalizeOrderNumber } from "@lib/util/withdrawal"
@@ -48,7 +49,7 @@ export default async function WithdrawalPage(props: Props) {
   return (
     <div className="content-container py-8 small:py-16" data-testid="withdrawal-page">
       <div className="mx-auto flex max-w-2xl flex-col gap-y-5 text-body text-ink/90">
-        {(SHOW_CONCEPT_LABEL || getLang() !== "nl") && (
+        {(SHOW_CONCEPT_LABEL || LEGAL_CONCEPT.includes(getLang())) && (
           <p className={badgeClass("gold", "w-fit")}>{CONCEPT_LABEL}</p>
         )}
         <div>
