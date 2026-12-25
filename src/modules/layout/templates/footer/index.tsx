@@ -83,7 +83,7 @@ export default async function Footer() {
   return (
     <footer className="mt-8 w-full border-t border-line bg-bone">
       <div className="content-container flex w-full flex-col">
-        <div className="grid grid-cols-1 gap-y-10 py-12 small:grid-cols-[minmax(0,1fr)_auto] small:gap-x-16 small:py-16">
+        <div className="grid grid-cols-1 gap-y-10 py-12 small:grid-cols-[minmax(11rem,1fr)_auto] small:gap-x-10 medium:gap-x-16 small:py-16">
           <div className="flex max-w-xs flex-col gap-y-3">
             <LocalizedClientLink
               href="/"
@@ -97,7 +97,7 @@ export default async function Footer() {
               <T k="nav.freeShipping" vars={{ bedrag: FREE_SHIPPING_THRESHOLD }} />.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 xsmall:grid-cols-3 small:gap-x-16">
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 xsmall:grid-cols-3 small:gap-x-8 medium:gap-x-16">
             <LinkColumn
               title="menu.shop"
               links={categoryLinks}
