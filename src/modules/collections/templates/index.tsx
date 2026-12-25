@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
-import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { parseSort, SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import PageHeader from "@modules/store/components/page-header"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import { HttpTypes } from "@medusajs/types"
@@ -18,7 +18,7 @@ export default function CollectionTemplate({
   countryCode: string
 }) {
   const pageNumber = page ? parseInt(page) : 1
-  const sort = sortBy || "created_at"
+  const sort = parseSort(sortBy, false)
 
   return (
     <div className="content-container py-8 small:py-12">

@@ -55,6 +55,7 @@ export function sortProducts(
     sortedProducts.sort(tieBreak)
   }
 
+  // "relevance": de volgorde van de zoekfunctie blijft staan.
   // Niet-bestelbare producten (voorraad 0) achteraan, bij elke sortering.
   return orderableFirst(sortedProducts)
 }

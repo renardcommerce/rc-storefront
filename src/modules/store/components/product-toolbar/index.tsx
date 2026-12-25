@@ -10,7 +10,6 @@ import { ReactNode, useTransition } from "react"
 import {
   Facets,
   FILTER_KEYS,
-    
   FilterKey,
   ProductFilters,
 } from "@lib/util/product-filters"
@@ -21,6 +20,9 @@ const SORT_OPTIONS: { value: SortOptions; label: MessageKey }[] = [
   { value: "price_asc", label: "sort.priceAsc" },
   { value: "price_desc", label: "sort.priceDesc" },
 ]
+
+/** Alleen bij een zoekopdracht. */
+const RELEVANCE: (typeof SORT_OPTIONS)[number] = { value: "relevance", label: "sort.relevance" }
 
 const ALL_LABELS: Record<FilterKey, MessageKey> = {
   categorie: "filter.allCategorie",
@@ -108,12 +110,15 @@ export default function ProductToolbar({
   facets,
   filters,
   hide = [],
+  search = false,
   count,
 }: {
   sortBy: SortOptions
   facets?: Facets
   filters?: ProductFilters
   hide?: FilterKey[]
+  /** Lijst met zoekresultaten: dan kan er ook op relevantie gesorteerd worden. */
+  search?: boolean
   count: number
 }) {
   const router = useRouter()
@@ -151,7 +156,7 @@ export default function ProductToolbar({
           <SelectPill
             label={t("sort.label")}
             value={sortBy}
-            options={SORT_OPTIONS.map((o) => ({ ...o, label: t(o.label) }))}
+            options={(search ? [RELEVANCE, ...SORT_OPTIONS] : SORT_OPTIONS).map((o) => ({ ...o, label: t(o.label) }))}
             onChange={(v) => push((p) => p.set("sortBy", v))}
             highlight={false}
             showValue
