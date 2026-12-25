@@ -240,7 +240,7 @@ export const GUIDES: Record<string, Guide> = {
     ],
   },
 
-  // Gids 4 t/m 10: zie guide-texts.ts.
+  // Gids 4 t/m 16: zie guide-texts.ts.
   ...EXTRA_GUIDES,
 }
 
@@ -248,12 +248,17 @@ export const GUIDES: Record<string, Guide> = {
  * Andere gidsen om onder een gids te tonen ("Meer uit de kennisbank").
  * Een gepubliceerde gids linkt alleen naar gepubliceerde gidsen. Een gids in
  * concept toont ze allemaal, zodat R van de ene naar de andere kan klikken.
+ * Volgorde: eerst de gidsen die de meeste categorieën delen, hooguit RELATED_MAX.
  */
+export const RELATED_MAX = 6
 export const relatedGuides = (slug: string): { slug: string; title: string }[] => {
   const current = GUIDES[slug]
   if (!current) return []
+  const gedeeld = (g: Guide) => g.categories.filter((c) => current.categories.includes(c)).length
   return Object.entries(GUIDES)
     .filter(([s, g]) => s !== slug && (current.concept || !g.concept))
+    .sort(([, a], [, b]) => gedeeld(b) - gedeeld(a))
+    .slice(0, current.concept ? undefined : RELATED_MAX)
     .map(([s, g]) => ({ slug: s, title: g.title }))
 }
 
@@ -266,7 +271,9 @@ export const guidesForCategory = (handle: string): { slug: string; title: string
 // Gidsen per soort product, de meest passende eerst. Het patroon wordt met de handle vergeleken;
 // het eerste dat past, telt.
 const PRODUCT_GUIDES: [RegExp, string[]][] = [
-  [/koppelstuk/, ["netwerkkabel-verlengen", "welke-netwerkkabel-heb-ik-nodig"]],
+  [/koppelstuk/, ["netwerkkabel-verlengen", "netwerkkabel-splitsen", "welke-netwerkkabel-heb-ik-nodig"]],
+  [/^internetkabel-cat6/, ["welke-netwerkkabel-heb-ik-nodig", "cat6-snelheid", "netwerkkabel-wegwerken"]],
+  [/^internetkabel-.*-platte-/, ["welke-netwerkkabel-heb-ik-nodig", "platte-of-ronde-netwerkkabel", "netwerkkabel-wegwerken"]],
   [/^internetkabel-/, ["welke-netwerkkabel-heb-ik-nodig", "verschil-cat6-cat7-cat8", "platte-of-ronde-netwerkkabel"]],
   [/^mini-displayport-naar-hdmi/, ["mini-displayport-naar-hdmi-waar-op-letten", "laptop-aansluiten-op-tv-of-monitor"]],
   [/^displayport-naar-vga/, ["displayport-naar-vga-oude-monitor-of-beamer", "laptop-aansluiten-op-tv-of-monitor"]],
@@ -316,6 +323,10 @@ export const GUIDE_PRODUCTS: Record<string, string[]> = {
   "wifi-of-kabel": [CAT6_PLAT_2, `${CAT8_PLAT}-3-meter`],
   "displayport-naar-hdmi-geen-beeld": [`${DP_HDMI}-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male`, DP_HDMI_COMPACT_60],
   "maximale-lengte-netwerkkabel": [CAT6_PLAT_2, `${CAT8_PLAT}-3-meter`],
+  "netwerkkabel-splitsen": ["internet-kabel-koppelstuk-1-naar-2-rj45-naar-rj45-verlengstuk-2-stuks", CAT6_PLAT_2],
+  "cat6-snelheid": [CAT6_PLAT_2, `${CAT8_PLAT}-2-meter`],
+  "netwerkkabel-wegwerken": [CAT6_PLAT_2, `${CAT8_PLAT}-3-meter`],
+  "displayport-naar-hdmi-geen-geluid": [`${DP_HDMI}-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male`, DP_HDMI_COMPACT_60],
 }
 
 /** Slugs van gepubliceerde gidsen (voor de sitemap en voor links). */

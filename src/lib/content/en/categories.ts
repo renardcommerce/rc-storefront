@@ -537,4 +537,69 @@ export const enCategories: Record<string, CategoryContent> = {
       { label: "Delivery", href: "/content/verzending" },
     ],
   },
+
+  "audio-video": {
+    intro:
+      "Cables and adapters to connect your PC or laptop to a monitor, TV or projector. From DisplayPort or Mini DisplayPort to HDMI or VGA. Plug & play.",
+    sections: [
+      {
+        heading: "How to find the right cable",
+        paragraphs: [
+          "Look at two connections: the output of your computer and the input of your display. The cable or adapter bridges the two.",
+        ],
+        items: [
+          "Your computer has DisplayPort and your display HDMI: choose DisplayPort to HDMI.",
+          "Your computer has the smaller Mini DisplayPort and your display HDMI: choose Mini DisplayPort to HDMI.",
+          "Your computer has DisplayPort and your older monitor or projector VGA: choose DisplayPort to VGA.",
+        ],
+      },
+      {
+        heading: "Cable, adapter or adapter cable?",
+        items: [
+          "Cable: runs straight from your computer to the display.",
+          "Adapter: a small piece that you plug your own HDMI cable into.",
+          "Adapter cable: the same idea, but with a short length of cable. That puts less pressure on your laptop's port.",
+        ],
+      },
+      {
+        heading: "Check resolution, hertz and direction",
+        paragraphs: [
+          "Each product states the highest picture it supports, such as 4K 30Hz or 4K 60Hz. Your computer and your display must support that too.",
+          "The cables work in one direction: from the computer to the display. So check which end is DisplayPort and which end is HDMI or VGA.",
+        ],
+      },
+    ],
+    table: {
+      caption: "From your computer to your display",
+      head: ["Connection", "Picture up to", "Sound", "Version"],
+      rows: [
+        ["DisplayPort to HDMI", "4K 30Hz, 4K 60Hz, 4K 120Hz or 8K 60Hz", "Yes, if your devices support it", "Cable, adapter or adapter cable"],
+        ["Mini DisplayPort to HDMI", "4K 30Hz or 4K 60Hz", "Yes, if your devices support it", "Cable or adapter cable"],
+        ["DisplayPort to VGA", "Full HD 60Hz", "No", "Adapter cable"],
+      ],
+    },
+    faq: [
+      {
+        q: "How do I know whether I have DisplayPort or HDMI?",
+        a: "A DisplayPort plug has one angled corner, an HDMI plug tapers on both sides. The name is often printed next to the port. Mini DisplayPort is much smaller and almost square.",
+      },
+      {
+        q: "Will I also get sound on my TV or monitor?",
+        a: "Via HDMI, yes, if your computer and your display support it. Then choose the display as the sound output on your computer. VGA only carries the picture.",
+      },
+      {
+        q: "Can I still use an old monitor or projector with VGA?",
+        a: "Yes, with a DisplayPort to VGA adapter cable. It goes up to Full HD at 60Hz. You also need a separate VGA cable, which is not included.",
+      },
+      HERTZ_VRAAG,
+      DRIVER_VRAAG,
+      verzendVraag("cable or adapter"),
+    ],
+    links: [
+      { label: "DisplayPort", href: "/categories/displayport" },
+      { label: "DisplayPort to HDMI", href: "/categories/displayport-naar-hdmi" },
+      { label: "Mini DisplayPort", href: "/categories/mini-displayport" },
+      { label: "Delivery", href: "/content/verzending" },
+    ],
+  },
 }

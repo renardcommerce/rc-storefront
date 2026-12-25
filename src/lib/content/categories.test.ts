@@ -81,6 +81,7 @@ test("ronde 2: alle categorieën met tekst", () => {
   assert.deepEqual(
     [...CATEGORY_CONTENT_HANDLES].sort(),
     [
+      "audio-video",
       "cat6",
       "cat8",
       "displayport",
@@ -119,6 +120,13 @@ test("ronde 2: specificaties gelijk aan de productdata", () => {
   for (const w of ["4K 30Hz", "4K 60Hz", "16K 60Hz", "1,8 of 3 meter"]) {
     assert.ok(mini.includes(w), `mini-displayport: "${w}" ontbreekt`)
   }
+  // Audio & Video, stand 25-12-2026
+  assert.deepEqual(rows("audio-video").map((r) => [r[0], r[1]]), [
+    ["DisplayPort naar HDMI", "4K 30Hz, 4K 60Hz, 4K 120Hz of 8K 60Hz"],
+    ["Mini DisplayPort naar HDMI", "4K 30Hz of 4K 60Hz"],
+    ["DisplayPort naar VGA", "Full HD 60Hz"],
+  ])
+  assert.doesNotMatch(JSON.stringify(categoryContent("audio-video")), /USB-C/)
   // een koppelstuk 1 naar 2 is geen switch: op elke pagina die het noemt
   for (const h of ["netwerkkabels", "rj45-koppelstukken"]) {
     assert.match(JSON.stringify(categoryContent(h)), /geen netwerkswitch/)
