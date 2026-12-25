@@ -378,6 +378,8 @@ export async function submitPromotionForm(
 
 // TODO: Pass a POJO instead of a form entity here
 export async function setAddresses(currentState: unknown, formData: FormData) {
+  const country = String(formData?.get("shipping_address.country_code"))
+  const market = marketForCountry(formData?.get("market"), country)
   try {
     if (!formData) {
       throw new Error("Geen formuliergegevens gevonden bij het opslaan van de adressen")
@@ -401,6 +403,8 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
         phone: formData.get("shipping_address.phone"),
       },
       email: formData.get("email"),
+      // Medusa kopieert dit naar de bestelling; rc-medusa kiest er de taal van de mails mee.
+      metadata: { market },
     } as any
 
     const sameAsBilling = formData.get("same_as_billing")
@@ -426,8 +430,6 @@ export async function setAddresses(currentState: unknown, formData: FormData) {
     return cartErrorMessage(e)
   }
 
-  const country = String(formData.get("shipping_address.country_code"))
-  const market = marketForCountry(formData.get("market"), country)
   if (market !== country) await setMarketCookie(market)
   else await removeMarketCookie()
 

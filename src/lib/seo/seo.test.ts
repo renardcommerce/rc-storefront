@@ -47,14 +47,16 @@ test("seoPage: ongeldig of 1 geeft 1", () => {
   assert.equal(seoPage("15"), 15)
 })
 
-test("hreflang: nl-NL, nl-BE en x-default uit de canonical", async () => {
+test("hreflang: elke markt en x-default uit de canonical", async () => {
   const { languageAlternates, withLanguageAlternates } = await import("./index")
   assert.deepEqual(languageAlternates("/be/products/hdmi?page=2"), {
     "nl-NL": "/nl/products/hdmi?page=2",
     "nl-BE": "/be/products/hdmi?page=2",
+    "fr-BE": "/fr/products/hdmi?page=2",
+    en: "/en/products/hdmi?page=2",
     "x-default": "/nl/products/hdmi?page=2",
   })
-  assert.deepEqual(languageAlternates("/nl"), { "nl-NL": "/nl", "nl-BE": "/be", "x-default": "/nl" })
+  assert.deepEqual(languageAlternates("/nl"), { "nl-NL": "/nl", "nl-BE": "/be", "fr-BE": "/fr", en: "/en", "x-default": "/nl" })
   assert.equal(languageAlternates("/de/store"), null)
   assert.equal(languageAlternates("https://x/nl"), null)
   const m = withLanguageAlternates({ title: "t", alternates: { canonical: "/nl/store" } })

@@ -1,4 +1,8 @@
 // Retourvenster en retournummer. Pure functies (getest in returns.test.ts).
+import { CUSTOMER_MAIL_TEXTS, customerLanguage } from "../content/mail-texts"
+import { fromDutch } from "../i18n"
+import type { Lang } from "../i18n/markets"
+import { translateTitle } from "../i18n/titles"
 
 /** Aantal dagen na levering waarin een retour kan worden aangemeld. Hier aanpassen. */
 export const RETURN_WINDOW_DAYS = 14
@@ -91,39 +95,44 @@ export type ReturnMailInput = {
 /** Mail naar de klantenservice en ontvangstbevestiging voor de klant bij een retouraanvraag. */
 export function buildReturnMails(
   input: ReturnMailInput,
-  shop: { brand: string; email: string; returnAddress: string }
+  shop: { brand: string; email: string; returnAddress: string },
+  lang: Lang = "nl"
 ): Record<"toShop" | "toCustomer", { subject: string; text: string }> {
-  const details = [
-    `Retournummer: ${input.number}`,
-    `Bestelnummer: ${input.orderNumber}`,
-    `Naam: ${input.name}`,
-    `E-mail: ${input.email}`,
-    "Artikelen:",
-    ...input.items.map((i) => `- ${i.quantity} × ${i.title} (reden: ${i.reason})`),
-    ...(input.note ? [`Toelichting: ${input.note}`] : []),
-  ].join("\n")
+  const details = (l: Lang) => {
+    const t = CUSTOMER_MAIL_TEXTS[l]
+    return [
+      `${t.number}${t.colon} ${input.number}`,
+      `${t.order}${t.colon} ${input.orderNumber}`,
+      `${t.name}${t.colon} ${input.name}`,
+      `${t.email}${t.colon} ${input.email}`,
+      `${t.items}${t.colon}`,
+      ...input.items.map((i) => `- ${i.quantity} × ${translateTitle(i.title, l) ?? i.title} (${t.reason}${t.colon} ${fromDutch(i.reason, l)})`),
+      ...(input.note ? [`${t.note}${t.colon} ${input.note}`] : []),
+    ].join("\n")
+  }
+  const t = CUSTOMER_MAIL_TEXTS[lang]
 
   return {
     toShop: {
       subject: `Retour aangemeld – bestelling ${input.orderNumber} (${input.number})`,
-      text: `Een klant heeft via het account een retour aangemeld.\n\n${details}\n\nDe retour staat nog niet in Medusa: maak hem daar aan bij de bestelling.`,
+      text: `Een klant heeft via het account een retour aangemeld.\n\n${details("nl")}${customerLanguage(lang)}\n\nDe retour staat nog niet in Medusa: maak hem daar aan bij de bestelling.`,
     },
     toCustomer: {
-      subject: `Je retour voor bestelling ${input.orderNumber} is aangemeld`,
+      subject: t.returnSubject(input.orderNumber),
       text: [
-        `Beste ${input.name},`,
+        t.dear(input.name),
         "",
-        "We hebben je retouraanvraag ontvangen.",
+        t.returnReceived,
         "",
-        details,
+        details(lang),
         "",
-        "Wat nu?",
-        "- Print het retourformulier uit je account en stop het bij het pakket. Geen printer? Schrijf je retournummer op een briefje.",
-        `- Stuur het pakket naar: ${shop.returnAddress}.`,
+        t.next,
+        `- ${t.returnPrint}`,
+        `- ${t.returnSend(shop.returnAddress)}`,
         "",
-        `Vragen? Beantwoord deze e-mail of mail naar ${shop.email}.`,
+        t.questions(shop.email),
         "",
-        "Met vriendelijke groet,",
+        t.regards,
         shop.brand,
       ].join("\n"),
     },

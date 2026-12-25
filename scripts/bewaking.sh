@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Bewaking van de live shop (.github/workflows/bewaking.yml): smoke NL en BE, bij een fout één issue.
+# Bewaking van de live shop (.github/workflows/bewaking.yml): smoke per land en taal, bij een fout één issue.
 # Een fout telt pas als hij na een minuut wachten nog bestaat, zodat een deploy geen vals alarm geeft.
 set -uo pipefail
 SHOP="${SHOP:-https://rcchoice.nl}"
 WACHT="${WACHT:-60}"
 LABEL="${LABEL:-bewaking}"
+MARKTEN="${MARKTEN:-nl be fr en}"
 mkdir -p mandje
 
 controle() { # $1 = land; schrijft uitslag-<land>.txt
@@ -18,12 +19,11 @@ twee_keer() {
   controle "$1"
 }
 
-twee_keer nl & pid_nl=$!
-twee_keer be & pid_be=$!
+declare -A pid
+for m in $MARKTEN; do twee_keer "$m" & pid[$m]=$!; done
 fout=""
-wait "$pid_nl" || fout="$fout nl"
-wait "$pid_be" || fout="$fout be"
-cat uitslag-nl.txt uitslag-be.txt
+for m in $MARKTEN; do wait "${pid[$m]}" || fout="$fout $m"; done
+for m in $MARKTEN; do cat "uitslag-$m.txt"; done
 
 [ -n "${GH_TOKEN:-}" ] || { echo "geen GH_TOKEN: geen issue"; [ -z "$fout" ]; exit; }
 gh label create "$LABEL" --description "Automatische bewaking van de live shop" --color B60205 2>/dev/null || true
@@ -31,7 +31,7 @@ open=$(gh issue list --label "$LABEL" --state open --limit 1 --json number --jq 
 
 if [ -z "$fout" ]; then
   if [ -n "$open" ]; then
-    gh issue comment "$open" --body "✅ Hersteld: de controle van NL en BE is weer groen. $RUN_URL"
+    gh issue comment "$open" --body "✅ Hersteld: de controle van alle landen en talen is weer groen. $RUN_URL"
     gh issue close "$open"
   fi
   exit 0

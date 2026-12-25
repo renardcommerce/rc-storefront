@@ -1,4 +1,4 @@
-// Eén bron voor de adressen van de shop: het eerste deel van het pad (/nl, /be, straks /fr, /en).
+// Eén bron voor de adressen van de shop: het eerste deel van het pad (/nl, /be, /fr, /en).
 // Een "markt" = adres + taal + land. Het land bepaalt regio, btw en verzendland; de taal de teksten.
 //
 // Stand van een markt:
@@ -21,8 +21,8 @@ export type Market = {
 export const MARKETS: Market[] = [
   { code: "nl", lang: "nl", country: "nl", hreflang: "nl-NL", status: "live" },
   { code: "be", lang: "nl", country: "be", hreflang: "nl-BE", status: "live" },
-  { code: "fr", lang: "fr", country: "be", hreflang: "fr-BE", status: "concept" },
-  { code: "en", lang: "en", country: "nl", hreflang: "en", status: "concept" },
+  { code: "fr", lang: "fr", country: "be", hreflang: "fr-BE", status: "live" },
+  { code: "en", lang: "en", country: "nl", hreflang: "en", status: "live" },
 ]
 
 export const DEFAULT_MARKET = MARKETS[0]

@@ -1,5 +1,7 @@
 // Ontbindingsfunctie (herroepingsknop): validatie en mailteksten.
 // Pure functies, getest in withdrawal.test.ts. Versturen zit in lib/data/withdrawal.ts.
+import { CUSTOMER_MAIL_TEXTS, customerLanguage } from "../content/mail-texts"
+import { DATE_LOCALES, type Lang } from "../i18n/markets"
 
 export type WithdrawalInput = {
   orderNumber: string
@@ -53,9 +55,9 @@ export function parseWithdrawal(form: {
   return { input, errors }
 }
 
-/** Datum en tijd in Nederlandse notatie, tijdzone Amsterdam. */
-export function formatReceivedAt(d: Date): string {
-  return new Intl.DateTimeFormat("nl-NL", {
+/** Datum en tijd in de notatie van de taal, tijdzone Amsterdam. */
+export function formatReceivedAt(d: Date, lang: Lang = "nl"): string {
+  return new Intl.DateTimeFormat(DATE_LOCALES[lang], {
     timeZone: "Europe/Amsterdam",
     day: "numeric",
     month: "long",
@@ -88,45 +90,47 @@ export type MailText = { subject: string; text: string }
 export function buildWithdrawalMails(
   input: WithdrawalInput,
   receivedAt: Date,
-  shop: { brand: string; email: string; returnAddress: string }
+  shop: { brand: string; email: string; returnAddress: string },
+  lang: Lang = "nl"
 ): { toShop: MailText; toCustomer: MailText; reference: string } {
   const reference = withdrawalReference(input.orderNumber, receivedAt)
-  const when = formatReceivedAt(receivedAt)
-  const products = input.products || "De hele bestelling"
-
-  const details = [
-    `Kenmerk: ${reference}`,
-    `Ontvangen op: ${when}`,
-    `Bestelnummer: ${input.orderNumber}`,
-    `Naam: ${input.name}`,
-    `E-mail: ${input.email}`,
-    `Product(en): ${products}`,
-    ...(input.note ? [`Toelichting: ${input.note}`] : []),
-  ].join("\n")
+  const details = (l: Lang) => {
+    const t = CUSTOMER_MAIL_TEXTS[l]
+    return [
+      `${t.reference}${t.colon} ${reference}`,
+      `${t.receivedOn}${t.colon} ${formatReceivedAt(receivedAt, l)}`,
+      `${t.order}${t.colon} ${input.orderNumber}`,
+      `${t.name}${t.colon} ${input.name}`,
+      `${t.email}${t.colon} ${input.email}`,
+      `${t.products}${t.colon} ${input.products || t.wholeOrder}`,
+      ...(input.note ? [`${t.note}${t.colon} ${input.note}`] : []),
+    ].join("\n")
+  }
+  const t = CUSTOMER_MAIL_TEXTS[lang]
 
   return {
     reference,
     toShop: {
       subject: `Ontbinding overeenkomst – bestelling ${input.orderNumber} (${reference})`,
-      text: `Er is via de webshop een verzoek tot ontbinding (herroeping) ingediend.\n\n${details}\n\nControleer de bestelling en neem zo nodig contact op met de klant.`,
+      text: `Er is via de webshop een verzoek tot ontbinding (herroeping) ingediend.\n\n${details("nl")}${customerLanguage(lang)}\n\nControleer de bestelling en neem zo nodig contact op met de klant.`,
     },
     toCustomer: {
-      subject: `Ontvangstbevestiging: ontbinding bestelling ${input.orderNumber}`,
+      subject: t.withdrawSubject(input.orderNumber),
       text: [
-        `Beste ${input.name},`,
+        t.dear(input.name),
         "",
-        `We hebben je verzoek om de overeenkomst te ontbinden (herroepen) ontvangen op ${when}.`,
+        t.withdrawReceived(formatReceivedAt(receivedAt, lang)),
         "",
-        details,
+        details(lang),
         "",
-        "Wat nu?",
-        `- Stuur het product binnen 14 dagen na vandaag terug naar: ${shop.returnAddress}. Vermeld je bestelnummer in of op het pakket.`,
-        "- De kosten van het terugsturen zijn voor jouw rekening.",
-        "- We betalen het aankoopbedrag, inclusief de kosten voor standaardverzending, binnen 14 dagen terug via dezelfde betaalmethode. We mogen wachten tot we het product hebben ontvangen of je hebt aangetoond dat je het hebt teruggestuurd.",
+        t.next,
+        `- ${t.withdrawSend(shop.returnAddress)}`,
+        `- ${t.withdrawCost}`,
+        `- ${t.withdrawRefund}`,
         "",
-        `Vragen? Beantwoord deze e-mail of mail naar ${shop.email}.`,
+        t.questions(shop.email),
         "",
-        `Met vriendelijke groet,`,
+        t.regards,
         shop.brand,
       ].join("\n"),
     },

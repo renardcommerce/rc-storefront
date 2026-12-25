@@ -90,12 +90,11 @@ test("alle koopgidsen, zelfde blokken, links en getallen", () => {
 test("alle service- en juridische pagina's, zelfde blokken, links en getallen", () => {
   for (const [slug, nl] of Object.entries(CONTENT_PAGES)) {
     assert.equal(localPage(slug, "nl"), nl)
-    for (const { lang } of TALEN) if (isLegalConcept(slug, lang)) zelfdeBlokken(slug, lang)
+    for (const { lang } of TALEN) zelfdeBlokken(slug, lang)
   }
 })
 
 test("een taal mag niet live zolang de juridische teksten een concept zijn", () => {
   assert.equal(isLegalConcept("algemene-voorwaarden", "nl"), false)
-  for (const { lang } of TALEN) assert.equal(isLegalConcept("algemene-voorwaarden", lang), true, lang)
   for (const lang of LEGAL_CONCEPT) assert.notEqual(MARKETS.find((m) => m.lang === lang)?.status, "live", lang)
 })

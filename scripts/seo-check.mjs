@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Controleert wat Search Console meldt: omleidingen, dubbele pagina's en canonicals. Alleen lezen, ± 30 s.
 //   node scripts/seo-check.mjs [--shop https://rcchoice.nl]
-// 1. Sitemap: elk adres direct 200, canonical op zichzelf, geen noindex, hreflang NL + BE + x-default.
+// 1. Sitemap: elk adres direct 200, canonical op zichzelf, geen noindex, hreflang per markt + x-default.
 // 2. Titel en meta description per land uniek binnen de sitemap.
 // 3. Alle interne links (vanaf de homepage): geen omleiding, geen fout, en indexeerbaar = met canonical.
 
@@ -10,7 +10,7 @@ const SHOP = (i > 0 ? process.argv[i + 1] : "https://rcchoice.nl").replace(/\/+$
 const CANON = "https://rcchoice.nl" // canonicals wijzen altijd naar productie
 const MAX = 600
 // Door robots.txt uitgesloten: Google leest ze niet, een canonical is dan zinloos.
-const DICHT = /^\/(nl|be)\/(cart|checkout|account|order)(\/|\?|$)/
+const DICHT = /^\/(nl|be|fr|en)\/(cart|checkout|account|order)(\/|\?|$)/
 
 const fouten = []
 const seen = new Map()
@@ -39,10 +39,14 @@ async function lees(pad) {
   }
 }
 
+// Welke markten live staan, blijkt uit de sitemap zelf.
+const HREFLANG = { nl: "nl-NL", be: "nl-BE", fr: "fr-BE", en: "en" }
 const xml = await (await fetch(`${SHOP}/sitemap.xml`)).text()
 const sitemap = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
+const LANDEN = [...new Set(sitemap.map((p) => p.split("/")[1]))]
+const TALEN = [...LANDEN.map((l) => HREFLANG[l]), "x-default"].sort().join(",")
 if (!sitemap.length) fouten.push("sitemap is leeg")
-for (const p of ["/nl", "/be", ...sitemap]) add(p, "sitemap")
+for (const p of [...LANDEN.map((l) => `/${l}`), ...sitemap]) add(p, "sitemap")
 
 let bezig = 0
 await Promise.all(
@@ -75,9 +79,9 @@ for (const pad of sitemap) {
   if (p.status !== 200) fouten.push(`sitemap ${pad}: ${p.status} ${p.naar ?? ""}`)
   else if (p.canonical !== CANON + pad) fouten.push(`sitemap ${pad}: canonical ${p.canonical}`)
   else if (/noindex/.test(p.robots)) fouten.push(`sitemap ${pad}: noindex`)
-  else if (p.talen !== "nl-BE,nl-NL,x-default") fouten.push(`sitemap ${pad}: hreflang ${p.talen}`)
+  else if (p.talen !== TALEN) fouten.push(`sitemap ${pad}: hreflang ${p.talen}`)
 }
-for (const land of ["nl", "be"]) {
+for (const land of LANDEN) {
   for (const veld of ["titel", "description"]) {
     const m = new Map()
     for (const pad of sitemap.filter((p) => p.split("/")[1] === land)) {
