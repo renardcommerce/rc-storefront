@@ -2,7 +2,10 @@
 
 import { sdk } from "@lib/config"
 import { FALLBACK_RETURN_REASONS } from "@lib/content/returns"
-import { isWithinReturnWindow, returnNumber } from "@lib/util/returns"
+import { COMPANY, RETURN_ADDRESS } from "@lib/content/pages"
+import { createLimiter } from "@lib/util/rate-limit"
+import { buildReturnMails, returnNumber, returnStatus } from "@lib/util/returns"
+import { sendMail } from "@lib/util/send-mail"
 import { HttpTypes } from "@medusajs/types"
 import { redirect } from "next/navigation"
 import { getAuthHeaders } from "./cookies"
@@ -13,20 +16,9 @@ export type ReturnOrder = {
   order: HttpTypes.StoreOrder
   /** Datum waarop de bestelling is bezorgd; null als niet te bepalen. */
   deliveredAt: string | null
+  /** Datum van verzending; telt als de bezorgdatum niet bekend is. */
+  shippedAt: string | null
   eligible: boolean
-}
-
-// Laatste bezorgdatum uit de fulfillments, alleen als de bestelling als bezorgd is gemarkeerd.
-function deliveredAtOf(order: any): string | null {
-  const fulfillments: any[] = order?.fulfillments ?? []
-  const dates = fulfillments
-    .map((f) => f?.delivered_at)
-    .filter(Boolean)
-    .map((d: string) => new Date(d))
-    .filter((d: Date) => !Number.isNaN(d.getTime()))
-  if (!dates.length) return null
-  const last = new Date(Math.max(...dates.map((d) => d.getTime())))
-  return last.toISOString()
 }
 
 /**
@@ -59,12 +51,9 @@ export async function retrieveReturnOrder(id: string): Promise<ReturnOrder | nul
     }
   }
 
-  const deliveredAt = deliveredAtOf(order)
-  const eligible =
-    !!deliveredAt &&
-    (order as any).fulfillment_status !== "canceled" &&
-    isWithinReturnWindow(deliveredAt)
-  return { order, deliveredAt, eligible }
+  const { deliveredAt, shippedAt, eligible } = returnStatus((order as any).fulfillments)
+  const canceled = order.status === "canceled" || (order as any).fulfillment_status === "canceled"
+  return { order, deliveredAt, shippedAt, eligible: eligible && !canceled }
 }
 
 /** Retourredenen uit Medusa (GET /store/return-reasons); anders de vaste lijst. */
@@ -96,6 +85,9 @@ async function countExistingReturns(id: string, headers: Record<string, string>)
     return 0
   }
 }
+
+/** Hooguit 3 aanvragen per bestelling per uur mailen. */
+const mailLimited = createLimiter(3, 60 * 60 * 1000)
 
 export type SubmitReturnState = { error: string | null }
 
@@ -165,9 +157,33 @@ export async function submitReturn(
     }
   }
 
+  // Niet in Medusa aangemeld: mail de aanvraag naar de klantenservice, met een kopie voor de klant.
+  // Lukt ook dat niet, dan vraagt de bevestigingspagina de klant om het formulier zelf te mailen.
+  let mailed = false
+  if (!registered && ro.order.email && !mailLimited(orderId)) {
+    const addr = ro.order.shipping_address
+    const { toShop, toCustomer } = buildReturnMails(
+      {
+        number,
+        orderNumber: ro.order.display_id ?? "",
+        name: [addr?.first_name, addr?.last_name].filter(Boolean).join(" ") || "klant",
+        email: ro.order.email,
+        items: picked.map((p) => ({
+          title: ro.order.items?.find((i) => i.id === p.id)?.title ?? p.id,
+          quantity: p.quantity,
+          reason: p.reason?.label ?? "",
+        })),
+        note,
+      },
+      { brand: COMPANY.brand, email: COMPANY.email, returnAddress: RETURN_ADDRESS }
+    )
+    mailed = await sendMail("retour", process.env.WITHDRAWAL_TO || COMPANY.email, toShop, ro.order.email)
+    if (mailed) await sendMail("retour", ro.order.email, toCustomer, COMPANY.email)
+  }
+
   const q = new URLSearchParams()
   q.set("n", String(n))
-  q.set("reg", registered ? "1" : "0")
+  q.set("reg", registered || mailed ? "1" : "0")
   for (const p of picked) q.append("i", `${p.id}:${p.quantity}:${p.reason?.label ?? ""}`)
   redirect(`/${countryCode}/account/orders/details/${orderId}/retour/bevestigd?${q.toString()}`)
 }
