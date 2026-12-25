@@ -8,6 +8,8 @@ import { categoriesWithOrderable } from "@lib/util/menu-categories"
 
 export const listCategories = async (query?: Record<string, any>) => {
   const next = {
+    // Zonder deze regel ververst dit pas bij een nieuwe build, en Docker hergebruikt de vorige build als alleen docs veranderen.
+    revalidate: 300,
     ...(await getCacheOptions("categories")),
   }
 
@@ -35,6 +37,7 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
   const handle = `${categoryHandle.join("/")}`
 
   const next = {
+    revalidate: 300,
     ...(await getCacheOptions("categories")),
   }
 
