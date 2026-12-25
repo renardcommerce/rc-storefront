@@ -22,7 +22,7 @@ Dit zijn een paar bezoekers. Er is nog geen conclusie uit te trekken over wat ve
 | 1 | **Voorraad** | 152 producten zijn niet te koop. Meer bezoekers sturen heeft dan weinig zin | Welke 10 tot 20 producten komen als eerste terug? |
 | 2 | **Reviews** | Er zijn nog geen reviews te zien in de shop of bij Google | Willen we klanten na levering om een review vragen? Via Google of een andere partij? |
 | 3 | **Bedrijfsprofiel op Google** | Gratis zichtbaarheid op onze naam | De website staat er nog op renardcommerce.com. Moet dat rcchoice.nl worden? |
-| 4 | **Franstalige feed voor België** | Franstalige Belgen zien nu Nederlandse titels | Bouwen en toevoegen: ja of nee? Zie [feed-be-frans.md](seo/feed-be-frans.md) |
+| 4 | **Franstalige feed voor België** | Franstalige Belgen zien nu Nederlandse titels. De feed staat klaar | Toevoegen in Merchant Center: ja of nee? Zie [feed-be-frans.md](seo/feed-be-frans.md) |
 | 5 | **Kortere paginatitels** | Titels van netwerkkabels zijn ruim 100 tekens; Google toont er ongeveer 60 | Mag ik alleen de titel voor Google inkorten? De productnaam blijft gelijk |
 | 6 | **Klantenservice in Merchant Center** | Google vraagt de contactgegevens te bevestigen | Wil je dat zelf bevestigen? |
 | 7 | **Links van buiten** | Een nieuwe site zonder verwijzingen stijgt langzaam | Welke leveranciers of partners kunnen naar ons linken? |

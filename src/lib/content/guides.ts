@@ -301,7 +301,8 @@ const MINI_DP_HDMI = "mini-displayport-naar-hdmi-adapter-kabel-4k-30hz-mini-dp-m
 export const GUIDE_PRODUCTS: Record<string, string[]> = {
   "welke-netwerkkabel-heb-ik-nodig": [CAT6_PLAT_2, `${CAT8_PLAT}-2-meter`, CAT8_ROND_1],
   "verschil-cat6-cat7-cat8": [CAT6_PLAT_2, `${CAT8_PLAT}-2-meter`],
-  "netwerkkabel-verlengen": ["internet-kabel-koppelstuk-1-naar-2-rj45-naar-rj45-verlengstuk-2-stuks"],
+  // Verlengen kan alleen met het koppelstuk 1 naar 1 (nooit 1 naar 2). Is dat uitverkocht, dan een langere kabel uit één stuk.
+  "netwerkkabel-verlengen": ["internet-kabel-koppelstuk-1-naar-1-rj45-naar-rj45-verlengstuk-2-stuks", `${CAT8_PLAT}-3-meter`],
   "platte-of-ronde-netwerkkabel": [`${CAT8_PLAT}-1-meter`, CAT8_ROND_1, CAT6_PLAT_2],
   "displayport-naar-hdmi-kabel-of-adapter": [
     `${DP_HDMI}-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male`,

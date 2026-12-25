@@ -1,6 +1,6 @@
 # Franstalige feed voor België in Merchant Center
 
-Onderzoek van 26-12-2026, alleen gelezen. Er is niets aangemaakt of gewijzigd.
+Onderzoek en bouw van 26-12-2026. In Merchant Center is niets aangemaakt of gewijzigd.
 
 ## Advies
 
@@ -27,13 +27,13 @@ Alle 46 zijn goedgekeurd. In 28 dagen kwamen er 2 klikken uit Merchant Center. E
 | Stap | Wie | Stand |
 |---|---|---|
 | Franse productpagina's, checkout en juridische pagina's live | C | Klaar sinds 25-12 |
-| Nieuw bestand `google-be-fr.xml`: Franse titel, omschrijving, kenmerken en categorie, links naar `/fr`; zelfde ID's, prijzen en voorraad als `google-be.xml` | C, via een PR | Nog niet gebouwd, ongeveer 1 PR met tests |
-| Feedcontrole en dagelijkse bewaking uitbreiden met de Franse feed | C, zelfde PR | Nog niet gebouwd |
+| Nieuw bestand `google-be-fr.xml`: Franse titel, omschrijving, kenmerken en categorie, links naar `/fr`; zelfde ID's, prijzen en voorraad als `google-be.xml` | C | Klaar: `https://rcchoice.nl/feeds/google-be-fr.xml`, 14 producten |
+| Feedcontrole en dagelijkse bewaking uitbreiden met de Franse feed | C | Klaar: `scripts/feed-check.mjs` controleert `be-fr` standaard mee |
 | Gegevensbron toevoegen: land België, taal Frans, dagelijks ophalen | Na "ja" van R | Nog niet |
 | Nakijken of verzending en retourbeleid voor België ook voor de Franse bron gelden | C leest, R beslist | Nog niet bekeken |
 | Na een week de goedkeuringen lezen | C | Daarna |
 
-De bestaande feeds blijven ongewijzigd. Een product zonder goede Franse titel of omschrijving hoort niet in de Franse feed; `scripts/vertaal-check.mjs` weet welke dat zijn.
+De bestaande feeds blijven ongewijzigd. Een product zonder goede Franse titel of omschrijving hoort niet in de Franse feed; de feed laat het dan vanzelf weg en `scripts/vertaal-check.mjs` meldt het.
 
 ## Risico
 
