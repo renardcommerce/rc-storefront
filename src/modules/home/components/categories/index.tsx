@@ -1,4 +1,5 @@
-import { getT } from "@lib/i18n/server"
+import { homeIntro } from "@lib/content/home"
+import { getLang, getT } from "@lib/i18n/server"
 import Image from "next/image"
 import { ArrowRight, ChevronRight } from "lucide-react"
 
@@ -67,21 +68,21 @@ export default async function Categories({
 
   return (
     <section className="bg-paper" aria-labelledby="home-categories-title">
-      <div className="content-container py-10 small:py-20">
-        <p className="eyebrow mb-2">{t("home.categories")}</p>
+      <div className="content-container pb-8 pt-6 small:py-20">
+        <p className="eyebrow mb-2 hidden small:block">{t("home.categories")}</p>
         <h2
           id="home-categories-title"
-          className="mb-5 text-h2 text-ink small:mb-10"
+          className="mb-3 text-h2 text-ink small:mb-10"
         >
           {t("home.shopByCategory")}
         </h2>
-        {/* Mobiel: compacte rijen met kleine foto. Vanaf small: tegels. */}
+        {/* Overal tegels; op de telefoon twee naast elkaar, met daaronder snelkoppelingen. */}
         {/* Kolommen volgen het aantal zichtbare categorieën (max. 3): geen leeg vak */}
         <ul
           className={
             top.length >= 3
-              ? "grid grid-cols-1 gap-3 xsmall:grid-cols-2 small:grid-cols-3 small:gap-6"
-              : "grid grid-cols-1 gap-3 xsmall:grid-cols-2 small:gap-6"
+              ? "grid grid-cols-2 gap-3 small:grid-cols-3 small:gap-6"
+              : "grid grid-cols-2 gap-3 small:gap-6"
           }
         >
           {top.map((category, i) => {
@@ -90,22 +91,22 @@ export default async function Categories({
               <li key={category.id}>
                 <LocalizedClientLink
                   href={`/categories/${category.handle}`}
-                  className="group grid h-full grid-cols-[5rem_1fr_auto] items-center gap-4 rounded-card bg-surface p-2 pr-4 ring-1 ring-inset ring-line transition-[box-shadow,ring-color] duration-200 hover:shadow-card-hover hover:ring-ink/20 focus-visible:outline-none focus-visible:shadow-focus small:flex small:flex-col small:items-stretch small:gap-0 small:overflow-hidden small:p-0"
+                  className="group flex h-full flex-col overflow-hidden rounded-card bg-surface ring-1 ring-inset ring-line transition-[box-shadow,ring-color] duration-200 hover:shadow-card-hover hover:ring-ink/20 focus-visible:outline-none focus-visible:shadow-focus"
                   data-testid="home-category"
                 >
-                  <div className="relative aspect-square w-full overflow-hidden rounded-field bg-bone small:aspect-[4/3] small:rounded-none">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-bone small:aspect-[4/3]">
                     {photo && (
                       <Image
                         src={photo}
                         alt=""
                         fill
                         quality={60}
-                        sizes="(max-width: 1023px) 80px, 460px"
+                        sizes="(max-width: 1023px) 50vw, 460px"
                         className="object-contain object-center p-2 mix-blend-multiply transition-transform duration-500 group-hover:scale-105 small:p-8"
                       />
                     )}
                   </div>
-                  <div className="min-w-0 small:flex small:items-end small:justify-between small:gap-4 small:p-6">
+                  <div className="flex min-w-0 grow items-center justify-between gap-2 p-3 small:items-end small:gap-4 small:p-6">
                     <div className="min-w-0">
                       <span className="block text-h3 text-ink small:text-xl">
                         {category.name}
@@ -116,6 +117,11 @@ export default async function Categories({
                         </span>
                       )}
                     </div>
+                    <ChevronRight
+                      size={18}
+                      className="shrink-0 text-muted small:hidden"
+                      aria-hidden="true"
+                    />
                     <span
                       className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition-colors group-hover:bg-gold group-hover:text-ink small:flex"
                       aria-hidden="true"
@@ -123,15 +129,24 @@ export default async function Categories({
                       <ArrowRight size={18} />
                     </span>
                   </div>
-                  <ChevronRight
-                    size={20}
-                    className="text-muted small:hidden"
-                    aria-hidden="true"
-                  />
                 </LocalizedClientLink>
               </li>
             )
           })}
+        </ul>
+        {/* Alleen op telefoon en tablet; op desktop staan deze links in het blok "Over RC Choice". */}
+        <ul className="no-scrollbar -mx-gutter mt-3 flex gap-2 overflow-x-auto px-gutter small:hidden" aria-label={t("home.categories")}>
+          {homeIntro(getLang()).groups.flatMap((g) => g.links).map((l) => (
+            <li key={l.href} className="shrink-0">
+              <LocalizedClientLink
+                href={l.href}
+                className="inline-flex min-h-tap items-center whitespace-nowrap rounded-full bg-bone px-4 text-small font-medium text-ink focus-visible:outline-none focus-visible:shadow-focus"
+                data-testid="home-quick-link"
+              >
+                {l.label}
+              </LocalizedClientLink>
+            </li>
+          ))}
         </ul>
       </div>
     </section>
