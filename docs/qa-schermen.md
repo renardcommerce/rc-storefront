@@ -21,11 +21,16 @@ Na de uitrol op live nagemeten: 2.728 metingen, 0 keer scrollen opzij, 0 te klei
 
 Namen = afgekapte productnamen. Knoppen = knoppen of links kleiner dan 44 px. Letter = verkeerd lettertype. Scherpte = wazige foto's op precies 1024 px.
 
+## Duits en de nieuwe startpagina (#196 en #197)
+
+`/de` is na het live zetten op dezelfde schermen gemeten: geen zijwaarts scrollen, geen te kleine knoppen, geen wazige foto's en geen afgekapte tekst buiten de lange productnamen. Hersteld: de footer was op 1024 px te krap voor lange Duitse woorden. De startpagina op de telefoon is in alle vijf de talen gemeten, licht en donker.
+
 ## Lighthouse mobiel, live
 
 | Pagina | Prestaties | Toegankelijkheid | Best practices | SEO |
 |---|---|---|---|---|
-| Home `/nl` | 96 | 100 | 100 | 100 |
+| Home `/nl` (na #196) | 94 | 100 | 100 | 100 |
+| Home `/de` | 93 | 100 | 100 | 100 |
 | Categorie `/fr` | 94 | 100 | 100 | 100 |
 | Product `/fr` | 98 | 100 | 100 | 100 |
 | Winkel `/en` | 95 | 100 | 100 | 100 |
