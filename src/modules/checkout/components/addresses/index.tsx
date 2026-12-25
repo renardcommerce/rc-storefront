@@ -57,7 +57,7 @@ const Addresses = ({
           <Text>
             <button
               onClick={handleEdit}
-              className="inline-flex min-h-tap items-center text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
+              className="inline-flex min-h-tap min-w-tap items-center justify-end text-small font-medium text-ink underline underline-offset-4 hover:text-muted"
               data-testid="edit-address-button"
             >
               {t("common.edit")}

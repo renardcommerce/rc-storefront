@@ -105,7 +105,7 @@ const Register = ({ setCurrentView }: Props) => {
         {t("account.haveAccount")}{" "}
         <button
           onClick={() => setCurrentView(LOGIN_VIEW.SIGN_IN)}
-          className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink -my-3 inline-flex min-h-tap items-center"
+          className="font-semibold text-ink underline underline-offset-4 hover:text-gold-ink -my-3 inline-flex min-h-tap min-w-tap items-center"
         >
           {t("account.logIn")}
         </button>
