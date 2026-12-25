@@ -120,17 +120,24 @@ Bronnen: Coolify-docs [back-ups](https://coolify.io/docs/databases/backups), [te
 
 Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account, LOG IN-stops, AKKOORDLIJST, wat zelfstandig mag, vorm van berichten) staan in `CLAUDE.md` in de root van deze repo en gelden voor elke sessie. De secties A t/m N hieronder zijn het logboek per fase.
 
-### Start hier (stand 25-12-2026, einde middag)
-1. **Wat draait er:** rc-storefront `main` (automatisch, gebouwd met de eigen Dockerfile) en rc-medusa `66065a8` (alleen met de hand). Alle vaste controles groen. Geen open werk in rc-storefront.
-2. **Eerst doen op 26-12, bewaking:** `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Leeg? Dan geldt het "ja" van R voor een andere klok: geef R de stappen onder "GitHub-token voor de bewaking" en maak daarna een geplande taak in Coolify. Wel runs? Dan vervalt dit; zet het hier op klaar.
-3. **renardcommerce.nl:** het TXT-record staat niet in de DNS (op 25-12 een paar keer gemeten bij beide nameservers van Namecheap; de zone is sinds oktober niet gewijzigd). R zet het erin, zie Open punten. Controleren: `nslookup -type=TXT renardcommerce.nl dns1.registrar-servers.com`. Daarna in Search Console **Een website toevoegen** → Domein → `renardcommerce.nl` → Verifiëren, en in Bing **Add a site** → Import.
-4. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE. Op 25-12 om 14:56 UTC was daar nog niets van live (geen 301, geen structured data).
-5. Alles wat verder openstaat: de tabel Open punten.
+### Start hier (stand 25-12-2026, avond)
+1. **Wat draait er:** rc-storefront `main` met #176 en #177, en rc-medusa `66065a8` (alleen met de hand). Audit per punt: `docs/100-punten.md` (70 van de 100).
+2. **Open PR #178 (retour aanmelden):** pas mergen na "ja" van R op de nieuwe klantmail (`buildReturnMails` in `src/lib/util/returns.ts`). Kijk eerst of `RESEND_API_KEY` en `MAIL_FROM` bij rc-storefront in Coolify staan (alleen de namen lezen); zonder die twee mailt de klant het formulier zelf, zoals nu.
+3. **renardcommerce.nl:** het TXT-record voor .nl staat bij Namecheap onder **renardcommerce.com** (gemeten 25-12). R zet dezelfde waarde onder renardcommerce.nl, zie Open punten. Controleren: `nslookup -type=TXT renardcommerce.nl dns1.registrar-servers.com`. Daarna in Search Console **Een website toevoegen** → Domein → `renardcommerce.nl` → Verifiëren, en in Bing **Add a site** → Import.
+4. **Bewaking:** `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Op 25-12 om 15:35 UTC nog leeg. Het rooster is in #176 vernieuwd. Nog leeg op 26-12: R maakt de token, zie "GitHub-token voor de bewaking".
+5. **Nog te doen door C, op volgorde:** Lighthouse mobiel op home, categorie, product, winkelwagen en checkout; axe per pagina één voor één (niet parallel: het thema springt dan over tussen tabs); rc-medusa #46, #47 en #48 bundelen; track & trace en de accountpagina's bekijken bij de eerste echte order.
+6. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE.
+
+**Avondronde 25-12:**
+- #176: de shop zoekt zelf (`src/lib/util/product-search.ts`) in plaats van via Medusa: synoniemen, lengtes, EAN, typefouten, sorteren op relevantie. Een nieuw synoniem komt in `SYNONYMS`. Te hoog paginanummer gaat ook met filters naar de laatste pagina.
+- #177: bestellingen kwamen uit de cache, waardoor een klant een oude status zag; nu altijd vers. Regio's en verzendopties verversen elke 5 minuten. Track & trace in het account. Het e-mailformulier in "Mijn gegevens" meldde succes maar wijzigde niets en is vervangen. Afrekenen zonder winkelwagen gaat naar de winkelwagen.
+- In rc-medusa zet niets een bestelling op "bezorgd". #178 rekent daarom vanaf de verzenddatum.
+- Na #177: smoke, redirects, feed en SEO groen, 324 verzoeken tijdens de wissel zonder fout. Checkout in de browser: BE goed; NL ging één keer mis bij het opslaan van het adres, daarna 2 van 2 goed. Waarschijnlijk omdat NL en BE in de test tegelijk hetzelfde e-mailadres gebruikten; niet bewezen. Draai ze na elkaar.
 
 **Docker en de cache (sinds 25-12, belangrijk):**
 - Verandert alleen `docs/`, `.github/` of de Dockerfile-uitleg, dan gebruikt Docker de vorige build opnieuw. Zo'n deploy duurt een halve minuut in plaats van ruim 2,5. Dat is goed, geen fout.
 - Gevolg: gegevens die bij de build zijn opgehaald, worden dan niet ververst. Producten, prijzen, voorraad, categorieën en collecties verversen daarom zelf elke 5 minuten (`revalidate: 300` in `src/lib/data/`; categorieën en collecties sinds #174, bewaakt door `catalog-cache.test.ts`).
-- Regio's (landen en valuta) hebben die regel niet. Verzendopties worden niet bij de build opgehaald en verversen bij elke deploy. Verandert er een regio in Medusa, dan is een echte nieuwe build nodig: een merge met een codewijziging, of in Coolify het pijltje naast Redeploy → **Redeploy (without cache)**.
+- Regio's en verzendopties doen dat sinds #177 ook. Bestellingen komen nooit uit de cache.
 - Komt er een nieuwe `fetch` met `force-cache` bij, geef hem dan ook een `revalidate`.
 
 **GitHub-token voor de bewaking (R doet dit zelf, alleen als punt 2 leeg is):** GitHub → foto rechtsboven → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Resource owner `renardcommerce`; einddatum kiezen en in de agenda zetten; Repository access: Only select repositories → alleen `rc-storefront`; Permissions → Repository permissions → **Actions: Read and write** (Metadata komt er vanzelf bij), verder niets. De token nooit in de chat: R plakt hem zelf in Coolify, alleen Runtime. Spreek eerst af in welke container de taak draait; liever niet in die van de shop, want dan staat de token naast de openbare website.
@@ -309,7 +316,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
 | Bewaking start niet vanzelf (25-12: 0 geplande runs). Zie "Start hier", punt 2 | C kijkt, R maakt zo nodig de token | 26-12 |
-| TXT-record bij Namecheap onder **renardcommerce.nl** → Advanced DNS: type `TXT Record`, host `@`, waarde `google-site-verification=1iIZ29txPfOFXZ0OkXbZfZNQhs7IVGd4fNA6NxcoK2c`; opslaan met het groene vinkje, de SPF-regel laten staan | R | open |
+| TXT-record staat nu onder .com; zet het bij Namecheap onder **renardcommerce.nl** → Advanced DNS: type `TXT Record`, host `@`, waarde `google-site-verification=1iIZ29txPfOFXZ0OkXbZfZNQhs7IVGd4fNA6NxcoK2c`; opslaan met het groene vinkje, de SPF-regel laten staan | R | open |
 | Daarna: renardcommerce.nl verifiëren in Search Console en importeren in Bing. De sitemap van .nl noemt alleen het adres op .com; heeft .nl dan al een 301, dan is indienen niet nodig | C (R logt in bij Bing) | na het TXT-record |
 | `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
 | Server herstarten (kernel); afstemmen met Codex | R | later |
