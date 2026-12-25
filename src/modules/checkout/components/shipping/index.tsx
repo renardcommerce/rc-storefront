@@ -1,5 +1,6 @@
 "use client"
 
+import { ACTION_FAILED } from "@lib/util/stock"
 import { Known } from "@modules/i18n/t"
 import { useT } from "@lib/i18n/use-t"
 import { Radio, RadioGroup } from "@headlessui/react"
@@ -152,10 +153,10 @@ const Shipping: React.FC<ShippingProps> = ({
     })
 
     await setShippingMethod({ cartId: cart.id, shippingMethodId: id })
-      .catch((err) => {
+      .catch(() => {
         setShippingMethodId(currentId)
 
-        setError(err.message)
+        setError(ACTION_FAILED)
       })
       .finally(() => {
         setIsLoading(false)

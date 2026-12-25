@@ -10,6 +10,7 @@ export const listCartShippingMethods = async (cartId: string) => {
   }
 
   const next = {
+    revalidate: 300,
     ...(await getCacheOptions("fulfillment")),
   }
 

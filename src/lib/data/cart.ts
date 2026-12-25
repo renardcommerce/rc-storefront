@@ -525,6 +525,7 @@ export async function listCartOptions() {
     ...(await getAuthHeaders()),
   }
   const next = {
+    revalidate: 300,
     ...(await getCacheOptions("shippingOptions")),
   }
 
