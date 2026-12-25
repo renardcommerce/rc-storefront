@@ -240,3 +240,6 @@ html[data-mode="dark"] :has(> img.mix-blend-multiply) {
 .rc-logo-dark { display: none; }
 html[data-mode="dark"] .rc-logo-light { display: none; }
 html[data-mode="dark"] .rc-logo-dark { display: block; }
+
+/* Duits heeft lange samenstellingen ("Geschäftsbedingungen"): in koppen afbreken op smal scherm. */
+[lang="de"] :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word; }

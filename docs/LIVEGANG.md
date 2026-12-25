@@ -130,6 +130,10 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 7. **Bewaking:** loopt sinds #181 ook voor `fr` en `en`; met de hand gestart en groen. `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Op 25-12 's nachts nog leeg. Nog leeg op 26-12: R maakt de token, zie "GitHub-token voor de bewaking".
 8. **Bij de eerste echte order:** track & trace en account bekijken, en na verzending de knop "Retour aanmelden".
 9. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE.
+10. **Nieuwe producten vertalen (#185, live 25-12 17:21 UTC):** `docs/vertalingen.md`. De dagelijkse bewaking meldt een ontbrekende of verouderde vertaling als GitHub-issue (label `vertalingen`); zonder vertaling staat er Nederlands, nooit een lege tekst. Eén keer op GitHub gedraaid: Frans en Engels compleet. De dagelijkse controle loopt pas vanzelf als punt 6 klaar is.
+11. **Duits (`/de`): klaar als concept, niet live.** Bestaat alleen met `NEXT_PUBLIC_LANG_PREVIEW=de`; zonder die instelling zit er geen Duitse tekst in de bundel. Getest in een lokale productiebuild: 136 pagina's, smoke, zoeken en de checkout tot het adres. Live zetten en wat nog nodig is: `docs/i18n.md`, sectie Duits. Eén keer door AI nagelezen, niet door een moedertaalspreker of jurist.
+12. **Franse feed voor België:** onderzocht, advies ja, nog niets gebouwd of aangemaakt. Zie `docs/seo/feed-be-frans.md`.
+13. **Marketinggesprek met R:** agenda in `docs/marketing-gesprek.md`.
 
 **Taal in de mails (25-12, in #181 en rc-medusa #50):** de shop zet bij het opslaan van het adres `metadata.market` (`nl`, `be`, `fr` of `en`) op de winkelwagen; Medusa kopieert dat naar de bestelling. De wachtwoordaanvraag stuurt hetzelfde veld mee. Retour- en herroepingsmail stuurt de shop zelf, teksten in `src/lib/content/mail-texts.ts`; de andere drie in rc-medusa, `src/modules/resend/mail-texts.ts`. Getest: Nederlandse mails gelijk aan de vorige versie, adresstap in `/fr` en `/nl` zet de juiste waarde. Niet getest: een echte Franse of Engelse mail in een inbox.
 
