@@ -2,8 +2,10 @@
 // eval nodig). Terugdraaien: deze PR reverten, of SECURITY_HEADERS=off zetten
 // (runtime-env in Coolify, daarna redeployen).
 //
-// CSP: scripts/styles 'self' + inline (Next zet inline bootstrap-scripts;
-// nonces zouden alle pagina's dynamisch maken). Mollie gaat via een gewone
+// CSP: pagina's krijgen via de middleware een strenge versie, waarin een inline
+// script alleen draait met de eenmalige nonce van dat verzoek (pageCsp). Next zet
+// die nonce zelf op zijn eigen scripts. Wat niet door de middleware gaat (api,
+// /_next, /assets) houdt de vaste CSP hieronder. Mollie gaat via een gewone
 // navigatie (window.location), daar geldt CSP niet voor.
 
 const IMG_HOSTS = [
@@ -35,9 +37,11 @@ const GOOGLE_IMG = [
   "https://www.google.be",
 ]
 
-const CSP = [
+const buildCsp = (inlineScripts) => [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${GOOGLE_SCRIPT.join(" ")}`,
+  `script-src 'self' ${inlineScripts} ${GOOGLE_SCRIPT.join(" ")}`,
+  // Geen onclick="…" en dergelijke; React gebruikt die nooit.
+  "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${[...IMG_HOSTS, ...GOOGLE_IMG].join(" ")}`,
   "font-src 'self' data:",
@@ -49,6 +53,18 @@ const CSP = [
   "form-action 'self'",
   "upgrade-insecure-requests",
 ].join("; ")
+
+const CSP = buildCsp("'unsafe-inline'")
+
+// CSP voor een pagina: nonce voor de scripts van Next, hashes voor onze eigen
+// vaste scripts in <head> (thema en toestemming).
+function pageCsp(nonce, hashes = []) {
+  return buildCsp([`'nonce-${nonce}'`, ...hashes.map((h) => `'sha256-${h}'`)].join(" "))
+}
+
+function headersActive(env = process.env) {
+  return env.NODE_ENV === "production" && env.SECURITY_HEADERS !== "off"
+}
 
 const SECURITY_HEADERS = [
   { key: "Content-Security-Policy", value: CSP },
@@ -65,10 +81,10 @@ const SECURITY_HEADERS = [
 ]
 
 function securityHeaders(env = process.env) {
-  if (env.NODE_ENV !== "production" || env.SECURITY_HEADERS === "off") {
+  if (!headersActive(env)) {
     return []
   }
   return [{ source: "/:path*", headers: SECURITY_HEADERS }]
 }
 
-module.exports = { securityHeaders, SECURITY_HEADERS, CSP }
+module.exports = { securityHeaders, headersActive, pageCsp, SECURITY_HEADERS, CSP }

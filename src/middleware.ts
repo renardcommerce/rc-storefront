@@ -1,6 +1,8 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
 import { marketFor } from "@lib/i18n/markets"
+import { headersActive, pageCsp } from "@lib/security-headers"
+import { headScriptHashes, newNonce } from "@lib/util/inline-scripts"
 import {
   currentProductPath,
   shopifyRedirect,
@@ -20,6 +22,22 @@ function withRobotsHeader(res: NextResponse) {
     res.headers.set("X-Robots-Tag", "noindex, nofollow")
   }
   return res
+}
+
+/**
+ * Pagina doorlaten met een CSP die alleen voor dit verzoek geldt. Next leest de nonce uit de CSP
+ * op het binnenkomende verzoek en zet hem op zijn eigen inline-scripts.
+ */
+async function renderPage(request: NextRequest) {
+  if (!headersActive()) {
+    return withRobotsHeader(NextResponse.next({ request: { headers: request.headers } }))
+  }
+  const csp = pageCsp(newNonce(), await headScriptHashes())
+  const headers = new Headers(request.headers)
+  headers.set("Content-Security-Policy", csp)
+  const res = NextResponse.next({ request: { headers } })
+  res.headers.set("Content-Security-Policy", csp)
+  return withRobotsHeader(res)
 }
 
 const regionMapCache = {
@@ -179,7 +197,7 @@ export async function middleware(request: NextRequest) {
 
   // if one of the country codes is in the url and the cache id is set, return next
   if (urlHasCountryCode && cacheIdCookie) {
-    return withRobotsHeader(NextResponse.next())
+    return renderPage(request)
   }
 
   // if one of the country codes is in the url and the cache id is not set, set the cache id and render the page.
@@ -189,7 +207,7 @@ export async function middleware(request: NextRequest) {
     // Ook op het binnenkomende verzoek zetten, zodat server-componenten (getCacheTag) het id al in dit verzoek zien.
     request.cookies.set("_medusa_cache_id", cacheId)
 
-    const next = NextResponse.next({ request: { headers: request.headers } })
+    const next = await renderPage(request)
 
     next.cookies.set("_medusa_cache_id", cacheId, {
       maxAge: 60 * 60 * 24,
@@ -198,7 +216,7 @@ export async function middleware(request: NextRequest) {
       secure: process.env.NODE_ENV === "production",
     })
 
-    return withRobotsHeader(next)
+    return next
   }
 
   // check if the url is a static asset
