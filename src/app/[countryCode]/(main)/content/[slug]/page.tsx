@@ -29,8 +29,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const { slug, countryCode } = await props.params
   const page = localPage(slug, langOf(countryCode))
 
+  // Niet alleen in de pagina zelf: anders raakt de 404-pagina zijn titel kwijt.
   if (!page) {
-    return {}
+    notFound()
   }
 
   const current: Metadata = {

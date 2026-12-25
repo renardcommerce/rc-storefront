@@ -12,11 +12,11 @@
 import { headers } from "next/headers"
 
 import { COMPANY, RETURN_ADDRESS } from "@lib/content/pages"
+import { sendMail } from "@lib/util/send-mail"
 import { clientIp, createLimiter } from "@lib/util/rate-limit"
 import {
   buildWithdrawalMails,
   formatReceivedAt,
-  MailText,
   parseWithdrawal,
   withdrawalMailto,
   WithdrawalErrors,
@@ -43,42 +43,6 @@ export type WithdrawalState = {
 // verzoek zelf komt dan nog steeds bij ons binnen: het recht om te ontbinden blijft altijd open.
 const ipLimited = createLimiter(5, 10 * 60 * 1000)
 const recipientLimited = createLimiter(3, 60 * 60 * 1000)
-
-async function sendMail(
-  to: string,
-  mail: MailText,
-  replyTo: string
-): Promise<boolean> {
-  const key = process.env.RESEND_API_KEY
-  const from = process.env.MAIL_FROM
-  if (!key || !from) return false
-
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${key}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from,
-        to: [to],
-        reply_to: replyTo,
-        subject: mail.subject,
-        text: mail.text,
-      }),
-      cache: "no-store",
-      signal: AbortSignal.timeout(10_000),
-    })
-    if (!res.ok) {
-      console.error(`[herroeping] mail niet verstuurd (status ${res.status})`)
-    }
-    return res.ok
-  } catch {
-    console.error("[herroeping] mail niet verstuurd (netwerkfout)")
-    return false
-  }
-}
 
 export async function submitWithdrawal(
   _prev: WithdrawalState,
@@ -118,7 +82,7 @@ export async function submitWithdrawal(
     { brand: COMPANY.brand, email: COMPANY.email, returnAddress: RETURN_ADDRESS }
   )
 
-  const shopMailed = await sendMail(shopTo, toShop, input.email)
+  const shopMailed = await sendMail("herroeping", shopTo, toShop, input.email)
   if (!shopMailed) {
     // Niet doen alsof het gelukt is: de klant mailt het verzoek zelf.
     return {
@@ -130,7 +94,7 @@ export async function submitWithdrawal(
 
   const customerMailed =
     !recipientLimited(input.email.toLowerCase()) &&
-    (await sendMail(input.email, toCustomer, COMPANY.email))
+    (await sendMail("herroeping", input.email, toCustomer, COMPANY.email))
   console.info(`[herroeping] verzoek ontvangen: ${reference}`)
 
   return {

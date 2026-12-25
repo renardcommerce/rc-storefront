@@ -54,7 +54,7 @@ export default async function ReturnPage(props: Props) {
         <div className="rounded-large border border-grey-20 p-5" data-testid="return-not-eligible">
           <p className="font-semibold text-ink">{t("return.notPossible")}</p>
           <p className="mt-1 text-sm text-grey-70">
-            {ro.deliveredAt
+            {ro.deliveredAt || ro.shippedAt
               ? t("return.expired", { dagen: RETURN_WINDOW_DAYS })
               : t("return.noDate")}{" "}
             {t("return.contactVia")} {COMPANY.email}.
