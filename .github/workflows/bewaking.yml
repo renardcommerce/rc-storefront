@@ -45,3 +45,18 @@ jobs:
           EIGENAAR: ${{ github.repository_owner }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY }}
+      # Eén keer per dag: zijn er producten zonder vertaling? De cache onthoudt dat het vandaag al gedaan is.
+      - id: vertaald
+        if: ${{ !inputs.proefalarm }}
+        uses: actions/cache@v4
+        with:
+          path: vertaald
+          key: vertaald-${{ steps.dag.outputs.dag }}
+      - if: ${{ !inputs.proefalarm && steps.vertaald.outputs.cache-hit != 'true' }}
+        run: mkdir -p vertaald && date > vertaald/klaar && bash scripts/vertaal-melding.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EIGENAAR: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY }}

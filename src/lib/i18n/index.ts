@@ -11,7 +11,7 @@ export type Translate = (key: MessageKey, vars?: Record<string, string | number>
 /** Vertaler voor een taal. Ontbreekt een tekst, dan de Nederlandse. */
 export function translator(lang: Lang): Translate {
   return (key, vars = {}) =>
-    (lang === "fr" ? frSpaces(DICTS.fr[key] ?? nl[key]) : DICTS[lang][key] ?? nl[key]).replace(
+    (lang === "fr" ? frSpaces(DICTS.fr[key] || nl[key]) : DICTS[lang][key] || nl[key]).replace(
       /\{(\w+)\}/g,
       (heel, naam) => String(vars[naam] ?? heel)
     )

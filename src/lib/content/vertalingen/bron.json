@@ -1,0 +1,72 @@
+{
+  "displayport-naar-hdmi-adapter-4k-60hz-dp-male-naar-hdmi-female-compact": {
+    "titel": "DisplayPort naar HDMI Adapter - 4K 60Hz - DP Male naar HDMI Female - Compact",
+    "omschrijving": "76828c73",
+    "getallen": "30 30 30 30 4 4 4 4 4 4 4 4 4 4 4 60 60 60 60 60 60 60 60 60 60 8 8 8 8"
+  },
+  "displayport-naar-hdmi-adapter-kabel-4k-30hz-dp-male-naar-hdmi-female": {
+    "titel": "DisplayPort naar HDMI Adapter Kabel - 4K 30Hz - DP Male naar HDMI Female",
+    "omschrijving": "76828c73",
+    "getallen": "30 30 30 30 4 4 4 4 4 4 4 4 4 4 4 60 60 60 60 60 60 60 60 60 60 8 8 8 8"
+  },
+  "displayport-naar-hdmi-kabel-4k-30hz-3-meter-dp-male-naar-hdmi-male": {
+    "titel": "DisplayPort naar HDMI Kabel - 4K 30Hz - 3 Meter - DP Male naar HDMI Male",
+    "omschrijving": "ba4c5c47",
+    "getallen": "1 1 1,8 1,8 120 120 2 2 3 3 3 3 30 30 4 4 4 4 4 4 60 60 60 60 8 8"
+  },
+  "displayport-naar-hdmi-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male": {
+    "titel": "DisplayPort naar HDMI Kabel - 4K 60Hz - 1.8 Meter - DP Male naar HDMI Male",
+    "omschrijving": "ba4c5c47",
+    "getallen": "1 1 1,8 1,8 120 120 2 2 3 3 3 3 30 30 4 4 4 4 4 4 60 60 60 60 8 8"
+  },
+  "displayport-naar-hdmi-kabel-4k-60hz-3-meter-dp-male-naar-hdmi-male": {
+    "titel": "DisplayPort naar HDMI Kabel - 4K 60Hz - 3 Meter - DP Male naar HDMI Male",
+    "omschrijving": "ba4c5c47",
+    "getallen": "1 1 1,8 1,8 120 120 2 2 3 3 3 3 30 30 4 4 4 4 4 4 60 60 60 60 8 8"
+  },
+  "displayport-naar-vga-adapter-kabel-full-hd-60hz-dp-male-naar-vga-female": {
+    "titel": "DisplayPort naar VGA Adapter Kabel - Full HD 60Hz - DP Male naar VGA Female",
+    "omschrijving": "cc937235",
+    "getallen": "0,15 0,15 1 1080 1080 1080 1080 2 60 60 60 60"
+  },
+  "internet-kabel-koppelstuk-1-naar-2-rj45-naar-rj45-verlengstuk-2-stuks": {
+    "titel": "Internet Kabel Koppelstuk - 1 naar 2 - RJ45 naar RJ45 - Verlengstuk - 2 Stuks",
+    "omschrijving": "1f319028",
+    "getallen": "0,04 1 1 2 2 2 2 45 45 45 45 45 45 45 45 45 45"
+  },
+  "internetkabel-cat6-ethernet-netwerk-tot-1000mbps-rj45-platte-utp-kabel-zwart-2-meter": {
+    "titel": "Internetkabel - CAT6 Ethernet Netwerk tot 1000Mbps - RJ45 Platte UTP Kabel - Zwart - 2 Meter",
+    "omschrijving": "580aafb6",
+    "getallen": "0,5 10 1000 1000 11 30 40 45 45 45 45 45 6 6 6 6 6 7 7 8 8"
+  },
+  "internetkabel-cat8-ethernet-netwerk-tot-40gbps-rj45-platte-utp-kabel-zwart-0-5-meter": {
+    "titel": "Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Platte UTP Kabel - Zwart - 0.5 Meter",
+    "omschrijving": "91353818",
+    "getallen": "0,5 10 1000 11 30 40 40 40 45 45 45 45 45 6 6 7 7 8 8 8 8 8"
+  },
+  "internetkabel-cat8-ethernet-netwerk-tot-40gbps-rj45-platte-utp-kabel-zwart-1-meter": {
+    "titel": "Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Platte UTP Kabel - Zwart - 1 Meter",
+    "omschrijving": "91353818",
+    "getallen": "0,5 10 1000 11 30 40 40 40 45 45 45 45 45 6 6 7 7 8 8 8 8 8"
+  },
+  "internetkabel-cat8-ethernet-netwerk-tot-40gbps-rj45-platte-utp-kabel-zwart-2-meter": {
+    "titel": "Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Platte UTP Kabel - Zwart - 2 Meter",
+    "omschrijving": "91353818",
+    "getallen": "0,5 10 1000 11 30 40 40 40 45 45 45 45 45 6 6 7 7 8 8 8 8 8"
+  },
+  "internetkabel-cat8-ethernet-netwerk-tot-40gbps-rj45-platte-utp-kabel-zwart-3-meter": {
+    "titel": "Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Platte UTP Kabel - Zwart - 3 Meter",
+    "omschrijving": "91353818",
+    "getallen": "0,5 10 1000 11 30 40 40 40 45 45 45 45 45 6 6 7 7 8 8 8 8 8"
+  },
+  "internetkabel-cat8-ethernet-netwerk-tot-40gbps-rj45-ronde-utp-kabel-zwart-1-meter": {
+    "titel": "Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Ronde UTP Kabel - Zwart - 1 Meter",
+    "omschrijving": "6dcf83b4",
+    "getallen": "0,5 10 1000 11 30 40 40 40 45 45 45 45 45 6 6 7 7 8 8 8 8 8"
+  },
+  "mini-displayport-naar-hdmi-adapter-kabel-4k-30hz-mini-dp-male-naar-hdmi-female": {
+    "titel": "Mini DisplayPort naar HDMI Adapter Kabel - 4K 30Hz - Mini DP Male naar HDMI Female",
+    "omschrijving": "ea18bdb9",
+    "getallen": "30 30 30 4 4 4 4 4 4 4 4 60 60 60 60"
+  }
+}
