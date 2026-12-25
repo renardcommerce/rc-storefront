@@ -6,7 +6,7 @@ Stand 25-12-2026, nacht. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A
 - 🔧 kan C zelf oplossen.
 - ⏳ wacht op R.
 
-**Score: 36 van de 44 punten bewezen goed (82 van de 100). De andere 8 wachten op R, een echte order of een ander:** 5, 7, 18, 30, 31, 32, 39 en 44. C kan daar zelf niets meer aan doen. Elk punt telt even zwaar.
+**Score: 38 van de 44 punten bewezen goed (86 van de 100). De andere 6 wachten op R, een echte order of een ander:** 5, 7, 18, 30, 31 en 32. C kan daar zelf niets meer aan doen. Elk punt telt even zwaar.
 
 ## Winkel en product
 | # | Punt | Stand | Bewijs of wat er nog moet |
@@ -29,14 +29,14 @@ Stand 25-12-2026, nacht. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A
 ## Klantreis
 | # | Punt | Stand | Bewijs of wat er nog moet |
 |---|---|---|---|
-| 15 | Winkelwagen en checkout tot de betaalstap, NL en BE | ✅ V | Smoke NL en BE groen na #176 |
+| 15 | Winkelwagen en checkout tot de betaalstap, NL, BE, FR en EN | ✅ V | Smoke op alle vier groen na #181 en na de backend-redeploy |
 | 16 | Betalen met Mollie | ✅ E | Echte iDEAL-betaling en terugbetaling, order #9 (16-12) |
 | 17 | Orderstatus in het account | ✅ V (code) | #177: kwam uit de cache en kon tot een dag oud zijn. Niet met een echte klant bekeken |
 | 18 | Track & trace in het account | ⏳ | #177: gebouwd. Bekijken bij de eerste echte verzonden order |
 | 19 | Mijn gegevens | ✅ V (code) | #177: het e-mailformulier meldde succes maar wijzigde niets; vervangen door contact en een wachtwoordlink |
 | 20 | Retour aanmelden | ✅ V (proef) | #178 live. Knop, formulier en klantmail getest met een nagemaakte order; de mail kwam aan, met het juiste retouradres. Nog niet met een echte order op de live shop |
 | 21 | Herroepen | ✅ E | Pagina 200 (V); de mail is vannacht niet getest |
-| 22 | Order-, verzend- en resetmail | ✅ E | Sjablonen en verzenders gelezen, Nederlands. Verzendmail met track & trace volgt bij de eerstvolgende order |
+| 22 | Order-, verzend- en resetmail | ✅ E | Nederlands, Frans en Engels. Franse wachtwoordmail echt verstuurd en gelezen (25-12). Verzendmail met track & trace volgt bij de eerstvolgende order |
 | 23 | Retouradres E-Freight | ✅ V | Vanadiumweg 13, Amersfoort staat centraal in `pages.ts` |
 | 24 | Juridische en servicepagina's | ✅ V | Alle 7 geven 200. Inhoud niet juridisch getoetst |
 | 25 | Cookiemelding met Consent Mode | ✅ E | |
@@ -55,13 +55,13 @@ Stand 25-12-2026, nacht. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A
 ## SEO
 | # | Punt | Stand | Bewijs of wat er nog moet |
 |---|---|---|---|
-| 33 | Indexering, sitemap, canonicals | ✅ V | 96 adressen, 0 fouten |
+| 33 | Indexering, sitemap, canonicals, hreflang | ✅ V | 192 adressen (48 per taal), 0 fouten; elke hreflang heeft een teruglink |
 | 34 | Redirects van oude domeinen | ✅ V | 34 van 34 |
 | 35 | Structured data en feed | ✅ V | Feed, site en JSON-LD gelijk |
 | 36 | Categorieteksten en koopgidsen | ✅ E | 9 categorieën, 16 gidsen |
 | 37 | Snelheid op mobiel | ✅ V | Lighthouse 12, live: product 99, winkelwagen 97, home 95, categorie 95, checkout 94 en 95. LCP 1,7 tot 3,0 s, CLS 0. Het grootste element is bijna overal de tekst van de cookiebalk |
 | 38 | Toegankelijkheid | ✅ V | axe op 12 paginasoorten, licht en donker, één voor één: 0 fouten. Alleen het grote decoratieve cijfer op de 404-pagina heeft weinig contrast; de titel eronder zegt hetzelfde |
-| 39 | renardcommerce.nl in Search Console en Bing | ⏳ | Search Console: geverifieerd, sitemap ingediend (1 pagina). Bing: R klikt op "Doorgaan" in het Google-scherm |
+| 39 | renardcommerce.nl in Search Console en Bing | ✅ V | In beide geverifieerd en sitemap ingediend; Bing: Success, 1 pagina |
 
 ## Beveiliging
 | # | Punt | Stand | Bewijs of wat er nog moet |
@@ -70,4 +70,4 @@ Stand 25-12-2026, nacht. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A
 | 41 | Headers en CSP op shop en API | ✅ E | |
 | 42 | Tweestapsverificatie op de Medusa-admin | ✅ E | De andere diensten: zie `2fa-klikpaden.md` |
 | 43 | Medusa actueel | ✅ E | 2.25.4 |
-| 44 | Pakketupdates rc-medusa | ⏳ | Gebundeld in rc-medusa #49, CI groen; live na "ja" van R |
+| 44 | Pakketupdates rc-medusa | ✅ V | #49 live sinds 25-12, samen met #50 |
