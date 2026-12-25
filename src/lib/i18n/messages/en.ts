@@ -452,7 +452,7 @@ export const en: Messages = {
   "return.contactVia": "Contact us at",
   "return.backToOrder": "Back to the order",
   "account.ordersMeta": "Overview of your previous orders.",
-  "account.ordersText": "View your previous orders and their status. You can also request a return or exchange here if needed.",
+  "account.ordersText": "View your previous orders and their status. You can also request a return here.",
   "account.activity": "Overview of your account activity.",
   "account.profileMeta": "View and edit your RC Choice profile.",
   "account.profileText": "View your profile and change your name, phone number and billing address.",

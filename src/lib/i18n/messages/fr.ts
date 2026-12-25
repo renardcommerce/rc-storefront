@@ -452,7 +452,7 @@ export const fr: Messages = {
   "return.contactVia": "Contactez-nous via",
   "return.backToOrder": "Retour à la commande",
   "account.ordersMeta": "Aperçu de vos commandes précédentes.",
-  "account.ordersText": "Consultez vos commandes précédentes et leur statut. Vous pouvez aussi y demander un retour ou un échange si nécessaire.",
+  "account.ordersText": "Consultez vos commandes précédentes et leur statut. Vous pouvez aussi y demander un retour.",
   "account.activity": "Aperçu de l'activité de votre compte.",
   "account.profileMeta": "Consultez et modifiez votre profil RC Choice.",
   "account.profileText": "Consultez votre profil et modifiez votre nom, votre numéro de téléphone et votre adresse de facturation.",

@@ -4,6 +4,7 @@ import { Metadata } from "next"
 
 import OrderOverview from "@modules/account/components/order-overview"
 import { notFound } from "next/navigation"
+import { retrieveCustomer } from "@lib/data/customer"
 import { listOrders } from "@lib/data/orders"
 
 export async function generateMetadata(props: {
@@ -21,6 +22,9 @@ export default async function Orders(props: {
 }) {
   setMarket((await props.params).countryCode)
   const t = getT()
+  // Uitgelogd toont de layout de inlogpagina, maar Next maakt deze pagina dan ook. Zonder klant
+  // geen bestellingen ophalen: dat gaf bij elk bezoek een serverfout.
+  if (!(await retrieveCustomer().catch(() => null))) return null
   const orders = await listOrders()
 
   if (!orders) {

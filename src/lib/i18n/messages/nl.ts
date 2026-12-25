@@ -450,7 +450,7 @@ export const nl = {
   "return.contactVia": "Neem contact met ons op via",
   "return.backToOrder": "Terug naar de bestelling",
   "account.ordersMeta": "Overzicht van je eerdere bestellingen.",
-  "account.ordersText": "Bekijk je eerdere bestellingen en hun status. Je kunt hier ook een retour of ruiling aanvragen indien nodig.",
+  "account.ordersText": "Bekijk je eerdere bestellingen en hun status. Je kunt hier ook een retour aanmelden.",
   "account.activity": "Overzicht van je accountactiviteit.",
   "account.profileMeta": "Bekijk en bewerk je RC Choice profiel.",
   "account.profileText": "Bekijk je profiel en wijzig je naam, telefoonnummer en factuuradres.",

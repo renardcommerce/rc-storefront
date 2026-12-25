@@ -452,7 +452,7 @@ export const de: Messages = {
   "return.contactVia": "Kontaktieren Sie uns unter",
   "return.backToOrder": "Zurück zur Bestellung",
   "account.ordersMeta": "Übersicht Ihrer früheren Bestellungen.",
-  "account.ordersText": "Sehen Sie Ihre früheren Bestellungen und deren Status ein. Bei Bedarf können Sie hier auch eine Rücksendung oder einen Umtausch anfragen.",
+  "account.ordersText": "Sehen Sie Ihre früheren Bestellungen und deren Status ein. Hier können Sie auch eine Rücksendung anmelden.",
   "account.activity": "Übersicht Ihrer Kontoaktivitäten.",
   "account.profileMeta": "Ihr Profil bei RC Choice ansehen und bearbeiten.",
   "account.profileText": "Sehen Sie Ihr Profil ein und ändern Sie Ihren Namen, Ihre Telefonnummer und Ihre Rechnungsadresse.",
