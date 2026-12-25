@@ -49,17 +49,21 @@ export default async function Categories({
           limit: 100, // ruim, zodat er een bestelbaar product met foto tussen zit
           order: "-created_at",
           fields:
-            "id,title,thumbnail,*images,+variants.manage_inventory,+variants.allow_backorder,+variants.inventory_quantity",
+            "id,title,handle,thumbnail,*images,+variants.manage_inventory,+variants.allow_backorder,+variants.inventory_quantity",
         },
       })
         .then(({ response }) => ({
           count: response.count as number | null,
           photo: (() => {
             // foto van een bestelbaar product als dat kan
-            const withPhoto = orderableFirst(response.products).find(
+            const withPhoto = orderableFirst(response.products).filter(
               hasProductPhoto
             )
-            return withPhoto ? getProductPhoto(withPhoto) : null
+            // liever een kabel dan een koppelstuk of adapter: dat zegt meer over de categorie
+            const pick =
+              withPhoto.find((p) => !/koppelstuk|splitter|adapter/.test(p.handle ?? "")) ??
+              withPhoto[0]
+            return pick ? getProductPhoto(pick) : null
           })(),
         }))
         .catch(() => ({ count: null, photo: null }))
