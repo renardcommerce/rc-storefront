@@ -1,6 +1,6 @@
 # Franstalige feed voor België in Merchant Center
 
-Onderzoek en bouw van 26-12-2026. In Merchant Center is niets aangemaakt of gewijzigd.
+Onderzoek en bouw van 26-12-2026. Sinds 26-12 staat de bron in Merchant Center (na ja van R); 14 van 14 producten zijn goedgekeurd.
 
 ## Advies
 
@@ -29,7 +29,7 @@ Alle 46 zijn goedgekeurd. In 28 dagen kwamen er 2 klikken uit Merchant Center. E
 | Franse productpagina's, checkout en juridische pagina's live | C | Klaar sinds 25-12 |
 | Nieuw bestand `google-be-fr.xml`: Franse titel, omschrijving, kenmerken en categorie, links naar `/fr`; zelfde ID's, prijzen en voorraad als `google-be.xml` | C | Klaar: `https://rcchoice.nl/feeds/google-be-fr.xml`, 14 producten |
 | Feedcontrole en dagelijkse bewaking uitbreiden met de Franse feed | C | Klaar: `scripts/feed-check.mjs` controleert `be-fr` standaard mee |
-| Gegevensbron toevoegen: land België, taal Frans, dagelijks ophalen | Na "ja" van R | Nog niet |
+| Gegevensbron toevoegen: land België, taal Frans, dagelijks ophalen | Claude, na "ja" van R | ✅ 26-12, bron `10807614450`, label BE |
 | Verzending en retourbeleid voor België | C | Gelezen 26-12: "Standaard BE" (2 tot 4 dagen) en het retourbeleid (14 dagen, kosten voor de klant) gelden voor alle producten. Niets extra's nodig |
 | Na een week de goedkeuringen lezen | C | Daarna |
 
