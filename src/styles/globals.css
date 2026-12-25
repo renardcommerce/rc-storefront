@@ -163,6 +163,13 @@
 .product-description > * + * {
   margin-top: 0.75rem;
 }
+/* Vet tussenkopje boven een lijst: ruimte erboven, niet eronder */
+.product-description p:has(> strong:only-child):has(+ ul) {
+  margin-top: 1.25rem;
+}
+.product-description p:has(> strong:only-child) + ul {
+  margin-top: 0.375rem;
+}
 .product-description p {
   line-height: 1.6;
 }
