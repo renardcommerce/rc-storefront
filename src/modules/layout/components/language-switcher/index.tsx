@@ -1,12 +1,13 @@
 "use client"
 
 import { Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react"
-import { Check, Globe } from "lucide-react"
+import { Check } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
 
 import { LANG_NAMES, langOf, languageChoices, switchMarketPath } from "@lib/i18n/markets"
 import { useMarketCode, useT } from "@lib/i18n/use-t"
+import Flag from "@modules/layout/components/flag"
 import { navIconClass } from "@modules/layout/components/nav-styles"
 
 // Taalknop in de header, naast licht/donker. Zelfde pagina, andere taal.
@@ -28,7 +29,7 @@ export default function LanguageSwitcher() {
         title={t("lang.label")}
         data-testid="language-switcher"
       >
-        <Globe size={22} strokeWidth={1.75} aria-hidden="true" />
+        <Flag lang={lang} />
         <span aria-hidden="true" className="hidden uppercase small:inline">
           {lang}
         </span>
@@ -47,7 +48,10 @@ export default function LanguageSwitcher() {
               aria-current={m.lang === lang ? "true" : undefined}
               className="flex min-h-tap items-center justify-between gap-3 rounded-field px-3 text-small font-medium text-ink data-[focus]:bg-bone"
             >
-              {LANG_NAMES[m.lang]}
+              <span className="flex items-center gap-3">
+                <Flag lang={m.lang} />
+                {LANG_NAMES[m.lang]}
+              </span>
               {m.lang === lang && <Check size={18} aria-hidden="true" />}
             </Link>
           </MenuItem>

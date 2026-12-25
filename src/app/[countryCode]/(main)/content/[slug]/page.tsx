@@ -68,6 +68,8 @@ const withLinks = (text: string) =>
 const SERVICE = ["faq", "contact", "verzending", "retourneren"]
 // Pagina die als formulier geprint kan worden (zonder header, footer en knoppen).
 const PRINTABLE = "modelformulier-herroeping"
+// Juridische pagina's: in een vertaling geldt bij verschil de Nederlandse tekst.
+const LEGAL = ["algemene-voorwaarden", "privacybeleid", "retourneren", PRINTABLE]
 
 type Section = { q: string; body: ContentBlock[] }
 
@@ -157,6 +159,11 @@ export default async function ContentPage(props: Props) {
             {t(guide ? "content.guides" : isService ? "footer.service" : "content.legal")}
           </p>
           <h1 className="text-h1 text-ink">{page.title}</h1>
+          {lang !== "nl" && LEGAL.includes(slug) && (
+            <p className="mt-2 text-small text-muted" data-testid="dutch-prevails">
+              {t("content.dutchPrevails")}
+            </p>
+          )}
         </div>
         {faq ? (
           <>

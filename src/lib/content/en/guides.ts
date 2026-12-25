@@ -8,7 +8,7 @@ const LENGTHS = "0.5, 1, 1.5, 2, 3, 5, 10, 15, 20, 25 and 30 metres"
 const CAT6_10G_STANDARD =
   "CAT6 delivers 1 Gbps. Over short distances, up to about 55 metres, the CAT6 standard can also handle up to 10 Gbps, if the devices at both ends support it."
 const CAT6_10G_OUR_CABLES =
-  "Our CAT6 cables are specified up to 1000 Mbps: use that figure when you choose."
+  "Our CAT6 cables are rated for up to 1000 Mbps: use that figure when you choose."
 
 export const enGuides: Record<string, ContentPage> = {
   "welke-netwerkkabel-heb-ik-nodig": {
@@ -18,7 +18,7 @@ export const enGuides: Record<string, ContentPage> = {
     blocks: [
       {
         type: "p",
-        text: "You choose a network cable in three steps: the category, the shape and the length. You do not need to choose the connector. All network cables in our shop have an RJ45 connector at both ends, the standard connection on modems, routers, switches, PCs, laptops, smart TVs, games consoles and access points.",
+        text: "You choose a network cable in three steps: the category, the shape and the length. You do not need to choose the plug. All network cables in our shop have an RJ45 plug at both ends, the standard connection on modems, routers, switches, PCs, laptops, smart TVs, games consoles and access points.",
       },
       { type: "h", text: "Step 1: choose the category" },
       {
@@ -29,13 +29,13 @@ export const enGuides: Record<string, ContentPage> = {
         type: "ul",
         items: [
           "CAT6: up to 1000 Mbps. For internet, streaming, gaming and working from home.",
-          "CAT7: up to 10 Gbps. If you want more headroom than 1 Gbps.",
+          "CAT7: up to 10 Gbps. For anyone who wants more headroom than 1 Gbps.",
           "CAT8: up to 40 Gbps. The fastest cable in our range.",
         ],
       },
       {
         type: "p",
-        text: "A faster cable does not automatically make your internet faster. The speed you get depends on your subscription, your modem or router and the device you connect. The cable just should not be the weakest link.",
+        text: "A faster cable does not automatically make your internet faster. The speed you get depends on your subscription, your modem or router and the device you connect. The cable simply must not be the weakest link.",
       },
       { type: "h", text: "Step 2: flat or round" },
       {
@@ -47,16 +47,16 @@ export const enGuides: Record<string, ContentPage> = {
       },
       {
         type: "p",
-        text: "With our cables, the shape makes no difference to the speed: the flat and the round CAT8 cable both support up to 40 Gbps.",
+        text: "With our cables, the shape makes no difference to the speed: the flat and round CAT8 cables both support up to 40 Gbps.",
       },
       { type: "h", text: "Step 3: the length" },
       {
         type: "p",
-        text: `Measure the route the cable will actually take: along the skirting board, around the door frame and up to the device. That is almost always longer than the straight line. Then take the next length up. Our cables are available in ${LENGTHS}.`,
+        text: `Measure the route the cable will actually take: along the skirting board, around the door frame and up to the device. That is almost always longer than the straight line. Then choose the next length up. Our cables are available in ${LENGTHS}.`,
       },
       {
         type: "p",
-        text: "A cable that is pulled tight puts strain on the connectors and on the ports of your equipment. Half a metre too long is better than ten centimetres too short. The cables are intended for indoor use.",
+        text: "A cable that is pulled tight puts strain on the plugs and on the ports of your equipment. Half a metre too long is better than ten centimetres too short. The cables are intended for indoor use.",
       },
       { type: "h", text: "Quick choice" },
       {
@@ -64,14 +64,14 @@ export const enGuides: Record<string, ContentPage> = {
         items: [
           "Connecting a TV, games console or PC to the modem: CAT6, flat, in the length you measured.",
           "A cable you are tucking away for years: CAT7 or CAT8, so there is headroom if your network gets faster later.",
-          "A short cable between modem, router and switch: CAT8 of 0.5 or 1 metre.",
+          "A short cable between modem, router and switch: CAT8, 0.5 or 1 metre long.",
           "White skirting boards or door frames: CAT6 in white.",
         ],
       },
-      { type: "h", text: "Is the cable still too short?" },
+      { type: "h", text: "Cable too short after all?" },
       {
         type: "p",
-        text: "With a 1 to 1 RJ45 coupler you click two network cables together. You do not need a power supply or software.",
+        text: "With a 1 to 1 RJ45 coupler you can click two network cables together. You do not need a power supply or software.",
       },
       { type: "link", text: "View all network cables", href: "/categories/netwerkkabels" },
       {
@@ -86,11 +86,11 @@ export const enGuides: Record<string, ContentPage> = {
   "verschil-cat6-cat7-cat8": {
     title: "CAT6, CAT7 or CAT8: what is the difference?",
     description:
-      "CAT6, CAT7 and CAT8 side by side: speed, shape and when to choose which. The same RJ45 connector, but a different maximum speed.",
+      "CAT6, CAT7 and CAT8 side by side: speed, shape and when to choose which. The same RJ45 plug, but a different maximum speed.",
     blocks: [
       {
         type: "p",
-        text: "CAT6, CAT7 and CAT8 are categories of network cable. The higher the number, the higher the maximum speed the cable supports. The connector is the same on all three: RJ45. So you connect them to the same devices and you can mix them.",
+        text: "CAT6, CAT7 and CAT8 are categories of network cable. The higher the number, the higher the maximum speed the cable supports. The plug is the same on all three: RJ45. So you connect them to the same devices and you can mix them.",
       },
       { type: "h", text: "The differences at a glance" },
       {
@@ -118,9 +118,9 @@ export const enGuides: Record<string, ContentPage> = {
       },
       {
         type: "p",
-        text: "The higher categories become interesting if your equipment can handle more than 1 Gbps, for example a router, switch or PC with a faster network port. Even then, you only get the high speed if the devices at both ends of the cable support it.",
+        text: "The higher categories become worth considering if your equipment can handle more than 1 Gbps, for example a router, switch or PC with a faster network port. Even then, you only get the high speed if the devices at both ends of the cable support it.",
       },
-      { type: "h", text: "When do you choose which?" },
+      { type: "h", text: "When should you choose which?" },
       {
         type: "ul",
         items: [
@@ -132,12 +132,12 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "Can you mix categories?" },
       {
         type: "p",
-        text: "Yes. Because the connector is the same, you can run a CAT6 cable to the TV and a CAT8 cable to your PC. Each connection works at the speed that the cable and the devices at both ends can handle.",
+        text: "Yes. Because the plug is the same, you can run a CAT6 cable to the TV and a CAT8 cable to your PC. Each connection works at the speed that the cable and the devices at both ends can handle.",
       },
       { type: "h", text: "A common misconception" },
       {
         type: "p",
-        text: "\"A CAT8 cable will make my Wi-Fi faster.\" That is not correct. A network cable replaces Wi-Fi for the one device you connect with it. That device gets a fixed, stable connection. For the devices that stay on Wi-Fi, nothing changes.",
+        text: "\"A CAT8 cable will make my Wi-Fi faster.\" That is not correct. A network cable replaces Wi-Fi for the one device you connect with it. That device gets a stable wired connection. For the devices that stay on Wi-Fi, nothing changes.",
       },
       { type: "link", text: "View all network cables", href: "/categories/netwerkkabels" },
       { type: "link", text: "View CAT6 cables", href: "/categories/cat6", variant: "secondary" },
@@ -157,7 +157,7 @@ export const enGuides: Record<string, ContentPage> = {
     blocks: [
       {
         type: "p",
-        text: "Your Ethernet cable is just too short, or the TV has moved to the other side of the room. You then have two options: run a longer cable, or extend the existing cable with a coupler. The second option is quickly done: click the cables in and you are ready.",
+        text: "Your Ethernet cable is slightly too short, or the TV has moved to the other side of the room. You then have two options: run a longer cable, or extend the existing cable with a coupler. The second option is quick: click the cables in and you are done.",
       },
       { type: "h", text: "How to extend a network cable" },
       {
@@ -202,7 +202,7 @@ export const enGuides: Record<string, ContentPage> = {
         type: "ul",
         items: [
           "Put the coupler somewhere you can reach it, for example behind the TV unit or in the modem cupboard.",
-          "Take a second cable that is slightly longer than you need, so there is no strain on the connectors.",
+          "Choose a second cable that is slightly longer than you need, so there is no strain on the plugs.",
           "For the extension, preferably use the same category as the first cable. The connection works at the speed of the slowest cable.",
         ],
       },
@@ -217,7 +217,7 @@ export const enGuides: Record<string, ContentPage> = {
   },
 
   "platte-of-ronde-netwerkkabel": {
-    title: "Flat or round network cable: which do you choose?",
+    title: "Flat or round network cable: which should you choose?",
     description:
       "Flat or round: with our cables the speed is the same. When to choose a flat network cable, when a round one, and how to tuck it away neatly.",
     blocks: [
@@ -235,14 +235,14 @@ export const enGuides: Record<string, ContentPage> = {
       },
       {
         type: "p",
-        text: "The connector is the same on both: RJ45. So a flat and a round cable fit the same modems, routers, switches, PCs, laptops, smart TVs, games consoles and access points.",
+        text: "The plug is the same on both: RJ45. So flat and round cables fit the same modems, routers, switches, PCs, laptops, smart TVs, games consoles and access points.",
       },
       { type: "h", text: "Is a flat cable as fast as a round one?" },
       {
         type: "p",
-        text: "With our cables, yes. The category determines the maximum speed, not the shape. Our flat and our round CAT8 cable both support up to 40 Gbps. You only get that speed if your modem, router, switch and the connected device support it too.",
+        text: "With our cables, yes. The category determines the maximum speed, not the shape. Our flat and round CAT8 cables both support up to 40 Gbps. You only get that speed if your modem, router, switch and the connected device support it too.",
       },
-      { type: "h", text: "When do you choose flat?" },
+      { type: "h", text: "When should you choose flat?" },
       {
         type: "ul",
         items: [
@@ -252,16 +252,16 @@ export const enGuides: Record<string, ContentPage> = {
           "You want to choose between CAT6, CAT7 and CAT8: all three are available as a flat cable.",
         ],
       },
-      { type: "h", text: "When do you choose round?" },
+      { type: "h", text: "When should you choose round?" },
       {
         type: "ul",
         items: [
-          "The cable gets a fixed spot near your desk, router or switch.",
-          "You are connecting network equipment that stands together, such as a router to a switch or an access point.",
+          "The cable will have a fixed spot near your desk, router or switch.",
+          "You are connecting network equipment that is close together, such as a router to a switch or an access point.",
           "You want CAT8: the round cable is available in CAT8, in black.",
         ],
       },
-      { type: "h", text: "Which categories and colours are there?" },
+      { type: "h", text: "Which categories and colours are available?" },
       {
         type: "ul",
         items: [
@@ -278,10 +278,10 @@ export const enGuides: Record<string, ContentPage> = {
       {
         type: "ul",
         items: [
-          "Measure the route the cable will actually take, so along the skirting board and around the corner, and take the next length up.",
+          "Measure the route the cable will actually take, so along the skirting board and around the corner, and choose the next length up.",
           "Avoid sharp bends and make sure the cable does not get trapped anywhere.",
           "Do not leave the cable under a door or under heavy furniture for long periods.",
-          "Make sure there is no strain on the connectors.",
+          "Make sure there is no strain on the plugs.",
           "The cables are intended for indoor use.",
         ],
       },
@@ -293,7 +293,7 @@ export const enGuides: Record<string, ContentPage> = {
   "displayport-naar-hdmi-kabel-of-adapter": {
     title: "DisplayPort to HDMI: cable or adapter?",
     description:
-      "PC or laptop with DisplayPort, monitor with HDMI: do you choose a cable, a compact adapter or an adapter cable? The difference, and what to check.",
+      "PC or laptop with DisplayPort, screen with HDMI: do you choose a cable, a compact adapter or an adapter cable? The difference, and what to check.",
     blocks: [
       {
         type: "p",
@@ -303,17 +303,17 @@ export const enGuides: Record<string, ContentPage> = {
       {
         type: "ul",
         items: [
-          "Cable: DisplayPort male to HDMI male. One cable from your PC to your monitor.",
+          "Cable: DisplayPort male to HDMI male. One cable from your PC to your screen.",
           "Compact adapter: DisplayPort male to HDMI female. A small connecting piece that you plug your own HDMI cable into.",
           "Adapter cable: the same connections as the adapter, with a short, flexible piece of cable in between.",
         ],
       },
-      { type: "h", text: "When do you choose a cable?" },
+      { type: "h", text: "When should you choose a cable?" },
       {
         type: "p",
-        text: "Choose a cable if you do not have an HDMI cable yet, or if you prefer to use one cable without separate connecting pieces. The DisplayPort end goes into your PC or laptop, the HDMI end into the monitor. The cables are available in 1, 1.8, 2 and 3 metres.",
+        text: "Choose a cable if you do not have an HDMI cable yet, or if you prefer to use one cable without separate connecting pieces. The DisplayPort end goes into your PC or laptop, the HDMI end into the screen. The cables are available in 1, 1.8, 2 and 3 metres.",
       },
-      { type: "h", text: "When do you choose an adapter?" },
+      { type: "h", text: "When should you choose an adapter?" },
       {
         type: "p",
         text: "Choose an adapter if you already have an HDMI cable, for example a cable that already runs to your TV or projector. With an adapter you always need a separate HDMI cable.",
@@ -328,26 +328,26 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "Check the direction" },
       {
         type: "p",
-        text: "A DisplayPort to HDMI cable or adapter works in one direction: from a DisplayPort source to an HDMI monitor. If you want the reverse, an HDMI source on a DisplayPort monitor, you need an HDMI to DisplayPort cable or an active adapter. The active cable and adapter cable are powered via USB.",
+        text: "A DisplayPort to HDMI cable or adapter works in one direction: from a DisplayPort source to an HDMI screen. If you want the reverse, an HDMI source on a DisplayPort screen, you need an HDMI to DisplayPort cable or an active adapter. The active cable and adapter cable are powered via USB.",
       },
-      { type: "h", text: "Resolution and hertz" },
+      { type: "h", text: "Resolution and refresh rate" },
       {
         type: "p",
-        text: "The maximum picture is stated with each product. The cables are available for 4K 30Hz, 4K 60Hz, 4K 120Hz and 8K 60Hz. The compact adapter is available for 4K 30Hz and 4K 60Hz, the adapter cable for 4K 30Hz, 4K 60Hz and 8K 60Hz.",
+        text: "The maximum resolution and refresh rate are listed with every product. The cables are available for 4K 30Hz, 4K 60Hz, 4K 120Hz and 8K 60Hz. The compact adapter is available for 4K 30Hz and 4K 60Hz, the adapter cable for 4K 30Hz, 4K 60Hz and 8K 60Hz.",
       },
       {
         type: "p",
-        text: "You only get that resolution if your source, your monitor and the settings support it. With an adapter, your HDMI cable must be able to handle it too.",
+        text: "You only get that resolution if your source, your screen and the settings support it. With an adapter, your HDMI cable must be able to handle it too.",
       },
       { type: "h", text: "Picture and sound" },
       {
         type: "p",
-        text: "Via HDMI, picture and sound travel together to your monitor, if both devices support this.",
+        text: "Via HDMI, picture and sound travel together to your screen, if both devices support this.",
       },
       { type: "h", text: "Does it fit your PC or laptop?" },
       {
         type: "p",
-        text: "These cables and adapters have a standard DisplayPort connector. It does not fit a USB-C or Mini DisplayPort port. If your laptop has Mini DisplayPort, the small version, there are separate cables and adapters for that.",
+        text: "These cables and adapters have a standard DisplayPort plug. It does not fit a USB-C or Mini DisplayPort port. If your laptop has Mini DisplayPort, the small version, there are separate cables and adapters for that.",
       },
       { type: "link", text: "View DisplayPort to HDMI", href: "/categories/displayport-naar-hdmi" },
       {
@@ -366,43 +366,43 @@ export const enGuides: Record<string, ContentPage> = {
     blocks: [
       {
         type: "p",
-        text: "A DisplayPort to HDMI cable may say 4K 30Hz or 4K 60Hz, for example. The resolution is the same: 4K. The difference is in the number of hertz.",
+        text: "A DisplayPort to HDMI cable may say 4K 30Hz or 4K 60Hz, for example. The resolution is the same: 4K. The difference is the refresh rate, in hertz.",
       },
       { type: "h", text: "What does hertz mean?" },
       {
         type: "p",
-        text: "Hertz (Hz) is the number of frames per second that your monitor shows. At 30Hz that is 30, at 60Hz it is 60. The more frames per second, the smoother moving images look.",
+        text: "Hertz (Hz) is the number of frames per second that your screen shows. At 30Hz that is 30, at 60Hz it is 60. The more frames per second, the smoother moving images look.",
       },
       { type: "h", text: "What difference do you notice?" },
       {
         type: "p",
-        text: "At 60Hz, the mouse, sport and games move more smoothly than at 30Hz. With a still image, such as a slide in a presentation, you do not see the difference: the picture is just as sharp.",
+        text: "At 60Hz, mouse movements, sport and games look smoother than at 30Hz. With a still image, such as a slide in a presentation, you do not see the difference: the picture is just as sharp.",
       },
-      { type: "h", text: "When do you choose 60Hz?" },
+      { type: "h", text: "When should you choose 60Hz?" },
       {
         type: "ul",
         items: [
-          "You work at the monitor all day with a mouse and keyboard.",
+          "You work at the screen all day with a mouse and keyboard.",
           "You watch sport or play games.",
-          "Your monitor and your PC or laptop support 4K 60Hz and you want to use it.",
+          "Your screen and your PC or laptop support 4K 60Hz and you want to use it.",
         ],
       },
       { type: "h", text: "The whole chain counts" },
       {
         type: "p",
-        text: "You only get 4K 60Hz if your source, the cable or adapter, the monitor and the settings all support it. If you use an adapter with a separate HDMI cable, that HDMI cable must be able to handle it too.",
+        text: "You only get 4K 60Hz if your source, the cable or adapter, the screen and the settings all support it. If you use an adapter with a separate HDMI cable, that HDMI cable must be able to handle it too.",
       },
       {
         type: "p",
-        text: "The weakest link determines the picture. A 4K 30Hz cable limits a 4K 60Hz monitor to 30 frames per second. A cable for a higher resolution also works on a monitor with a lower resolution.",
+        text: "The weakest link determines the picture. A 4K 30Hz cable limits a 4K 60Hz screen to 30 frames per second. A cable for a higher resolution also works on a screen with a lower resolution.",
       },
-      { type: "h", text: "Which versions are there?" },
+      { type: "h", text: "Which versions are available?" },
       {
         type: "ul",
         items: [
-          "Cable 4K 30Hz: 1.8 and 3 metres.",
-          "Cable 4K 60Hz: 1.8 and 3 metres.",
-          "Cable 4K 120Hz and 8K 60Hz: 1, 2 and 3 metres, with a strong, flexible nylon sleeve.",
+          "4K 30Hz cable: 1.8 and 3 metres.",
+          "4K 60Hz cable: 1.8 and 3 metres.",
+          "4K 120Hz and 8K 60Hz cables: 1, 2 and 3 metres, with a strong, flexible nylon sleeve.",
           "Compact adapter: 4K 30Hz or 4K 60Hz.",
           "Adapter cable: 4K 30Hz, 4K 60Hz or 8K 60Hz.",
         ],
@@ -410,12 +410,12 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "Not sure?" },
       {
         type: "p",
-        text: "Check the specifications of your monitor and of your PC or laptop to see which picture they support. If you are not sure, 4K 60Hz gives you more headroom: that cable also works on a monitor that can handle less.",
+        text: "Check the specifications of your screen and of your PC or laptop to see which resolution and refresh rate they support. If you are not sure, 4K 60Hz gives you more headroom: that cable also works on a screen that can handle less.",
       },
       { type: "h", text: "And the direction?" },
       {
         type: "p",
-        text: "All versions work from a DisplayPort source to an HDMI monitor, not the other way round. For an HDMI source on a DisplayPort monitor there is an active HDMI to DisplayPort cable or adapter cable with USB power, up to 4K 60Hz.",
+        text: "All versions work from a DisplayPort source to an HDMI screen, not the other way round. For an HDMI source on a DisplayPort screen there is an active HDMI to DisplayPort cable or adapter cable with USB power, up to 4K 60Hz.",
       },
       { type: "link", text: "View DisplayPort to HDMI", href: "/categories/displayport-naar-hdmi" },
       {
@@ -434,14 +434,14 @@ export const enGuides: Record<string, ContentPage> = {
     blocks: [
       {
         type: "p",
-        text: "A second monitor, a presentation on the projector or a film on the TV: you connect your laptop or PC with one cable or adapter. This guide is for laptops and PCs with a DisplayPort or Mini DisplayPort output. If yours only has an HDMI or USB-C output, you need a different cable.",
+        text: "A second screen, a presentation on the projector or a film on the TV: you connect your laptop or PC with one cable or adapter. This guide is for laptops and PCs with a DisplayPort or Mini DisplayPort output. If yours only has an HDMI or USB-C output, you need a different cable.",
       },
       { type: "h", text: "Step 1: which output does your laptop or PC have?" },
       {
         type: "ul",
         items: [
           "DisplayPort: found on many PCs and graphics cards, on docking stations and on some laptops.",
-          "Mini DisplayPort: the small version of DisplayPort. A standard DisplayPort connector does not fit into it.",
+          "Mini DisplayPort: the small version of DisplayPort. A standard DisplayPort plug does not fit into it.",
         ],
       },
       {
@@ -460,7 +460,7 @@ export const enGuides: Record<string, ContentPage> = {
       {
         type: "ul",
         items: [
-          "DisplayPort to HDMI, without separate parts: a cable with DisplayPort at one end and HDMI at the other. For 4K 60Hz you choose 1.8 or 3 metres, for 4K 30Hz there is a cable of 3 metres.",
+          "DisplayPort to HDMI, without separate parts: a cable with DisplayPort at one end and HDMI at the other. For 4K 60Hz, choose 1.8 or 3 metres; for 4K 30Hz there is a 3-metre cable.",
           "DisplayPort to HDMI with your own HDMI cable: a compact adapter for 4K 60Hz, or an adapter cable for 4K 30Hz.",
           "DisplayPort to VGA: an adapter cable for Full HD at 60Hz. You also need a separate VGA cable.",
           "Mini DisplayPort to HDMI: an adapter cable for 4K 30Hz. You use it with your own HDMI cable.",
@@ -474,7 +474,7 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "4K 30Hz or 4K 60Hz?" },
       {
         type: "p",
-        text: "At 60Hz your screen gets twice as many frames per second as at 30Hz. The mouse, sport and games then move more smoothly. You only get 4K 60Hz if your laptop or PC, your screen and the settings support it too. If you use an adapter, the same goes for your HDMI cable.",
+        text: "At 60Hz your screen gets twice as many frames per second as at 30Hz. Mouse movements, sport and games then look smoother. You only get 4K 60Hz if your laptop or PC, your screen and the settings support it too. If you use an adapter, the same goes for your HDMI cable.",
       },
       { type: "h", text: "How to connect it" },
       {
@@ -512,7 +512,7 @@ export const enGuides: Record<string, ContentPage> = {
   "mini-displayport-naar-hdmi-waar-op-letten": {
     title: "Mini DisplayPort to HDMI: what should you check?",
     description:
-      "Mini DisplayPort to HDMI: check your port first, choose between a cable and an adapter cable, and look at whether it is 4K 30Hz or 4K 60Hz.",
+      "Mini DisplayPort to HDMI: check your port first, choose between a cable and an adapter cable, and check whether it is 4K 30Hz or 4K 60Hz.",
     blocks: [
       {
         type: "p",
@@ -521,29 +521,29 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "1. Do you really have Mini DisplayPort?" },
       {
         type: "p",
-        text: "Mini DisplayPort is the small version of DisplayPort. The connector does not fit a standard DisplayPort port, and it does not work the other way round either. It is not USB-C either. So check which output your laptop or PC has.",
+        text: "Mini DisplayPort is the small version of DisplayPort. The plug does not fit a standard DisplayPort port, and a standard DisplayPort plug does not fit a Mini DisplayPort port. It is not USB-C either. So check which output your laptop or PC has.",
       },
       { type: "h", text: "2. Cable or adapter cable?" },
       {
         type: "ul",
         items: [
-          "Cable: you go straight from your laptop to the monitor. The cables are available in 1.8 and 3 metres.",
+          "Cable: you go straight from your laptop to the screen. The cables are available in 1.8 and 3 metres.",
           "Adapter cable: with an HDMI port (Mini DisplayPort male to HDMI female). You plug a separate HDMI cable into it. Handy if you already have an HDMI cable.",
         ],
       },
       { type: "h", text: "3. 4K 30Hz or 4K 60Hz?" },
       {
         type: "p",
-        text: "The resolution is 4K for both. The difference is the number of frames per second: 30 or 60. At 60Hz, the mouse, sport and games move more smoothly. The adapter cable for 4K 60Hz has a strong, flexible nylon sleeve.",
+        text: "The resolution is 4K for both. The difference is the number of frames per second: 30 or 60. At 60Hz, mouse movements, sport and games look smoother. The adapter cable for 4K 60Hz has a strong, flexible nylon sleeve.",
       },
       {
         type: "p",
-        text: "You only get 4K 30Hz or 4K 60Hz if your device, your monitor and your HDMI cable support it.",
+        text: "You only get 4K 30Hz or 4K 60Hz if your device, your screen and your HDMI cable support it.",
       },
       { type: "h", text: "4. It works in one direction" },
       {
         type: "p",
-        text: "The signal goes from Mini DisplayPort to HDMI, not the other way round. So you cannot use it to connect an HDMI source to a monitor with Mini DisplayPort.",
+        text: "The signal goes from Mini DisplayPort to HDMI, not the other way round. So you cannot use it to connect an HDMI source to a screen with Mini DisplayPort.",
       },
       { type: "h", text: "5. Picture and sound" },
       {
@@ -554,19 +554,19 @@ export const enGuides: Record<string, ContentPage> = {
       {
         type: "ul",
         items: [
-          "Plug the Mini DisplayPort connector into your laptop or PC.",
-          "Connect the HDMI end to your monitor. With the adapter cable, you do this with a separate HDMI cable.",
-          "On the monitor, select the correct HDMI input.",
+          "Insert the Mini DisplayPort plug into your laptop or PC.",
+          "Connect the HDMI end to your screen. With the adapter cable, you do this with a separate HDMI cable.",
+          "On the screen, select the correct HDMI input.",
         ],
       },
       {
         type: "p",
         text: "You do not need a driver or software.",
       },
-      { type: "h", text: "Monitor with DisplayPort?" },
+      { type: "h", text: "Screen with DisplayPort?" },
       {
         type: "p",
-        text: "If your monitor has a DisplayPort input, there is a Mini DisplayPort to DisplayPort cable of 1, 2 or 3 metres.",
+        text: "If your monitor has a DisplayPort input, there is a Mini DisplayPort to DisplayPort cable, available in 1, 2 or 3 metres.",
       },
       { type: "link", text: "View Mini DisplayPort", href: "/categories/mini-displayport" },
       {
@@ -597,13 +597,13 @@ export const enGuides: Record<string, ContentPage> = {
       },
       {
         type: "p",
-        text: "The adapter cable is compact and black, and is also available with a strong, flexible nylon sleeve. At one end is the DisplayPort connector for your PC or laptop, at the other end the VGA port that you plug your screen's VGA cable into. So you cover the distance to the screen with your own VGA cable.",
+        text: "The adapter cable is compact and black, and is also available with a strong, flexible nylon sleeve. At one end is the DisplayPort plug for your PC or laptop, at the other end the VGA port that you plug your screen's VGA cable into. So you cover the distance to the screen with your own VGA cable.",
       },
       { type: "h", text: "How to connect it" },
       {
         type: "ul",
         items: [
-          "Plug the DisplayPort connector into your PC, laptop or graphics card.",
+          "Insert the DisplayPort plug into your PC, laptop or graphics card.",
           "Connect the VGA cable of your monitor or projector to the adapter.",
           "On the screen, select the VGA input.",
         ],
@@ -625,13 +625,13 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "Check the direction" },
       {
         type: "p",
-        text: "The adapter only works from DisplayPort to VGA. You cannot use it to connect a VGA source to a DisplayPort monitor. It is not an HDMI, USB-C or Mini DisplayPort adapter either.",
+        text: "The adapter only works from DisplayPort to VGA. You cannot use it to connect a VGA source to a DisplayPort screen. It is not an HDMI, USB-C or Mini DisplayPort adapter either.",
       },
       { type: "h", text: "When is this useful?" },
       {
         type: "ul",
         items: [
-          "An old VGA monitor as an extra screen at your workstation.",
+          "An old VGA monitor as an extra screen in your workspace.",
           "A presentation on a VGA projector.",
           "Reusing a screen you still have with a modern PC or graphics card.",
         ],
@@ -654,11 +654,11 @@ export const enGuides: Record<string, ContentPage> = {
   "wifi-of-kabel": {
     title: "Wi-Fi or cable for gaming, streaming and working from home?",
     description:
-      "Wi-Fi is easy, a network cable is fixed and stable. Read which devices are worth connecting with a cable and which cable to choose.",
+      "Wi-Fi is easy, a network cable gives you a stable wired connection. Read which devices are worth connecting with a cable and which cable to choose.",
     blocks: [
       {
         type: "p",
-        text: "Wi-Fi is easy: no cables and you can sit anywhere. A network cable gives one device a fixed, stable connection. Which devices are worth connecting with a cable?",
+        text: "Wi-Fi is easy: no cables and you can sit anywhere. A network cable gives one device a stable wired connection. Which devices are worth connecting with a cable?",
       },
       { type: "h", text: "What is the difference?" },
       {
@@ -696,23 +696,23 @@ export const enGuides: Record<string, ContentPage> = {
         type: "p",
         text: "You do not have to choose. You can use them side by side: a cable for the devices that stay in one place and Wi-Fi for the rest.",
       },
-      { type: "h", text: "Which cable do you choose?" },
+      { type: "h", text: "Which cable should you choose?" },
       {
         type: "ul",
         items: [
           "CAT6: up to 1000 Mbps. For internet, streaming, gaming and working from home.",
-          "CAT7: up to 10 Gbps. If you want more headroom than 1 Gbps.",
+          "CAT7: up to 10 Gbps. For anyone who wants more headroom than 1 Gbps.",
           "CAT8: up to 40 Gbps. The fastest cable in our range.",
         ],
       },
       {
         type: "p",
-        text: `Measure the route the cable will take and take the next length up. The cables are available in ${LENGTHS}.`,
+        text: `Measure the route the cable will take and choose the next length up. The cables are available in ${LENGTHS}.`,
       },
       { type: "h", text: "Does a cable make your internet faster?" },
       {
         type: "p",
-        text: "A cable does not make your internet subscription faster. The speed you get depends on your subscription, your modem or router and the device you connect. The cable gives you a fixed connection and, with the right category, is not the weakest link.",
+        text: "A cable does not make your internet subscription faster. The speed you get depends on your subscription, your modem or router and the device you connect. The cable gives you a wired connection and, with the right category, is not the weakest link.",
       },
       { type: "link", text: "View all network cables", href: "/categories/netwerkkabels" },
       {
@@ -765,7 +765,7 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "6. Is the resolution or refresh rate too high?" },
       {
         type: "p",
-        text: "If the picture drops out or flickers, lower the resolution or refresh rate in the display settings, for example from 60Hz to 30Hz. Your PC, the screen and the cable must all three support the setting. A cable for 4K 30Hz cannot do 4K 60Hz. The maximum picture is listed with every product.",
+        text: "If the picture drops out or flickers, lower the resolution or refresh rate in the display settings, for example from 60Hz to 30Hz. Your PC, the screen and the cable must all support the setting. A cable for 4K 30Hz cannot do 4K 60Hz. The maximum resolution and refresh rate are listed with every product.",
       },
       { type: "h", text: "7. Find out which part it is" },
       {
@@ -803,7 +803,7 @@ export const enGuides: Record<string, ContentPage> = {
     blocks: [
       {
         type: "p",
-        text: "According to the standard, a network connection over copper cable can be up to 100 metres long. That covers the whole route between two devices, so from router to PC, including everything in between. In an ordinary home you will almost never reach that.",
+        text: "According to the standard, a network connection over copper cable can be up to 100 metres long. That covers the whole route between two devices, so from router to PC, including any couplers in between. In an ordinary home you will almost never reach that.",
       },
       { type: "h", text: "The faster, the shorter" },
       {
@@ -822,7 +822,7 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "Does a longer cable slow down your internet?" },
       {
         type: "p",
-        text: "Not noticeably, as long as you stay under the maximum length. A cable of 20 metres gives the same speed as a cable of 2 metres. If you go over the limit, the connection can drop to a lower speed or fail.",
+        text: "Not noticeably, as long as you stay under the maximum length. A 20-metre cable gives the same speed as a 2-metre cable. If you go over the limit, the connection can drop to a lower speed or fail.",
       },
       { type: "h", text: "Which length do you need?" },
       {
@@ -860,11 +860,11 @@ export const enGuides: Record<string, ContentPage> = {
   "netwerkkabel-splitsen": {
     title: "Splitting a network cable: can a coupler do it?",
     description:
-      "Two devices on one internet cable? A 1 to 2 coupler does not give you two connections. Read what it does do and when you need a switch.",
+      "Two devices on one network cable? A 1 to 2 coupler does not give you two connections. Read what it does do and when you need a switch.",
     blocks: [
       {
         type: "p",
-        text: "There is one internet cable in the room, but you want to connect a TV and a games console. A splitter seems logical. But a network cable does not work like a power strip: you cannot simply divide one connection in two.",
+        text: "There is one network cable in the room, but you want to connect a TV and a games console. A splitter seems logical. But a network cable does not work like an extension lead: you cannot simply divide one connection in two.",
       },
       { type: "h", text: "The short answer" },
       {
@@ -879,7 +879,7 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "So what does a 1 to 2 coupler do?" },
       {
         type: "p",
-        text: "It is meant to keep cables neatly in place. For example, you have a laptop and a games console in the same spot, and you never use them on the cable at the same time. You then no longer have to crawl behind the furniture. The coupler needs no power or software.",
+        text: "It is meant to keep cables neatly in place. For example, you have a laptop and a games console in the same spot, and you never use them on the cable at the same time. You then do not have to keep crawling behind the furniture. The coupler needs no power or software.",
       },
       { type: "h", text: "Which solution suits you?" },
       {
@@ -888,7 +888,7 @@ export const enGuides: Record<string, ContentPage> = {
           "Your router is close by and still has a free port: run a second network cable. That is the simplest solution.",
           "You want two or more devices online at the same time on one cable: use a network switch.",
           "Your cable is too short: use a 1 to 1 coupler and a second cable.",
-          "You want to leave cables in place and use one device at a time: a 1 to 2 coupler fits.",
+          "You want to leave cables in place and use one device at a time: a 1 to 2 coupler is suitable.",
         ],
       },
       { type: "h", text: "How to connect a switch" },
@@ -935,7 +935,7 @@ export const enGuides: Record<string, ContentPage> = {
       {
         type: "ul",
         items: [
-          "Your internet plan is below 1000 Mbps. The cable does not make your plan faster.",
+          "Your internet subscription is below 1000 Mbps. The cable does not make your subscription faster.",
           "A port on your modem, router, switch or device is slower. Some TVs, for example, have a port of up to 100 Mbps.",
           "The server you are downloading from is the bottleneck.",
           "There is an older or damaged cable somewhere along the way.",
@@ -949,12 +949,12 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "How to check the speed" },
       {
         type: "p",
-        text: "In Windows, open the settings, choose network and internet and then Ethernet. There you see the speed of the connection between your PC and your router. That is not the same as an internet speed test, which also measures your plan and the rest of the route.",
+        text: "In Windows, open Settings, choose Network & internet and then Ethernet. There you see the speed of the connection between your PC and your router. That is not the same as an internet speed test, which also measures your subscription and the rest of the route.",
       },
       { type: "h", text: "When should you choose a faster cable?" },
       {
         type: "p",
-        text: "If your router, switch and PC have ports faster than 1 Gbps, our CAT6 becomes the limit. Then choose CAT8: those cables go up to 40 Gbps, if all your equipment supports it. Without that equipment you will not notice any difference.",
+        text: "If your router, switch and PC have ports faster than 1 Gbps, our CAT6 cable becomes the limit. Then choose CAT8: those cables go up to 40 Gbps, if all your equipment supports it. Without that equipment you will not notice any difference.",
       },
       { type: "link", text: "View CAT6 cables", href: "/categories/cat6" },
       { type: "link", text: "View CAT8 cables", href: "/categories/cat8", variant: "secondary" },
@@ -964,7 +964,7 @@ export const enGuides: Record<string, ContentPage> = {
   "netwerkkabel-wegwerken": {
     title: "Hiding a network cable neatly: how to do it",
     description:
-      "An internet cable through the room without the mess. How to choose the route, the length and the colour, and how to avoid damaging the cable.",
+      "A network cable through the room without the mess. How to choose the route, the length and the colour, and how to avoid damaging the cable.",
     blocks: [
       {
         type: "p",
@@ -982,7 +982,7 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "Step 2: measure and choose the length" },
       {
         type: "p",
-        text: `Measure the whole route, including the corners and the stretch up to your device. Then take the next length up. Our flat cables come in ${LENGTHS}. A cable that is pulled tight strains the plugs.`,
+        text: `Measure the whole route, including the corners and the stretch up to your device. Then choose the next length up. Our flat cables come in ${LENGTHS}. A cable that is pulled tight strains the plugs.`,
       },
       { type: "h", text: "Step 3: choose the cable" },
       {
@@ -993,7 +993,7 @@ export const enGuides: Record<string, ContentPage> = {
       {
         type: "ul",
         items: [
-          "In a cable duct: the neatest option, and it protects the cable straight away.",
+          "In cable trunking: the neatest option, and it protects the cable straight away.",
           "With cable clips that suit a flat cable. Do not press them so tight that the cable deforms.",
           "Never put a nail or staple through the cable itself.",
           "Test the connection before you fix everything in place.",
@@ -1011,7 +1011,7 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "h", text: "Cable too long or too short?" },
       {
         type: "p",
-        text: "If you have cable left over, leave it in a loose loop behind a cupboard rather than in a tight bundle. If you are just short, add a second cable with a 1 to 1 RJ45 coupler. Put the coupler somewhere you can reach it.",
+        text: "If you have cable left over, leave it in a loose loop behind a cupboard rather than in a tight bundle. If the cable is slightly too short, add a second cable with a 1 to 1 RJ45 coupler. Put the coupler somewhere you can reach it.",
       },
       { type: "link", text: "View the flat network cables", href: "/categories/platte-netwerkkabels" },
       { type: "link", text: "View the couplers", href: "/categories/rj45-koppelstukken", variant: "secondary" },

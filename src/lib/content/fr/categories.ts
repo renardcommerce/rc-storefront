@@ -10,7 +10,7 @@ const qLivraison = (quoi: string): CategoryFaq => ({
 })
 
 const CAT6_10G =
-  "Le CAT6 offre 1 Gbps. Sur une courte distance, jusqu'à environ 55 mètres, la norme CAT6 permet aussi d'atteindre 10 Gbps, si les appareils des deux côtés le prennent en charge. Nos câbles CAT6 sont indiqués jusqu'à 1000 Mbps : basez-vous sur cette valeur pour choisir."
+  "Le CAT6 offre 1 Gbps. Sur une courte distance, jusqu'à environ 55 mètres, la norme CAT6 permet aussi d'atteindre 10 Gbps, si les appareils des deux côtés le prennent en charge. Nos câbles CAT6 sont spécifiés jusqu'à 1000 Mbps : basez-vous sur cette valeur pour choisir."
 
 const LONGUEURS = "0,5, 1, 1,5, 2, 3, 5, 10, 15, 20, 25 et 30 mètres"
 const CONSEIL_LONGUEUR =
@@ -64,7 +64,7 @@ export const frCategories: Record<string, CategoryContent> = {
         heading: "Choisir la bonne longueur",
         paragraphs: [
           "Mesurez le trajet que le câble va suivre, donc le long de la plinthe et dans les angles, pas la ligne droite. Prenez ensuite la longueur juste au-dessus : un câble trop tendu tire sur les connecteurs.",
-          "Un câble est juste trop court ? Avec un coupleur 1 vers 1, vous raccordez deux câbles réseau l'un à l'autre.",
+          "Un câble est un peu trop court ? Avec un coupleur 1 vers 1, vous raccordez deux câbles réseau l'un à l'autre.",
         ],
       },
     ],
@@ -175,7 +175,7 @@ export const frCategories: Record<string, CategoryContent> = {
         heading: "Quand le CAT6 suffit-il ?",
         paragraphs: [
           "Nos câbles CAT6 prennent en charge des vitesses jusqu'à 1000 Mbps (1 Gbps). Pour Internet, le streaming, les jeux, les appels vidéo et le télétravail, c'est un choix logique.",
-          "La vitesse que vous obtenez réellement dépend de vos appareils et de votre abonnement Internet. Si vous voulez plus de marge que 1 Gbps, regardez du côté du CAT7 ou du CAT8.",
+          "La vitesse que vous obtenez réellement dépend de vos appareils et de votre abonnement Internet. Si vous voulez de la marge au-delà de 1 Gbps, regardez du côté du CAT7 ou du CAT8.",
         ],
       },
       {
@@ -278,7 +278,7 @@ export const frCategories: Record<string, CategoryContent> = {
       },
       Q_RJ45,
       {
-        q: "Que faire si le câble est juste trop court ?",
+        q: "Que faire si le câble est un peu trop court ?",
         a: "Avec un coupleur RJ45 1 vers 1, vous raccordez deux câbles réseau l'un à l'autre. Il ne faut ni alimentation ni logiciel.",
       },
       qLivraison("mon câble"),
@@ -305,7 +305,7 @@ export const frCategories: Record<string, CategoryContent> = {
       {
         heading: "1 vers 1 ou 1 vers 2 ?",
         items: [
-          "1 vers 1 : relie deux câbles réseau pour en faire un seul câble plus long. Pratique si un câble Internet est juste trop court.",
+          "1 vers 1 : relie deux câbles réseau pour en faire un seul câble plus long. Pratique si un câble Internet est un peu trop court.",
           "1 vers 2 : un raccord RJ45 compact pour ranger vos câbles. Attention : ce n'est pas un switch réseau et il ne transforme pas un port Internet en deux connexions Internet simultanées.",
         ],
       },
@@ -540,12 +540,12 @@ export const frCategories: Record<string, CategoryContent> = {
 
   "audio-video": {
     intro:
-      "Câbles et adaptateurs pour relier votre PC à un moniteur, un téléviseur ou un projecteur. De DisplayPort ou Mini DisplayPort vers HDMI ou VGA.",
+      "Câbles et adaptateurs pour relier votre PC ou portable à un écran, un téléviseur ou un projecteur. De DisplayPort ou Mini DisplayPort vers HDMI ou VGA.",
     sections: [
       {
         heading: "Comment trouver le bon câble",
         paragraphs: [
-          "Regardez deux connecteurs : la sortie de votre ordinateur et l'entrée de votre écran. Le câble ou l'adaptateur fait le lien entre les deux.",
+          "Regardez deux connectiques : la sortie de votre ordinateur et l'entrée de votre écran. Le câble ou l'adaptateur fait le lien entre les deux.",
         ],
         items: [
           "Votre ordinateur a une sortie DisplayPort et votre écran une entrée HDMI : choisissez DisplayPort vers HDMI.",
@@ -571,7 +571,7 @@ export const frCategories: Record<string, CategoryContent> = {
     ],
     table: {
       caption: "De votre ordinateur à votre écran",
-      head: ["Connexion", "Image jusqu'à", "Son", "Version"],
+      head: ["Connexion", "Image jusqu'à", "Son", "Modèle"],
       rows: [
         ["DisplayPort vers HDMI", "4K 30Hz, 4K 60Hz, 4K 120Hz ou 8K 60Hz", "Oui, si vos appareils le prennent en charge", "Câble, adaptateur ou câble adaptateur"],
         ["Mini DisplayPort vers HDMI", "4K 30Hz ou 4K 60Hz", "Oui, si vos appareils le prennent en charge", "Câble ou câble adaptateur"],
@@ -593,7 +593,7 @@ export const frCategories: Record<string, CategoryContent> = {
       },
       Q_HERTZ,
       Q_PILOTE,
-      qLivraison("mon câble ou adaptateur"),
+      qLivraison("mon câble ou mon adaptateur"),
     ],
     links: [
       { label: "DisplayPort", href: "/categories/displayport" },

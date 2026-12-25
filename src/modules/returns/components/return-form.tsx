@@ -85,7 +85,7 @@ const ReturnForm = ({
         <textarea name="note" rows={3} maxLength={500} className={`${field} mt-1 h-auto py-2`} />
       </label>
 
-      <p className="text-sm text-grey-70">{RETURN_COST_TEXT}</p>
+      <p className="text-sm text-grey-70"><Known text={RETURN_COST_TEXT} /></p>
 
       {state.error && (
         <p role="alert" className="text-sm text-rose-600" data-testid="return-error">

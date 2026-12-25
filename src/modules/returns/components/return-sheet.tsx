@@ -1,4 +1,4 @@
-import T from "@modules/i18n/t"
+import T, { Known } from "@modules/i18n/t"
 import { COMPANY, RETURN_ADDRESS_LINES } from "@lib/content/pages"
 import { RETURN_COST_TEXT } from "@lib/content/returns"
 
@@ -65,7 +65,7 @@ const ReturnSheet = ({
     </table>
 
     <p className="mt-6 text-sm text-ink">
-      <T k="return.putInParcel" /> {RETURN_COST_TEXT}
+      <T k="return.putInParcel" /> <Known text={RETURN_COST_TEXT} />
     </p>
     <p className="mt-3 text-xs text-grey-60">
       {COMPANY.legalName} · {COMPANY.email}

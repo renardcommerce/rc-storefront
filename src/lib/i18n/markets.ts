@@ -65,6 +65,12 @@ export function marketForCountry(current: unknown, country: string, active = ACT
   return active.find((m) => m.lang === here.lang && m.country === country)?.code ?? here.code
 }
 
+/** Talen die live staan, voor structured data. Eén taal: gewoon de code. */
+export function liveLangs(all: Market[] = MARKETS): Lang | Lang[] {
+  const langs = [...new Set(activeMarkets([], all).map((m) => m.lang))]
+  return langs.length === 1 ? langs[0] : langs
+}
+
 /** Notatie van datums (Intl). Engels: dag eerst, zoals in Nederland en België. */
 export const DATE_LOCALES: Record<Lang, string> = { nl: "nl-NL", fr: "fr-BE", en: "en-GB" }
 

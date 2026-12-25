@@ -38,9 +38,10 @@ const Q_CAT8: CategoryFaq = {
   a: "Uniquement si votre modem, votre routeur, votre switch et l'appareil raccordé prennent aussi cette vitesse en charge. Votre vitesse Internet dépend toujours de votre abonnement et de votre fournisseur. Le câble n'est alors pas le facteur limitant.",
 }
 
-const METRES: Record<string, string> = { "0,5": "0,5 mètre", "1": "1 mètre", "2": "2 mètres", "3": "3 mètres" }
+// Frans: pas vanaf 2 een meervoud, dus "1,8 mètre".
+const METRES: Record<string, string> = { "0,5": "0,5 mètre", "1": "1 mètre", "1,8": "1,8 mètre", "2": "2 mètres", "3": "3 mètres" }
 const USAGE: Record<string, string> = {
-  "0,5": "Pour des appareils placés juste à côté ou au-dessus l'un de l'autre, comme un modem, un routeur et un switch regroupés.",
+  "0,5": "Pour des appareils placés juste à côté l'un de l'autre ou l'un au-dessus de l'autre, comme un modem, un routeur et un switch regroupés.",
   "1": "Pour des appareils proches l'un de l'autre, par exemple du routeur au switch ou à un PC sur le même bureau.",
   "2": "Pour un PC, un ordinateur portable, un téléviseur ou une console à courte distance du modem ou du routeur, par exemple dans le même meuble.",
   "3": "Pour un appareil dans la même pièce que le modem ou le routeur, quand le câble longe une plinthe ou passe derrière un meuble.",
@@ -63,7 +64,7 @@ const reseau = (n: Reseau): LocalProductText => {
   ]
   const longueur: CategoryFaq = {
     q: `À quoi sert un câble réseau de ${METRES[n.long]} ?`,
-    a: `${USAGE[n.long]} Mesurez le trajet réel du câble et veillez à ce que les connecteurs ne soient pas sous tension.`,
+    a: `${USAGE[n.long]} Mesurez le trajet réel du câble et veillez à ce qu'il ne tire pas sur les connecteurs.`,
   }
   return {
     title: `Câble réseau ${n.cat} - Ethernet jusqu'à ${n.vitesse} - Câble UTP ${n.forme.toLowerCase()} RJ45 - Noir - ${METRES[n.long]}`,
@@ -85,7 +86,7 @@ const reseau = (n: Reseau): LocalProductText => {
         "Convient uniquement aux appareils avec un port réseau RJ45.",
         "La vitesse Internet dépend aussi de votre abonnement et de votre fournisseur.",
         "Prévu pour l'intérieur. Évitez les plis serrés, l'écrasement et une charge prolongée sous un meuble ou une porte.",
-        "Choisissez une longueur suffisante, pour que les connecteurs ne soient pas sous tension.",
+        "Choisissez une longueur suffisante, pour que le câble ne tire pas sur les connecteurs.",
       ]
     ),
     specs,
@@ -129,7 +130,7 @@ const COUPLEUR: LocalProductText = {
   title: "Coupleur pour câble réseau - 1 vers 2 - RJ45 vers RJ45 - 2 pièces",
   meta: "Coupleur RJ45 noir 1 vers 2, lot de 2. Raccordez proprement vos câbles réseau, sans alimentation ni logiciel. Attention : ce n'est pas un switch réseau.",
   description: html(
-    "Avec ce coupleur RJ45 1 vers 2 de RC Choice, vous raccordez vos câbles réseau dans un format compact. Pratique pour garder vos câbles en place et bien rangés. Important : ce coupleur n'est pas un switch réseau et ne transforme pas un port Internet en deux connexions simultanées.",
+    "Avec ce coupleur RJ45 1 vers 2 de RC Choice, vous raccordez vos câbles réseau dans une installation compacte. Pratique pour garder vos câbles en place et bien rangés. Important : ce coupleur n'est pas un switch réseau et ne transforme pas un port Internet en deux connexions simultanées.",
     [
       "Raccord RJ45 vers RJ45 pour câbles réseau standard.",
       "Format compact et noir, facile à placer derrière un meuble, un bureau ou un routeur.",
@@ -169,7 +170,7 @@ const COUPLEUR: LocalProductText = {
     },
     {
       q: "À quoi sert alors un coupleur 1 vers 2 ?",
-      a: "À ranger vos câbles : c'est un raccord RJ45 compact dans lequel vous enclenchez vos câbles réseau, pour qu'ils restent bien branchés sans devoir les retirer à chaque fois.",
+      a: "À ranger vos câbles : c'est un raccord RJ45 compact dans lequel vous enclenchez vos câbles réseau, pour qu'ils restent bien branchés et que vous n'ayez pas à les retirer à chaque fois.",
     },
     {
       q: "Le coupleur a-t-il besoin d'une alimentation ou d'un logiciel ?",
@@ -201,7 +202,7 @@ const Q_30HZ: CategoryFaq = {
 }
 const q60hz = (q: Quoi, avecCable: boolean): CategoryFaq => ({
   q: `Vais-je toujours obtenir la 4K 60Hz avec ${q} ?`,
-  a: `Uniquement si votre source, votre écran${avecCable ? ", votre câble HDMI" : ""} et les réglages prennent en charge la 4K 60Hz. La résolution maximale et la fréquence dépendent donc aussi de vos appareils.`,
+  a: `Uniquement si votre source, votre écran${avecCable ? ", votre câble HDMI" : ""} et les réglages prennent en charge la 4K 60Hz. La résolution maximale et le taux de rafraîchissement dépendent donc aussi de vos appareils.`,
 })
 const qCableHdmi = (q: Quoi): CategoryFaq => ({
   q: `Faut-il encore un câble HDMI avec ${q} ?`,
@@ -212,8 +213,8 @@ const SENS_DP = "Fonctionne dans un seul sens : de DisplayPort vers HDMI, pas l'
 const PAS_USBC = "Ne convient pas aux ports USB-C ou Mini DisplayPort."
 
 const cableDpHdmi = (image: "4K 30Hz" | "4K 60Hz", long: "1,8" | "3"): LocalProductText => ({
-  title: `Câble DisplayPort vers HDMI - ${image} - ${long} mètres - DP mâle vers HDMI mâle`,
-  meta: `Câble DisplayPort vers HDMI de ${long} mètres, image jusqu'à ${image}. D'un PC ou portable avec DisplayPort vers une TV, un écran ou un projecteur HDMI.`,
+  title: `Câble DisplayPort vers HDMI - ${image} - ${METRES[long]} - DP mâle vers HDMI mâle`,
+  meta: `Câble DisplayPort vers HDMI de ${METRES[long]}, image jusqu'à ${image}. D'un PC ou portable avec DisplayPort vers une TV, un écran ou un projecteur HDMI.`,
   description: html(
     "Avec ce câble DisplayPort vers HDMI de RC Choice, vous reliez un PC, un ordinateur portable ou une carte graphique avec DisplayPort à un téléviseur, un écran ou un projecteur HDMI. Pratique pour un deuxième écran, une présentation, le télétravail, les films ou les jeux.",
     [
@@ -222,7 +223,7 @@ const cableDpHdmi = (image: "4K 30Hz" | "4K 60Hz", long: "1,8" | "3"): LocalProd
       "Peut aussi transmettre le son, si les deux appareils le permettent.",
       "Plug & play.",
     ],
-    [SENS_DP, PAS_USBC, "La résolution et la fréquence maximales dépendent aussi de vos appareils."]
+    [SENS_DP, PAS_USBC, "La résolution et le taux de rafraîchissement maximaux dépendent aussi de vos appareils."]
   ),
   specs: [
     { label: "Type", value: "Câble" },
