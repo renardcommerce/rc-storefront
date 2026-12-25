@@ -64,7 +64,7 @@ export const enPages: Record<string, ContentPage> = {
     title: "Contact",
     description: `Contact ${COMPANY.brand}.`,
     blocks: [
-      { type: "p", text: "Do you have a question about a product or your order? Send us an email. If your question is about an order, always include your order number." },
+      { type: "p", text: "Do you have a question about a product or your order? Send us an email and we will reply in English. If your question is about an order, always include your order number." },
       { type: "h", text: "Our details" },
       companyBlock,
       { type: "h", text: "Changed your mind about your purchase?" },

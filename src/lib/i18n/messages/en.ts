@@ -59,7 +59,7 @@ export const en: Messages = {
   "usp.returns": "14-day cooling-off period",
   "usp.returnsText": "Not happy? Withdraw within 14 days.",
   "usp.service": "Customer service by email",
-  "usp.serviceText": "Any questions? Email us and we'll help.",
+  "usp.serviceText": "Any questions? Email us and we'll reply in English.",
   "usp.label": "Our promises",
   "sort.label": "Sort",
   "filter.reset": "Clear",
