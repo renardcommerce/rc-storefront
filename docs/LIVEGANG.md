@@ -116,19 +116,34 @@ Voor de proef in een losse database: alleen stap 2 t/m 4, in de tijdelijke datab
 
 Bronnen: Coolify-docs [back-ups](https://coolify.io/docs/databases/backups), [terugzetten](https://coolify.io/docs/databases/restore) en [rollbacks](https://coolify.io/docs/applications/deployments/rollbacks), gelezen op 24-12-2026.
 
-## OVERDRACHT 24-12-2026 (lees dit eerst)
+## OVERDRACHT 25-12-2026 (lees dit eerst)
 
 Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account, LOG IN-stops, AKKOORDLIJST, wat zelfstandig mag, vorm van berichten) staan in `CLAUDE.md` in de root van deze repo en gelden voor elke sessie. De secties A t/m N hieronder zijn het logboek per fase.
+
+### Start hier (stand 25-12-2026, einde middag)
+1. **Wat draait er:** rc-storefront `main` (automatisch, gebouwd met de eigen Dockerfile) en rc-medusa `66065a8` (alleen met de hand). Alle vaste controles groen. Geen open werk in rc-storefront.
+2. **Eerst doen op 26-12, bewaking:** `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Leeg? Dan geldt het "ja" van R voor een andere klok: geef R de stappen onder "GitHub-token voor de bewaking" en maak daarna een geplande taak in Coolify. Wel runs? Dan vervalt dit; zet het hier op klaar.
+3. **renardcommerce.nl:** het TXT-record staat niet in de DNS (op 25-12 een paar keer gemeten bij beide nameservers van Namecheap; de zone is sinds oktober niet gewijzigd). R zet het erin, zie Open punten. Controleren: `nslookup -type=TXT renardcommerce.nl dns1.registrar-servers.com`. Daarna in Search Console **Een website toevoegen** → Domein → `renardcommerce.nl` → Verifiëren, en in Bing **Add a site** → Import.
+4. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE. Op 25-12 om 14:56 UTC was daar nog niets van live (geen 301, geen structured data).
+5. Alles wat verder openstaat: de tabel Open punten.
+
+**Docker en de cache (sinds 25-12, belangrijk):**
+- Verandert alleen `docs/`, `.github/` of de Dockerfile-uitleg, dan gebruikt Docker de vorige build opnieuw. Zo'n deploy duurt een halve minuut in plaats van ruim 2,5. Dat is goed, geen fout.
+- Gevolg: gegevens die bij de build zijn opgehaald, worden dan niet ververst. Producten, prijzen, voorraad, categorieën en collecties verversen daarom zelf elke 5 minuten (`revalidate: 300` in `src/lib/data/`; categorieën en collecties sinds #174, bewaakt door `catalog-cache.test.ts`).
+- Regio's (landen en valuta) hebben die regel niet. Verzendopties worden niet bij de build opgehaald en verversen bij elke deploy. Verandert er een regio in Medusa, dan is een echte nieuwe build nodig: een merge met een codewijziging, of in Coolify het pijltje naast Redeploy → **Redeploy (without cache)**.
+- Komt er een nieuwe `fetch` met `force-cache` bij, geef hem dan ook een `revalidate`.
+
+**GitHub-token voor de bewaking (R doet dit zelf, alleen als punt 2 leeg is):** GitHub → foto rechtsboven → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. Resource owner `renardcommerce`; einddatum kiezen en in de agenda zetten; Repository access: Only select repositories → alleen `rc-storefront`; Permissions → Repository permissions → **Actions: Read and write** (Metadata komt er vanzelf bij), verder niets. De token nooit in de chat: R plakt hem zelf in Coolify, alleen Runtime. Spreek eerst af in welke container de taak draait; liever niet in die van de shop, want dan staat de token naast de openbare website.
 
 ### Stand
 - De shop draait live op `https://rcchoice.nl` (NL en BE), backend `https://api.rcchoice.nl`. Mollie live, ChannelDock/E-Freight aan, indexering aan, Google-tag met Consent Mode v2 en cookiebanner aan (GA4 `G-NVK7MCYD1W`).
 - Alle oude domeinen (shop.rcchoice.nl, www, rcchoice.com, rc-choice.nl/.com) geven een 301 met pad naar rcchoice.nl (J). Oude Shopify-paden geven een 301 naar het juiste product of de juiste categorie (L).
 - Google Merchant Center 767180961: 2 feeds (`/feeds/google-nl.xml`, `/feeds/google-be.xml`), 14 producten per land, goedgekeurd; gratis vermeldingen aan (K).
-- Search Console (`sc-domain:rcchoice.nl`) en Bing Webmaster Tools hebben de sitemap `https://rcchoice.nl/sitemap.xml` (82 adressen sinds 22-12; in beide opnieuw ingediend op 22-12, in Search Console ook op 24-12). Search Console is sinds 22-12 gekoppeld aan Merchant Center 767180961.
+- Search Console (`sc-domain:rcchoice.nl`) en Bing Webmaster Tools hebben de sitemap `https://rcchoice.nl/sitemap.xml` (96 adressen sinds 25-12; op 25-12 in beide opnieuw ingediend). `renardcommerce.com` staat ook in allebei, met `https://renardcommerce.com/sitemap.xml` (1 adres). Search Console is sinds 22-12 gekoppeld aan Merchant Center 767180961.
 - IndexNow (sinds 22-12, #113): de site meldt de adressen uit de sitemap zelf aan Bing, twee minuten na elke start van de server (dus na elke deploy), alleen op productie met indexering aan (`src/instrumentation.ts`, `src/lib/seo/indexnow.ts`). Het sleutelbestand staat in `public/` en is openbaar; de sleutel is geen geheim. Met de hand: `node scripts/indexnow.mjs` (`--dry` toont alleen wat er gemeld zou worden).
 - 166 producten, 14 bestelbaar. 18 categorieën, waarvan 2 nieuw sinds 21-12: Platte netwerkkabels (44 producten) en DisplayPort naar HDMI (17 producten).
-- Eigen tekst (ronde 2, live sinds 22-12): de 14 bestelbare productpagina's hebben een eigen specificatietabel, "Geschikt voor" en 4 vragen (`src/lib/content/product-texts.ts`, sleutel = handle); de homepage heeft een korte intro met links naar Netwerkkabels, Audio & Video en 7 subcategorieën (`home.ts`); 8 categorieën hebben tekst en FAQ. De 152 andere productpagina's zijn ongewijzigd.
-- Kennisbank: 12 koopgidsen, **alle 12 gepubliceerd** (gids 11 en 12 sinds 24-12, #159; gids 7 sinds 24-12, #138; de rest sinds 22-12: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). Gids 7 (`laptop-aansluiten-op-tv-of-monitor`) is op 24-12 herschreven (#127) en gaat alleen over DisplayPort en Mini DisplayPort. De sitemap heeft nu 88 adressen. Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 12).
+- Eigen tekst (ronde 2, live sinds 22-12): de 14 bestelbare productpagina's hebben een eigen specificatietabel, "Geschikt voor" en 4 vragen (`src/lib/content/product-texts.ts`, sleutel = handle); de homepage heeft een korte intro met links naar Netwerkkabels, Audio & Video en 7 subcategorieën (`home.ts`); alle 9 categorieën met bestelbare producten hebben tekst en FAQ (#167). De 152 andere productpagina's zijn ongewijzigd.
+- Kennisbank: 16 koopgidsen, **alle 16 gepubliceerd** (gids 13 t/m 16 sinds 25-12, #167; gids 11 en 12 sinds 24-12, #159; gids 7 sinds 24-12, #138; de rest sinds 22-12: indexeerbaar, canonical, in de sitemap voor NL en BE, gelinkt in het blok "Koopgidsen" op 8 categoriepagina's; `guidesForCategory` in `src/lib/content/guides.ts`). Gids 7 (`laptop-aansluiten-op-tv-of-monitor`) is op 24-12 herschreven (#127) en gaat alleen over DisplayPort en Mini DisplayPort. De sitemap heeft nu 96 adressen. Paden: `docs/seo/zichtbaarheid-plan.md`, sectie 5. Publiceren of terugzetten: `concept` in `guides.ts` (gids 1 t/m 3) of `guide-texts.ts` (gids 4 t/m 12).
 - Merge op 22-12: #109 (ronde 2: productteksten, homepage-intro, koopgids 4 t/m 10 als concept, CAT6-nuance). Controle na de deploy op 22-12:
   - smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen (14 per land), redirect-check 34 van 34;
   - live nagelopen voor NL en BE: 28 productpagina's (blok aanwezig, 4 vragen, 1 `FAQPage`, 1 H1), 20 gidspagina's (noindex, CONCEPT-label), homepage (9 links), CAT6 en Netwerkkabels (nuance staat erin, tabel houdt 1000 Mbps); sitemap 64 URL's, geen gids erin;
@@ -280,16 +295,22 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Bewaking:** nog steeds geen geplande run. R zegt ja tegen een andere klok (geplande taak in Coolify), maar alleen als hij op 26-12 nog niet vanzelf start. R maakt de GitHub-token dan zelf: fijnmazig, alleen `rc-storefront`, alleen Actions (lezen en schrijven).
   - **Gastklant `checkout-test@example.invalid` verwijderd** uit Medusa (akkoord R); had geen bestellingen. Elke volgende checkouttest in de browser maakt weer een gastklant aan.
 
+- Veertiende ronde 25-12 (einde middag, akkoord R):
+  - **Bing Webmaster Tools** (R ingelogd via Google, `account@renardcommerce.com`): `rcchoice.nl` stond er al; de sitemap was op 24-12 gelezen (Success, 82 adressen) en is opnieuw ingediend. `renardcommerce.com` geïmporteerd uit Search Console (alleen-lezen toegang) en de sitemap ingediend. Beide staan op "Processing". De pagina IndexNow toont de meldingen van de shop: het werkt.
+  - **renardcommerce.nl:** niet geverifieerd en dus niet te importeren; het TXT-record staat niet in de DNS.
+  - **Categorieën en collecties (#174):** verversen elke 5 minuten. In een lokale productiebuild met lege cache gecontroleerd; daarvoor bleven ze een jaar in de cache staan.
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
+| Nieuwe Dependabot-PR's in rc-medusa (#46, #47, #48): samen in één PR, zoals #45 | C, live na "ja" van R | open, geen haast |
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
-| Bewaking start niet vanzelf. Op 26-12 nog geen geplande run: R de stappen voor de GitHub-token geven, daarna een geplande taak in Coolify (akkoord R, alleen in dat geval) | C kijkt, R maakt de token | 26-12 |
-| TXT-record voor renardcommerce.nl bij Namecheap (.com staat) | R | open |
-| Daarna: property renardcommerce.nl verifiëren; in Bing beide importeren uit Search Console (R logt in bij Bing) | C | na het TXT-record en de inlog |
+| Bewaking start niet vanzelf (25-12: 0 geplande runs). Zie "Start hier", punt 2 | C kijkt, R maakt zo nodig de token | 26-12 |
+| TXT-record bij Namecheap onder **renardcommerce.nl** → Advanced DNS: type `TXT Record`, host `@`, waarde `google-site-verification=1iIZ29txPfOFXZ0OkXbZfZNQhs7IVGd4fNA6NxcoK2c`; opslaan met het groene vinkje, de SPF-regel laten staan | R | open |
+| Daarna: renardcommerce.nl verifiëren in Search Console en importeren in Bing. De sitemap van .nl noemt alleen het adres op .com; heeft .nl dan al een 301, dan is indienen niet nodig | C (R logt in bij Bing) | na het TXT-record |
 | `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
 | Server herstarten (kernel); afstemmen met Codex | R | later |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
@@ -299,7 +320,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Merchant Center: status van het rechthoekige logo lezen (vos zonder tekst, geüpload 25-12) | C leest | vanaf 05-01-2027 |
 | Toegang tot de repo's op GitHub: plan van 24-12 (rapport aan R) | R beslist | open |
 | Klantenservicekanalen in Merchant Center: voorkeursmethode kiezen en op "Doorgaan" klikken (formulier is verder al ingevuld) | R zelf, of C na "ja" met de gekozen voorkeursmethode | open |
-| Bing Webmaster Tools: lezen of de sitemap op 82 URL's staat en of er pagina's geïndexeerd zijn (24-12 niet gelukt: niet ingelogd) | C leest | als R inlogt; op 24-12 besloten: laten staan |
+| Bing Webmaster Tools: lezen of de sitemaps van rcchoice.nl (96) en renardcommerce.com (1) verwerkt zijn en of er pagina's geïndexeerd zijn | C leest, R logt in | vanaf 28-12 |
 | `cdn.rcchoice.nl/` toont de standaardpagina van nginx en Google heeft die gezien. Netter: de root een 404 laten geven. Onschuldig; de foto's werken gewoon | R (server), of C na "ja" | open, geen haast |
 | Bedrijfsprofiel: servicegebied België stond 21-12 "in behandeling" | C leest de status | volgende sessie |
 | Search Console: validatie van de 404's loopt sinds 21-12; nieuwe 404's toevoegen aan `docs/seo/shopify-oude-urls.txt`; ook kijken of de 4 adressen `/products/…` nu naar het product gaan | C | wekelijks kijken |
@@ -341,6 +362,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Google Ads-campagne (Shopping, € 5 per dag) | nee, eerst alles wat gratis kan | niet gestart |
 | Interne modus / GA4-filter intern verkeer actief maken | nee | filter staat op "Testen" |
 
+**Akkoorden van 25-12 (R):** rc-medusa #45 live: gedaan. Coolify naar de Dockerfile: gedaan. Gastklant verwijderen: gedaan. Categorieën en collecties verversen: gedaan (#174). Bing-import en sitemaps: gedaan voor rcchoice.nl en renardcommerce.com. Andere klok voor de bewaking: ja, alleen als hij op 26-12 nog niet vanzelf start. Google Bedrijfsprofiel voor renardcommerce.com: niet aanmaken. Server herstarten: later.
+
 Een akkoord geldt alleen voor dat punt. Nieuwe externe wijzigingen gaan opnieuw via een AKKOORDLIJST.
 
 ### Accounts en toegang
@@ -351,7 +374,7 @@ Een akkoord geldt alleen voor dat punt. Nieuwe externe wijzigingen gaan opnieuw 
 - ChannelDock: alleen lezen. Mollie, Resend en DNS (Namecheap): niet aanraken zonder akkoord. Geen keys of wachtwoorden in chat, commits of PR's.
 
 ### Zo begin je een nieuwe sessie
-1. Lees `CLAUDE.md` en dit blok; bekijk `git log --oneline -10` van beide repo's.
+1. Lees `CLAUDE.md` en dit blok, te beginnen bij "Start hier"; bekijk `git log --oneline -10` van beide repo's.
 2. Nulmeting: `node scripts/smoke.mjs --index aan`, `node scripts/smoke.mjs --country be --index aan`, `node scripts/feed-check.mjs`, `node scripts/redirect-check.mjs`, `node scripts/seo-check.mjs`.
 3. Tests lokaal op Windows: `shopt -s globstar && npx tsx --test src/lib/**/*.test.ts src/modules/**/*.test.ts` (het npm-script vindt daar geen tests) en `npx tsc --noEmit`.
 4. Preview: `.claude/launch.json` in `C:\TECH\rc-webshop` heeft de configuratie `rc-storefront` (poort 8000). Lokaal staan SEO en indexering uit; voor een preview met JSON-LD, sitemap en feed tijdelijk `.env.development.local` met `NEXT_PUBLIC_SEO_ENABLED=true`, `NEXT_PUBLIC_SITE_INDEXABLE=true` en `NEXT_PUBLIC_BASE_URL=https://rcchoice.nl`, en dat bestand daarna weer verwijderen.
