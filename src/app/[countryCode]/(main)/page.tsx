@@ -56,7 +56,7 @@ export default async function Home(props: {
       <Hero product={products[0]} />
       <Usps />
       <Categories region={region} />
-      <Popular products={products.slice(1)} region={region} curated={curated} />
+      <Popular products={products} region={region} curated={curated} />
       <Intro />
     </>
   )

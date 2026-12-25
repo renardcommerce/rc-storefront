@@ -4,6 +4,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import ProductPreview from "@modules/products/components/product-preview"
 
 // products: alleen producten met foto (zie listHomeProducts).
+// products[0] staat vanaf 640 px in de hero en hier dus alleen op de telefoon.
 // curated: handmatig gekozen (collectie "populair" in Medusa); anders zijn het
 // de nieuwste producten en zegt de kop dat ook eerlijk.
 export default function Popular({
@@ -17,9 +18,9 @@ export default function Popular({
 }) {
   const t = getT()
 
-  const picked = products.slice(0, 8)
+  const picked = products.slice(0, 9)
 
-  if (picked.length < 4) {
+  if (picked.length < 5) {
     return null
   }
 
@@ -30,9 +31,9 @@ export default function Popular({
       data-testid="home-popular"
     >
       <div className="content-container pb-16 pt-2 small:pb-24 small:pt-4">
-        <div className="mb-5 flex items-end justify-between gap-4 small:mb-10">
+        <div className="mb-3 flex items-end justify-between gap-4 small:mb-10">
           <div>
-            <p className="eyebrow mb-2">{t(curated ? "home.featured" : "home.new")}</p>
+            <p className="eyebrow mb-2 hidden small:block">{t(curated ? "home.featured" : "home.new")}</p>
             <h2 id="home-products-title" className="text-h2 text-ink">
               {t(curated ? "home.favorites" : "home.newTitle")}
             </h2>
@@ -45,8 +46,11 @@ export default function Popular({
           </LocalizedClientLink>
         </div>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 small:grid-cols-4 small:gap-x-6 small:gap-y-10">
-          {picked.map((product) => (
-            <li key={product.id}>
+          {picked.map((product, i) => (
+            <li
+              key={product.id}
+              className={i === 0 ? "min-[640px]:hidden" : i === 8 ? "hidden min-[640px]:block" : undefined}
+            >
               <ProductPreview product={product} region={region} isFeatured />
             </li>
           ))}
