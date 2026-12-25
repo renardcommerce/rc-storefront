@@ -15,7 +15,7 @@ import React from "react"
 
 type OrderDetailsTemplateProps = {
   order: HttpTypes.StoreOrder
-  /** true als de bestelling bezorgd is en het retourvenster nog open staat */
+  /** true als de bestelling verzonden of bezorgd is en het retourvenster nog open staat */
   returnEligible?: boolean
   tracking?: Tracking[]
 }

@@ -32,6 +32,41 @@ export function isWithinReturnWindow(
   return days >= 0 && days <= windowDays
 }
 
+/** Marge voor de bezorging als alleen de verzenddatum bekend is. */
+export const DELIVERY_MARGIN_DAYS = 7
+
+const lastDate = (values: unknown[]): string | null => {
+  const times = values
+    .filter((v): v is string => typeof v === "string")
+    .map((v) => new Date(v).getTime())
+    .filter((n) => !Number.isNaN(n))
+  return times.length ? new Date(Math.max(...times)).toISOString() : null
+}
+
+type FulfillmentDates = { delivered_at?: unknown; shipped_at?: unknown; canceled_at?: unknown } | null
+
+/**
+ * Kan er voor deze bestelling een retour worden aangemeld?
+ * De bezorgdatum telt, maar die zet niemand automatisch in Medusa: E-Freight meldt alleen de
+ * verzending. Zonder bezorgdatum geldt daarom de verzenddatum plus een marge, anders zou een
+ * klant nooit een retour kunnen aanmelden. De klantenservice controleert de termijn bij ontvangst.
+ */
+export function returnStatus(
+  fulfillments: FulfillmentDates[] | null | undefined,
+  now: Date = new Date()
+): { deliveredAt: string | null; shippedAt: string | null; eligible: boolean } {
+  const active = (fulfillments ?? []).filter((f) => f && !f.canceled_at)
+  const deliveredAt = lastDate(active.map((f) => f!.delivered_at))
+  const shippedAt = lastDate(active.map((f) => f!.shipped_at))
+  return {
+    deliveredAt,
+    shippedAt,
+    eligible: deliveredAt
+      ? isWithinReturnWindow(deliveredAt, now)
+      : isWithinReturnWindow(shippedAt, now, RETURN_WINDOW_DAYS + DELIVERY_MARGIN_DAYS),
+  }
+}
+
 /** Retournummer: RC-RET-<bestelnummer>-<n>, met n >= 1 (n-de retour op die bestelling). */
 export function returnNumber(displayId: number | string, n: number = 1): string {
   const id = String(displayId).trim()
@@ -42,4 +77,55 @@ export function returnNumber(displayId: number | string, n: number = 1): string 
     throw new Error("Ongeldig volgnummer")
   }
   return `RC-RET-${id}-${n}`
+}
+
+export type ReturnMailInput = {
+  number: string
+  orderNumber: string | number
+  name: string
+  email: string
+  items: { title: string; quantity: number; reason: string }[]
+  note?: string
+}
+
+/** Mail naar de klantenservice en ontvangstbevestiging voor de klant bij een retouraanvraag. */
+export function buildReturnMails(
+  input: ReturnMailInput,
+  shop: { brand: string; email: string; returnAddress: string }
+): Record<"toShop" | "toCustomer", { subject: string; text: string }> {
+  const details = [
+    `Retournummer: ${input.number}`,
+    `Bestelnummer: ${input.orderNumber}`,
+    `Naam: ${input.name}`,
+    `E-mail: ${input.email}`,
+    "Artikelen:",
+    ...input.items.map((i) => `- ${i.quantity} × ${i.title} (reden: ${i.reason})`),
+    ...(input.note ? [`Toelichting: ${input.note}`] : []),
+  ].join("\n")
+
+  return {
+    toShop: {
+      subject: `Retour aangemeld – bestelling ${input.orderNumber} (${input.number})`,
+      text: `Een klant heeft via het account een retour aangemeld.\n\n${details}\n\nDe retour staat nog niet in Medusa: maak hem daar aan bij de bestelling.`,
+    },
+    toCustomer: {
+      subject: `Je retour voor bestelling ${input.orderNumber} is aangemeld`,
+      text: [
+        `Beste ${input.name},`,
+        "",
+        "We hebben je retouraanvraag ontvangen.",
+        "",
+        details,
+        "",
+        "Wat nu?",
+        "- Print het retourformulier uit je account en stop het bij het pakket. Geen printer? Schrijf je retournummer op een briefje.",
+        `- Stuur het pakket naar: ${shop.returnAddress}.`,
+        "",
+        `Vragen? Beantwoord deze e-mail of mail naar ${shop.email}.`,
+        "",
+        "Met vriendelijke groet,",
+        shop.brand,
+      ].join("\n"),
+    },
+  }
 }
