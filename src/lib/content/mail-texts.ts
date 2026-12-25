@@ -94,7 +94,37 @@ const en: CustomerMailTexts = {
     "We'll refund the purchase price, including the cost of standard delivery, within 14 days, using the same payment method. We may wait until we have the product back or you have shown that you have sent it back.",
 }
 
+// CONCEPT: nog niet nagelezen door een moedertaalspreker.
+const de: CustomerMailTexts = {
+  dear: (name) => `Guten Tag ${name},`,
+  questions: (email) => `Fragen? Antworten Sie auf diese E-Mail oder schreiben Sie an ${email}.`,
+  regards: "Mit freundlichen Grüßen",
+  next: "Wie geht es weiter?",
+  colon: ":",
+  number: "Rücksendenummer",
+  reference: "Referenz",
+  receivedOn: "Eingegangen am",
+  order: "Bestellnummer",
+  name: "Name",
+  email: "E-Mail",
+  items: "Artikel",
+  reason: "Grund",
+  products: "Produkt(e)",
+  wholeOrder: "Die gesamte Bestellung",
+  note: "Anmerkung",
+  returnSubject: (order) => `Ihre Rücksendung zur Bestellung ${order} ist angemeldet`,
+  returnReceived: "Wir haben Ihre Rücksendeanfrage erhalten.",
+  returnPrint: "Drucken Sie das Rücksendeformular aus Ihrem Konto aus und legen Sie es dem Paket bei. Kein Drucker? Notieren Sie Ihre Rücksendenummer auf einem Zettel.",
+  returnSend: (address) => `Senden Sie das Paket an: ${address}.`,
+  withdrawSubject: (order) => `Eingangsbestätigung: Widerruf der Bestellung ${order}`,
+  withdrawReceived: (when) => `Wir haben Ihren Widerruf des Vertrags am ${when} erhalten.`,
+  withdrawSend: (address) => `Senden Sie das Produkt innerhalb von 14 Tagen ab heute zurück an: ${address}. Geben Sie Ihre Bestellnummer im oder auf dem Paket an.`,
+  withdrawCost: "Die Kosten der Rücksendung tragen Sie.",
+  withdrawRefund:
+    "Wir erstatten den Kaufbetrag einschließlich der Kosten für den Standardversand innerhalb von 14 Tagen über dieselbe Zahlungsart. Wir dürfen damit warten, bis wir das Produkt erhalten haben oder Sie nachgewiesen haben, dass Sie es zurückgesendet haben.",
+}
+
 /** Extra regel in de mail aan de klantenservice als de klant geen Nederlands gebruikt. */
 export const customerLanguage = (lang: Lang): string => (lang === "nl" ? "" : `\nTaal van de klant: ${LANG_NAMES[lang]}`)
 
-export const CUSTOMER_MAIL_TEXTS: Record<Lang, CustomerMailTexts> = { nl, fr, en }
+export const CUSTOMER_MAIL_TEXTS: Record<Lang, CustomerMailTexts> = { nl, fr, en, de }

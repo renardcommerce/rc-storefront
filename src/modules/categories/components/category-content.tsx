@@ -1,4 +1,4 @@
-import { getT } from "@lib/i18n/server"
+import { getLang, getT } from "@lib/i18n/server"
 import {
   CategoryContent as Content,
   nameInSentence,
@@ -88,7 +88,7 @@ export default function CategoryContent({
         </div>
 
         <div className="min-w-0">
-          <h2 className="text-h3 text-ink">{t("category.faq", { naam: nameInSentence(name) })}</h2>
+          <h2 className="text-h3 text-ink">{t("category.faq", { naam: nameInSentence(name, getLang()) })}</h2>
           <div className="mt-4 divide-y divide-line rounded-card bg-surface ring-1 ring-inset ring-line">
             {content.faq.map((f) => (
               <details key={f.q} className="group px-5" data-testid="category-faq-item">

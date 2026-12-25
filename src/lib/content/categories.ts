@@ -127,7 +127,9 @@ export const CATEGORY_CONTENT_HANDLES = Object.keys(CONTENT)
  * Alleen een gewoon woord krijgt een kleine letter; namen met hoofdletters
  * verderop (CAT8, DisplayPort, Mini DisplayPort) blijven zoals ze zijn.
  */
-export function nameInSentence(name: string): string {
+export function nameInSentence(name: string, lang = "nl"): string {
+  // Duits: zelfstandige naamwoorden houden hun hoofdletter.
+  if (lang === "de") return name
   const rest = name.slice(1)
   return rest === rest.toLowerCase() && !/\d/.test(name)
     ? name.charAt(0).toLowerCase() + rest

@@ -156,4 +156,5 @@ test("categorienaam in een zin: productnamen houden hun hoofdletters", () => {
   assert.equal(nameInSentence("CAT8"), "CAT8")
   assert.equal(nameInSentence("DisplayPort naar HDMI"), "DisplayPort naar HDMI")
   assert.equal(nameInSentence("Mini DisplayPort"), "Mini DisplayPort")
+  assert.equal(nameInSentence("Netzwerkkabel", "de"), "Netzwerkkabel")
 })

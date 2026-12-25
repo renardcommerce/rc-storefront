@@ -11,11 +11,12 @@ import { PRODUCT_TEXT_HANDLES } from "../src/lib/content/product-texts"
 import { nl } from "../src/lib/i18n/messages/nl"
 import { fr } from "../src/lib/i18n/messages/fr"
 import { en } from "../src/lib/i18n/messages/en"
+import { de } from "../src/lib/i18n/messages/de"
 
 const [lang, uit, vragenBestand] = process.argv.slice(2)
-if (!["fr", "en"].includes(lang) || !uit) throw new Error("Gebruik: npx tsx scripts/nalezen.mjs fr|en uit.html [vragen.html]")
-const NAAM = { fr: "Frans", en: "Engels" }[lang]
-const messages = { fr, en }[lang]
+if (!["fr", "en", "de"].includes(lang) || !uit) throw new Error("Gebruik: npx tsx scripts/nalezen.mjs fr|en|de uit.html [vragen.html]")
+const NAAM = { fr: "Frans", en: "Engels", de: "Duits" }[lang]
+const messages = { fr, en, de }[lang]
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 const plat = (s) => s.replace(/<li>/g, "\n- ").replace(/<\/p>/g, "\n").replace(/<[^>]+>/g, "").trim()

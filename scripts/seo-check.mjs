@@ -10,7 +10,7 @@ const SHOP = (i > 0 ? process.argv[i + 1] : "https://rcchoice.nl").replace(/\/+$
 const CANON = "https://rcchoice.nl" // canonicals wijzen altijd naar productie
 const MAX = 600
 // Door robots.txt uitgesloten: Google leest ze niet, een canonical is dan zinloos.
-const DICHT = /^\/(nl|be|fr|en)\/(cart|checkout|account|order)(\/|\?|$)/
+const DICHT = /^\/(nl|be|fr|en|de)\/(cart|checkout|account|order)(\/|\?|$)/
 
 const fouten = []
 const seen = new Map()
@@ -40,7 +40,7 @@ async function lees(pad) {
 }
 
 // Welke markten live staan, blijkt uit de sitemap zelf.
-const HREFLANG = { nl: "nl-NL", be: "nl-BE", fr: "fr-BE", en: "en" }
+const HREFLANG = { nl: "nl-NL", be: "nl-BE", fr: "fr-BE", en: "en", de: "de-BE" }
 const xml = await (await fetch(`${SHOP}/sitemap.xml`)).text()
 const sitemap = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => new URL(m[1]).pathname)
 const LANDEN = [...new Set(sitemap.map((p) => p.split("/")[1]))]

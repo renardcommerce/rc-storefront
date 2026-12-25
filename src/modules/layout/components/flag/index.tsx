@@ -26,6 +26,13 @@ const FLAGS: Record<Lang, React.ReactNode> = {
       <path stroke="#C8102E" strokeWidth="4.8" d="M12 0v24M0 12h24" />
     </>
   ),
+  de: (
+    <>
+      <path fill="#000" d="M0 0h24v8H0z" />
+      <path fill="#D00" d="M0 8h24v8H0z" />
+      <path fill="#FFCE00" d="M0 16h24v8H0z" />
+    </>
+  ),
 }
 
 export default function Flag({ lang }: { lang: Lang }) {

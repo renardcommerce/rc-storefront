@@ -9,7 +9,7 @@ import { missingKeys } from "./index"
 
 const CAT8 = "internetkabel-cat8-ethernet-netwerk-tot-40gbps-rj45-platte-utp-kabel-zwart-2-meter"
 const bron = BRON[CAT8]
-const TALEN = ["fr", "en"] as const
+const TALEN = ["fr", "en", "de"] as const
 
 test("elke eigen vertaling heeft een vastgelegde Nederlandse bron", () => {
   assert.deepEqual(PRODUCT_TEXT_HANDLES.filter((h) => !BRON[h]), [])

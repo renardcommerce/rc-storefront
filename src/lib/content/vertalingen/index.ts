@@ -2,6 +2,7 @@
 // na controle van elke tekst. Werkwijze: docs/vertalingen.md. In Medusa wijzigt er niets.
 import type { Lang } from "../../i18n/markets"
 import bron from "./bron.json"
+import de from "./de.json"
 import en from "./en.json"
 import fr from "./fr.json"
 
@@ -16,7 +17,7 @@ export type Aanvulling = {
   waarden: Record<string, string>
 }
 
-export const AANVULLING: Partial<Record<Lang, Aanvulling>> = { fr, en }
+export const AANVULLING: Partial<Record<Lang, Aanvulling>> = { fr, en, de }
 
 /** Nederlandse titel en omschrijving waarop een eigen vertaling is gemaakt. Sleutel = handle. */
 export type Bron = { titel: string; omschrijving: string; getallen: string }

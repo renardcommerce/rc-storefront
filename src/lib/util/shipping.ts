@@ -12,7 +12,7 @@ export const SHIPPING_COST = 6.95
 export const SHIPPING_COST_TEXT = "€ 6,95"
 
 /** Hetzelfde bedrag, geschreven zoals in de vertaalde teksten. */
-export const SHIPPING_COST_TEXTS = { nl: SHIPPING_COST_TEXT, fr: "6,95 €", en: "€6.95" }
+export const SHIPPING_COST_TEXTS = { nl: SHIPPING_COST_TEXT, fr: "6,95 €", en: "€6.95", de: "6,95 €" }
 
 // Vaste tekst voor productpagina en footer.
 export const FREE_SHIPPING_TEXT = `Gratis verzending vanaf € ${FREE_SHIPPING_THRESHOLD} (NL & BE)`

@@ -4,6 +4,7 @@
 // Nederlands dan een verkeerde maat. scripts/vertaal-check.mjs meldt wat er mist (docs/vertalingen.md).
 import type { HttpTypes } from "@medusajs/types"
 
+import { deProducts } from "@lib/content/de/products"
 import { enProducts } from "@lib/content/en/products"
 import { frProducts, type LocalProductText } from "@lib/content/fr/products"
 import { localCategoryContent } from "@lib/content/local"
@@ -56,9 +57,30 @@ const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
     "usb-3": "USB 3.0",
     "usb-c": "USB-C",
   },
+  // CONCEPT: nog niet nagelezen door een moedertaalspreker.
+  de: {
+    netwerkkabels: "Netzwerkkabel",
+    "platte-netwerkkabels": "Flache Netzwerkkabel",
+    "rj45-koppelstukken": "Kupplungen & Verteiler",
+    cat6: "CAT6",
+    cat7: "CAT7",
+    cat8: "CAT8",
+    "audio-video": "Audio & Video",
+    displayport: "DisplayPort",
+    "displayport-naar-hdmi": "DisplayPort auf HDMI",
+    "mini-displayport": "Mini DisplayPort",
+    hdmi: "HDMI",
+    "mini-hdmi": "Mini HDMI",
+    "micro-hdmi": "Micro HDMI",
+    "usb-c-video": "USB-C Video",
+    "usb-kabels": "USB-Kabel",
+    "usb-2": "USB 2.0",
+    "usb-3": "USB 3.0",
+    "usb-c": "USB-C",
+  },
 }
 
-const PRODUCTS: Partial<Record<Lang, Record<string, LocalProductText>>> = { fr: frProducts, en: enProducts }
+const PRODUCTS: Partial<Record<Lang, Record<string, LocalProductText>>> = { fr: frProducts, en: enProducts, de: deProducts }
 
 /** Vertaalde categorienaam, of undefined als die er niet is. */
 export const ownCategoryName = (handle: string | null | undefined, lang: Lang): string | undefined =>
