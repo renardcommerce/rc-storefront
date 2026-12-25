@@ -123,11 +123,13 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 ### Start hier (stand 25-12-2026, nacht)
 1. **Wat draait er:** rc-storefront `main` met #178, en rc-medusa `66065a8` (alleen met de hand). Audit per punt: `docs/100-punten.md` (82 van de 100).
 2. **Talen, wacht op "ja" van R:** #180 (tweede vertaalcheck, vlaggen, producttitels; live verandert er niets) en daarna #181 (Frans en Engels aan). Volgorde: #180 squash-mergen, #181 overzetten (`git rebase --onto origin/main claude/talen-klaar claude/talen-live`, basis van de PR op `main`), CI, mergen, daarna smoke met `--country nl`, `be`, `fr` en `en`, plus feed, redirects en SEO. Zegt R alleen ja tegen één taal, zet de andere in #181 terug op `concept` en in `LEGAL_CONCEPT`.
-3. **rc-medusa #49** (browserslist, baseline-browser-mapping, @babel/core): CI groen, vervangt #46, #47 en #48. Mergen na "ja"; daarna back-up en Redeploy door R.
+3. **rc-medusa, wacht op "ja" van R, CI groen:** #49 (browserslist, baseline-browser-mapping, @babel/core; vervangt #46, #47 en #48) en #50 (bestel-, verzend- en wachtwoordmail in het Frans en Engels). Samen mergen, dan één keer back-up en Redeploy door R. #50 mag vóór of na de talen live; zonder `metadata.market` op de bestelling blijft alles Nederlands.
 4. **renardcommerce.nl:** geverifieerd in Search Console, sitemap ingediend. Bing: **Add a site** → Import; R klikt zelf op "Doorgaan" in het Google-scherm. Daarna alleen renardcommerce.nl aanvinken en de sitemap controleren.
 5. **Bewaking:** `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Op 25-12 's nachts nog leeg. Nog leeg op 26-12: R maakt de token, zie "GitHub-token voor de bewaking".
 6. **Bij de eerste echte order:** track & trace en account bekijken, en na verzending de knop "Retour aanmelden".
 7. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE.
+
+**Taal in de mails (25-12, in #181 en rc-medusa #50):** de shop zet bij het opslaan van het adres `metadata.market` (`nl`, `be`, `fr` of `en`) op de winkelwagen; Medusa kopieert dat naar de bestelling. De wachtwoordaanvraag stuurt hetzelfde veld mee. Retour- en herroepingsmail stuurt de shop zelf, teksten in `src/lib/content/mail-texts.ts`; de andere drie in rc-medusa, `src/modules/resend/mail-texts.ts`. Getest: Nederlandse mails gelijk aan de vorige versie, adresstap in `/fr` en `/nl` zet de juiste waarde. Niet getest: een echte Franse of Engelse mail in een inbox.
 
 **Nachtronde 25-12:**
 - #178 live na een proef met een nagemaakte order: knop, formulier, bevestiging en klantmail (aangekomen bij R, retouradres klopt). De kopie aan de klantenservice is alleen als tekst bekeken. Tijdens de wissel 306 verzoeken, 0 fouten; daarna alle vaste controles groen.
@@ -321,7 +323,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| rc-medusa #49 (gebundelde pakketupdates) mergen, back-up en Redeploy | R zegt "ja" en klikt | open, geen haast |
+| rc-medusa #49 (gebundelde pakketupdates) en #50 (klantmails Frans en Engels) mergen, back-up en Redeploy | R zegt "ja" en klikt | open, geen haast |
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
 | Bewaking start niet vanzelf (25-12: 0 geplande runs). Zie "Start hier", punt 5 | C kijkt, R maakt zo nodig de token | 26-12 |
