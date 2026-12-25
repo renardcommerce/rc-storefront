@@ -122,8 +122,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 
 ### Start hier (stand 25-12-2026, nacht)
 1. **Wat draait er:** rc-storefront `main` met #178, en rc-medusa `66065a8` (alleen met de hand). Audit per punt: `docs/100-punten.md` (82 van de 100).
-2. **Talen, wacht op "ja" van R:** #180 (tweede vertaalcheck, vlaggen, producttitels; live verandert er niets) en daarna #181 (Frans en Engels aan). Volgorde: #180 squash-mergen, #181 overzetten (`git rebase --onto origin/main claude/talen-klaar claude/talen-live`, basis van de PR op `main`), CI, mergen, daarna smoke met `--country nl`, `be`, `fr` en `en`, plus feed, redirects en SEO. Zegt R alleen ja tegen één taal, zet de andere in #181 terug op `concept` en in `LEGAL_CONCEPT`.
-3. **rc-medusa, wacht op "ja" van R, CI groen:** #49 (browserslist, baseline-browser-mapping, @babel/core; vervangt #46, #47 en #48) en #50 (bestel-, verzend- en wachtwoordmail in het Frans en Engels). Samen mergen, dan één keer back-up en Redeploy door R. #50 mag vóór of na de talen live; zonder `metadata.market` op de bestelling blijft alles Nederlands.
+2. **Talen: "ja" van R (25-12, nacht).** Volgorde: #180 mergen, #181 overzetten op `main` en mergen, daarna smoke voor `nl`, `be`, `fr` en `en`, feeds NL en BE gelijk aan ervoor, SEO-check en Search Console. **Gaat er iets fout: `status` van `fr` en `en` in `src/lib/i18n/markets.ts` terug op `concept` en deployen.** Staat dit punt er nog en geeft `https://rcchoice.nl/fr` status 200, dan zijn de talen live en is alleen de controle nog te doen.
+3. **rc-medusa #49 en #50: "ja" van R (25-12, nacht), C voert uit in Coolify (R logt in):** back-up, mergen, Redeploy, vaste controles, één Franse wachtwoordmail naar R. Terug: Rollback naar `66065a8`; `AUTH_MFA_ENCRYPTION_KEY` laten staan. #49 (browserslist, baseline-browser-mapping, @babel/core; vervangt #46, #47 en #48) en #50 (bestel-, verzend- en wachtwoordmail in het Frans en Engels). Samen mergen, dan één keer back-up en Redeploy door R. #50 mag vóór of na de talen live; zonder `metadata.market` op de bestelling blijft alles Nederlands.
 4. **renardcommerce.nl:** geverifieerd in Search Console, sitemap ingediend. Bing: **Add a site** → Import; R klikt zelf op "Doorgaan" in het Google-scherm. Daarna alleen renardcommerce.nl aanvinken en de sitemap controleren.
 5. **Bewaking:** `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Op 25-12 's nachts nog leeg. Nog leeg op 26-12: R maakt de token, zie "GitHub-token voor de bewaking".
 6. **Bij de eerste echte order:** track & trace en account bekijken, en na verzending de knop "Retour aanmelden".
@@ -137,7 +137,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 - Een lokale productiebuild met indexering aan meldt na 2 minuten adressen bij IndexNow. Start zo'n build daarom altijd met uitgaand verkeer geblokkeerd, behalve naar de API en het CDN.
 - Besluiten R: geen Sentry; niets doen aan afmetingen en voorraad.
 
-**Gevonden bij het nalezen, niet aangepast (R beslist):** CAT8-kabels heten "UTP", terwijl CAT8 volgens de standaard afgeschermd hoort te zijn (navragen bij de leverancier); de gids "Netwerkkabel verlengen" raadt een 1-op-1-koppelstuk aan maar toont het 1-naar-2-product; het account noemt "ruiling", dat nergens anders wordt aangeboden; de checkout noemt een knop "Bestelling plaatsen" die "Betalen en bestelling plaatsen" heet.
+**Gevonden bij het nalezen, niet aangepast:** CAT8-kabels heten "UTP", terwijl CAT8 volgens de standaard afgeschermd hoort te zijn (R controleert dit zelf; niets wijzigen, geen contact met de leverancier); de gids "Netwerkkabel verlengen" raadt een 1-op-1-koppelstuk aan maar toont het 1-naar-2-product; het account noemt "ruiling", dat nergens anders wordt aangeboden; de checkout noemt een knop "Bestelling plaatsen" die "Betalen en bestelling plaatsen" heet.
 
 **Avondronde 25-12:**
 - #176: de shop zoekt zelf (`src/lib/util/product-search.ts`) in plaats van via Medusa: synoniemen, lengtes, EAN, typefouten, sorteren op relevantie. Een nieuw synoniem komt in `SYNONYMS`. Te hoog paginanummer gaat ook met filters naar de laatste pagina.
@@ -330,6 +330,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Bing: renardcommerce.nl importeren; in het Google-scherm op "Doorgaan" klikken | R klikt, C maakt af | open |
 | `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
 | Server herstarten (kernel); afstemmen met Codex | R | later |
+| CAT8-kabels heten "UTP"; CAT8 hoort volgens de standaard afgeschermd te zijn. Niets wijzigen, geen contact met de leverancier | R controleert zelf | open |
 | Talen live: #180 en #181. De teksten zijn twee keer door AI nagelezen, niet door een moedertaalspreker of jurist | R beslist | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
