@@ -8,7 +8,7 @@ Volgorde: 0 → A → B → C. Eén stap tegelijk; pas verder als de test groen 
 - **Startzin van R:** "start draaiboek". Lees dan `CLAUDE.md`, dit draaiboek en het blok OVERDRACHT, en begin bij stap 0.
 - **Stand 24-12-2026 (avond): 0, A, B en C zijn gedaan. Het draaiboek is klaar.** Zie "Uitkomst" hieronder.
 - R gaf op 24-12 toestemming om 0, A, B en C zelf uit te voeren. Voor nieuwe stappen in Coolify geldt weer: eerst "ja".
-- **rc-medusa draait `affdbe3`** (#44, sinds 25-12 11:23 UTC). Terug kan via **Rollback** naar `85d7a07`; laat `AUTH_MFA_ENCRYPTION_KEY` dan staan.
+- **rc-medusa draait `66065a8`** (#45, sinds 25-12 13:25 UTC). Terug kan via **Rollback** naar `affdbe3`; laat `AUTH_MFA_ENCRYPTION_KEY` dan staan.
 - Controles na elke stap: `node scripts/smoke.mjs --index aan`, hetzelfde met `--country be`, `node scripts/redirect-check.mjs`, `node scripts/feed-check.mjs`, `node scripts/seo-check.mjs`.
 
 ### Uitkomst (24-12-2026)
@@ -263,6 +263,16 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Bouwen zonder Nixpacks:** onderzoek en plan in `docs/deploy/bouwen-zonder-nixpacks.md`. Advies: eigen Dockerfile, geen Railpack. Niets omgezet.
   - Bij de drie deploys van deze ronde 1.538 verzoeken, 0 fouten.
 
+- Twaalfde ronde 25-12 (middag, antwoorden van R en koppeling met renardcommerce.com):
+  - **rc-medusa #45 live (`66065a8`):** alleen onderliggende pakketten, Medusa blijft 2.25.4. Back-up vooraf: 25-12 13:21:51 UTC, 775 KB, ook op S3. Bij de wissel 868 verzoeken, 1 keer 502. Daarna: winkel-API gelijk (166 producten, 18 categorieën, prijzen en voorraad), alle vaste controles groen, checkout in de browser tot de betaalstap (NL, 375 px). Hierdoor staat de gastklant `checkout-test@example.invalid` weer in Medusa.
+  - **Bewaking:** de sleutel werkt. Mandje, betaalstap en checkout worden getest voor NL en BE (run van 13:18 UTC). **Vanzelf gestart is hij op 25-12 om 13:50 UTC nog nooit**, alleen met de hand. De instellingen kloppen (taak actief, op `main`, Actions aan); de taak is uit en weer aan gezet zodat GitHub het schema opnieuw inleest. De repo is een fork; daar start GitHub geplande taken niet altijd. Nakijken: `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`.
+  - **Renard Commerce gekoppeld (#169):** het Organization-schema is nu het bedrijf (KvK, logo met de vos) met merk RC Choice, `url` en `sameAs` naar renardcommerce.com. De sitenaam in Google blijft RC Choice. Footer: "RC Choice is een merk van Renard Commerce" met link. Rich Results Test: Organisatie en Retourbeleid geldig. Dit vervangt het besluit van 24-12 over `name` in het schema.
+  - **Bedrijfssite:** opdracht voor de chat RC WEB CODE staat in `docs/rc-web-handoff.md`. Gemeten op 25-12: renardcommerce.nl en beide www-adressen geven zelf de pagina in plaats van een 301.
+  - **Search Console:** domeinproperty's voor renardcommerce.com en .nl aangemaakt, nog niet geverifieerd. R zet de TXT-records bij Namecheap.
+  - **Engels (#171):** de Engelse conceptteksten beloven antwoord in het Engels per e-mail (akkoord R). `/en` blijft onzichtbaar.
+  - **Dockerfile (#170):** Node 22.24 en geen root, staat in de repo met een eigen CI-test. Coolify bouwt nog met Nixpacks; omzetten vraagt een apart "ja".
+  - Serverherstart: later (R).
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
@@ -270,10 +280,13 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 |---|---|---|
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
-| Eigen Dockerfile voor de storefront in plaats van Nixpacks (`docs/deploy/bouwen-zonder-nixpacks.md`) | C maakt de PR, omzetten na "ja" van R | eerstvolgende technische klus |
-| rc-medusa #45 (pakketten): back-up, merge, Redeploy, controles | na "ja" van R | open |
-| Actions-secret voor de bewaking van winkelwagen en checkout | R | open |
-| Klantenservice per e-mail ook in het Engels beloven (Frans is al akkoord) | R beslist | open, vóór Engels live gaat |
+| Coolify van Nixpacks naar het eigen Dockerfile (stappen 3 t/m 6 in `docs/deploy/bouwen-zonder-nixpacks.md`) | C na "ja" van R | open |
+| Bewaking start niet vanzelf (zie de twaalfde ronde). Op 26-12 nog geen geplande run: een andere klok kiezen, zoals een geplande taak in Coolify | C kijkt, R beslist over de andere klok | 26-12 |
+| TXT-records voor renardcommerce.com en .nl bij Namecheap | R | open |
+| Daarna: property's verifiëren, sitemap `https://renardcommerce.com/sitemap.xml` indienen, in Bing importeren uit Search Console (R logt in bij Bing) | C | na de TXT-records |
+| `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
+| Gastklant `checkout-test@example.invalid` in Medusa verwijderen | C na "ja" van R | open, geen haast |
+| Server herstarten (kernel); afstemmen met Codex | R | later |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
@@ -289,7 +302,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Apple Pay is nooit getest (geen iPhone); eerste echte Apple Pay-betaling volgen | C | bij de eerste betaling |
 | Cut-off van E-Freight navragen; daarna `src/lib/util/levering.ts` en "Order cutoff time" in Merchant Center | R vraagt, C past aan | open |
 | Tekst voor categorieën die later voorraad krijgen, en een blok in `product-texts.ts` voor elk product dat later bestelbaar wordt (plan: `docs/seo/zichtbaarheid-plan.md`) | C, demo en "ja" per ronde | als er voorraad bij komt |
-| Link op renardcommerce.com wijst nog naar `shop.rcchoice.nl` | chat RC WEB (andere repo) | niet hier |
+| Link op renardcommerce.com wijst nog naar `shop.rcchoice.nl` | chat RC WEB CODE | staat in `docs/rc-web-handoff.md` |
 | Verwerkersovereenkomsten ChannelDock/E-Freight en Hetzner bevestigen | R | open |
 | Healthcheck-screenshot Coolify (V3) | R | open |
 | Overige tekstvoorstellen uit `docs/seo/kansenlijst.md` (5, 6, 7 en 9) | R kiest | open |
