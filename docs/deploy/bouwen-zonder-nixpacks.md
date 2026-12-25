@@ -1,6 +1,6 @@
 # Bouwen zonder Nixpacks: Railpack of een eigen Dockerfile
 
-Onderzoek van 25-12-2026. **Er is niets omgezet.** rc-storefront bouwt met Nixpacks; rc-medusa heeft al een eigen Dockerfile en valt hier dus buiten.
+Onderzoek van 25-12-2026. **Er is in Coolify niets omgezet.** rc-storefront bouwt met Nixpacks; rc-medusa heeft al een eigen Dockerfile en valt hier dus buiten.
 
 ## Waarom weg van Nixpacks
 
@@ -23,31 +23,26 @@ Onderzoek van 25-12-2026. **Er is niets omgezet.** rc-storefront bouwt met Nixpa
 
 **Advies: een eigen Dockerfile, geen Railpack.** Railpack lost het probleem met ghcr.io niet op en is in Coolify nog Beta. Met een Dockerfile werken de shop en de backend hetzelfde.
 
-## Concept (niet getest, staat bewust niet als `Dockerfile` in de repo)
+## Wat er klaarstaat (25-12-2026)
 
-```dockerfile
-FROM node:22-alpine
-WORKDIR /app
-# curl voor de healthcheck van Coolify.
-RUN apk add --no-cache curl && chown node:node /app
-USER node
-COPY --chown=node:node package.json yarn.lock .yarnrc.yml ./
-COPY --chown=node:node .yarn/releases ./.yarn/releases
-RUN node .yarn/releases/yarn-4.12.0.cjs install --immutable
-COPY --chown=node:node . .
-# Deze waarden komen tijdens de build in de pagina's terecht.
-ARG NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY NEXT_PUBLIC_BASE_URL NEXT_PUBLIC_DEFAULT_REGION MEDUSA_BACKEND_URL
-RUN NODE_ENV=production node node_modules/next/dist/bin/next build
-ENV NODE_ENV=production
-EXPOSE 8000
-# Node direct, zonder yarn: anders werkt de leegloop niet (zero-downtime.md).
-CMD ["node", "node_modules/next/dist/bin/next", "start", "-p", "8000"]
-```
+- `Dockerfile`: Node 22.24 op Alpine, gewone gebruiker `node`, `curl` voor de healthcheck, zelfde startopdracht als nu in Coolify.
+- `Dockerfile.dockerignore`: houdt `.env*` en `.git` uit het image. Bewust geen gewone `.dockerignore`: die zou ook de huidige Nixpacks-build raken.
+- CI-job `image`: bouwt het image met dummy-waarden en draait `scripts/image-check.sh` (health, gebruiker, geen `.env`, foto's verkleinen, nette stop).
+- Zolang Coolify op Nixpacks staat, doet dit niets op productie.
+
+**Variabelen**
+
+| Wanneer | Namen |
+|---|---|
+| Bij het bouwen (komen in de pagina's) | `MEDUSA_BACKEND_URL` en alles wat met `NEXT_PUBLIC_` begint |
+| Alleen runtime (nooit bij het bouwen: anders staan ze in het image) | `RESEND_API_KEY`, `MAIL_FROM`, `WITHDRAWAL_TO`, `RETURN_SHIPPING_OPTION_ID`, `NEXT_MANUAL_SIG_HANDLE` |
+
+Komt er een nieuwe `NEXT_PUBLIC_`-variabele bij, zet hem dan ook als `ARG` in de Dockerfile.
 
 ## Stappen
 
-1. **C:** alle variabelen op een rij die de build nodig heeft (`grep process.env`), en `.dockerignore` (geen `.env*`, `.git`, `node_modules`).
-2. **C:** PR met de Dockerfile en een CI-stap: image bouwen, starten, `/api/health` 200, `drain-check.mjs`. Een Dockerfile in de repo verandert in Coolify niets zolang Nixpacks gekozen is.
+1. **C:** variabelen op een rij: klaar, zie hierboven.
+2. **C:** Dockerfile en CI-job: klaar.
 3. **R:** "ja" voor de omzetting.
 4. **R of C na "ja":** Coolify → rc-storefront → **General** → **Build pipeline** → **Build strategy** van Nixpacks naar **Dockerfile**. Eerst een schermafbeelding van de oude stand. Nakijken: de build-variabelen staan op **Available during build**, poort 8000, het eigen startcommando en de Container labels zijn gelijk gebleven.
 5. Redeploy, terwijl `node scripts/deploy-watch.mjs --sec 600 --wissel` meet.
