@@ -1,0 +1,12 @@
+# Geldt alleen voor ons eigen Dockerfile (BuildKit). Bewust geen .dockerignore: die zou ook de huidige Nixpacks-build raken.
+.git
+.github
+.claude
+.next
+node_modules
+docs
+.env
+.env.*
+*.tsbuildinfo
+Dockerfile
+Dockerfile.dockerignore

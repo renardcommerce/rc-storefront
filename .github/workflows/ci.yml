@@ -36,3 +36,19 @@ jobs:
       - run: node scripts/drain-check.mjs
       # Met het startcommando voor Coolify (bash -l -c). Met `yarn start` stopt de container meteen (docs/deploy/zero-downtime.md).
       - run: node scripts/drain-check.mjs --start "node node_modules/next/dist/bin/next start -p 8000"
+
+  # Bouwt het image uit Dockerfile en controleert het. Coolify bouwt nog met Nixpacks (docs/deploy/bouwen-zonder-nixpacks.md).
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      # Alleen dummy-waarden, geen echte keys of secrets.
+      - run: |
+          docker build -t rc-storefront:ci \
+            --build-arg NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_dummy_ci \
+            --build-arg NEXT_PUBLIC_BASE_URL=http://localhost:8000 \
+            --build-arg NEXT_PUBLIC_DEFAULT_REGION=nl \
+            --build-arg MEDUSA_BACKEND_URL=http://localhost:9000 .
+      - run: bash scripts/image-check.sh rc-storefront:ci
+      - run: docker image ls rc-storefront:ci
