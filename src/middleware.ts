@@ -1,6 +1,12 @@
 import { HttpTypes } from "@medusajs/types"
 import { NextRequest, NextResponse } from "next/server"
-import { MARKET_HEADER, marketFor, marketForLanguages } from "@lib/i18n/markets"
+import {
+  CHOICE_COOKIE,
+  CHOICE_MAX_AGE,
+  MARKET_HEADER,
+  marketFor,
+  marketForVisitor,
+} from "@lib/i18n/markets"
 import { headersActive, pageCsp } from "@lib/security-headers"
 import { headScriptHashes, newNonce } from "@lib/util/inline-scripts"
 import {
@@ -115,14 +121,18 @@ async function getCountryCode(
 
     // Een taaladres (/fr, /en) hoort bij een land dat in Medusa bestaat.
     const market = marketFor(urlCountryCode)
+    const visitor = marketForVisitor(
+      request.cookies.get(CHOICE_COOKIE)?.value,
+      request.headers.get("accept-language")
+    )
 
     if (urlCountryCode && market && regionMap.has(market.country)) {
       countryCode = urlCountryCode
     } else if (urlCountryCode && regionMap.has(urlCountryCode)) {
       countryCode = urlCountryCode
-    } else if (regionMap.has(marketForLanguages(request.headers.get("accept-language")).country)) {
-      // Adres zonder taal: openen in de taal van het toestel.
-      countryCode = marketForLanguages(request.headers.get("accept-language")).code
+    } else if (regionMap.has(visitor.country)) {
+      // Adres zonder taal: openen in de eigen keuze, anders in de taal van het toestel.
+      countryCode = visitor.code
     } else if (regionMap.has(DEFAULT_REGION)) {
       countryCode = DEFAULT_REGION
     } else if (regionMap.keys().next().value) {
@@ -215,6 +225,16 @@ export async function middleware(request: NextRequest) {
       secure: process.env.NODE_ENV === "production",
     })
 
+    // Eigen taalkeuze verlengen: Safari bewaart een cookie uit de browser zelf maar 7 dagen.
+    const choice = marketFor(request.cookies.get(CHOICE_COOKIE)?.value)
+    if (choice) {
+      next.cookies.set(CHOICE_COOKIE, choice.code, {
+        maxAge: CHOICE_MAX_AGE,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+      })
+    }
+
     return next
   }
 
@@ -233,7 +253,7 @@ export async function middleware(request: NextRequest) {
     redirectUrl = `${request.nextUrl.origin}/${countryCode}${redirectPath}${queryString}`
     response = NextResponse.redirect(`${redirectUrl}`, 307)
     // Per bezoeker anders: niet bewaren voor een ander.
-    response.headers.set("Vary", "Accept-Language")
+    response.headers.set("Vary", "Accept-Language, Cookie")
     response.headers.set("Cache-Control", "private, no-store")
   } else if (!urlHasCountryCode && !countryCode) {
     // Handle case where no valid country code exists (empty regions)

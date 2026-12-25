@@ -219,7 +219,7 @@ export const dePages: Record<string, ContentPage> = {
         "_medusa_cart_id: merkt sich Ihren Warenkorb (7 Tage)",
         "_medusa_jwt: hält Sie in Ihrem Kundenkonto angemeldet (1 Tag oder bis Sie sich abmelden)",
         "_medusa_cache_id: sorgt dafür, dass Sie die richtige, aktuelle Version der Seiten sehen (1 Tag)",
-        "_medusa_locale: merkt sich Ihre Sprachauswahl, nur wenn Sie diese ändern",
+        "_medusa_locale: merkt sich Ihre Sprachauswahl, nur wenn Sie diese ändern (1 Jahr)",
         "_rc_market: bringt Sie nach der Zahlung zurück in die Sprache, in der Sie bestellt haben, nur wenn Sie den Bestellvorgang auf Französisch, Englisch oder Deutsch abschließen (1 Tag)",
         "rc-consent (in Ihrem Browser, kein Cookie): merkt sich Ihre Cookie-Auswahl (1 Jahr)",
       ] },

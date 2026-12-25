@@ -119,6 +119,14 @@ export function marketForLanguages(header: string | null | undefined, active = A
   return opTaal.find((m) => keus.tag.endsWith(`-${m.country}`)) ?? opTaal[0]
 }
 
+/** Onthoudt de taal die een bezoeker zelf koos (marktcode). Staat in het privacybeleid; alleen gezet na een klik in de taalkiezer. */
+export const CHOICE_COOKIE = "_medusa_locale"
+export const CHOICE_MAX_AGE = 60 * 60 * 24 * 365
+
+/** Markt voor een adres zonder taal: eerst de eigen keuze, anders de taal van het toestel. */
+export const marketForVisitor = (choice: string | undefined, acceptLanguage: string | null | undefined, active = ACTIVE): Market =>
+  marketFor(choice, active) ?? marketForLanguages(acceptLanguage, active)
+
 /** Zelfde pagina in een andere markt: /be/store?page=2 → /fr/store?page=2. */
 export function switchMarketPath(pathname: string, from: string, to: string): string {
   const parts = pathname.split("/")

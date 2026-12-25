@@ -21,7 +21,6 @@ import {
   setMarketCookie,
 } from "./cookies"
 import { getRegion } from "./regions"
-import { getLocale } from "@lib/data/locale-actions"
 import { taxCountryUpdate } from "@lib/util/cart-address"
 import { isUsableCart } from "@lib/util/cart-state"
 
@@ -82,13 +81,11 @@ export async function getOrSetCart(marketCode: string) {
   }
 
   if (!cart) {
-    const locale = await getLocale()
     // Verzendland meteen meegeven: zonder land rekent Medusa geen btw uit.
     const country = taxCountryUpdate(null, countryCode)
     const cartResp = await sdk.store.cart.create(
       {
         region_id: region.id,
-        locale: locale || undefined,
         ...(country ? { shipping_address: { country_code: country } } : {}),
       },
       {},

@@ -179,7 +179,7 @@ test("adres zonder taal: openen in de taal van het toestel, niet bewaren", async
   const naar = async (path: string, taal?: string) => {
     const res = await middleware(new NextRequest(`https://shop.test${path}`, { headers: taal ? { "accept-language": taal } : {} }))
     assert.equal(res.status, 307)
-    assert.equal(res.headers.get("vary"), "Accept-Language")
+    assert.equal(res.headers.get("vary"), "Accept-Language, Cookie")
     assert.match(res.headers.get("cache-control") ?? "", /no-store/)
     return new URL(res.headers.get("location")!).pathname
   }
@@ -193,4 +193,25 @@ test("adres zonder taal: openen in de taal van het toestel, niet bewaren", async
 test("adres met taal blijft zoals het is, ook op een toestel in een andere taal", async () => {
   const res = await middleware(new NextRequest("https://shop.test/nl/store", { headers: { "accept-language": "de" } }))
   assert.equal(res.headers.get("location"), null)
+})
+
+test("eigen taalkeuze gaat voor de taal van het toestel; een onbekende waarde telt niet", async () => {
+  const naar = async (path: string, keuze: string) => {
+    const res = await middleware(
+      new NextRequest(`https://shop.test${path}`, { headers: { "accept-language": "de", cookie: `_medusa_locale=${keuze}` } })
+    )
+    return res.headers.get("location")
+  }
+  assert.equal(await naar("/", "fr"), "https://shop.test/fr")
+  assert.equal(await naar("/store", "be"), "https://shop.test/be/store")
+  assert.equal(await naar("/", "xx"), "https://shop.test/de")
+  assert.equal(await naar("/", "//kwaad.test"), "https://shop.test/de")
+  assert.equal(await naar("/nl/store", "fr"), null)
+})
+
+test("eigen taalkeuze wordt bij een nieuw bezoek verlengd, en zonder keuze niet gezet", async () => {
+  const met = (await middleware(req("/fr/store", "_medusa_locale=fr"))).headers.get("set-cookie") ?? ""
+  assert.match(met, /_medusa_locale=fr; Path=\/;.*Max-Age=31536000/)
+  const zonder = (await middleware(req("/fr/store"))).headers.get("set-cookie") ?? ""
+  assert.doesNotMatch(zonder, /_medusa_locale/)
 })
