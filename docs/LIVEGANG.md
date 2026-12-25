@@ -178,9 +178,9 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
     | Repo | `renardcommerce/rc-storefront` | `renardcommerce/rc-medusa` |
     | Bron | Public GitHub | Public GitHub |
     | Branch / commit | `main` / HEAD | `master` / HEAD |
-    | Buildpack | Nixpacks (Dynamic) | Dockerfile (`/Dockerfile`) |
+    | Buildpack | Dockerfile (`/Dockerfile`), sinds 25-12-2026; daarvoor Nixpacks (Dynamic) | Dockerfile (`/Dockerfile`) |
     | Base directory | `/` (publish `/`) | `/` |
-    | Install / build / start | `yarn install` / `yarn build` / `yarn start` | uit de Dockerfile |
+    | Install / build / start | uit de Dockerfile | uit de Dockerfile |
     | Poort | 8000 | 9000 |
     | Domein | `https://rcchoice.nl` | `https://api.rcchoice.nl` |
     | Auto deploy | Deploy on push | Deploy on push |
@@ -273,6 +273,13 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Dockerfile (#170):** Node 22.24 en geen root, staat in de repo met een eigen CI-test. Coolify bouwt nog met Nixpacks; omzetten vraagt een apart "ja".
   - Serverherstart: later (R).
 
+- Dertiende ronde 25-12 (antwoorden van R op het vraagblok van de middag):
+  - **Coolify bouwt rc-storefront nu met onze Dockerfile (akkoord R).** Omgezet om 14:24 UTC, zelfde commit `ba4a33b`, build 2 min 45. Labels, poort 8000 en variabelen zijn gelijk gebleven; `RESEND_API_KEY` staat alleen op Runtime. Meting: 674 verzoeken, 0 fouten. Daarna groen: smoke NL en BE, redirects, SEO, feed, de bewaking met mandje, betaalstap en checkout, en de checkout in de browser tot de betaalkeuze (NL, 375 px).
+  - **Terug als het misgaat:** Coolify, rc-storefront, Rollback, image `064bf67` (de laatste met Nixpacks, zolang Coolify hem bewaart). Of Build strategy weer op Nixpacks en Redeploy; laat `NIXPACKS_NODE_VERSION` daarvoor nog staan.
+  - **Search Console:** renardcommerce.com geverifieerd en `https://renardcommerce.com/sitemap.xml` ingediend. Voor renardcommerce.nl gaven de nameservers van Namecheap het TXT-record om 14:32 UTC nog niet.
+  - **Bewaking:** nog steeds geen geplande run. R zegt ja tegen een andere klok (geplande taak in Coolify), maar alleen als hij op 26-12 nog niet vanzelf start. R maakt de GitHub-token dan zelf: fijnmazig, alleen `rc-storefront`, alleen Actions (lezen en schrijven).
+  - **Gastklant verwijderen:** akkoord R. Vraagt een ingelogd Medusa-beheer (R logt in).
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
@@ -280,12 +287,11 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 |---|---|---|
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
-| Coolify van Nixpacks naar het eigen Dockerfile (stappen 3 t/m 6 in `docs/deploy/bouwen-zonder-nixpacks.md`) | C na "ja" van R | open |
-| Bewaking start niet vanzelf (zie de twaalfde ronde). Op 26-12 nog geen geplande run: een andere klok kiezen, zoals een geplande taak in Coolify | C kijkt, R beslist over de andere klok | 26-12 |
-| TXT-records voor renardcommerce.com en .nl bij Namecheap | R | open |
-| Daarna: property's verifiëren, sitemap `https://renardcommerce.com/sitemap.xml` indienen, in Bing importeren uit Search Console (R logt in bij Bing) | C | na de TXT-records |
+| Bewaking start niet vanzelf. Op 26-12 nog geen geplande run: R de stappen voor de GitHub-token geven, daarna een geplande taak in Coolify (akkoord R, alleen in dat geval) | C kijkt, R maakt de token | 26-12 |
+| TXT-record voor renardcommerce.nl bij Namecheap (.com staat) | R | open |
+| Daarna: property renardcommerce.nl verifiëren; in Bing beide importeren uit Search Console (R logt in bij Bing) | C | na het TXT-record en de inlog |
 | `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
-| Gastklant `checkout-test@example.invalid` in Medusa verwijderen | C na "ja" van R | open, geen haast |
+| Gastklant `checkout-test@example.invalid` in Medusa verwijderen (akkoord R 25-12) | C, na inlog van R in Medusa | open |
 | Server herstarten (kernel); afstemmen met Codex | R | later |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
