@@ -1,12 +1,12 @@
 # 100-puntenaudit webshop
 
-Stand 25-12-2026, 15:35 UTC. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8, SEO-fase, beveiligingsfase).
+Stand 25-12-2026, nacht. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8, SEO-fase, beveiligingsfase).
 
-- ✅ bewezen goed, met bewijs. **V** = vannacht zelf gemeten, **E** = eerder vastgelegd in `LIVEGANG.md` en vannacht niet opnieuw gemeten.
+- ✅ bewezen goed, met bewijs. **V** = op 25-12 zelf gemeten, **E** = eerder vastgelegd in `LIVEGANG.md` en niet opnieuw gemeten.
 - 🔧 kan C zelf oplossen.
 - ⏳ wacht op R.
 
-**Score: 31 van de 44 punten bewezen goed (70 van de 100). 5 kan C zelf, 8 wachten op R of een ander.** Elk punt telt even zwaar.
+**Score: 36 van de 44 punten bewezen goed (82 van de 100). De andere 8 wachten op R, een echte order of een ander:** 5, 7, 18, 30, 31, 32, 39 en 44. C kan daar zelf niets meer aan doen. Elk punt telt even zwaar.
 
 ## Winkel en product
 | # | Punt | Stand | Bewijs of wat er nog moet |
@@ -15,14 +15,14 @@ Stand 25-12-2026, 15:35 UTC. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor 
 | 2 | Foto's | ✅ V | 0 van 166 zonder foto. De Masterplanning noemt er nog 10; dat is achterhaald. Of elke foto inhoudelijk klopt is niet bekeken |
 | 3 | Teksten | ✅ V | 0 van 166 zonder omschrijving. Kwaliteit per product niet nagelezen |
 | 4 | Gewicht | ✅ V | 166 van 166 gevuld. Juistheid niet gecontroleerd |
-| 5 | Afmetingen | ⏳ | 0 van 166. rc-medusa #11 ligt klaar als proef; alleen nodig als E-Freight of ChannelDock erom vraagt |
+| 5 | Afmetingen | ⏳ | 0 van 166. Besluit R 25-12: niets doen. rc-medusa #11 blijft liggen als proef |
 | 6 | EAN | ✅ V | Barcode 166 van 166. Het losse EAN-veld is leeg, de shop en de feed gebruiken de barcode |
-| 7 | Bestelbare voorraad | ⏳ | 14 van 166 bestelbaar |
+| 7 | Bestelbare voorraad | ⏳ | 14 van 166 bestelbaar. Besluit R 25-12: niets doen |
 | 8 | Zoeken, ook op EAN | ✅ V | #176. "netwerkkabel" gaf 2 van de 58, nu 58; "cat8 2m" gaf niets, nu 2 |
 | 9 | Filters op categorie, lengte en aansluiting | ✅ V | Bestonden al; werken in de winkel en op categorieën |
 | 10 | Te hoog paginanummer | ✅ V | #176: gaat naar de laatste pagina, ook met filters |
-| 11 | 404 en foutpagina's | 🔧 | Status 404 en uitleg goed. Titel onder `/content/` valt weg in de browser: opgelost in #178 |
-| 12 | Staffelkorting 4/8/12% | ⏳ | Gebouwd, staat achter een vlag |
+| 11 | 404 en foutpagina's | ✅ V | Status 404, uitleg en browsertitel goed, ook onder `/content/` (#178) |
+| 12 | Staffelkorting 4/8/12% | ✅ V | **Staat live en klopt op de cent.** NL en BE, aantallen 1, 2, 3, 4, 7 en 8 nagerekend in de winkelwagen. De eerdere regel "achter een vlag" was fout: de vlag staat standaard aan |
 | 13 | RC CHOICE-look, licht en donker, mobiel en desktop | ✅ E | |
 | 14 | Geen Engelse restteksten | ✅ V | 22 pagina's gescand. Foutmeldingen van de backend zijn vertaald in #177 |
 
@@ -32,9 +32,9 @@ Stand 25-12-2026, 15:35 UTC. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor 
 | 15 | Winkelwagen en checkout tot de betaalstap, NL en BE | ✅ V | Smoke NL en BE groen na #176 |
 | 16 | Betalen met Mollie | ✅ E | Echte iDEAL-betaling en terugbetaling, order #9 (16-12) |
 | 17 | Orderstatus in het account | ✅ V (code) | #177: kwam uit de cache en kon tot een dag oud zijn. Niet met een echte klant bekeken |
-| 18 | Track & trace in het account | 🔧 | #177: gebouwd, met een echte verzonden order nog te bekijken |
+| 18 | Track & trace in het account | ⏳ | #177: gebouwd. Bekijken bij de eerste echte verzonden order |
 | 19 | Mijn gegevens | ✅ V (code) | #177: het e-mailformulier meldde succes maar wijzigde niets; vervangen door contact en een wachtwoordlink |
-| 20 | Retour aanmelden | ⏳ | De knop verscheen nooit vanzelf en aanvragen werden nergens geregistreerd. Opgelost in #178; wacht op akkoord op de nieuwe klantmail |
+| 20 | Retour aanmelden | ✅ V (proef) | #178 live. Knop, formulier en klantmail getest met een nagemaakte order; de mail kwam aan, met het juiste retouradres. Nog niet met een echte order op de live shop |
 | 21 | Herroepen | ✅ E | Pagina 200 (V); de mail is vannacht niet getest |
 | 22 | Order-, verzend- en resetmail | ✅ E | Sjablonen en verzenders gelezen, Nederlands. Verzendmail met track & trace volgt bij de eerstvolgende order |
 | 23 | Retouradres E-Freight | ✅ V | Vanadiumweg 13, Amersfoort staat centraal in `pages.ts` |
@@ -48,8 +48,8 @@ Stand 25-12-2026, 15:35 UTC. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor 
 | 27 | Oververkoop onmogelijk | ✅ E | Medusa weigert boven de voorraad; de voorraadsync met ChannelDock staat uit |
 | 28 | Back-ups en terugzetten | ✅ E | Dagelijks, ook extern; terugzettest 24-12 |
 | 29 | Uitrol zonder fouten | ✅ V | #176: 337 verzoeken, 0 fout |
-| 30 | Bewaking start vanzelf | ⏳ | 0 geplande runs. Rooster vernieuwd in #176; anders een GitHub-token van R |
-| 31 | Foutlogging | ⏳ | Alleen serverlogs. Een dienst als Sentry vraagt een account |
+| 30 | Bewaking start vanzelf | ⏳ | 0 geplande runs op 25-12. Nog leeg op 26-12: GitHub-token van R |
+| 31 | Foutlogging | ⏳ | Alleen serverlogs. Besluit R 25-12: geen Sentry |
 | 32 | Dashboard en facturatie | ⏳ | Domein van Codex |
 
 ## SEO
@@ -59,9 +59,9 @@ Stand 25-12-2026, 15:35 UTC. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor 
 | 34 | Redirects van oude domeinen | ✅ V | 34 van 34 |
 | 35 | Structured data en feed | ✅ V | Feed, site en JSON-LD gelijk |
 | 36 | Categorieteksten en koopgidsen | ✅ E | 9 categorieën, 16 gidsen |
-| 37 | Snelheid op mobiel | 🔧 | Eerder 97 tot 100 (22-12). Na #176 en #177 opnieuw meten |
-| 38 | Toegankelijkheid | 🔧 | axe op 12 extra paginasoorten: geen vaste fouten behalve de titel (11). Losse contrastmeldingen, waarschijnlijk door themawissels tussen tabs; één voor één overdoen |
-| 39 | renardcommerce.nl in Search Console en Bing | ⏳ | Het TXT-record staat onder .com, niet onder .nl |
+| 37 | Snelheid op mobiel | ✅ V | Lighthouse 12, live: product 99, winkelwagen 97, home 95, categorie 95, checkout 94 en 95. LCP 1,7 tot 3,0 s, CLS 0. Het grootste element is bijna overal de tekst van de cookiebalk |
+| 38 | Toegankelijkheid | ✅ V | axe op 12 paginasoorten, licht en donker, één voor één: 0 fouten. Alleen het grote decoratieve cijfer op de 404-pagina heeft weinig contrast; de titel eronder zegt hetzelfde |
+| 39 | renardcommerce.nl in Search Console en Bing | ⏳ | Search Console: geverifieerd, sitemap ingediend (1 pagina). Bing: R klikt op "Doorgaan" in het Google-scherm |
 
 ## Beveiliging
 | # | Punt | Stand | Bewijs of wat er nog moet |
@@ -70,4 +70,4 @@ Stand 25-12-2026, 15:35 UTC. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor 
 | 41 | Headers en CSP op shop en API | ✅ E | |
 | 42 | Tweestapsverificatie op de Medusa-admin | ✅ E | De andere diensten: zie `2fa-klikpaden.md` |
 | 43 | Medusa actueel | ✅ E | 2.25.4 |
-| 44 | Pakketupdates rc-medusa | 🔧 | #46, #47 en #48 bundelen; live na "ja" van R |
+| 44 | Pakketupdates rc-medusa | ⏳ | Gebundeld in rc-medusa #49, CI groen; live na "ja" van R |
