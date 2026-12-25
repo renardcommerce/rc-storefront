@@ -394,7 +394,7 @@ export const de: Messages = {
   "order.placed": "Ihre Bestellung ist eingegangen.",
   "order.details": "Bestelldetails",
   "order.backToOverview": "Zurück zur Übersicht",
-  "order.withdrawHere": "Hier den Vertrag widerrufen",
+  "order.withdrawHere": "Vertrag hier widerrufen",
   "return.register": "Rücksendung anmelden",
   "withdraw.sending": "Wird gesendet…",
   "withdraw.confirm": "Widerruf bestätigen",

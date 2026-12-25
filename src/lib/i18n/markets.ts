@@ -24,7 +24,7 @@ export const MARKETS: Market[] = [
   { code: "fr", lang: "fr", country: "be", hreflang: "fr-BE", status: "live" },
   { code: "en", lang: "en", country: "nl", hreflang: "en", status: "live" },
   // Duits voor Duitstalig België: we leveren niet in Duitsland. Komt dat er wel, dan land "de" en hreflang "de".
-  { code: "de", lang: "de", country: "be", hreflang: "de-BE", status: "concept" },
+  { code: "de", lang: "de", country: "be", hreflang: "de-BE", status: "live" },
 ]
 
 export const DEFAULT_MARKET = MARKETS[0]
@@ -88,6 +88,35 @@ export function languageChoices(code: string, active = ACTIVE): Market[] {
     const options = active.filter((m) => m.lang === lang)
     return options.find((m) => m.country === here.country) ?? options[0]
   })
+}
+
+/**
+ * Markt voor een bezoeker die zonder taal binnenkomt (rcchoice.nl), uit de taalinstelling van het toestel.
+ * - De hoogste taal die we hebben wint; "nl-BE" gaat naar /be.
+ * - Staat Engels bovenaan maar Nederlands ook in de lijst, dan Nederlands: veel Nederlanders hebben een Engelstalig toestel.
+ * - Een andere taal (Pools, Spaans): Engels. Geen of een onbruikbare instelling (zoekmachines): het standaardadres.
+ */
+export function marketForLanguages(header: string | null | undefined, active = ACTIVE): Market {
+  const wens = (header ?? "")
+    .slice(0, 500)
+    .split(",")
+    .map((deel, i) => {
+      const [tag, ...opties] = deel.trim().toLowerCase().split(";")
+      const q = opties.map((o) => /^\s*q=([\d.]+)\s*$/.exec(o)?.[1]).find(Boolean)
+      return { tag, q: q === undefined ? 1 : Number(q), i }
+    })
+    .filter((w) => /^[a-z]{2,3}(-[a-z0-9]+)*$/.test(w.tag) && w.q > 0)
+    .sort((a, b) => b.q - a.q || a.i - b.i)
+  if (!wens.length) return DEFAULT_MARKET
+
+  const taal = (tag: string) => tag.split("-")[0]
+  const bekend = wens.filter((w) => active.some((m) => m.lang === taal(w.tag)))
+  const nl = bekend.find((w) => taal(w.tag) === "nl")
+  const keus = bekend[0] && taal(bekend[0].tag) === "en" && nl ? nl : bekend[0]
+  if (!keus) return active.find((m) => m.lang === "en") ?? DEFAULT_MARKET
+
+  const opTaal = active.filter((m) => m.lang === taal(keus.tag))
+  return opTaal.find((m) => keus.tag.endsWith(`-${m.country}`)) ?? opTaal[0]
 }
 
 /** Zelfde pagina in een andere markt: /be/store?page=2 → /fr/store?page=2. */

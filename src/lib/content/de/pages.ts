@@ -1,4 +1,4 @@
-// CONCEPT: Duitse klantenservice- en juridische teksten. Niet juridisch gecontroleerd en niet nagelezen door een moedertaalspreker: niet publiceren zonder controle.
+// Duitse klantenservice- en juridische teksten. Live sinds 26-12-2026 op verzoek van R; niet nagelezen door een jurist of moedertaalspreker. De Nederlandse tekst is leidend.
 // Zelfde slugs, volgorde en blokken als CONTENT_PAGES in ../pages.ts. Wijzigt daar een tekst, wijzig hem dan ook hier.
 // Herroepingsteksten volgen de Duitse tekst van bijlage I bij Richtlijn 2011/83/EU waar de Nederlandse bron dat ook doet.
 import { levertijdTekst } from "../../util/levering"
@@ -220,7 +220,7 @@ export const dePages: Record<string, ContentPage> = {
         "_medusa_jwt: hält Sie in Ihrem Kundenkonto angemeldet (1 Tag oder bis Sie sich abmelden)",
         "_medusa_cache_id: sorgt dafür, dass Sie die richtige, aktuelle Version der Seiten sehen (1 Tag)",
         "_medusa_locale: merkt sich Ihre Sprachauswahl, nur wenn Sie diese ändern",
-        "_rc_market: bringt Sie nach der Zahlung zurück in die Sprache, in der Sie bestellt haben, nur wenn Sie den Bestellvorgang auf Französisch oder Englisch abschließen (1 Tag)",
+        "_rc_market: bringt Sie nach der Zahlung zurück in die Sprache, in der Sie bestellt haben, nur wenn Sie den Bestellvorgang auf Französisch, Englisch oder Deutsch abschließen (1 Tag)",
         "rc-consent (in Ihrem Browser, kein Cookie): merkt sich Ihre Cookie-Auswahl (1 Jahr)",
       ] },
       { type: "p", text: "Nur mit Ihrer Einwilligung:" },
