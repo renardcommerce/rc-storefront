@@ -1,9 +1,13 @@
 // Vertaalde namen uit de catalogus. De bron blijft Medusa (Nederlands): daar wijzigen we niets.
-// Sleutel = handle. Ontbreekt een vertaling, dan blijft de Nederlandse naam staan.
+// Volgorde: eigen vertaling (sleutel = handle), dan de vaste titelpatronen, dan het Nederlands. Er staat dus
+// nooit lege tekst. Wijzigt een maat of snelheid in Medusa, dan vervalt de eigen vertaling vanzelf: liever
+// Nederlands dan een verkeerde maat. scripts/vertaal-check.mjs meldt wat er mist (docs/vertalingen.md).
 import type { HttpTypes } from "@medusajs/types"
 
 import { enProducts } from "@lib/content/en/products"
 import { frProducts, type LocalProductText } from "@lib/content/fr/products"
+import { localCategoryContent } from "@lib/content/local"
+import { AANVULLING, BRON, getallen, zelfdeGetallen } from "@lib/content/vertalingen"
 import { localSpaces } from "./spaces"
 import type { Lang } from "./markets"
 import { titleParts, translateTitle } from "./titles"
@@ -27,6 +31,7 @@ const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
     "micro-hdmi": "Micro HDMI",
     "usb-c-video": "USB-C vidéo",
     "usb-kabels": "Câbles USB",
+    "usb-2": "USB 2.0",
     "usb-3": "USB 3.0",
     "usb-c": "USB-C",
   },
@@ -47,6 +52,7 @@ const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
     "micro-hdmi": "Micro HDMI",
     "usb-c-video": "USB-C video",
     "usb-kabels": "USB cables",
+    "usb-2": "USB 2.0",
     "usb-3": "USB 3.0",
     "usb-c": "USB-C",
   },
@@ -54,8 +60,35 @@ const CATEGORY_NAMES: Partial<Record<Lang, Record<string, string>>> = {
 
 const PRODUCTS: Partial<Record<Lang, Record<string, LocalProductText>>> = { fr: frProducts, en: enProducts }
 
+/** Vertaalde categorienaam, of undefined als die er niet is. */
+export const ownCategoryName = (handle: string | null | undefined, lang: Lang): string | undefined =>
+  AANVULLING[lang]?.categorieen[handle ?? ""] || CATEGORY_NAMES[lang]?.[handle ?? ""]
+
 export function categoryName(handle: string | null | undefined, name: string, lang: Lang): string {
-  return CATEGORY_NAMES[lang]?.[handle ?? ""] ?? name
+  return ownCategoryName(handle, lang) ?? name
+}
+
+/** Losse waarde uit Medusa (materiaal). Onbekend: de Nederlandse. */
+export const localValue = (value: string, lang: Lang): string => AANVULLING[lang]?.waarden[value.toLowerCase()] || value
+
+type Eigen = { title?: string; description?: string }
+
+/** Eigen vertaling van een product, ongeacht of die nog bij de Nederlandse tekst past. */
+export function ownProduct(handle: string | null | undefined, lang: Lang): Eigen | undefined {
+  const vast = PRODUCTS[lang]?.[handle ?? ""]
+  const extra = AANVULLING[lang]?.producten[handle ?? ""]
+  if (!vast && !extra) return undefined
+  return { title: extra?.title || vast?.title, description: extra?.description || vast?.description }
+}
+
+/** Past de eigen titel nog? Zelfde maten en snelheden als de Nederlandse titel van nu. */
+export const titelPast = (nl: string | null | undefined, eigen: string): boolean =>
+  !nl || zelfdeGetallen(getallen(nl), getallen(eigen))
+
+/** Past de eigen omschrijving nog? Zelfde getallen als in de Nederlandse tekst waarop hij gemaakt is. */
+export const omschrijvingPast = (handle: string | null | undefined, nl: string | null | undefined): boolean => {
+  const bron = BRON[handle ?? ""]
+  return !bron || !nl || getallen(nl).join(" ") === bron.getallen
 }
 
 type Category = {
@@ -66,13 +99,16 @@ type Category = {
   category_children?: Category[] | null
 }
 
-/** Categorie met vertaalde naam, ook voor ouders en kinderen. Een Nederlandse omschrijving valt dan weg. */
+/**
+ * Categorie met vertaalde naam, ook voor ouders en kinderen. De Nederlandse omschrijving uit Medusa valt alleen
+ * weg als er een vertaalde categorietekst voor in de plaats komt.
+ */
 export function localCategory<T extends Category | null | undefined>(c: T, lang: Lang): T {
   if (!c || lang === "nl") return c
   return {
     ...c,
     name: categoryName(c.handle, c.name ?? "", lang),
-    ...(c.description ? { description: "" } : {}),
+    ...(c.description && localCategoryContent(c.handle, lang) ? { description: "" } : {}),
     ...(c.parent_category ? { parent_category: localCategory(c.parent_category, lang) } : {}),
     ...(c.category_children ? { category_children: c.category_children.map((k) => localCategory(k, lang)) } : {}),
   }
@@ -80,11 +116,17 @@ export function localCategory<T extends Category | null | undefined>(c: T, lang:
 
 type WithItems = { items?: { title?: string | null; product_title?: string | null; product_handle?: string | null }[] | null }
 
+/** Vertaalde titel, of null: dan blijft de Nederlandse staan. */
+export function localTitle(handle: string | null | undefined, nl: string | null | undefined, lang: Lang): string | null {
+  const eigen = ownProduct(handle, lang)?.title
+  return eigen && titelPast(nl, eigen) ? eigen : translateTitle(nl ?? "", lang)
+}
+
 /** Winkelwagen of bestelling: Medusa bewaart de Nederlandse titel bij het toevoegen; toon de vertaalde. */
 export function localItems<T extends WithItems | null>(order: T, lang: Lang): T {
   if (lang === "nl" || !order?.items) return order
   const items = order.items.map((i) => {
-    const title = PRODUCTS[lang]?.[i.product_handle ?? ""]?.title ?? translateTitle(i.product_title ?? "", lang)
+    const title = localTitle(i.product_handle, i.product_title, lang)
     if (!title) return i
     // title is de productnaam, tenzij de regel een eigen variantnaam heeft
     return { ...i, product_title: title, title: i.title === i.product_title ? title : i.title }
@@ -110,10 +152,14 @@ function fromTitle(p: HttpTypes.StoreProduct, lang: Lang) {
 /** Product met vertaalde titel, omschrijving en categorienamen. */
 export function localProduct<T extends HttpTypes.StoreProduct>(p: T, lang: Lang): T {
   if (lang === "nl") return p
-  const own = PRODUCTS[lang]?.[p.handle ?? ""]
+  const own = ownProduct(p.handle, lang)
+  const eigenTitel = own?.title && titelPast(p.title, own.title) ? own.title : undefined
+  const eigenTekst = own?.description && eigenTitel && omschrijvingPast(p.handle, p.description) ? own.description : undefined
   return {
     ...p,
-    ...(own ? localSpaces({ title: own.title, ...(p.description ? { description: own.description } : {}) }, lang) : fromTitle(p, lang)),
+    ...(eigenTitel && eigenTekst ? {} : fromTitle(p, lang)),
+    ...localSpaces({ ...(eigenTitel ? { title: eigenTitel } : {}), ...(p.description && eigenTekst ? { description: eigenTekst } : {}) }, lang),
+    ...(p.material ? { material: localValue(p.material, lang) } : {}),
     ...(p.categories ? { categories: p.categories.map((c) => localCategory(c, lang)) } : {}),
   }
 }

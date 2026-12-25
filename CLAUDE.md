@@ -5,6 +5,7 @@ Next.js-storefront van RC Choice (`https://rcchoice.nl`, NL en BE, plus Frans en
 - Branch `main`; een merge deployt automatisch naar productie (Coolify).
 - Stand, livegang en draaiboeken: `docs/LIVEGANG.md`. SEO: `docs/seo/`.
 - Controles: `npx tsc --noEmit`, `npx tsx --test "src/lib/**/*.test.ts" "src/modules/**/*.test.ts"`, `yarn test:middleware`, `node scripts/smoke.mjs --index aan` (NL) en `--country be`, `fr` en `en`.
+- Nieuwe of gewijzigde producten vertalen: `docs/vertalingen.md` (`npx tsx scripts/vertaal-check.mjs`).
 - Altijd `gh --repo renardcommerce/rc-storefront`.
 
 ## Werkafspraken Renard

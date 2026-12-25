@@ -1,8 +1,10 @@
+import { AANVULLING } from "../content/vertalingen"
 import type { Lang } from "./markets"
 
 // Productnamen zonder eigen vertaling. De Nederlandse titels volgen vaste patronen: delen met " - "
-// ertussen. Elk deel wordt apart vertaald. Kent een deel geen regel, dan blijft de hele titel
-// Nederlands, zodat er nooit een half vertaalde naam staat (zie titles.test.ts).
+// ertussen. Elk deel wordt apart vertaald: eerst "delen" uit content/vertalingen, dan de regels hieronder.
+// Is een deel onbekend, dan blijft de hele titel Nederlands, zodat er nooit een half vertaalde naam staat
+// (zie titles.test.ts). scripts/vertaal-check.mjs meldt zo'n deel.
 type Vertaald = Exclude<Lang, "nl">
 
 const KLEUR: Record<string, Record<Vertaald, string>> = {
@@ -62,6 +64,19 @@ const REGELS: Regel[] = [
   [new RegExp(`^(${POORT}) naar (${POORT}) kabel$`, "i"), maak("Câble $1 vers $2", "$1 to $2 cable")],
 ]
 
+function vertaalDeel(deel: string, lang: Vertaald): string | null {
+  const eigen = AANVULLING[lang]?.delen[deel.toLowerCase()]
+  if (eigen) return eigen
+  const regel = REGELS.find(([re]) => re.test(deel))
+  return regel ? regel[1]([...deel.match(regel[0])!], lang) : null
+}
+
+const isInternetkabel = (deel: string) => /^internetkabel$/i.test(deel)
+
+/** Delen van een titel waar nog geen vertaling voor is. */
+export const onbekendeDelen = (title: string, lang: Lang): string[] =>
+  lang === "nl" ? [] : title.trim().split(" - ").filter((d) => !isInternetkabel(d) && !vertaalDeel(d, lang))
+
 /** De delen van een Nederlandse producttitel in een andere taal, of null als een deel onbekend is. */
 export function titleParts(title: string, lang: Lang): string[] | null {
   if (lang === "nl") return null
@@ -69,12 +84,12 @@ export function titleParts(title: string, lang: Lang): string[] | null {
   const delen = title.trim().split(" - ")
   const out: string[] = []
   for (const deel of delen) {
-    if (/^internetkabel$/i.test(deel)) continue
-    const regel = REGELS.find(([re]) => re.test(deel))
-    if (!regel) return null
-    out.push(regel[1]([...deel.match(regel[0])!], lang))
+    if (isInternetkabel(deel)) continue
+    const vertaald = vertaalDeel(deel, lang)
+    if (!vertaald) return null
+    out.push(vertaald)
   }
-  if (/^internetkabel$/i.test(delen[0]) && out[0]?.includes(", ")) {
+  if (isInternetkabel(delen[0]) && out[0]?.includes(", ")) {
     const [cat, snelheid] = out[0].split(", ")
     out.splice(0, 1, lang === "fr" ? `Câble réseau ${cat}` : `${cat} network cable`, snelheid)
   }
