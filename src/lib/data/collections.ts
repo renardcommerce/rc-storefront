@@ -6,6 +6,8 @@ import { getCacheOptions } from "./cookies"
 
 export const retrieveCollection = async (id: string) => {
   const next = {
+    // Zonder deze regel ververst dit pas bij een nieuwe build, en Docker hergebruikt de vorige build als alleen docs veranderen.
+    revalidate: 300,
     ...(await getCacheOptions("collections")),
   }
 
@@ -24,6 +26,7 @@ export const listCollections = async (
   queryParams: Record<string, string> = {}
 ): Promise<{ collections: HttpTypes.StoreCollection[]; count: number }> => {
   const next = {
+    revalidate: 300,
     ...(await getCacheOptions("collections")),
   }
 
@@ -46,6 +49,7 @@ export const getCollectionByHandle = async (
   handle: string
 ): Promise<HttpTypes.StoreCollection> => {
   const next = {
+    revalidate: 300,
     ...(await getCacheOptions("collections")),
   }
 
