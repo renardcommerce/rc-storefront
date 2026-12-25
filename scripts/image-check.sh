@@ -18,8 +18,8 @@ eis "$(status $URL/api/health)" 200 "health"
 eis "$(docker exec "$NAAM" curl -s -o /dev/null -w '%{http_code}' http://localhost:8000/api/health)" 200 "health met curl in de container (zo meet Coolify)"
 eis "$(docker exec "$NAAM" id -un)" node "draait als gewone gebruiker"
 eis "$(docker exec "$NAAM" sh -c 'ls -A /app | grep -c "^\.env\|^\.git$"')" 0 "geen .env-bestanden of .git in het image"
-# sharp maakt de foto's kleiner; op Alpine is dat een aparte versie, dus hier bewijzen.
-eis "$(curl -s -m 20 -o /dev/null -w '%{http_code} %{content_type}' -H 'Accept: image/webp' "$URL/_next/image?url=%2Frc-choice-logo.png&w=256&q=75")" "200 image/webp" "foto's verkleinen"
+# sharp maakt de foto's kleiner; op Alpine is dat een aparte versie, dus hier bewijzen. Uit /assets: andere paden vragen de backend, en die is er in CI niet.
+eis "$(curl -s -m 20 -o /dev/null -w '%{http_code} %{content_type}' -H 'Accept: image/webp' "$URL/_next/image?url=%2Fassets%2Ficons%2Frc-choice-shop-icon-512.655819a8.png&w=256&q=75")" "200 image/webp" "foto's verkleinen"
 eis "$(status $URL/assets/rc-choice.webmanifest)" 200 "vast bestand"
 
 start=$(date +%s)
