@@ -3,9 +3,9 @@
 //
 //   node scripts/feed-check.mjs                                   (live: https://rcchoice.nl)
 //   node scripts/feed-check.mjs --feed http://localhost:8000      (feed uit een preview, links naar live)
-//   node scripts/feed-check.mjs --country be
+//   node scripts/feed-check.mjs --country be          (be-fr = België in het Frans, links naar /fr)
 //
-// Per land (standaard NL en BE):
+// Per land (standaard NL, BE en BE in het Frans):
 // - de feed geeft 200 met XML, unieke id's en alle verplichte velden;
 // - de producten in de feed zijn precies de producten in de sitemap van dat land;
 // - per item: de pagina geeft 200 (geen redirect), de JSON-LD heeft dezelfde prijs, valuta,
@@ -17,7 +17,7 @@ const args = Object.fromEntries(
 )
 const SHOP = (args.shop || "https://rcchoice.nl").replace(/\/$/, "")
 const FEED = (args.feed || SHOP).replace(/\/$/, "")
-const COUNTRIES = (args.country || "nl,be").split(",").map((c) => c.trim().toLowerCase())
+const COUNTRIES = (args.country || "nl,be,be-fr").split(",").map((c) => c.trim().toLowerCase())
 const TIMEOUT = 30000
 const REQUIRED = ["id", "title", "description", "link", "image_link", "availability", "price", "gtin", "brand", "condition"]
 
@@ -64,6 +64,7 @@ const fail = (msg) => {
 
 for (const cc of COUNTRIES) {
   const feedUrl = `${FEED}/feeds/google-${cc}.xml`
+  const pad = cc === "be-fr" ? "fr" : cc // adres op de site
   console.log(`\nFeed ${cc.toUpperCase()}: ${feedUrl}`)
   const f = await get(feedUrl)
   if (f.status !== 200 || !f.type.includes("xml")) {
@@ -82,7 +83,7 @@ for (const cc of COUNTRIES) {
   for (const it of items) {
     const missing = REQUIRED.filter((k) => !it[k])
     if (missing.length) fail(`${it.id || "?"}: velden ontbreken: ${missing.join(", ")}`)
-    if (!it.link?.startsWith(`${SHOP}/${cc}/products/`)) fail(`${it.id}: link niet op ${SHOP}/${cc}/products/ (${it.link})`)
+    if (!it.link?.startsWith(`${SHOP}/${pad}/products/`)) fail(`${it.id}: link niet op ${SHOP}/${pad}/products/ (${it.link})`)
     if (!/^\d+\.\d{2} EUR$/.test(it.price || "")) fail(`${it.id}: prijs niet in de vorm 0.00 EUR (${it.price})`)
     if (it.title?.length > 150) fail(`${it.id}: titel langer dan 150 tekens`)
     if (it.description?.length > 5000) fail(`${it.id}: omschrijving langer dan 5000 tekens`)
@@ -92,7 +93,7 @@ for (const cc of COUNTRIES) {
   // Feed tegen sitemap
   const sm = await get(`${SHOP}/sitemap.xml`)
   const smProducts = new Set(
-    [...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1])).filter((u) => u.startsWith(`${SHOP}/${cc}/products/`))
+    [...sm.text.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => decode(m[1])).filter((u) => u.startsWith(`${SHOP}/${pad}/products/`))
   )
   const feedLinks = new Set(items.map((i) => i.link))
   const notInFeed = [...smProducts].filter((u) => !feedLinks.has(u))
@@ -120,7 +121,7 @@ for (const cc of COUNTRIES) {
       const ldGtin = ld.gtin13 || ld.gtin14 || ld.gtin12 || ld.gtin8 || ld.gtin
       if (ldGtin !== it.gtin) fail(`${it.id}: GTIN feed ${it.gtin}, JSON-LD ${ldGtin}`)
       if (ld.brand?.name !== it.brand) fail(`${it.id}: merk feed ${it.brand}, JSON-LD ${ld.brand?.name}`)
-      if (ld.name && !it.title.startsWith(ld.name)) fail(`${it.id}: titel feed "${it.title}", JSON-LD "${ld.name}"`)
+      if (ld.name && !it.title.startsWith(ld.name.replace(/[\u00a0\u202f]/g, " "))) fail(`${it.id}: titel feed "${it.title}", JSON-LD "${ld.name}"`)
     }
     if (!page.text.includes(shownPrice(amount))) fail(`${it.id}: prijs € ${shownPrice(amount)} niet zichtbaar op de pagina`)
     const img = await get(it.image_link, "HEAD")

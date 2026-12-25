@@ -49,8 +49,8 @@ const items = (xml: string) => [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].ma
 const field = (item: string, name: string) =>
   [...item.matchAll(new RegExp(`<g:${name}>([^<]*)</g:${name}>`, "g"))].map((m) => m[1])
 
-test("feed: bestanden voor NL en BE, verder niets", () => {
-  assert.deepEqual(GOOGLE_FEED_FILES, { "google-nl.xml": "nl", "google-be.xml": "be" })
+test("feed: bestanden voor NL, BE en BE in het Frans, verder niets", () => {
+  assert.deepEqual(GOOGLE_FEED_FILES, { "google-nl.xml": "nl", "google-be.xml": "be", "google-be-fr.xml": "fr" })
 })
 
 test("feed: verplichte velden van een item, prijs incl. btw met valuta", () => {
@@ -254,4 +254,30 @@ test("feed: product zonder herkenbare titel of lijst blijft geldig (alleen de ca
   assert.deepEqual(field(it, "product_highlight"), [])
   assert.deepEqual(field(it, "color"), [])
   assert.deepEqual(field(it, "google_product_category"), ["259"]) // testcategorieën zonder handle
+})
+
+test("feed BE in het Frans: zelfde id en prijs, Franse teksten, link naar /fr", () => {
+  const handle = "displayport-naar-vga-adapter-kabel-full-hd-60hz-dp-male-naar-vga-female"
+  const nl = product({ handle, title: "DisplayPort naar VGA Adapter Kabel - Full HD 60Hz - DP Male naar VGA Female", description: null })
+  const { xml, items: n } = feed([nl], "fr")
+  assert.equal(n, 1)
+  const [item] = items(xml)
+  const [be] = items(feed([nl], "be").xml)
+  for (const veld of ["id", "price", "gtin", "availability", "image_link", "google_product_category"])
+    assert.deepEqual(field(item, veld), field(be, veld), veld)
+  assert.deepEqual(field(item, "link"), [`${base}/fr/products/${handle}`])
+  assert.match(field(item, "title")[0], /^Câble adaptateur DisplayPort vers VGA/)
+  assert.ok(field(item, "product_highlight").length >= 2)
+  assert.deepEqual(field(item, "color"), ["Noir"])
+  assert.ok(field(item, "section_name").every((s) => s === "Spécifications"))
+  assert.doesNotMatch(item, /[\u00a0\u202f]/)
+  assert.doesNotMatch(item.replace(/<g:(link|image_link|additional_image_link)>[^<]*/g, ""), /\b(naar|kabel|zwart|met|voor)\b/i)
+})
+
+test("feed BE in het Frans: zonder kloppende vertaling niet in de feed", () => {
+  for (const p of [product(), product({ handle: "displayport-naar-vga-adapter-kabel-full-hd-60hz-dp-male-naar-vga-female", title: "DisplayPort naar VGA Adapter Kabel - 4K 30Hz" })]) {
+    const { items: n, skipped } = feed([p], "fr")
+    assert.equal(n, 0)
+    assert.match(skipped[0].reason, /vertaling/)
+  }
 })

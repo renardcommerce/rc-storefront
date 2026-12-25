@@ -10,7 +10,7 @@ Next.js-storefront van RC Choice (`https://rcchoice.nl`, NL en BE, plus Frans en
 
 ## Werkafspraken Renard
 
-Vaste werkwijze voor elke sessie in deze repo. Renard (R) is de eigenaar; hij beslist.
+Vaste werkwijze voor elke sessie in deze repo. Renard (R) is de eigenaar; R beslist. Bijgewerkt 26-12-2026, gelijk aan Masterplanning §2.
 
 ### Account
 - Werk op Google-sites (Search Console, Merchant Center, Ads, Analytics, Tag Manager) alleen als `account@renardcommerce.com`. Controleer dat rechtsboven op elke site.
@@ -18,14 +18,17 @@ Vaste werkwijze voor elke sessie in deze repo. Renard (R) is de eigenaar; hij be
 - Is iets alleen via een ander account bereikbaar, of staat er een ander account als eigenaar op: niet aanpassen, maar op de AKKOORDLIJST zetten als "overzetten naar account@renardcommerce.com", met de stappen.
 
 ### Inloggen
-- Typ nooit zelf een wachtwoord, code of key. Moet R inloggen: open de inlogpagina in het browserpaneel, zeg `LOG IN: <site>` en wacht.
+- Typ of bewaar nooit zelf een wachtwoord, code of key.
+- Houd het inlogwerk van R klein en bundel inlogvragen. Is een login nodig: zet de inlogpagina klaar in het browserpaneel, zeg `LOG IN: <site>`, stuur 1 pushmelding en werk intussen door aan iets anders.
 - Geen keys, tokens of wachtwoorden in de chat, in commits of in PR's.
 
 ### Wat zelfstandig mag
 - Lezen, analyseren, code schrijven, tests draaien en PR's openen.
-- Niet-zichtbare fixes in de storefront: squash-mergen na groene CI, daarna live controleren (smoke NL en BE).
-- Zichtbare wijzigingen: eerst een demo in het browserpaneel, mergen pas na "ja" van R.
-- `rc-medusa`: mergen alleen na "ja" van R; R redeployt zelf.
+- Storefront-PR's, ook zichtbare: zelf squash-mergen na groene CI. Daarna de vaste controles op live: smoke op elk adres, checkout tot de betaalstap, redirects, SEO en feeds. Laat een zichtbare wijziging in het paneel zien.
+- Volgorde van het werk: de Masterplanning en `docs/LIVEGANG.md`.
+
+### Alleen vragen bij
+- `rc-medusa` (mergen en redeploy), Coolify, DNS en server, juridisch, prijzen, voorraad en productdata, alles met kosten, nieuwe accounts. Verder zelf beslissen.
 
 ### Externe wijzigingen: AKKOORDLIJST
 - Wijzigingen buiten de code (Coolify, DNS, Mollie, Resend, ChannelDock, Merchant Center, Ads, Analytics, Search Console, Bing; iets verwijderen, uitzetten of een budget) voer je niet zelf uit.
@@ -38,7 +41,7 @@ Vaste werkwijze voor elke sessie in deze repo. Renard (R) is de eigenaar; hij be
 - Onderzoek naar andere sites is alleen lezen, op een rustig tempo: niets aanmaken, invullen of bestellen, en geen teksten letterlijk overnemen.
 
 ### Browserpaneel
-- Houd alleen de tabs van de huidige stap open; sluit de rest. Ruim previews en tijdelijke env-bestanden op als de stap klaar is.
+- Toon altijd de tab waar je op dat moment aan werkt, zodat R kan meekijken. Sluit zelf alle tabs die niet meer nodig zijn, behalve een tab waar R nog iets moet doen. Ruim previews en tijdelijke env-bestanden op als de stap klaar is.
 
 ### Doorwerken en context (25-12-2026)
 - Niet stoppen bij 70% context: automatisch comprimeren doet zijn werk, werk gewoon door.
@@ -49,4 +52,4 @@ Vaste werkwijze voor elke sessie in deze repo. Renard (R) is de eigenaar; hij be
 - Kort, gewoon Nederlands. Zeg wat gedaan is, wat gecontroleerd is en wat niet.
 - Onderaan elk bericht de stand: `BEZIG` of `KLAAR/WACHT`.
 - Sluit een ronde af met de AKKOORDLIJST (als er punten zijn) en daaronder `RAPPORT VOOR REGIE` van maximaal 8 regels: Gedaan, Gecontroleerd, Niet gecontroleerd, Afwijkingen/risico, Open vraag voor Renard, Volgende stap.
-- Stop alleen bij `LOG IN`, `VERKEERD ACCOUNT` of een beslissing die echt van R is.
+- Stop alleen bij `VERKEERD ACCOUNT` of een beslissing uit "Alleen vragen bij", en pas als er geen ander werk meer is.

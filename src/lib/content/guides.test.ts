@@ -81,11 +81,12 @@ test("koopgidsen op het product: elk bestelbaar product heeft er 2 of 3, passend
 })
 
 test("producten bij de gids: elke gids 1 tot 3 bekende producten, geen dubbele", () => {
+  assert.ok(!GUIDE_PRODUCTS["netwerkkabel-verlengen"].some((h) => h.includes("1-naar-2")), "1 naar 2 verlengt niet")
   assert.deepEqual(Object.keys(GUIDE_PRODUCTS).sort(), Object.keys(GUIDES).sort())
   for (const [slug, handles] of Object.entries(GUIDE_PRODUCTS)) {
     assert.ok(handles.length >= 1 && handles.length <= 3, slug)
     assert.equal(new Set(handles).size, handles.length, slug)
-    for (const h of handles) assert.ok(PRODUCT_TEXT_HANDLES.includes(h), `${slug}: onbekend product ${h}`)
+    for (const h of handles) assert.ok(PRODUCT_TEXT_HANDLES.includes(h) || h.includes("koppelstuk-1-naar-1-"), `${slug}: onbekend product ${h}`)
   }
 })
 

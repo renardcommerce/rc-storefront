@@ -1,4 +1,7 @@
 import { validGtin } from "./product-jsonld"
+import { localProductText } from "../content/local"
+import { localCategory, omschrijvingPast, ownProduct, titelPast } from "../i18n/catalog"
+import { countryOf, langOf, type Lang } from "../i18n/markets"
 import { LEVERING } from "../util/levering"
 
 // Productfeed voor Google Merchant Center (gratis vermeldingen), RSS 2.0 met g:-namespace.
@@ -14,10 +17,12 @@ import { LEVERING } from "../util/levering"
 // - Zonder geldige GTIN, prijs of foto komt een item er niet in (liever weglaten dan
 //   afgekeurd), en het staat in `skipped` voor de log.
 
-/** Bestandsnaam in de URL -> landcode. Andere namen geven een 404. */
+/** Bestandsnaam in de URL -> adres van de markt (/nl, /be, /fr). Andere namen geven een 404. */
 export const GOOGLE_FEED_FILES: Record<string, string> = {
   "google-nl.xml": "nl",
   "google-be.xml": "be",
+  // België in het Frans: zelfde product-ID's, prijzen en voorraad als google-be.xml. Zie docs/seo/feed-be-frans.md.
+  "google-be-fr.xml": "fr",
 }
 
 export const FEED_BRAND = "RC Choice"
@@ -194,8 +199,8 @@ const HIGHLIGHTS_MAX = 6
  * de omschrijving. Google: 2 tot 100 stuks, elk max 150 tekens; aanbevolen 4 tot 6.
  * Minder dan 2 bruikbare punten = geen kenmerken.
  */
-export function productHighlights(html: string | null | undefined): string[] {
-  const m = (html || "").match(/Belangrijkste voordelen[\s\S]*?<ul[^>]*>([\s\S]*?)<\/ul>/i)
+export function productHighlights(html: string | null | undefined, kop = "Belangrijkste voordelen"): string[] {
+  const m = (html || "").match(new RegExp(`${kop}[\\s\\S]*?<ul[^>]*>([\\s\\S]*?)</ul>`, "i"))
   if (!m) return []
   const list = [...m[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
     .map((li) => plainText(li[1], 1000))
@@ -233,17 +238,56 @@ export function titleSpecs(title: string | null | undefined): FeedSpec[] {
   return specs
 }
 
-const SPEC_SECTION = "Specificaties"
+/** Vaste woorden per taal; de kop is die uit onze eigen omschrijvingen. */
+const WOORDEN: Partial<Record<Lang, { specs: string; voordelen: string; kleur: string }>> = {
+  nl: { specs: "Specificaties", voordelen: "Belangrijkste voordelen", kleur: "Kleur" },
+  fr: { specs: "Spécifications", voordelen: "Points forts", kleur: "Couleur" },
+}
 
-const detailTag = (spec: FeedSpec) =>
+const detailTag = (spec: FeedSpec, section: string) =>
   "      <g:product_detail>\n" +
-  `        <g:section_name>${xmlEscape(SPEC_SECTION)}</g:section_name>\n` +
+  `        <g:section_name>${xmlEscape(section)}</g:section_name>\n` +
   `        <g:attribute_name>${xmlEscape(spec.name)}</g:attribute_name>\n` +
   `        <g:attribute_value>${xmlEscape(spec.value)}</g:attribute_value>\n` +
   "      </g:product_detail>\n"
 
 const tag = (name: string, value: string | null | undefined) =>
   value ? `      <g:${name}>${xmlEscape(value)}</g:${name}>\n` : ""
+
+/** Google krijgt gewone spaties; op de site staan vaste spaties voor Franse leestekens. */
+const gewoneSpaties = (s: string) => s.replace(/[\u00a0\u202f]/g, " ")
+
+/**
+ * Teksten van een product in de taal van de feed. null: geen eigen vertaling die nog klopt; dan hoort het
+ * product niet in deze feed, want Google eist feed en pagina in dezelfde taal.
+ */
+function feedTexts(p: FeedProduct, all: FeedCategory[], lang: Lang) {
+  const woorden = WOORDEN[lang]
+  if (!woorden) return null
+  if (lang === "nl") {
+    const specs = titleSpecs(p.title)
+    return {
+      title: p.title ?? "",
+      description: plainText(p.description),
+      productType: categoryPath(p.categories ?? [], all),
+      highlights: productHighlights(p.description),
+      specs,
+      woorden,
+    }
+  }
+  const own = ownProduct(p.handle, lang)
+  const specs = localProductText(p.handle, lang)?.specs
+  if (!own?.title || !own.description || !specs) return null
+  if (!titelPast(p.title, own.title) || !omschrijvingPast(p.handle, p.description)) return null
+  return {
+    title: gewoneSpaties(own.title),
+    description: plainText(gewoneSpaties(own.description)),
+    productType: categoryPath((p.categories ?? []).map((c) => localCategory(c, lang)), all.map((c) => localCategory(c, lang))),
+    highlights: productHighlights(gewoneSpaties(own.description), woorden.voordelen),
+    specs: specs.map((s) => ({ name: gewoneSpaties(s.label), value: gewoneSpaties(s.value) })),
+    woorden,
+  }
+}
 
 /** De feed als XML, plus hoeveel items erin staan en wat er (met reden) niet in staat. */
 export function buildGoogleFeed(input: {
@@ -254,6 +298,8 @@ export function buildGoogleFeed(input: {
 }): { xml: string; items: number; skipped: FeedSkip[] } {
   const base = input.base.replace(/\/$/, "")
   const cc = input.countryCode.toLowerCase()
+  const lang = langOf(cc)
+  const naam = lang === "nl" ? cc.toUpperCase() : `${countryOf(cc).toUpperCase()}, ${lang}`
   const skipped: FeedSkip[] = []
   const seenIds = new Set<string>()
   let body = ""
@@ -264,13 +310,10 @@ export function buildGoogleFeed(input: {
     const variants = p.variants ?? []
     const images = (p.images ?? []).map((i) => i.url).filter((u): u is string => !!u)
     if (!images.length && p.thumbnail) images.push(p.thumbnail)
-    const productType = categoryPath(p.categories ?? [], input.categories)
-    const description = plainText(p.description)
+    const texts = feedTexts(p, input.categories ?? [], lang)
     const handles = (p.categories ?? []).map((c) => c.handle).filter((h): h is string => !!h)
     const googleCategory = googleCategoryId(handles, p.title ?? "")
-    const highlights = productHighlights(p.description)
-    const specs = titleSpecs(p.title)
-    const color = specs.find((s) => s.name === "Kleur")?.value
+    const color = texts?.specs.find((s) => s.name === texts.woorden.kleur)?.value
 
     for (const v of variants) {
       const id = (v.sku || v.id || "").trim()
@@ -293,22 +336,24 @@ export function buildGoogleFeed(input: {
               ? "geen foto"
               : !p.title
                 ? "geen titel"
-                : null
-      if (reason) {
-        skipped.push({ id, reason })
+                : !texts
+                  ? `geen kloppende vertaling (${lang})`
+                  : null
+      if (reason || !texts) {
+        skipped.push({ id, reason: reason ?? "" })
         continue
       }
       seenIds.add(id)
 
       const variantTitle =
         variants.length > 1 && v.title && !/^default/i.test(v.title) ? ` - ${v.title}` : ""
-      const title = cut(`${p.title}${variantTitle}`.replace(/\s+/g, " ").trim(), TITLE_MAX)
+      const title = cut(`${texts.title}${variantTitle}`.replace(/\s+/g, " ").trim(), TITLE_MAX)
 
       body +=
         "    <item>\n" +
         tag("id", id) +
         tag("title", title) +
-        tag("description", description || title) +
+        tag("description", texts.description || title) +
         tag("link", `${base}/${cc}/products/${p.handle}`) +
         tag("image_link", images[0]) +
         images
@@ -323,10 +368,10 @@ export function buildGoogleFeed(input: {
         tag("min_handling_time", String(LEVERING.verwerking.min)) +
         tag("max_handling_time", String(LEVERING.verwerking.max)) +
         tag("google_product_category", String(googleCategory)) +
-        tag("product_type", productType) +
+        tag("product_type", texts.productType) +
         tag("color", color) +
-        highlights.map((h) => tag("product_highlight", h)).join("") +
-        specs.map(detailTag).join("") +
+        texts.highlights.map((h) => tag("product_highlight", h)).join("") +
+        texts.specs.map((s) => detailTag(s, texts.woorden.specs)).join("") +
         (variants.length > 1 ? tag("item_group_id", p.id) : "") +
         "    </item>\n"
       items++
@@ -337,9 +382,9 @@ export function buildGoogleFeed(input: {
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
     '<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">\n' +
     "  <channel>\n" +
-    `    <title>${xmlEscape(`${FEED_BRAND} (${cc.toUpperCase()})`)}</title>\n` +
+    `    <title>${xmlEscape(`${FEED_BRAND} (${naam})`)}</title>\n` +
     `    <link>${xmlEscape(`${base}/${cc}`)}</link>\n` +
-    `    <description>${xmlEscape(`Productfeed ${FEED_BRAND} voor Google Merchant Center, land ${cc.toUpperCase()}`)}</description>\n` +
+    `    <description>${xmlEscape(`Productfeed ${FEED_BRAND} voor Google Merchant Center, land ${naam}`)}</description>\n` +
     body +
     "  </channel>\n" +
     "</rss>\n"
