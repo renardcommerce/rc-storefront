@@ -3,6 +3,7 @@
 //   node scripts/deploy-watch.mjs                     # 1 minuut meten
 //   node scripts/deploy-watch.mjs --sec 600 --wissel  # wachten op de wissel, stopt 20 s erna
 // Exitcode 1 = minstens één verzoek gaf een 5xx of geen antwoord.
+// Exitcode 2 = alleen fouten van de eigen verbinding (bijvoorbeeld een VPN die opnieuw verbindt): meet opnieuw.
 // Een 503 "stopping" op /api/health telt niet mee: zo meldt de oude container zich bewust af (src/lib/util/drain.ts).
 
 const arg = (naam, std) => {
@@ -17,6 +18,9 @@ const PADEN = ["/api/health", "/nl", "/api/health", "/be"]
 
 const start = Date.now()
 const fouten = []
+const eigen = []
+// Deze codes geeft de eigen computer af: het verzoek is nooit verstuurd.
+const EIGEN = ["EACCES", "ENETUNREACH", "ENETDOWN"]
 const bezig = new Set()
 let n = 0
 let afgemeld = 0
@@ -42,7 +46,8 @@ async function meet(pad) {
       if (jongsteStart === Infinity || gestart > jongsteStart + 5000) jongsteStart = gestart
     }
   } catch (e) {
-    fouten.push(`${t.toISOString()} ${pad} ${e.cause?.code ?? e.name}`)
+    const code = e.cause?.code ?? e.name
+    ;(EIGEN.includes(code) ? eigen : fouten).push(`${t.toISOString()} ${pad} ${code}`)
   }
 }
 
@@ -58,5 +63,6 @@ await Promise.all(bezig)
 for (const f of fouten) console.log(`❌ ${f}`)
 if (afgemeld) console.log(`ℹ️ ${afgemeld} × health "stopping" van de oude container (hoort zo)`)
 if (WISSEL && !gewisseld) console.log("⚠️ Geen wissel van container gezien in deze tijd")
+if (eigen.length) console.log(`⚠️ ${eigen.length} × eigen verbinding weg (${eigen[0]} t/m ${eigen[eigen.length - 1]}): in die tijd is niets gemeten`)
 console.log(`${fouten.length ? "❌" : "✅"} ${n} verzoeken in ${Math.round((Date.now() - start) / 1000)} s, ${fouten.length} fout`)
-process.exit(fouten.length ? 1 : 0)
+process.exit(fouten.length ? 1 : eigen.length ? 2 : 0)

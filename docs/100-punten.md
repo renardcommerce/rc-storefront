@@ -6,7 +6,7 @@ Stand 26-12-2026. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8,
 - 🔧 kan C zelf oplossen.
 - ⏳ wacht op R.
 
-**Score: 39 van de 44 punten bewezen goed (89 van de 100). De andere 5 wachten op R, een echte order of een ander:** 5, 7, 18, 30 en 32. C kan daar zelf niets meer aan doen. Elk punt telt even zwaar.
+**Score: 40 van de 44 punten bewezen goed (91 van de 100). De andere 4 wachten op R, een echte order of een ander:** 5, 7, 18 en 32. C kan daar zelf niets meer aan doen. Elk punt telt even zwaar.
 
 ## Winkel en product
 | # | Punt | Stand | Bewijs of wat er nog moet |
@@ -48,7 +48,7 @@ Stand 26-12-2026. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8,
 | 27 | Oververkoop onmogelijk | ✅ E | Medusa weigert boven de voorraad; de voorraadsync met ChannelDock staat uit |
 | 28 | Back-ups en terugzetten | ✅ E | Dagelijks, ook extern; terugzettest 24-12 |
 | 29 | Uitrol zonder fouten | ✅ V | #176: 337 verzoeken, 0 fout |
-| 30 | Bewaking start vanzelf | ⏳ | Token en geplande taak staan klaar in Coolify. Wacht op één Redeploy van `rc-assets`, anders kent de container de token niet |
+| 30 | Bewaking start vanzelf | ✅ V | Sinds 26-12 elke 15 minuten via een geplande taak in Coolify: op 25-12 om 18:45:04 en 19:00:08 UTC vanzelf gestart en groen |
 | 31 | Foutlogging | ✅ V | #189: eigen telling zonder externe dienst, met een GitHub-issue als alarm. Vond op de eerste dag een echte fout. Zie `foutlogging.md` |
 | 32 | Dashboard en facturatie | ⏳ | Domein van Codex |
 
