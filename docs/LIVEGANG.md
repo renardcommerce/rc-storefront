@@ -252,6 +252,16 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Tweestapsverificatie admin live (rc-medusa #44, `affdbe3`).** Vooraf lokaal getest met Postgres 16 en Redis: koppelen, inloggen met code, herstelcode, sessie stopt na 10 uur. Zonder sleutel blijven shop, API en admin werken; alleen koppelen kan dan niet. Back-up vooraf: 25-12 11:20:22 UTC, 765 KB, ook op S3. Bij de wissel 471 verzoeken, 0 fouten. Daarna groen: health, admin-loginpagina, smoke NL en BE, feed, redirects, checkout in de browser tot de betaalstap.
   - R heeft zijn telefoon gekoppeld en getest: de admin vraagt om een code. `AUTH_MFA_ENCRYPTION_KEY` in Coolify nooit wijzigen of weghalen: dan werken app-codes niet meer, alleen nog herstelcodes. Nieuwe admingebruikers koppelen zelf hun telefoon (Settings > Profile).
   - **Bewaking:** `.github/workflows/bewaking.yml` draait elke 15 minuten de smoke voor NL en BE. Gaat het twee keer achter elkaar fout, dan opent GitHub een issue met label `bewaking` (R krijgt mail); is het weer goed, dan sluit het vanzelf. Eén winkelwagen per land per dag. Testen: Actions > Bewaking > Run workflow > Proefalarm. GitHub zet geplande taken uit na 60 dagen zonder activiteit in de repo. Winkelwagen en checkout worden pas bewaakt als het Actions-secret `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` bestaat (R zet dat).
+  - Voor de bewaking zijn **Issues** aangezet op de repo (stonden uit).
+- Elfde ronde 25-12 (zelfstandige ronde, blokken A t/m E):
+  - **Strengere CSP (#165):** inline scripts werken alleen nog met een nonce per verzoek of een vaste hash. Live getest: 16 paginasoorten, cookiebanner, Google Analytics (paginaweergave verstuurd) en checkout tot de betaalstap. Uitzetten: `SECURITY_HEADERS=off` + Redeploy, of #165 terugdraaien. De advertentiepixel van Google mag alleen op google.com, .nl en .be; vanuit een ander land geeft dat een onschuldige melding in de browserconsole.
+  - **Pakketten:** storefront bijgewerkt (#166). Voor rc-medusa staat **#45** klaar (alleen de lockfile, tests groen); die vervangt de losse Dependabot-PR's daar. Wacht op "ja" van R.
+  - **SEO (#167):** koopgidsen 13 t/m 16 live, Audio & Video heeft tekst en vragen: alle 9 categorieën met bestelbare producten zijn nu klaar. "Meer uit de kennisbank" toont de 6 best passende gidsen. Sitemap: 96 adressen.
+  - **Merchant Center:** het rechthoekige logo was afgekeurd omdat de tekst op kleine schermen niet leesbaar is. Vervangen door dezelfde vos zonder tekst (1000 × 500); staat op "Wordt beoordeeld", 5 tot 7 werkdagen. Het vierkante logo is goedgekeurd.
+  - **Search Console:** sitemap opnieuw ingediend, indexering aangevraagd voor gids 13 t/m 16 (NL); gids 7, 11 en 12 staan al in Google. 56 pagina's geïndexeerd (21-12: 30). Google ziet `/be` als kopie van `/nl` en toont er één: dat hoort bij gelijke tekst, geen fout. Geen nieuwe validaties gestart: de 404's lopen al, de andere redenen zijn geen fouten van ons.
+  - **Talen:** go-live-checklist per taal in `docs/i18n.md`; naleesbestanden via `scripts/nalezen.mjs`.
+  - **Bouwen zonder Nixpacks:** onderzoek en plan in `docs/deploy/bouwen-zonder-nixpacks.md`. Advies: eigen Dockerfile, geen Railpack. Niets omgezet.
+  - Bij de drie deploys van deze ronde 1.538 verzoeken, 0 fouten.
 
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
@@ -259,14 +269,16 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Punt | Wie | Wanneer |
 |---|---|---|
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
-| 2FA aanzetten bij de diensten waar het nog uit staat (`docs/2fa-klikpaden.md`) | R, met telefoon | open, eerst Coolify |
-| Indexering van gids 7, 11 en 12 aanvragen in Search Console | R beslist | open |
+| 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
+| Eigen Dockerfile voor de storefront in plaats van Nixpacks (`docs/deploy/bouwen-zonder-nixpacks.md`) | C maakt de PR, omzetten na "ja" van R | eerstvolgende technische klus |
+| rc-medusa #45 (pakketten): back-up, merge, Redeploy, controles | na "ja" van R | open |
+| Actions-secret voor de bewaking van winkelwagen en checkout | R | open |
 | Klantenservice per e-mail ook in het Engels beloven (Frans is al akkoord) | R beslist | open, vóór Engels live gaat |
 | Franse en Engelse teksten laten nalezen, de juridische door een jurist | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
-| Merchant Center: status van de twee Renard Commerce-logo's lezen (geüpload 24-12, "Wordt beoordeeld") | C leest | vanaf 31-12-2026 |
+| Merchant Center: status van het rechthoekige logo lezen (vos zonder tekst, geüpload 25-12) | C leest | vanaf 05-01-2027 |
 | Toegang tot de repo's op GitHub: plan van 24-12 (rapport aan R) | R beslist | open |
 | Klantenservicekanalen in Merchant Center: voorkeursmethode kiezen en op "Doorgaan" klikken (formulier is verder al ingevuld) | R zelf, of C na "ja" met de gekozen voorkeursmethode | open |
 | Bing Webmaster Tools: lezen of de sitemap op 82 URL's staat en of er pagina's geïndexeerd zijn (24-12 niet gelukt: niet ingelogd) | C leest | als R inlogt; op 24-12 besloten: laten staan |
@@ -552,7 +564,7 @@ Code: rc-medusa #23 (volgens de publieke API-docs, voorraad alleen verlagen) en 
 
 ## D. Open punten zonder vaste eigenaar
 
-- Klus na livegang (R, 11-12): Coolify-build van Nixpacks naar Railpack (rc-storefront en rc-medusa). Aanleiding: de deploy van #86 faalde op 10-12 bij het ophalen van het Nixpacks-basisimage (ghcr.io). Eerst op één app, met smoke vóór en na; rollback = buildpack terug op Nixpacks + Redeploy.
+- Coolify-build van rc-storefront weg van Nixpacks (R, 11-12): onderzocht op 25-12, zie `docs/deploy/bouwen-zonder-nixpacks.md`. rc-medusa heeft al een eigen Dockerfile.
 - Melding bij minder dan 10 stuks webshopvoorraad: gebouwd als optie (rc-medusa #23, dagelijks 07:00 UTC mail naar service@). Staat UIT; aanzetten met `LOW_STOCK_ALERT=true` + Redeploy als R dat wil.
 - 152 van de 166 producten zijn niet bestelbaar. Bestelbare producten staan vooraan op home, winkel, zoeken en categorieën (controlescript), en het menu toont alleen categorieën met voorraad (#86). Open: of er een label "niet op voorraad" op de productkaart moet komen (visueel, met akkoord R).
 
