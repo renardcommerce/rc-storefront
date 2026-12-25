@@ -120,14 +120,15 @@ Bronnen: Coolify-docs [back-ups](https://coolify.io/docs/databases/backups), [te
 
 Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account, LOG IN-stops, AKKOORDLIJST, wat zelfstandig mag, vorm van berichten) staan in `CLAUDE.md` in de root van deze repo en gelden voor elke sessie. De secties A t/m N hieronder zijn het logboek per fase.
 
-### Start hier (stand 25-12-2026, nacht)
-1. **Wat draait er:** rc-storefront `main` met #178, en rc-medusa `66065a8` (alleen met de hand). Audit per punt: `docs/100-punten.md` (82 van de 100).
-2. **Talen: "ja" van R (25-12, nacht).** Volgorde: #180 mergen, #181 overzetten op `main` en mergen, daarna smoke voor `nl`, `be`, `fr` en `en`, feeds NL en BE gelijk aan ervoor, SEO-check en Search Console. **Gaat er iets fout: `status` van `fr` en `en` in `src/lib/i18n/markets.ts` terug op `concept` en deployen.** Staat dit punt er nog en geeft `https://rcchoice.nl/fr` status 200, dan zijn de talen live en is alleen de controle nog te doen.
-3. **rc-medusa #49 en #50: "ja" van R (25-12, nacht), C voert uit in Coolify (R logt in):** back-up, mergen, Redeploy, vaste controles, één Franse wachtwoordmail naar R. Terug: Rollback naar `66065a8`; `AUTH_MFA_ENCRYPTION_KEY` laten staan. #49 (browserslist, baseline-browser-mapping, @babel/core; vervangt #46, #47 en #48) en #50 (bestel-, verzend- en wachtwoordmail in het Frans en Engels). Samen mergen, dan één keer back-up en Redeploy door R. #50 mag vóór of na de talen live; zonder `metadata.market` op de bestelling blijft alles Nederlands.
-4. **renardcommerce.nl:** geverifieerd in Search Console, sitemap ingediend. Bing: **Add a site** → Import; R klikt zelf op "Doorgaan" in het Google-scherm. Daarna alleen renardcommerce.nl aanvinken en de sitemap controleren.
-5. **Bewaking:** `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Op 25-12 's nachts nog leeg. Nog leeg op 26-12: R maakt de token, zie "GitHub-token voor de bewaking".
-6. **Bij de eerste echte order:** track & trace en account bekijken, en na verzending de knop "Retour aanmelden".
-7. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE.
+### Start hier (stand 26-12-2026)
+1. **Wat draait er:** rc-storefront `main` met #181 (vier adressen: `/nl`, `/be`, `/fr`, `/en`), en rc-medusa `e6a61d1` (alleen met de hand). Audit per punt: `docs/100-punten.md` (86 van de 100).
+2. **Talen: Frans en Engels live sinds 25-12-2026 16:48 UTC** (#180 en #181). Gecontroleerd: smoke `nl`, `be`, `fr` en `en`, feeds NL en BE byte-voor-byte gelijk aan ervoor, SEO 192 sitemap- en 540 interne adressen, hreflang en canonical op alle 192 adressen met teruglink, 0 fouten. **Terug: `status` van `fr` en `en` in `src/lib/i18n/markets.ts` op `concept` en deployen.** Nulmeting Search Console vlak ervoor: 56 geïndexeerd, 82 niet (17 omleiding, 15 × 404, 24 gevonden, 13 gecrawld, 11 + 1 dubbel, 1 alternatief).
+3. **rc-medusa #49 en #50: live sinds 25-12-2026 16:55 UTC** (`e6a61d1`), door C uitgevoerd in Coolify na "ja" en inloggen van R. Back-up vooraf: 16:47:07 UTC, 792 KB, ook op S3. Tijdens de wissel 238 verzoeken, 0 fout. Winkel-API (166 producten, prijzen, voorraad, 18 categorieën) en feeds exact gelijk aan ervoor; smoke op vier adressen, feed, redirects en SEO groen. Eén Franse wachtwoordmail naar R: bezorgd, tekst en link naar `/fr` kloppen. **Terug:** Rollback naar `66065a8`; `AUTH_MFA_ENCRYPTION_KEY` laten staan.
+4. **renardcommerce.nl:** klaar. Geverifieerd in Search Console en geïmporteerd in Bing; de sitemap (1 pagina) is in beide ingediend, in Bing met status Success.
+5. **Talen nakijken in Search Console vanaf 29-12:** sitemap hoort 192 pagina's te tonen (stond op 25-12 nog op 96) en er horen geen nieuwe redenen bij "niet geïndexeerd" te staan. De live-test van `/fr` op 25-12: "URL is beschikbaar voor Google".
+6. **Bewaking:** loopt sinds #181 ook voor `fr` en `en`; met de hand gestart en groen. `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml --event schedule`. Op 25-12 's nachts nog leeg. Nog leeg op 26-12: R maakt de token, zie "GitHub-token voor de bewaking".
+7. **Bij de eerste echte order:** track & trace en account bekijken, en na verzending de knop "Retour aanmelden".
+8. **Bedrijfssite:** R plakt `docs/rc-web-handoff.md` in de chat RC WEB CODE.
 
 **Taal in de mails (25-12, in #181 en rc-medusa #50):** de shop zet bij het opslaan van het adres `metadata.market` (`nl`, `be`, `fr` of `en`) op de winkelwagen; Medusa kopieert dat naar de bestelling. De wachtwoordaanvraag stuurt hetzelfde veld mee. Retour- en herroepingsmail stuurt de shop zelf, teksten in `src/lib/content/mail-texts.ts`; de andere drie in rc-medusa, `src/modules/resend/mail-texts.ts`. Getest: Nederlandse mails gelijk aan de vorige versie, adresstap in `/fr` en `/nl` zet de juiste waarde. Niet getest: een echte Franse of Engelse mail in een inbox.
 
@@ -323,15 +324,14 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
-| rc-medusa #49 (gebundelde pakketupdates) en #50 (klantmails Frans en Engels) mergen, back-up en Redeploy | R zegt "ja" en klikt | open, geen haast |
+| Franse en Engelse bestel- en verzendmail in een echte inbox bekijken (de wachtwoordmail is gedaan) | bij de eerste order in die taal | open |
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
 | Bewaking start niet vanzelf (25-12: 0 geplande runs). Zie "Start hier", punt 5 | C kijkt, R maakt zo nodig de token | 26-12 |
-| Bing: renardcommerce.nl importeren; in het Google-scherm op "Doorgaan" klikken | R klikt, C maakt af | open |
 | `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
 | Server herstarten (kernel); afstemmen met Codex | R | later |
 | CAT8-kabels heten "UTP"; CAT8 hoort volgens de standaard afgeschermd te zijn. Niets wijzigen, geen contact met de leverancier | R controleert zelf | open |
-| Talen live: #180 en #181. De teksten zijn twee keer door AI nagelezen, niet door een moedertaalspreker of jurist | R beslist | open |
+| Franse en Engelse teksten laten nalezen door een moedertaalspreker, en de juridische pagina's door een jurist. Ze staan live; bij verschil geldt de Nederlandse tekst | R | open |
 | Titels categoriepagina's naar "… kopen \| RC Choice"; eerst de zoekopdrachten van 21-12 t/m 18-01 uitlezen in Search Console | C, na "ja" van R | 18-01-2027 (zie N) |
 | `https://shop.rcchoice.nl` uit `STORE_CORS` en `AUTH_CORS` van rc-medusa halen, daarna Redeploy | R (Coolify) | rond 01-01-2027 |
 | Certificaten van de 8 redirect-hosts: vernieuwing controleren (nu geldig tot 29-01-2027) | C: `node scripts/redirect-check.mjs` | na 30-12-2026 |
@@ -379,6 +379,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | "Oplossing valideren" bij gefixte redenen | ja (24-12) | niet gedaan: geen reden waarbij het kan slagen (zie de controle van 24-12) |
 | Google Ads-campagne (Shopping, € 5 per dag) | nee, eerst alles wat gratis kan | niet gestart |
 | Interne modus / GA4-filter intern verkeer actief maken | nee | filter staat op "Testen" |
+
+**Akkoorden van 25-12, late nacht (R):** talen live (#180, #181): gedaan. rc-medusa #49 en #50 met back-up en redeploy door C: gedaan. Franse wachtwoordmail naar R: gedaan. Bing-import: gedaan. CAT8 "UTP": niets wijzigen, R controleert zelf.
 
 **Akkoorden van 25-12, nacht (R):** #178 mergen na een proefmail: gedaan. renardcommerce.nl verifiëren met sitemap: gedaan in Search Console, Bing half. Sentry: nee. Talen: klaarmaken, nog niet live.
 
