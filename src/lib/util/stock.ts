@@ -33,7 +33,9 @@ export function isStockError(message: unknown): boolean {
   )
 }
 
-export const CART_UPDATE_FAILED = "Dat is niet gelukt. Probeer het opnieuw."
+/** Algemene melding als een actie mislukt; de tekst van de backend (Engels) gaat nooit naar de klant. */
+export const ACTION_FAILED = "Dat is niet gelukt. Probeer het opnieuw."
+export const CART_UPDATE_FAILED = ACTION_FAILED
 
 /**
  * Server actions mogen in productie geen foutmelding naar de browser sturen (Next

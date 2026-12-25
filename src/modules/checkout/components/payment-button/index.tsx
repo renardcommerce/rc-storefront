@@ -1,5 +1,6 @@
 "use client"
 
+import { ACTION_FAILED } from "@lib/util/stock"
 import { useT } from "@lib/i18n/use-t"
 import { isManual, isMollie, isStripeLike } from "@lib/constants"
 import { initiatePaymentSession, placeOrder } from "@lib/data/cart"
@@ -76,8 +77,8 @@ const StripePaymentButton = ({
 
   const onPaymentCompleted = async () => {
     await placeOrder()
-      .catch((err) => {
-        setErrorMessage(err.message)
+      .catch(() => {
+        setErrorMessage(ACTION_FAILED)
       })
       .finally(() => {
         setSubmitting(false)
@@ -135,7 +136,7 @@ const StripePaymentButton = ({
             onPaymentCompleted()
           }
 
-          setErrorMessage(error.message || null)
+          setErrorMessage(ACTION_FAILED)
           return
         }
 
@@ -242,8 +243,8 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
 
   const onPaymentCompleted = async () => {
     await placeOrder()
-      .catch((err) => {
-        setErrorMessage(err.message)
+      .catch(() => {
+        setErrorMessage(ACTION_FAILED)
       })
       .finally(() => {
         setSubmitting(false)

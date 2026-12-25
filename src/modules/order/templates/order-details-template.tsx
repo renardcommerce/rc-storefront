@@ -3,6 +3,7 @@
 import { useT } from "@lib/i18n/use-t"
 import { XMark } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
+import type { Tracking } from "@lib/util/tracking"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Help from "@modules/order/components/help"
 import Items from "@modules/order/components/items"
@@ -16,11 +17,13 @@ type OrderDetailsTemplateProps = {
   order: HttpTypes.StoreOrder
   /** true als de bestelling bezorgd is en het retourvenster nog open staat */
   returnEligible?: boolean
+  tracking?: Tracking[]
 }
 
 const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
   order,
   returnEligible = false,
+  tracking = [],
 }) => {
   const t = useT()
   return (
@@ -39,7 +42,7 @@ const OrderDetailsTemplate: React.FC<OrderDetailsTemplateProps> = ({
         className="flex flex-col gap-4 h-full bg-white w-full"
         data-testid="order-details-container"
       >
-        <OrderDetails order={order} showStatus />
+        <OrderDetails order={order} showStatus tracking={tracking} />
         {order.status !== "canceled" && (
           <div className="flex flex-col gap-3 small:flex-row small:flex-wrap">
             {/* Ontbindingsknop (herroepingsrecht): altijd zichtbaar, de 14 dagen

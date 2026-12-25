@@ -1,14 +1,16 @@
 import T, { Known, OrderDate } from "@modules/i18n/t"
 import { HttpTypes } from "@medusajs/types"
 import { formatStatus, orderStatusLabel } from "@lib/util/order-status"
+import type { Tracking } from "@lib/util/tracking"
 import { Text } from "@medusajs/ui"
 
 type OrderDetailsProps = {
   order: HttpTypes.StoreOrder
   showStatus?: boolean
+  tracking?: Tracking[]
 }
 
-const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
+const OrderDetails = ({ order, showStatus, tracking = [] }: OrderDetailsProps) => {
   return (
     <div>
       <Text>
@@ -52,6 +54,28 @@ const OrderDetails = ({ order, showStatus }: OrderDetailsProps) => {
           </>
         )}
       </div>
+      {tracking.length > 0 && (
+        <Text className="mt-2" data-testid="order-tracking">
+          <T k="order.tracking" />{" "}
+          {tracking.map((tr, i) => (
+            <span key={tr.number}>
+              {i > 0 && ", "}
+              {tr.url ? (
+                <a
+                  href={tr.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-ink underline underline-offset-4"
+                >
+                  {tr.number}
+                </a>
+              ) : (
+                <span className="font-semibold">{tr.number}</span>
+              )}
+            </span>
+          ))}
+        </Text>
+      )}
     </div>
   )
 }

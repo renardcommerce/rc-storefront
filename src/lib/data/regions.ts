@@ -8,6 +8,7 @@ import { getCacheOptions } from "./cookies"
 
 export const listRegions = async () => {
   const next = {
+    revalidate: 300,
     ...(await getCacheOptions("regions")),
   }
 
@@ -23,6 +24,7 @@ export const listRegions = async () => {
 
 export const retrieveRegion = async (id: string) => {
   const next = {
+    revalidate: 300,
     ...(await getCacheOptions(["regions", id].join("-"))),
   }
 
@@ -36,33 +38,18 @@ export const retrieveRegion = async (id: string) => {
     .catch(medusaError)
 }
 
-const regionMap = new Map<string, HttpTypes.StoreRegion>()
-
 export const getRegion = async (marketCode: string) => {
   // /fr en /en hebben geen eigen land in Medusa: ze horen bij een bestaand land.
   const countryCode = countryOf(marketCode)
   try {
-    if (regionMap.has(countryCode)) {
-      return regionMap.get(countryCode)
-    }
-
+    // Geen eigen geheugen ernaast: dan zou een gewijzigde regio pas na een herstart zichtbaar zijn.
     const regions = await listRegions()
 
     if (!regions) {
       return null
     }
 
-    regions.forEach((region) => {
-      region.countries?.forEach((c) => {
-        regionMap.set(c?.iso_2 ?? "", region)
-      })
-    })
-
-    const region = countryCode
-      ? regionMap.get(countryCode)
-      : regionMap.get("us")
-
-    return region
+    return regions.find((region) => region.countries?.some((c) => c?.iso_2 === countryCode))
   } catch (e: any) {
     return null
   }

@@ -17,6 +17,7 @@ export const retrieveVariant = async (
   }
 
   const next = {
+    revalidate: 300,
     ...(await getCacheOptions("variants")),
   }
 

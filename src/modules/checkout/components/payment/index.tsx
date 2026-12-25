@@ -1,5 +1,6 @@
 "use client"
 
+import { ACTION_FAILED } from "@lib/util/stock"
 import { useT } from "@lib/i18n/use-t"
 import { RadioGroup } from "@headlessui/react"
 import { isMollie, isStripeLike, paymentInfoMap } from "@lib/constants"
@@ -113,8 +114,8 @@ const Payment = ({
           }
         )
       }
-    } catch (err: any) {
-      setError(err.message)
+    } catch {
+      setError(ACTION_FAILED)
     } finally {
       setIsLoading(false)
     }

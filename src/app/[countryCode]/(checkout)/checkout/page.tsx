@@ -6,7 +6,7 @@ import PaymentWrapper from "@modules/checkout/components/payment-wrapper"
 import CheckoutForm from "@modules/checkout/templates/checkout-form"
 import CheckoutSummary from "@modules/checkout/templates/checkout-summary"
 import { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { redirect } from "next/navigation"
 
 export async function generateMetadata(props: {
   params: Promise<{ countryCode: string }>
@@ -20,12 +20,14 @@ export async function generateMetadata(props: {
 export default async function Checkout(props: {
   params: Promise<{ countryCode: string }>
 }) {
-  setMarket((await props.params).countryCode)
+  const { countryCode } = await props.params
+  setMarket(countryCode)
   const t = getT()
   const cart = await retrieveCart()
 
-  if (!cart) {
-    return notFound()
+  // Geen of een lege winkelwagen (oude link, al besteld): daar staat de uitleg en de knop naar de winkel.
+  if (!cart?.items?.length) {
+    redirect(`/${countryCode}/cart`)
   }
 
   const customer = await retrieveCustomer()

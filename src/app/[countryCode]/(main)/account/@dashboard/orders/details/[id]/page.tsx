@@ -1,6 +1,6 @@
 import { setMarket } from "@lib/i18n/server"
 import { translatorFor } from "@lib/i18n"
-import { retrieveOrder } from "@lib/data/orders"
+import { retrieveOrder, retrieveOrderTracking } from "@lib/data/orders"
 import { retrieveReturnOrder } from "@lib/data/returns"
 import OrderDetailsTemplate from "@modules/order/templates/order-details-template"
 import { Metadata } from "next"
@@ -34,9 +34,12 @@ export default async function OrderDetailPage(props: Props) {
     notFound()
   }
 
-  const returnEligible = await retrieveReturnOrder(params.id)
-    .then((r) => !!r?.eligible)
-    .catch(() => false)
+  const [returnEligible, tracking] = await Promise.all([
+    retrieveReturnOrder(params.id)
+      .then((r) => !!r?.eligible)
+      .catch(() => false),
+    retrieveOrderTracking(params.id),
+  ])
 
-  return <OrderDetailsTemplate order={order} returnEligible={returnEligible} />
+  return <OrderDetailsTemplate order={order} returnEligible={returnEligible} tracking={tracking} />
 }

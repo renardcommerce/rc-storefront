@@ -1,5 +1,6 @@
 "use server"
 
+import { ACTION_FAILED } from "@lib/util/stock"
 import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
 import { backendErrorLogLine, isUsableCart } from "@lib/util/cart-state"
@@ -221,7 +222,8 @@ export const addCustomerAddress = async (
       return { success: true, error: null }
     })
     .catch((err) => {
-      return { success: false, error: err.toString() }
+      console.error("adres:", err?.message)
+      return { success: false, error: ACTION_FAILED }
     })
 }
 
@@ -240,7 +242,8 @@ export const deleteCustomerAddress = async (
       return { success: true, error: null }
     })
     .catch((err) => {
-      return { success: false, error: err.toString() }
+      console.error("adres:", err?.message)
+      return { success: false, error: ACTION_FAILED }
     })
 }
 
@@ -285,6 +288,7 @@ export const updateCustomerAddress = async (
       return { success: true, error: null }
     })
     .catch((err) => {
-      return { success: false, error: err.toString() }
+      console.error("adres:", err?.message)
+      return { success: false, error: ACTION_FAILED }
     })
 }

@@ -1,5 +1,6 @@
 "use client"
 
+import { ACTION_FAILED } from "@lib/util/stock"
 import { useT } from "@lib/i18n/use-t"
 import React, { useEffect, useActionState } from "react";
 
@@ -18,7 +19,7 @@ const ProfileName: React.FC<MyInformationProps> = ({ customer }) => {
   const [successState, setSuccessState] = React.useState(false)
 
   const updateCustomerName = async (
-    _currentState: Record<string, unknown>,
+    _currentState: { success: boolean; error?: string },
     formData: FormData
   ) => {
     const customer = {
@@ -28,14 +29,13 @@ const ProfileName: React.FC<MyInformationProps> = ({ customer }) => {
 
     try {
       await updateCustomer(customer)
-      return { success: true, error: null }
-    } catch (error: any) {
-      return { success: false, error: error.toString() }
+      return { success: true }
+    } catch {
+      return { success: false, error: ACTION_FAILED }
     }
   }
 
   const [state, formAction] = useActionState(updateCustomerName, {
-    error: false,
     success: false,
   })
 
