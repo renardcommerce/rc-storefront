@@ -10,6 +10,7 @@ export const CONCEPT_LABEL = "CONCEPT – nog juridisch te controleren"
 export const COMPANY = {
   brand: "RC CHOICE", // handelsnaam webshop
   legalName: "Renard Commerce",
+  website: "https://renardcommerce.com", // bedrijfssite, zonder schuine streep
   email: "service@renardcommerce.com",
   address: "Zuideinde 10-A, 8428 HE Fochteloo, Friesland, Nederland",
   kvk: "80198961",

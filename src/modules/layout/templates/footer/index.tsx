@@ -118,7 +118,15 @@ export default async function Footer() {
         <div className="flex w-full flex-col gap-1 border-t border-line py-6 text-[0.75rem] text-muted">
           <p>
             © {new Date().getFullYear()}{" "}
-            <T k="footer.legal" vars={{ bedrijf: COMPANY.legalName }} />
+            <T k="footer.brandOf" />{" "}
+            <a
+              href={`${COMPANY.website}/`}
+              className="rounded-field underline underline-offset-4 hover:text-ink focus-visible:outline-none focus-visible:shadow-focus"
+              data-testid="footer-company-link"
+            >
+              {COMPANY.legalName}
+            </a>
+            . <T k="footer.prices" />
           </p>
           {/* Bedrijfsgegevens: enige bron is COMPANY in lib/content/pages.ts */}
           <address className="not-italic" data-testid="footer-company">
