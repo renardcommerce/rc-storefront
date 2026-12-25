@@ -45,6 +45,16 @@ jobs:
           EIGENAAR: ${{ github.repository_owner }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY }}
+      # Fouten die de shop zelf telde (docs/foutlogging.md). Ook als de smoke hierboven faalt.
+      # Bij een proefalarm is de grens 0: dan komt er altijd een (proef)issue.
+      - if: ${{ !cancelled() }}
+        run: bash scripts/fouten-melding.sh
+        env:
+          GRENS: ${{ inputs.proefalarm && '0' || '3' }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EIGENAAR: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       # Eén keer per dag: zijn er producten zonder vertaling? De cache onthoudt dat het vandaag al gedaan is.
       - id: vertaald
         if: ${{ !inputs.proefalarm }}
