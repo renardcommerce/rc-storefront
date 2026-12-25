@@ -30,7 +30,7 @@ Alle 46 zijn goedgekeurd. In 28 dagen kwamen er 2 klikken uit Merchant Center. E
 | Nieuw bestand `google-be-fr.xml`: Franse titel, omschrijving, kenmerken en categorie, links naar `/fr`; zelfde ID's, prijzen en voorraad als `google-be.xml` | C | Klaar: `https://rcchoice.nl/feeds/google-be-fr.xml`, 14 producten |
 | Feedcontrole en dagelijkse bewaking uitbreiden met de Franse feed | C | Klaar: `scripts/feed-check.mjs` controleert `be-fr` standaard mee |
 | Gegevensbron toevoegen: land België, taal Frans, dagelijks ophalen | Na "ja" van R | Nog niet |
-| Nakijken of verzending en retourbeleid voor België ook voor de Franse bron gelden | C leest, R beslist | Nog niet bekeken |
+| Verzending en retourbeleid voor België | C | Gelezen 26-12: "Standaard BE" (2 tot 4 dagen) en het retourbeleid (14 dagen, kosten voor de klant) gelden voor alle producten. Niets extra's nodig |
 | Na een week de goedkeuringen lezen | C | Daarna |
 
 De bestaande feeds blijven ongewijzigd. Een product zonder goede Franse titel of omschrijving hoort niet in de Franse feed; de feed laat het dan vanzelf weg en `scripts/vertaal-check.mjs` meldt het.
