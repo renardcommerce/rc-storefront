@@ -479,4 +479,69 @@ export const EXTRA_CATEGORY_CONTENT: Record<string, CategoryContent> = {
       { label: "Verzending & levering", href: "/content/verzending" },
     ],
   },
+
+  "audio-video": {
+    intro:
+      "Kabels en adapters om je pc of laptop aan te sluiten op een monitor, tv of beamer. Van DisplayPort of Mini DisplayPort naar HDMI of VGA. Plug & play.",
+    sections: [
+      {
+        heading: "Zo vind je de juiste kabel",
+        paragraphs: [
+          "Kijk naar twee aansluitingen: de uitgang van je computer en de ingang van je scherm. De kabel of adapter vormt de brug daartussen.",
+        ],
+        items: [
+          "Je computer heeft DisplayPort en je scherm HDMI: kies DisplayPort naar HDMI.",
+          "Je computer heeft het kleinere Mini DisplayPort en je scherm HDMI: kies Mini DisplayPort naar HDMI.",
+          "Je computer heeft DisplayPort en je oudere monitor of beamer VGA: kies DisplayPort naar VGA.",
+        ],
+      },
+      {
+        heading: "Kabel, adapter of adapterkabel?",
+        items: [
+          "Kabel: loopt in één keer van je computer naar het scherm.",
+          "Adapter: een klein tussenstuk waar je je eigen HDMI-kabel in steekt.",
+          "Adapterkabel: hetzelfde idee, maar met een kort stukje kabel. Dat geeft minder druk op de poort van je laptop.",
+        ],
+      },
+      {
+        heading: "Let op resolutie, hertz en richting",
+        paragraphs: [
+          "Bij elk product staat het hoogste beeld dat het aankan, zoals 4K 30Hz of 4K 60Hz. Je computer en je scherm moeten dat beeld ook ondersteunen.",
+          "De kabels werken in één richting: van de computer naar het scherm. Controleer dus welke kant DisplayPort is en welke kant HDMI of VGA.",
+        ],
+      },
+    ],
+    table: {
+      caption: "Van je computer naar je scherm",
+      head: ["Verbinding", "Beeld tot", "Geluid", "Uitvoering"],
+      rows: [
+        ["DisplayPort naar HDMI", "4K 30Hz, 4K 60Hz, 4K 120Hz of 8K 60Hz", "Ja, als je apparaten dit ondersteunen", "Kabel, adapter of adapterkabel"],
+        ["Mini DisplayPort naar HDMI", "4K 30Hz of 4K 60Hz", "Ja, als je apparaten dit ondersteunen", "Kabel of adapterkabel"],
+        ["DisplayPort naar VGA", "Full HD 60Hz", "Nee", "Adapterkabel"],
+      ],
+    },
+    faq: [
+      {
+        q: "Hoe weet ik of ik DisplayPort of HDMI heb?",
+        a: "Een DisplayPort-stekker heeft één schuine hoek, een HDMI-stekker loopt aan twee kanten schuin toe. Vaak staat de naam ook bij de poort. Mini DisplayPort is een stuk kleiner en bijna vierkant.",
+      },
+      {
+        q: "Krijg ik ook geluid op mijn tv of monitor?",
+        a: "Via HDMI wel, als je computer en je scherm dat ondersteunen. Kies het scherm daarna als geluidsuitgang op je computer. VGA geeft alleen beeld door.",
+      },
+      {
+        q: "Kan ik een oude monitor of beamer met VGA nog gebruiken?",
+        a: "Ja, met een DisplayPort naar VGA-adapterkabel. Die gaat tot Full HD bij 60Hz. Je hebt ook een losse VGA-kabel nodig; die is niet meegeleverd.",
+      },
+      HERTZ_VRAAG,
+      DRIVER_VRAAG,
+      verzendVraag("kabel of adapter"),
+    ],
+    links: [
+      { label: "DisplayPort", href: "/categories/displayport" },
+      { label: "DisplayPort naar HDMI", href: "/categories/displayport-naar-hdmi" },
+      { label: "Mini DisplayPort", href: "/categories/mini-displayport" },
+      { label: "Verzending & levering", href: "/content/verzending" },
+    ],
+  },
 }

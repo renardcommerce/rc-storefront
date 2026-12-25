@@ -537,4 +537,69 @@ export const frCategories: Record<string, CategoryContent> = {
       { label: "Livraison", href: "/content/verzending" },
     ],
   },
+
+  "audio-video": {
+    intro:
+      "Câbles et adaptateurs pour relier votre PC à un moniteur, un téléviseur ou un projecteur. De DisplayPort ou Mini DisplayPort vers HDMI ou VGA.",
+    sections: [
+      {
+        heading: "Comment trouver le bon câble",
+        paragraphs: [
+          "Regardez deux connecteurs : la sortie de votre ordinateur et l'entrée de votre écran. Le câble ou l'adaptateur fait le lien entre les deux.",
+        ],
+        items: [
+          "Votre ordinateur a une sortie DisplayPort et votre écran une entrée HDMI : choisissez DisplayPort vers HDMI.",
+          "Votre ordinateur a le Mini DisplayPort, plus petit, et votre écran le HDMI : choisissez Mini DisplayPort vers HDMI.",
+          "Votre ordinateur a le DisplayPort et votre ancien moniteur ou projecteur le VGA : choisissez DisplayPort vers VGA.",
+        ],
+      },
+      {
+        heading: "Câble, adaptateur ou câble adaptateur ?",
+        items: [
+          "Câble : il va directement de votre ordinateur à l'écran.",
+          "Adaptateur : une petite pièce dans laquelle vous branchez votre propre câble HDMI.",
+          "Câble adaptateur : même principe, mais avec un petit bout de câble. Il exerce moins de pression sur le port de votre ordinateur portable.",
+        ],
+      },
+      {
+        heading: "Résolution, hertz et sens",
+        paragraphs: [
+          "Chaque produit indique la meilleure image qu'il prend en charge, par exemple 4K 30Hz ou 4K 60Hz. Votre ordinateur et votre écran doivent aussi la prendre en charge.",
+          "Les câbles fonctionnent dans un seul sens : de l'ordinateur vers l'écran. Vérifiez donc de quel côté se trouve le DisplayPort et de quel côté le HDMI ou le VGA.",
+        ],
+      },
+    ],
+    table: {
+      caption: "De votre ordinateur à votre écran",
+      head: ["Connexion", "Image jusqu'à", "Son", "Version"],
+      rows: [
+        ["DisplayPort vers HDMI", "4K 30Hz, 4K 60Hz, 4K 120Hz ou 8K 60Hz", "Oui, si vos appareils le prennent en charge", "Câble, adaptateur ou câble adaptateur"],
+        ["Mini DisplayPort vers HDMI", "4K 30Hz ou 4K 60Hz", "Oui, si vos appareils le prennent en charge", "Câble ou câble adaptateur"],
+        ["DisplayPort vers VGA", "Full HD 60Hz", "Non", "Câble adaptateur"],
+      ],
+    },
+    faq: [
+      {
+        q: "Comment savoir si j'ai du DisplayPort ou du HDMI ?",
+        a: "Un connecteur DisplayPort a un seul coin biseauté, un connecteur HDMI se rétrécit des deux côtés. Le nom figure souvent à côté du port. Le Mini DisplayPort est nettement plus petit et presque carré.",
+      },
+      {
+        q: "Aurai-je aussi le son sur mon téléviseur ou moniteur ?",
+        a: "Par HDMI, oui, si votre ordinateur et votre écran le prennent en charge. Choisissez ensuite l'écran comme sortie audio sur votre ordinateur. Le VGA transmet uniquement l'image.",
+      },
+      {
+        q: "Puis-je encore utiliser un ancien moniteur ou projecteur VGA ?",
+        a: "Oui, avec un câble adaptateur DisplayPort vers VGA. Il va jusqu'au Full HD à 60Hz. Il vous faut aussi un câble VGA séparé, qui n'est pas fourni.",
+      },
+      Q_HERTZ,
+      Q_PILOTE,
+      qLivraison("mon câble ou adaptateur"),
+    ],
+    links: [
+      { label: "DisplayPort", href: "/categories/displayport" },
+      { label: "DisplayPort vers HDMI", href: "/categories/displayport-naar-hdmi" },
+      { label: "Mini DisplayPort", href: "/categories/mini-displayport" },
+      { label: "Livraison", href: "/content/verzending" },
+    ],
+  },
 }

@@ -1,6 +1,6 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { GUIDES, guideWordCount, guidesForCategory, guidesForProduct, GUIDE_PRODUCTS, publishedGuideSlugs, relatedGuides } from "./guides"
+import { GUIDES, guideWordCount, guidesForCategory, guidesForProduct, GUIDE_PRODUCTS, publishedGuideSlugs, RELATED_MAX, relatedGuides } from "./guides"
 import { CONTENT_PAGES } from "./pages"
 import { PRODUCT_TEXT_HANDLES } from "./product-texts"
 import { CATEGORY_CONTENT_HANDLES, categoryContent } from "./categories"
@@ -8,7 +8,7 @@ import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 
 test("koopgidsen: vorm en lengte", () => {
   const slugs = Object.keys(GUIDES)
-  assert.equal(slugs.length, 12)
+  assert.equal(slugs.length, 16)
   assert.equal(new Set(Object.values(GUIDES).map((g) => g.title)).size, slugs.length, "dubbele titel")
   assert.equal(new Set(Object.values(GUIDES).map((g) => g.keyword)).size, slugs.length, "dubbel zoekwoord")
   for (const slug of slugs) {
@@ -36,10 +36,10 @@ test("koopgidsen: vorm en lengte", () => {
 
 const GIDS_7 = "laptop-aansluiten-op-tv-of-monitor"
 
-test("koopgidsen: alle 12 gepubliceerd", () => {
-  // Akkoord R 22-12-2026 (gids 1 t/m 6 en 8 t/m 10), 24-12-2026 (gids 7) en 25-12-2026 (11 en 12).
+test("koopgidsen: alle 16 gepubliceerd", () => {
+  // Akkoord R 22-12-2026 (gids 1 t/m 6 en 8 t/m 10), 24-12-2026 (gids 7) en 25-12-2026 (11 t/m 16).
   for (const g of Object.values(GUIDES)) assert.equal(g.concept, false, g.title)
-  assert.equal(publishedGuideSlugs().length, 12)
+  assert.equal(publishedGuideSlugs().length, 16)
   assert.ok(guidesForCategory("displayport-naar-hdmi").some((g) => g.slug === "displayport-naar-hdmi-geen-beeld"))
   assert.ok(guidesForCategory("displayport").some((g) => g.slug === GIDS_7))
 })
@@ -94,7 +94,7 @@ test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepublice
   // uitgangspunt voor deze test: alles op concept; daarna de echte stand terugzetten
   const was = Object.fromEntries(Object.entries(GUIDES).map(([s, g]) => [s, g.concept]))
   for (const g of Object.values(GUIDES)) g.concept = true
-  assert.equal(relatedGuides(first).length, 11)
+  assert.equal(relatedGuides(first).length, 15)
   assert.ok(!relatedGuides(first).some((g) => g.slug === first))
   assert.deepEqual(relatedGuides("bestaat-niet"), [])
   // gepubliceerde gids: geen links naar concepten
@@ -104,13 +104,14 @@ test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepublice
     GUIDES[second].concept = false
     assert.deepEqual(relatedGuides(first).map((g) => g.slug), [second])
     // een concept blijft alles tonen, ook de gepubliceerde
-    assert.equal(relatedGuides(Object.keys(GUIDES)[2]).length, 11)
+    assert.equal(relatedGuides(Object.keys(GUIDES)[2]).length, 15)
   } finally {
     for (const [s, g] of Object.entries(GUIDES)) g.concept = was[s]
   }
-  // echte stand: elke gids toont de 11 andere
-  assert.equal(relatedGuides(first).length, 11)
-  assert.equal(relatedGuides(GIDS_7).length, 11)
+  // echte stand: hooguit 6, de gidsen over hetzelfde onderwerp eerst
+  for (const s of Object.keys(GUIDES)) assert.equal(relatedGuides(s).length, RELATED_MAX, s)
+  assert.ok(relatedGuides(GIDS_7).slice(0, 3).every((x) => GUIDES[x.slug].categories.includes("audio-video")))
+  assert.ok(relatedGuides("cat6-snelheid").slice(0, 2).every((x) => GUIDES[x.slug].categories.includes("cat6")))
 })
 
 test("CAT6-nuance: standaard en eigen opgave staan naast elkaar", () => {
@@ -179,4 +180,18 @@ test("koopgidsen: specificaties gelijk aan de productdata", () => {
   ]) {
     assert.match(g(slug), /één richting|niet andersom|alleen van DisplayPort/, `${slug}: richting ontbreekt`)
   }
+})
+
+test("gids 13 t/m 16: gelijk aan de productdata", () => {
+  // Bron: titels en omschrijvingen in Medusa, 25-12-2026.
+  const g = (slug: string) => JSON.stringify(GUIDES[slug])
+  for (const w of ["geen netwerkswitch", "per 2 stuks", "niet twee apparaten tegelijk", "geen voeding of software"]) {
+    assert.ok(g("netwerkkabel-splitsen").includes(w), `gids 13: "${w}" ontbreekt`)
+  }
+  assert.ok(g("cat6-snelheid").includes(CAT6_10G_STANDAARD) && g("cat6-snelheid").includes(CAT6_10G_ONZE_KABELS))
+  assert.match(g("cat6-snelheid"), /tot 1000 Mbps/)
+  assert.match(g("netwerkkabel-wegwerken"), /CAT6 in het wit, tot 1000 Mbps/)
+  assert.match(g("netwerkkabel-wegwerken"), /bedoeld voor gebruik binnen/)
+  assert.match(g("displayport-naar-hdmi-geen-geluid"), /als beide apparaten dat ondersteunen/)
+  assert.match(g("displayport-naar-hdmi-geen-geluid"), /VGA geeft alleen beeld door/)
 })

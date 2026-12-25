@@ -856,4 +856,218 @@ export const frGuides: Record<string, ContentPage> = {
       },
     ],
   },
+
+  "netwerkkabel-splitsen": {
+    title: "Dédoubler un câble réseau : possible avec un coupleur ?",
+    description:
+      "Deux appareils sur un seul câble Internet ? Un coupleur 1 vers 2 ne crée pas deux connexions. Son utilité réelle, et quand il vous faut un switch.",
+    blocks: [
+      {
+        type: "p",
+        text: "Un seul câble Internet arrive dans la pièce, mais vous voulez y raccorder un téléviseur et une console de jeux. Un répartiteur semble alors logique. Pourtant, un câble réseau ne fonctionne pas comme une multiprise : on ne peut pas simplement partager une connexion en deux.",
+      },
+      { type: "h", text: "La réponse courte" },
+      {
+        type: "p",
+        text: "Un coupleur 1 vers 2 ne permet pas à deux appareils d'utiliser Internet en même temps sur un seul port. Si c'est ce que vous voulez, il vous faut un switch réseau.",
+      },
+      { type: "h", text: "Pourquoi cela ne fonctionne-t-il pas ?" },
+      {
+        type: "p",
+        text: "Un port réseau communique avec un seul appareil à l'autre bout du câble. Un coupleur relie seulement les fils et ne gère pas le trafic. Si vous branchez deux appareils en même temps, ils se gênent et la connexion n'est pas fiable.",
+      },
+      { type: "h", text: "À quoi sert alors un coupleur 1 vers 2 ?" },
+      {
+        type: "p",
+        text: "Il sert à laisser les câbles bien en place. Par exemple, vous avez un ordinateur portable et une console au même endroit, et vous ne les utilisez jamais en même temps avec le câble. Vous n'avez alors plus à vous glisser derrière le meuble. Le coupleur n'a besoin ni d'alimentation ni de logiciel.",
+      },
+      { type: "h", text: "Quelle solution vous convient ?" },
+      {
+        type: "ul",
+        items: [
+          "Votre routeur est proche et a encore un port libre : posez un deuxième câble réseau. C'est la solution la plus simple.",
+          "Vous voulez plusieurs appareils en ligne en même temps sur un seul câble : utilisez un switch réseau.",
+          "Votre câble est trop court : utilisez un coupleur 1 vers 1 et un deuxième câble.",
+          "Vous voulez laisser les câbles en place et n'utilisez qu'un appareil à la fois : un coupleur 1 vers 2 convient.",
+        ],
+      },
+      { type: "h", text: "Comment raccorder un switch" },
+      {
+        type: "ul",
+        items: [
+          "Branchez le câble qui vient de votre routeur sur un port du switch.",
+          "Raccordez chaque appareil à un autre port avec son propre câble réseau.",
+          "Alimentez le switch. Un switch simple pour la maison fonctionne généralement sans réglage.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Les appareils se partagent la vitesse de ce câble unique vers votre routeur. Pour naviguer, regarder des vidéos et jouer à la maison, cela ne pose généralement pas de problème. Nous ne proposons pas de switch ; les câbles réseau pour le raccorder, si.",
+      },
+      { type: "h", text: "À vérifier avant l'achat" },
+      {
+        type: "p",
+        text: "Les coupleurs sont souvent appelés répartiteurs. Ce mot ne dit pas si vous obtenez deux connexions. Lisez donc toujours la description. Chez nous, c'est indiqué : le coupleur 1 vers 2 n'est pas un switch réseau. Il est livré par 2 pièces, en noir.",
+      },
+      { type: "link", text: "Voir les coupleurs", href: "/categories/rj45-koppelstukken" },
+      { type: "link", text: "Voir tous les câbles réseau", href: "/categories/netwerkkabels", variant: "secondary" },
+    ],
+  },
+
+  "cat6-snelheid": {
+    title: "Quelle est la vitesse d'un câble CAT6 ?",
+    description:
+      "Nos câbles CAT6 vont jusqu'à 1000 Mbps. Qu'est-ce que cela donne en pratique, pourquoi obtient-on parfois moins et quand choisir plus rapide ?",
+    blocks: [
+      {
+        type: "p",
+        text: "Nos câbles CAT6 prennent en charge des vitesses jusqu'à 1000 Mbps. C'est la même chose que 1 Gbps. Pour Internet, le streaming, les jeux et le télétravail, c'est largement suffisant dans la plupart des logements.",
+      },
+      { type: "h", text: "Que représentent 1000 Mbps en pratique ?" },
+      {
+        type: "p",
+        text: "Mbps signifie mégabits par seconde. Les fichiers se mesurent en mégaoctets, et un octet compte huit bits. 1000 Mbps correspondent donc en théorie à 125 mégaoctets par seconde. En pratique, c'est un peu moins, car une partie de la liaison sert à gérer le trafic.",
+      },
+      { type: "h", text: "Le CAT6 peut-il aller plus vite ?" },
+      { type: "p", text: CAT6_10G_NORME },
+      { type: "p", text: CAT6_10G_NOS_CABLES },
+      { type: "h", text: "Pourquoi obtient-on parfois moins ?" },
+      {
+        type: "ul",
+        items: [
+          "Votre abonnement Internet est inférieur à 1000 Mbps. Le câble n'accélère pas votre abonnement.",
+          "Un port de votre modem, routeur, switch ou appareil est plus lent. Certains téléviseurs ont par exemple un port jusqu'à 100 Mbps.",
+          "Le serveur depuis lequel vous téléchargez est le frein.",
+          "Un câble plus ancien ou abîmé se trouve quelque part sur le trajet.",
+        ],
+      },
+      { type: "h", text: "Votre liaison reste bloquée à 100 Mbps ?" },
+      {
+        type: "p",
+        text: "Un des maillons ne fonctionne alors pas à pleine vitesse. Un câble réseau contient huit fils. Pour 1 Gbps, ils sont tous nécessaires ; pour 100 Mbps, la moitié suffit. Si un seul fil fait mauvais contact, la liaison passe souvent à la vitesse inférieure. Rebranchez bien les deux connecteurs, puis essayez un autre câble et un autre port.",
+      },
+      { type: "h", text: "Comment vérifier la vitesse" },
+      {
+        type: "p",
+        text: "Dans Windows, ouvrez les paramètres, choisissez réseau et Internet, puis Ethernet. Vous y voyez la vitesse de la liaison entre votre PC et votre routeur. Ce n'est pas la même chose qu'un test de vitesse sur Internet, qui mesure aussi votre abonnement et le reste du trajet.",
+      },
+      { type: "h", text: "Quand choisir un câble plus rapide ?" },
+      {
+        type: "p",
+        text: "Si votre routeur, votre switch et votre PC ont des ports plus rapides que 1 Gbps, notre CAT6 devient le facteur limitant. Choisissez alors le CAT8 : ces câbles vont jusqu'à 40 Gbps, si tout votre matériel le prend en charge. Sans ce matériel, un câble plus rapide ne change rien.",
+      },
+      { type: "link", text: "Voir les câbles CAT6", href: "/categories/cat6" },
+      { type: "link", text: "Voir les câbles CAT8", href: "/categories/cat8", variant: "secondary" },
+    ],
+  },
+
+  "netwerkkabel-wegwerken": {
+    title: "Cacher un câble réseau proprement : comment faire",
+    description:
+      "Un câble Internet dans la pièce sans désordre. Comment choisir le trajet, la longueur et la couleur, et comment éviter d'abîmer le câble.",
+    blocks: [
+      {
+        type: "p",
+        text: "Une connexion filaire, c'est agréable ; un câble au milieu de la pièce, moins. Avec un bon trajet et un câble plat, on le remarque à peine. Voici l'ordre qui marche le mieux : d'abord le trajet, puis la longueur, et seulement ensuite le câble.",
+      },
+      { type: "h", text: "Étape 1 : choisissez le trajet" },
+      {
+        type: "ul",
+        items: [
+          "Suivez les bords de la pièce : le long de la plinthe, derrière les armoires et le meuble TV.",
+          "Faites plutôt un détour que de traverser un passage.",
+          "Gardez les connecteurs accessibles, pour pouvoir changer d'appareil plus tard.",
+        ],
+      },
+      { type: "h", text: "Étape 2 : mesurez et choisissez la longueur" },
+      {
+        type: "p",
+        text: `Mesurez tout le trajet, y compris les angles et la montée jusqu'à l'appareil. Prenez ensuite la première longueur au-dessus. Nos câbles plats existent en ${LONGUEURS}. Un câble tendu tire sur les connecteurs.`,
+      },
+      { type: "h", text: "Étape 3 : choisissez le câble" },
+      {
+        type: "p",
+        text: "Un câble plat est fin et souple et se pose tout contre la plinthe. Pour une plinthe blanche, il existe du CAT6 en blanc, jusqu'à 1000 Mbps. En noir, il y a du CAT6, du CAT7 et du CAT8. Le noir se remarque moins derrière un meuble foncé ou un téléviseur.",
+      },
+      { type: "h", text: "Étape 4 : fixez le câble" },
+      {
+        type: "ul",
+        items: [
+          "Dans une goulotte : c'est le plus soigné, et le câble est aussitôt protégé.",
+          "Avec des attaches adaptées à un câble plat. Ne serrez pas au point de déformer le câble.",
+          "Ne plantez jamais de clou ni d'agrafe à travers le câble.",
+          "Testez la connexion avant de tout fixer.",
+        ],
+      },
+      { type: "h", text: "Que faut-il éviter ?" },
+      {
+        type: "ul",
+        items: [
+          "Les plis marqués. Prenez les angles avec une courbe large.",
+          "Coincer le câble dans une porte ou sous un meuble lourd.",
+          "Poser le câble dehors. Nos câbles réseau sont prévus pour l'intérieur.",
+        ],
+      },
+      { type: "h", text: "Câble trop long ou trop court ?" },
+      {
+        type: "p",
+        text: "S'il vous reste du câble, laissez-le en boucle large derrière une armoire, sans en faire un paquet serré. S'il en manque un peu, ajoutez un deuxième câble avec un coupleur RJ45 1 vers 1. Placez le coupleur à un endroit accessible.",
+      },
+      { type: "link", text: "Voir les câbles réseau plats", href: "/categories/platte-netwerkkabels" },
+      { type: "link", text: "Voir les coupleurs", href: "/categories/rj45-koppelstukken", variant: "secondary" },
+    ],
+  },
+
+  "displayport-naar-hdmi-geen-geluid": {
+    title: "DisplayPort vers HDMI : pas de son ?",
+    description:
+      "Une image, mais pas de son en DisplayPort vers HDMI ? Le plus souvent, le son part vers la mauvaise sortie. Vérifiez ces six points.",
+    blocks: [
+      {
+        type: "p",
+        text: "Votre écran fonctionne, mais vous n'entendez rien. La bonne nouvelle : s'il y a une image, le câble est bien branché. Nos câbles et adaptateurs DisplayPort vers HDMI transmettent aussi le son, si les deux appareils le prennent en charge. Le plus souvent, il s'agit d'un réglage.",
+      },
+      { type: "h", text: "1. Choisissez l'écran comme sortie audio" },
+      {
+        type: "p",
+        text: "C'est souvent la cause. Votre ordinateur envoie encore le son vers ses propres haut-parleurs. Dans Windows, cliquez sur le haut-parleur en bas à droite et ouvrez la liste des sorties. Choisissez le nom de votre téléviseur ou moniteur. Sur un Mac, c'est dans les réglages du système, à la rubrique son.",
+      },
+      { type: "h", text: "2. Votre écran a-t-il des haut-parleurs ?" },
+      {
+        type: "p",
+        text: "Un téléviseur en a presque toujours, un moniteur souvent pas. Consultez le mode d'emploi. Si votre moniteur a seulement une prise casque, branchez-y des enceintes ou un casque.",
+      },
+      { type: "h", text: "3. Le volume est-il bien réglé ?" },
+      {
+        type: "ul",
+        items: [
+          "Augmentez le volume du téléviseur ou du moniteur lui-même.",
+          "Vérifiez que le son n'est pas coupé, sur l'écran et sur l'ordinateur.",
+          "Regardez aussi dans le programme. Un lecteur vidéo ou une application de réunion peut avoir sa propre sortie audio.",
+        ],
+      },
+      { type: "h", text: "4. L'écran n'apparaît pas dans la liste ?" },
+      {
+        type: "p",
+        text: "Débranchez le câble, attendez un instant et rebranchez-le avec l'écran allumé. Redémarrez ensuite l'ordinateur. Si l'écran n'apparaît toujours pas parmi les sorties audio, mettez à jour le logiciel de votre carte graphique depuis le site du fabricant.",
+      },
+      { type: "h", text: "5. Votre ordinateur transmet-il le son par DisplayPort ?" },
+      {
+        type: "p",
+        text: "La plupart des ordinateurs le font, mais pas tous. C'est indiqué dans le mode d'emploi de votre ordinateur ou de votre carte graphique. Si ce n'est pas possible, utilisez la sortie audio de votre ordinateur pour des enceintes séparées.",
+      },
+      { type: "h", text: "6. Écartez le câble" },
+      {
+        type: "p",
+        text: "Testez l'écran avec un autre appareil, ou le câble sur un autre écran avec haut-parleurs. Vous saurez ainsi quel élément est en cause. Avec un adaptateur, essayez aussi un autre câble HDMI. Si vous avez acheté le câble ou l'adaptateur chez nous et qu'il ne transmet le son nulle part, contactez-nous.",
+      },
+      { type: "h", text: "Vous utilisez DisplayPort vers VGA ?" },
+      {
+        type: "p",
+        text: "Il est alors normal de ne rien entendre. Le VGA transmet uniquement l'image. Le son passe par votre ordinateur ou par des enceintes séparées.",
+      },
+      { type: "link", text: "Voir DisplayPort vers HDMI", href: "/categories/displayport-naar-hdmi" },
+      { type: "link", text: "Voir tous les câbles DisplayPort", href: "/categories/displayport", variant: "secondary" },
+    ],
+  },
 }

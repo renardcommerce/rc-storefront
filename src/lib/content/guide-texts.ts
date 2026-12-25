@@ -1,8 +1,8 @@
-// Koopgidsen 4 t/m 10 (plan: docs/seo/zichtbaarheid-plan.md, sectie 5).
+// Koopgidsen 4 t/m 16 (plan: docs/seo/zichtbaarheid-plan.md, sectie 5).
 // Zelfde regels als guides.ts: eigen tekst, specificaties alleen uit onze
 // productdata in Medusa (nagelezen tegen de data op 22-12-2026), geen prijzen of voorraad.
 // Gepubliceerd op 22-12-2026 (akkoord R), behalve gids 7 (laptop aansluiten).
-import { CAT6_10G_ONZE_KABELS, LENGTES } from "./category-texts"
+import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD, LENGTES } from "./category-texts"
 import type { Guide } from "./guides"
 
 export const EXTRA_GUIDES: Record<string, Guide> = {
@@ -85,7 +85,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
 
   "displayport-naar-hdmi-kabel-of-adapter": {
     concept: false,
-    categories: ["displayport-naar-hdmi", "displayport"],
+    categories: ["displayport-naar-hdmi", "displayport", "audio-video"],
     keyword: "displayport naar hdmi",
     title: "DisplayPort naar HDMI: kabel of adapter?",
     description:
@@ -230,7 +230,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
   // Mini DisplayPort naar HDMI, DisplayPort naar VGA). Bron: product-texts.ts en de productdata.
   "laptop-aansluiten-op-tv-of-monitor": {
     concept: false,
-    categories: ["displayport", "mini-displayport"],
+    categories: ["displayport", "mini-displayport", "audio-video"],
     keyword: "laptop met displayport aansluiten op tv",
     title: "Laptop of pc met DisplayPort aansluiten op een tv of monitor",
     description:
@@ -315,7 +315,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
 
   "mini-displayport-naar-hdmi-waar-op-letten": {
     concept: false,
-    categories: ["mini-displayport"],
+    categories: ["mini-displayport", "audio-video"],
     keyword: "mini displayport naar hdmi",
     title: "Mini DisplayPort naar HDMI: waar moet je op letten?",
     description:
@@ -387,7 +387,7 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
 
   "displayport-naar-vga-oude-monitor-of-beamer": {
     concept: false,
-    categories: ["displayport"],
+    categories: ["displayport", "audio-video"],
     keyword: "displayport naar vga",
     title: "Oude monitor of beamer aansluiten: DisplayPort naar VGA",
     description:
@@ -675,6 +675,234 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
         href: "/categories/rj45-koppelstukken",
         variant: "secondary",
       },
+    ],
+  },
+
+  // Gids 13 t/m 16: gepubliceerd op 25-12-2026 (opdracht R), getoetst aan de productdata.
+  // Algemene uitleg over netwerken, geluid en instellingen komt niet uit de productdata.
+  "netwerkkabel-splitsen": {
+    concept: false,
+    categories: ["rj45-koppelstukken"],
+    keyword: "netwerkkabel splitsen",
+    title: "Netwerkkabel splitsen: kan dat met een koppelstuk?",
+    description:
+      "Twee apparaten op één internetkabel? Een koppelstuk 1 naar 2 geeft geen twee verbindingen. Lees wat het wel doet en wanneer je een switch nodig hebt.",
+    blocks: [
+      {
+        type: "p",
+        text: "Je hebt één internetkabel in de kamer liggen, maar je wilt er een tv en een spelcomputer op aansluiten. Een splitter lijkt dan logisch. Toch werkt een netwerkkabel anders dan een stekkerdoos: je kunt één verbinding niet zomaar in tweeën delen.",
+      },
+      { type: "h", text: "Het korte antwoord" },
+      {
+        type: "p",
+        text: "Met een koppelstuk 1 naar 2 kun je niet twee apparaten tegelijk laten internetten via één poort. Wil je dat wel, dan heb je een netwerkswitch nodig.",
+      },
+      { type: "h", text: "Waarom werkt splitsen niet?" },
+      {
+        type: "p",
+        text: "Een netwerkpoort praat met één apparaat aan de andere kant van de kabel. Een koppelstuk verbindt alleen de draadjes en regelt geen verkeer. Sluit je twee apparaten tegelijk aan, dan zitten ze elkaar in de weg en krijg je geen betrouwbare verbinding.",
+      },
+      { type: "h", text: "Wat doet een koppelstuk 1 naar 2 dan wel?" },
+      {
+        type: "p",
+        text: "Het is bedoeld om kabels netjes te laten zitten. Je hebt bijvoorbeeld een laptop en een spelcomputer op dezelfde plek, en je gebruikt ze nooit tegelijk aan de kabel. Je hoeft dan niet steeds achter het meubel te kruipen. Het koppelstuk heeft geen voeding of software nodig.",
+      },
+      { type: "h", text: "Welke oplossing past bij jou?" },
+      {
+        type: "ul",
+        items: [
+          "Je router staat dichtbij en heeft nog een vrije poort: leg een tweede netwerkkabel. Dat is de eenvoudigste oplossing.",
+          "Je wilt twee of meer apparaten tegelijk online op één kabel: gebruik een netwerkswitch.",
+          "Je kabel is te kort: gebruik een koppelstuk 1 naar 1 en een tweede kabel.",
+          "Je wilt kabels netjes laten zitten en gebruikt één apparaat tegelijk: dan past een koppelstuk 1 naar 2.",
+        ],
+      },
+      { type: "h", text: "Zo sluit je een switch aan" },
+      {
+        type: "ul",
+        items: [
+          "Steek de kabel die van je router komt in een poort van de switch.",
+          "Sluit elk apparaat met een eigen netwerkkabel aan op een andere poort.",
+          "Geef de switch stroom. Een eenvoudige switch voor thuis werkt meestal zonder instellingen.",
+        ],
+      },
+      {
+        type: "p",
+        text: "De apparaten delen samen de snelheid van die ene kabel naar je router. Voor internetten, streamen en gamen thuis is dat meestal geen probleem. Een switch zit niet in ons assortiment; de netwerkkabels om hem aan te sluiten wel.",
+      },
+      { type: "h", text: "Let op bij het kopen" },
+      {
+        type: "p",
+        text: "Koppelstukken worden vaak splitter genoemd. Dat woord zegt niet of je twee verbindingen krijgt. Lees daarom altijd de omschrijving. Bij ons staat het erbij: het koppelstuk 1 naar 2 is geen netwerkswitch. Je krijgt het per 2 stuks, in het zwart.",
+      },
+      { type: "link", text: "Bekijk de koppelstukken", href: "/categories/rj45-koppelstukken" },
+      { type: "link", text: "Bekijk alle netwerkkabels", href: "/categories/netwerkkabels", variant: "secondary" },
+    ],
+  },
+
+  "cat6-snelheid": {
+    concept: false,
+    categories: ["cat6"],
+    keyword: "cat6 snelheid",
+    title: "Hoe snel is een CAT6-kabel?",
+    description:
+      "Onze CAT6-kabels gaan tot 1000 Mbps. Wat betekent dat in de praktijk, waarom haal je soms minder en wanneer kies je een snellere kabel?",
+    blocks: [
+      {
+        type: "p",
+        text: "Onze CAT6-kabels ondersteunen snelheden tot 1000 Mbps. Dat is hetzelfde als 1 Gbps. Voor internet, streamen, gamen en thuiswerken is dat in de meeste huizen ruim genoeg.",
+      },
+      { type: "h", text: "Wat is 1000 Mbps in de praktijk?" },
+      {
+        type: "p",
+        text: "Mbps staat voor megabit per seconde. Bestanden meet je in megabyte, en één byte is acht bits. 1000 Mbps is dus op papier 125 megabyte per seconde. In de praktijk ligt het iets lager, omdat een deel van de verbinding nodig is om het verkeer te regelen.",
+      },
+      { type: "h", text: "Kan CAT6 ook sneller?" },
+      { type: "p", text: CAT6_10G_STANDAARD },
+      { type: "p", text: CAT6_10G_ONZE_KABELS },
+      { type: "h", text: "Waarom haal je soms minder?" },
+      {
+        type: "ul",
+        items: [
+          "Je internetabonnement is lager dan 1000 Mbps. De kabel maakt je abonnement niet sneller.",
+          "Een poort op je modem, router, switch of apparaat kan minder aan. Sommige tv's hebben bijvoorbeeld een poort tot 100 Mbps.",
+          "De server waar je van downloadt, is de rem.",
+          "Er zit ergens een oudere of beschadigde kabel tussen.",
+        ],
+      },
+      { type: "h", text: "Blijft je verbinding steken op 100 Mbps?" },
+      {
+        type: "p",
+        text: "Dan werkt een van de schakels niet op volle snelheid. In een netwerkkabel zitten acht aders. Voor 1 Gbps zijn ze allemaal nodig, voor 100 Mbps maar de helft. Maakt één ader geen goed contact, dan valt de verbinding vaak terug. Klik beide stekkers opnieuw vast en probeer daarna een andere kabel en een andere poort.",
+      },
+      { type: "h", text: "Zo controleer je de snelheid" },
+      {
+        type: "p",
+        text: "Open in Windows de instellingen, kies netwerk en internet en daarna ethernet. Daar staat de snelheid van de verbinding tussen je pc en je router. Dat is iets anders dan een snelheidstest op internet: die meet ook je abonnement en de rest van de route.",
+      },
+      { type: "h", text: "Wanneer kies je een snellere kabel?" },
+      {
+        type: "p",
+        text: "Heb je een router, switch en pc met poorten die sneller zijn dan 1 Gbps, dan wordt CAT6 bij ons de beperking. Kies dan CAT8: die kabels gaan tot 40 Gbps, als al je apparatuur dat ondersteunt. Heb je die apparatuur niet, dan merk je van een snellere kabel niets.",
+      },
+      { type: "link", text: "CAT6-kabels bekijken", href: "/categories/cat6" },
+      { type: "link", text: "CAT8-kabels bekijken", href: "/categories/cat8", variant: "secondary" },
+    ],
+  },
+
+  "netwerkkabel-wegwerken": {
+    concept: false,
+    categories: ["platte-netwerkkabels"],
+    keyword: "netwerkkabel wegwerken",
+    title: "Netwerkkabel netjes wegwerken: zo doe je dat",
+    description:
+      "Een internetkabel door de kamer zonder dat het rommelig wordt. Zo kies je de route, de lengte en de kleur, en zo voorkom je schade aan de kabel.",
+    blocks: [
+      {
+        type: "p",
+        text: "Een vaste verbinding is fijn, een kabel dwars door de kamer niet. Met een goede route en een platte kabel zie je er weinig van. Dit is de volgorde die het beste werkt: eerst de route, dan de lengte en pas daarna de kabel.",
+      },
+      { type: "h", text: "Stap 1: kies de route" },
+      {
+        type: "ul",
+        items: [
+          "Volg de randen van de kamer: langs de plint, achter kasten en achter het tv-meubel.",
+          "Loop liever een stuk om dan recht over een looppad.",
+          "Houd de stekkers bereikbaar, zodat je later een apparaat kunt wisselen.",
+        ],
+      },
+      { type: "h", text: "Stap 2: meet en kies de lengte" },
+      {
+        type: "p",
+        text: `Meet de hele route, met de hoeken en het stuk omhoog naar je apparaat erbij. Neem daarna de eerstvolgende lengte die langer is. Onze platte kabels zijn er in ${LENGTES}. Een kabel die strak staat, trekt aan de stekkers.`,
+      },
+      { type: "h", text: "Stap 3: kies de kabel" },
+      {
+        type: "p",
+        text: "Een platte kabel is dun en buigzaam en ligt dicht tegen de plint. Voor een witte plint is er CAT6 in het wit, tot 1000 Mbps. In het zwart zijn er CAT6, CAT7 en CAT8. Zwart valt minder op achter een donker meubel of een tv.",
+      },
+      { type: "h", text: "Stap 4: leg de kabel vast" },
+      {
+        type: "ul",
+        items: [
+          "In een kabelgoot: het netst en de kabel is meteen beschermd.",
+          "Met kabelclips die passen bij een platte kabel. Druk ze niet zo strak dat de kabel vervormt.",
+          "Sla nooit een spijker of nietje door de kabel zelf.",
+          "Test de verbinding voordat je alles vastzet.",
+        ],
+      },
+      { type: "h", text: "Wat moet je niet doen?" },
+      {
+        type: "ul",
+        items: [
+          "Scherpe knikken maken. Neem een hoek met een ruime bocht.",
+          "De kabel klem zetten tussen een deur of onder een zwaar meubel.",
+          "De kabel buiten leggen. Onze netwerkkabels zijn bedoeld voor gebruik binnen.",
+        ],
+      },
+      { type: "h", text: "Kabel over of kabel te kort?" },
+      {
+        type: "p",
+        text: "Heb je kabel over, leg die dan in een ruime lus achter een kast en maak er geen strak pakketje van. Kom je net tekort, dan verbind je met een RJ45-koppelstuk 1 naar 1 een tweede kabel. Leg het koppelstuk op een plek waar je erbij kunt.",
+      },
+      { type: "link", text: "Bekijk de platte netwerkkabels", href: "/categories/platte-netwerkkabels" },
+      { type: "link", text: "Bekijk de koppelstukken", href: "/categories/rj45-koppelstukken", variant: "secondary" },
+    ],
+  },
+
+  "displayport-naar-hdmi-geen-geluid": {
+    concept: false,
+    categories: ["displayport-naar-hdmi"],
+    keyword: "displayport naar hdmi geen geluid",
+    title: "DisplayPort naar HDMI: geen geluid?",
+    description:
+      "Wel beeld, maar geen geluid via DisplayPort naar HDMI? Meestal staat het geluid op de verkeerde uitgang. Loop deze zes punten na.",
+    blocks: [
+      {
+        type: "p",
+        text: "Je scherm doet het, maar je hoort niets. Het goede nieuws: als er beeld is, is de kabel goed aangesloten. Onze DisplayPort naar HDMI-kabels en -adapters geven ook geluid door, als beide apparaten dat ondersteunen. Meestal ligt het aan een instelling.",
+      },
+      { type: "h", text: "1. Kies het scherm als geluidsuitgang" },
+      {
+        type: "p",
+        text: "Dit is vaak de oorzaak. Je computer stuurt het geluid dan nog naar de eigen speakers. Klik in Windows op het luidsprekertje rechtsonder en open de lijst met uitgangen. Kies daar de naam van je tv of monitor. Op een Mac vind je dit in de systeeminstellingen bij geluid.",
+      },
+      { type: "h", text: "2. Heeft je scherm wel speakers?" },
+      {
+        type: "p",
+        text: "Een tv heeft bijna altijd speakers, een monitor vaak niet. Kijk in de handleiding. Heeft je monitor alleen een aansluiting voor een koptelefoon, sluit daar dan speakers of een koptelefoon op aan.",
+      },
+      { type: "h", text: "3. Staat het volume goed?" },
+      {
+        type: "ul",
+        items: [
+          "Zet het volume van de tv of monitor zelf hoger.",
+          "Controleer of het geluid niet op stil staat, op het scherm en op de computer.",
+          "Kijk ook in het programma zelf. Een videospeler of vergaderapp kan een eigen geluidsuitgang hebben.",
+        ],
+      },
+      { type: "h", text: "4. Staat het scherm er niet tussen?" },
+      {
+        type: "p",
+        text: "Haal de kabel los, wacht even en sluit hem opnieuw aan terwijl het scherm aan staat. Start daarna de computer opnieuw op. Zie je het scherm nog steeds niet bij de geluidsuitgangen, werk dan de software van je videokaart bij via de site van de maker.",
+      },
+      { type: "h", text: "5. Geeft je computer geluid door via DisplayPort?" },
+      {
+        type: "p",
+        text: "De meeste computers doen dat, maar niet allemaal. Dit staat in de handleiding van je computer of videokaart. Kan het niet, gebruik dan de geluidsuitgang van je computer voor losse speakers.",
+      },
+      { type: "h", text: "6. Sluit de kabel uit" },
+      {
+        type: "p",
+        text: "Test het scherm met een ander apparaat, of test de kabel op een ander scherm met speakers. Zo weet je welk onderdeel het is. Gebruik je een adapter, probeer dan ook een andere HDMI-kabel. Heb je de kabel of adapter bij ons gekocht en werkt hij nergens met geluid, neem dan contact met ons op.",
+      },
+      { type: "h", text: "Gebruik je DisplayPort naar VGA?" },
+      {
+        type: "p",
+        text: "Dan is het normaal dat je niets hoort. VGA geeft alleen beeld door. Het geluid loopt dan via je computer of via losse speakers.",
+      },
+      { type: "link", text: "Bekijk DisplayPort naar HDMI", href: "/categories/displayport-naar-hdmi" },
+      { type: "link", text: "Alle DisplayPort-kabels bekijken", href: "/categories/displayport", variant: "secondary" },
     ],
   },
 }

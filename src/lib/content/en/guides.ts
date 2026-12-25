@@ -856,4 +856,218 @@ export const enGuides: Record<string, ContentPage> = {
       },
     ],
   },
+
+  "netwerkkabel-splitsen": {
+    title: "Splitting a network cable: can a coupler do it?",
+    description:
+      "Two devices on one internet cable? A 1 to 2 coupler does not give you two connections. Read what it does do and when you need a switch.",
+    blocks: [
+      {
+        type: "p",
+        text: "There is one internet cable in the room, but you want to connect a TV and a games console. A splitter seems logical. But a network cable does not work like a power strip: you cannot simply divide one connection in two.",
+      },
+      { type: "h", text: "The short answer" },
+      {
+        type: "p",
+        text: "A 1 to 2 coupler does not let two devices use the internet at the same time through one port. If that is what you want, you need a network switch.",
+      },
+      { type: "h", text: "Why does splitting not work?" },
+      {
+        type: "p",
+        text: "A network port talks to one device at the other end of the cable. A coupler only connects the wires and does not manage traffic. If you connect two devices at once, they get in each other's way and the connection is not reliable.",
+      },
+      { type: "h", text: "So what does a 1 to 2 coupler do?" },
+      {
+        type: "p",
+        text: "It is meant to keep cables neatly in place. For example, you have a laptop and a games console in the same spot, and you never use them on the cable at the same time. You then no longer have to crawl behind the furniture. The coupler needs no power or software.",
+      },
+      { type: "h", text: "Which solution suits you?" },
+      {
+        type: "ul",
+        items: [
+          "Your router is close by and still has a free port: run a second network cable. That is the simplest solution.",
+          "You want two or more devices online at the same time on one cable: use a network switch.",
+          "Your cable is too short: use a 1 to 1 coupler and a second cable.",
+          "You want to leave cables in place and use one device at a time: a 1 to 2 coupler fits.",
+        ],
+      },
+      { type: "h", text: "How to connect a switch" },
+      {
+        type: "ul",
+        items: [
+          "Plug the cable that comes from your router into a port on the switch.",
+          "Connect each device to another port with its own network cable.",
+          "Power the switch. A simple switch for home use usually works without any settings.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The devices share the speed of that one cable to your router. For browsing, streaming and gaming at home that is usually not a problem. We do not sell switches; we do sell the network cables to connect one.",
+      },
+      { type: "h", text: "What to check before you buy" },
+      {
+        type: "p",
+        text: "Couplers are often called splitters. That word does not tell you whether you get two connections. So always read the description. We state it clearly: the 1 to 2 coupler is not a network switch. It comes in a set of 2, in black.",
+      },
+      { type: "link", text: "View the couplers", href: "/categories/rj45-koppelstukken" },
+      { type: "link", text: "View all network cables", href: "/categories/netwerkkabels", variant: "secondary" },
+    ],
+  },
+
+  "cat6-snelheid": {
+    title: "How fast is a CAT6 cable?",
+    description:
+      "Our CAT6 cables go up to 1000 Mbps. What does that mean in practice, why do you sometimes get less and when should you choose a faster cable?",
+    blocks: [
+      {
+        type: "p",
+        text: "Our CAT6 cables support speeds of up to 1000 Mbps. That is the same as 1 Gbps. For internet, streaming, gaming and working from home, that is more than enough in most homes.",
+      },
+      { type: "h", text: "What is 1000 Mbps in practice?" },
+      {
+        type: "p",
+        text: "Mbps stands for megabits per second. Files are measured in megabytes, and one byte is eight bits. So on paper, 1000 Mbps is 125 megabytes per second. In practice it is slightly lower, because part of the connection is needed to manage the traffic.",
+      },
+      { type: "h", text: "Can CAT6 go faster?" },
+      { type: "p", text: CAT6_10G_STANDARD },
+      { type: "p", text: CAT6_10G_OUR_CABLES },
+      { type: "h", text: "Why do you sometimes get less?" },
+      {
+        type: "ul",
+        items: [
+          "Your internet plan is below 1000 Mbps. The cable does not make your plan faster.",
+          "A port on your modem, router, switch or device is slower. Some TVs, for example, have a port of up to 100 Mbps.",
+          "The server you are downloading from is the bottleneck.",
+          "There is an older or damaged cable somewhere along the way.",
+        ],
+      },
+      { type: "h", text: "Is your connection stuck at 100 Mbps?" },
+      {
+        type: "p",
+        text: "Then one of the links is not running at full speed. A network cable contains eight wires. For 1 Gbps all of them are needed, for 100 Mbps only half. If a single wire makes poor contact, the connection often drops back. Click both plugs in again, then try another cable and another port.",
+      },
+      { type: "h", text: "How to check the speed" },
+      {
+        type: "p",
+        text: "In Windows, open the settings, choose network and internet and then Ethernet. There you see the speed of the connection between your PC and your router. That is not the same as an internet speed test, which also measures your plan and the rest of the route.",
+      },
+      { type: "h", text: "When should you choose a faster cable?" },
+      {
+        type: "p",
+        text: "If your router, switch and PC have ports faster than 1 Gbps, our CAT6 becomes the limit. Then choose CAT8: those cables go up to 40 Gbps, if all your equipment supports it. Without that equipment you will not notice any difference.",
+      },
+      { type: "link", text: "View CAT6 cables", href: "/categories/cat6" },
+      { type: "link", text: "View CAT8 cables", href: "/categories/cat8", variant: "secondary" },
+    ],
+  },
+
+  "netwerkkabel-wegwerken": {
+    title: "Hiding a network cable neatly: how to do it",
+    description:
+      "An internet cable through the room without the mess. How to choose the route, the length and the colour, and how to avoid damaging the cable.",
+    blocks: [
+      {
+        type: "p",
+        text: "A wired connection is great, a cable across the room is not. With a good route and a flat cable you hardly see it. This order works best: first the route, then the length and only then the cable.",
+      },
+      { type: "h", text: "Step 1: choose the route" },
+      {
+        type: "ul",
+        items: [
+          "Follow the edges of the room: along the skirting board, behind cupboards and behind the TV unit.",
+          "Take a detour rather than crossing a walkway.",
+          "Keep the plugs within reach, so you can change devices later.",
+        ],
+      },
+      { type: "h", text: "Step 2: measure and choose the length" },
+      {
+        type: "p",
+        text: `Measure the whole route, including the corners and the stretch up to your device. Then take the next length up. Our flat cables come in ${LENGTHS}. A cable that is pulled tight strains the plugs.`,
+      },
+      { type: "h", text: "Step 3: choose the cable" },
+      {
+        type: "p",
+        text: "A flat cable is thin and flexible and sits close to the skirting board. For a white skirting board there is CAT6 in white, up to 1000 Mbps. In black there are CAT6, CAT7 and CAT8. Black stands out less behind dark furniture or a TV.",
+      },
+      { type: "h", text: "Step 4: fix the cable in place" },
+      {
+        type: "ul",
+        items: [
+          "In a cable duct: the neatest option, and it protects the cable straight away.",
+          "With cable clips that suit a flat cable. Do not press them so tight that the cable deforms.",
+          "Never put a nail or staple through the cable itself.",
+          "Test the connection before you fix everything in place.",
+        ],
+      },
+      { type: "h", text: "What should you avoid?" },
+      {
+        type: "ul",
+        items: [
+          "Sharp kinks. Take corners with a wide bend.",
+          "Trapping the cable in a door or under heavy furniture.",
+          "Running the cable outdoors. Our network cables are intended for indoor use.",
+        ],
+      },
+      { type: "h", text: "Cable too long or too short?" },
+      {
+        type: "p",
+        text: "If you have cable left over, leave it in a loose loop behind a cupboard rather than in a tight bundle. If you are just short, add a second cable with a 1 to 1 RJ45 coupler. Put the coupler somewhere you can reach it.",
+      },
+      { type: "link", text: "View the flat network cables", href: "/categories/platte-netwerkkabels" },
+      { type: "link", text: "View the couplers", href: "/categories/rj45-koppelstukken", variant: "secondary" },
+    ],
+  },
+
+  "displayport-naar-hdmi-geen-geluid": {
+    title: "DisplayPort to HDMI: no sound?",
+    description:
+      "Picture but no sound via DisplayPort to HDMI? Usually the sound is going to the wrong output. Work through these six points.",
+    blocks: [
+      {
+        type: "p",
+        text: "Your display works, but you hear nothing. The good news: if there is a picture, the cable is connected properly. Our DisplayPort to HDMI cables and adapters also carry sound, if both devices support it. Usually it is a setting.",
+      },
+      { type: "h", text: "1. Choose the display as the sound output" },
+      {
+        type: "p",
+        text: "This is often the cause. Your computer is still sending the sound to its own speakers. In Windows, click the speaker icon at the bottom right and open the list of outputs. Choose the name of your TV or monitor. On a Mac you will find this in the system settings under sound.",
+      },
+      { type: "h", text: "2. Does your display have speakers?" },
+      {
+        type: "p",
+        text: "A TV almost always has speakers, a monitor often does not. Check the manual. If your monitor only has a headphone socket, connect speakers or headphones to it.",
+      },
+      { type: "h", text: "3. Is the volume right?" },
+      {
+        type: "ul",
+        items: [
+          "Turn up the volume on the TV or monitor itself.",
+          "Check that the sound is not muted, on the display and on the computer.",
+          "Look in the program as well. A video player or meeting app can have its own sound output.",
+        ],
+      },
+      { type: "h", text: "4. Is the display missing from the list?" },
+      {
+        type: "p",
+        text: "Unplug the cable, wait a moment and plug it back in with the display switched on. Then restart the computer. If the display is still not among the sound outputs, update your graphics card software from the manufacturer's website.",
+      },
+      { type: "h", text: "5. Does your computer send sound via DisplayPort?" },
+      {
+        type: "p",
+        text: "Most computers do, but not all. The manual of your computer or graphics card will tell you. If it is not possible, use your computer's sound output for separate speakers.",
+      },
+      { type: "h", text: "6. Rule out the cable" },
+      {
+        type: "p",
+        text: "Test the display with another device, or test the cable on another display with speakers. That tells you which part is the cause. If you use an adapter, try another HDMI cable too. If you bought the cable or adapter from us and it carries no sound anywhere, please contact us.",
+      },
+      { type: "h", text: "Are you using DisplayPort to VGA?" },
+      {
+        type: "p",
+        text: "Then it is normal that you hear nothing. VGA only carries the picture. The sound goes through your computer or separate speakers.",
+      },
+      { type: "link", text: "View DisplayPort to HDMI", href: "/categories/displayport-naar-hdmi" },
+      { type: "link", text: "View all DisplayPort cables", href: "/categories/displayport", variant: "secondary" },
+    ],
+  },
 }
