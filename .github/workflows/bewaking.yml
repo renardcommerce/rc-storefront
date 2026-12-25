@@ -4,7 +4,7 @@ name: Bewaking
 # is het weer goed, dan sluit het issue vanzelf. GitHub start geplande taken soms later dan de klok aangeeft.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "4,19,34,49 * * * *"
   workflow_dispatch:
     inputs:
       proefalarm:

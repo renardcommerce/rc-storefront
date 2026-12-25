@@ -5,6 +5,7 @@ import { getLang } from "@lib/i18n/server"
 import { specValue } from "@lib/i18n/specs"
 import { sdk } from "@lib/config"
 import { fetchAllUnique, paginate } from "@lib/util/fetch-all"
+import { searchProducts } from "@lib/util/product-search"
 import { sortProducts } from "@lib/util/sort-products"
 import { applyFilters, buildFacets, Facets, hasFilters, ProductFilters } from "@lib/util/product-filters"
 import { HttpTypes } from "@medusajs/types"
@@ -115,6 +116,8 @@ const API_PAGE_SIZE = 100
  * sortering alle producten van de lijst in één keer opgehaald (pagina's van 100, de rest
  * parallel, 5 min in de Next-fetchcache), op id ontdubbeld, deterministisch gesorteerd
  * (zie sortProducts: created_at aflopend, dan id) en daarna lokaal gepagineerd.
+ *
+ * Zoeken (`q`) gebeurt ook hier, over de Nederlandse titels: zie searchProducts.
  */
 export const listProductsWithSort = async ({
   page = 1,
@@ -124,7 +127,7 @@ export const listProductsWithSort = async ({
   filters,
 }: {
   page?: number
-  queryParams?: HttpTypes.FindParams & HttpTypes.StoreProductParams
+  queryParams?: HttpTypes.FindParams & HttpTypes.StoreProductListParams
   sortBy?: SortOptions
   countryCode: string
   /** Winkelfilters (categorie/lengte/aansluiting); facetten komen dan mee terug. */
@@ -132,18 +135,21 @@ export const listProductsWithSort = async ({
 }): Promise<{
   response: { products: HttpTypes.StoreProduct[]; count: number }
   nextPage: number | null
-  queryParams?: HttpTypes.FindParams & HttpTypes.StoreProductParams
+  queryParams?: HttpTypes.FindParams & HttpTypes.StoreProductListParams
   facets?: Facets
+  /** false: geen product had alle zoekwoorden; dit is het beste alternatief. */
+  exact: boolean
 }> => {
+  const { q, ...listParams } = queryParams ?? {}
   const limit = queryParams?.limit || 12
   const safePage = Math.max(page, 1)
 
-  const { products, count, complete } = await fetchAllUnique<HttpTypes.StoreProduct>(
+  const { products: all, count, complete } = await fetchAllUnique<HttpTypes.StoreProduct>(
     async (offset, size) => {
       const { response } = await fetchProducts({
         pageParam: Math.floor(offset / size) + 1,
         // vaste volgorde, zodat producten met dezelfde prijs stabiel blijven
-        queryParams: { ...queryParams, limit: size, order: "-created_at" },
+        queryParams: { ...listParams, limit: size, order: "-created_at" },
         countryCode,
       })
       return { products: response.products, count: response.count }
@@ -153,14 +159,15 @@ export const listProductsWithSort = async ({
 
   if (!complete) {
     console.warn(
-      `Productlijst onvolledig: ${products.length} van ${count} producten opgehaald`
+      `Productlijst onvolledig: ${all.length} van ${count} producten opgehaald`
     )
   }
 
+  const { products, exact } = q ? searchProducts(all, q) : { products: all, exact: true }
   const facets = filters ? buildFacets(products, filters) : undefined
   const filtered = filters ? applyFilters(products, filters) : products
-  // Met actieve filters telt de gefilterde lijst; anders het totaal van de API.
-  const total = filters && hasFilters(filters) ? filtered.length : count
+  // Bij zoeken of filteren telt de lijst zelf; anders het totaal van de API.
+  const total = q || (filters && hasFilters(filters)) ? filtered.length : count
   const sorted = sortProducts(filtered, sortBy)
   const lang = getLang()
   const start = (safePage - 1) * limit
@@ -178,6 +185,6 @@ export const listProductsWithSort = async ({
       lengte: facets.lengte.map((o) => ({ ...o, label: specValue(o.label, lang) })),
       aansluiting: facets.aansluiting.map((o) => ({ ...o, label: specValue(o.label, lang) })),
     },
-
+    exact,
   }
 }

@@ -2,7 +2,7 @@ import { getT } from "@lib/i18n/server"
 import { Suspense } from "react"
 
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
-import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { parseSort, SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
 import { ProductFilters } from "@lib/util/product-filters"
 import PageHeader from "@modules/store/components/page-header"
@@ -24,7 +24,7 @@ const StoreTemplate = ({
   const pageNumber = page ? parseInt(page) : 1
   const t = getT()
 
-  const sort = sortBy || "created_at"
+  const sort = parseSort(sortBy, !!q)
 
   return (
     <div

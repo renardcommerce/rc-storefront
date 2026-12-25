@@ -186,9 +186,23 @@ if (haveKey) {
     const r = await http(`${SHOP}/${CC}/categories/audio-video`)
     ok(r.status === 200, `status ${r.status}`)
   })
-  await step("Zoeken (/store?q=hdmi)", async () => {
-    const r = await http(`${SHOP}/${CC}/store?q=hdmi`)
-    ok(r.status === 200, `status ${r.status}`)
+  await step("Zoeken (netwerkkabel, cat8 2m, onzin)", async () => {
+    const found = async (q) => {
+      const r = await http(`${SHOP}/${CC}/store?q=${encodeURIComponent(q)}`)
+      ok(r.status === 200, `${q}: status ${r.status}`)
+      const html = r.text.replace(/<!--.*?-->/g, "")
+      return Number((html.match(/data-testid="product-count"[^>]*>\s*(\d+)/) ?? [])[1] ?? 0)
+    }
+    const [breed, smal, onzin] = await Promise.all(["netwerkkabel", "cat8 2m", "xyzzy"].map(found))
+    ok(breed >= 20, `netwerkkabel geeft ${breed} producten`)
+    ok(smal >= 1 && smal < breed, `cat8 2m geeft ${smal} producten`)
+    ok(onzin === 0, `xyzzy geeft ${onzin} producten`)
+  })
+  await step("Te hoog paginanummer gaat naar de laatste pagina", async () => {
+    for (const p of ["store?page=999", "store?q=hdmi&page=999"]) {
+      const r = await http(`${SHOP}/${CC}/${p}`, { redirect: "manual" })
+      ok(r.status === 307, `${p}: status ${r.status}`)
+    }
   })
   await step("Onbekend product geeft 404", async () => {
     const r = await http(`${SHOP}/${CC}/products/smoke-bestaat-niet-${Date.now()}`)

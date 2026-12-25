@@ -149,8 +149,7 @@ export default async function CategoryPage(props: Props) {
     basePath: `/${params.countryCode}/categories/${params.category.join("/")}`,
     countryCode: params.countryCode,
     filters: { category_id: [productCategory.id] },
-    // met filters klopt het API-totaal niet; de lijst toont dan zelf een lege staat
-    skipCountCheck: hasFilters(filters),
+    storeFilters: filters,
   })
 
   // Eigen tekst en FAQ alleen op de eerste pagina zonder filters: de

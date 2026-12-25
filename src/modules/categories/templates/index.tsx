@@ -10,7 +10,7 @@ import { guidesForCategory } from "@lib/content/guides"
 import CategoryContent from "@modules/categories/components/category-content"
 import PageHeader from "@modules/store/components/page-header"
 import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-grid"
-import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import { parseSort, SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
@@ -34,7 +34,7 @@ export default function CategoryTemplate({
   const pageNumber = page ? parseInt(page) : 1
   const t = getT()
 
-  const sort = sortBy || "created_at"
+  const sort = parseSort(sortBy, false)
 
   if (!category || !countryCode) notFound()
 

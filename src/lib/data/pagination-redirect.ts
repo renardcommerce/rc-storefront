@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation"
 
-import { listProducts } from "@lib/data/products"
+import { listProducts, listProductsWithSort } from "@lib/data/products"
 import {
   buildPageUrl,
   PRODUCTS_PER_PAGE,
@@ -8,6 +8,7 @@ import {
   parsePageParam,
   SearchParamsInput,
 } from "@lib/util/pagination"
+import { hasFilters, ProductFilters } from "@lib/util/product-filters"
 import { retryOnce } from "@lib/util/retry-once"
 
 /**
@@ -15,21 +16,21 @@ import { retryOnce } from "@lib/util/retry-once"
  * (binnen een Suspense-grens zou het een meta-refresh worden):
  * - ongeldige waarde (0, negatief, tekst): naar pagina 1;
  * - pagina boven de laatste pagina: naar de laatste pagina.
- * Overige parameters (sortBy, q) blijven behouden. Geeft het paginanummer terug.
+ * Overige parameters (sortBy, q, filters) blijven behouden. Geeft het paginanummer terug.
  */
 export async function resolvePageOrRedirect({
   searchParams,
   basePath,
   countryCode,
   filters,
-  skipCountCheck = false,
+  storeFilters = {},
 }: {
   searchParams: SearchParamsInput
   basePath: string
   countryCode: string
   filters: { collection_id?: string[]; category_id?: string[]; q?: string }
-  /** Alleen de ongeldige-waarde-check; geen redirect naar de laatste pagina. */
-  skipCountCheck?: boolean
+  /** Winkelfilters (categorie/lengte/aansluiting). */
+  storeFilters?: ProductFilters
 }): Promise<number> {
   const parsed = parsePageParam(searchParams.page)
 
@@ -37,19 +38,26 @@ export async function resolvePageOrRedirect({
     redirect(buildPageUrl(basePath, searchParams, 1))
   }
 
-  if (parsed.page === 1 || skipCountCheck) return parsed.page
+  if (parsed.page === 1) return parsed.page
 
   let target: number | null = null
   try {
-    // limit=1: alleen het totaal is nodig
+    // Zoeken en filteren doet de shop zelf, dus dan telt het API-totaal niet.
+    // Anders limit=1: alleen het totaal is nodig.
     const {
       response: { count },
     } = await retryOnce(() =>
-      listProducts({
-        pageParam: 1,
-        countryCode,
-        queryParams: { limit: 1, ...filters },
-      })
+      filters.q || hasFilters(storeFilters)
+        ? listProductsWithSort({
+            countryCode,
+            queryParams: { limit: PRODUCTS_PER_PAGE, ...filters },
+            filters: storeFilters,
+          })
+        : listProducts({
+            pageParam: 1,
+            countryCode,
+            queryParams: { limit: 1, ...filters },
+          })
     )
     target = pageRedirectTarget(parsed.page, count, PRODUCTS_PER_PAGE)
   } catch (error) {

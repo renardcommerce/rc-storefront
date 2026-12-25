@@ -76,6 +76,7 @@ export default async function PaginatedProducts({
   let products
   let count
   let facets: Facets | undefined
+  let exact = true
 
   try {
     // één nieuwe poging bij 502/503/504 of netwerkfout
@@ -88,12 +89,14 @@ export default async function PaginatedProducts({
     const {
       response: { products: list, count: total },
       facets: f,
+      exact: e,
     } = await retryOnce(() =>
       listProductsWithSort({ page, queryParams, sortBy, countryCode, filters })
     )
     products = list
     count = total
     facets = f
+    exact = e
   } catch (error) {
     console.error("Producten ophalen mislukt na 2 pogingen:", error)
     return (
@@ -121,11 +124,12 @@ export default async function PaginatedProducts({
       facets={filters ? facets : undefined}
       filters={filters}
       hide={hideFilters}
+      search={!!q}
       count={count}
     />
   )
 
-  if (q && !products.length) {
+  if (q && !products.length && !(filters && hasFilters(filters))) {
     return (
       <div
         className="rounded-card bg-bone p-6 small:p-8"
@@ -163,6 +167,14 @@ export default async function PaginatedProducts({
 
   return (
     <>
+      {q && !exact && (
+        <p
+          className="mb-6 rounded-card bg-bone p-4 text-ink"
+          data-testid="search-close-match"
+        >
+          {t("store.closeMatch", { q })}
+        </p>
+      )}
       {toolbar}
       <ul
         className="grid w-full grid-cols-2 gap-x-4 gap-y-8 small:grid-cols-3 small:gap-x-6 small:gap-y-10 medium:grid-cols-4"

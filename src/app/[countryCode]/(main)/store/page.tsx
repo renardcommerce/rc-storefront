@@ -66,8 +66,7 @@ export default async function StorePage(props: Params) {
     basePath: `/${params.countryCode}/store`,
     countryCode: params.countryCode,
     filters: { q },
-    // met winkelfilters klopt het API-totaal niet; de lijst toont dan zelf een lege staat
-    skipCountCheck: hasFilters(filters),
+    storeFilters: filters,
   })
 
   return (
