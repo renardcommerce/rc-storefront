@@ -219,7 +219,7 @@ export const enPages: Record<string, ContentPage> = {
         "_medusa_cart_id: remembers your basket (7 days)",
         "_medusa_jwt: keeps you logged in to your account (1 day, or until you log out)",
         "_medusa_cache_id: makes sure you see the correct, current version of pages (1 day)",
-        "_medusa_locale: remembers your language choice, only if you change it",
+        "_medusa_locale: remembers your language choice, only if you change it (1 year)",
         "_rc_market: brings you back after payment to the language you ordered in, only if you check out in French, English or German (1 day)",
         "rc-consent (in your browser, not a cookie): remembers your cookie choice (1 year)",
       ] },

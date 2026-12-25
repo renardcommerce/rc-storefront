@@ -216,7 +216,7 @@ export const frPages: Record<string, ContentPage> = {
         "_medusa_cart_id : mémorise votre panier (7 jours)",
         "_medusa_jwt : vous garde connecté à votre compte (1 jour, ou jusqu'à ce que vous vous déconnectiez)",
         "_medusa_cache_id : veille à ce que vous voyiez la version correcte et à jour des pages (1 jour)",
-        "_medusa_locale : mémorise votre choix de langue, uniquement si vous le modifiez",
+        "_medusa_locale : mémorise votre choix de langue, uniquement si vous le modifiez (1 an)",
         "_rc_market : vous ramène après le paiement dans la langue de votre commande, uniquement si vous commandez en français, en anglais ou en allemand (1 jour)",
         "rc-consent (dans votre navigateur, pas un cookie) : mémorise votre choix de cookies (1 an)",
       ] },

@@ -5,10 +5,23 @@ import { Check } from "lucide-react"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
 
-import { LANG_NAMES, langOf, languageChoices, switchMarketPath } from "@lib/i18n/markets"
+import {
+  CHOICE_COOKIE,
+  CHOICE_MAX_AGE,
+  LANG_NAMES,
+  langOf,
+  languageChoices,
+  switchMarketPath,
+} from "@lib/i18n/markets"
 import { useMarketCode, useT } from "@lib/i18n/use-t"
 import Flag from "@modules/layout/components/flag"
 import { navIconClass } from "@modules/layout/components/nav-styles"
+
+// Onthoudt de keuze, zodat rcchoice.nl zonder taal de volgende keer in deze taal opent.
+function remember(code: string) {
+  const secure = location.protocol === "https:" ? "; secure" : ""
+  document.cookie = `${CHOICE_COOKIE}=${code}; path=/; max-age=${CHOICE_MAX_AGE}; samesite=lax${secure}`
+}
 
 // Taalknop in de header, naast licht/donker. Zelfde pagina, andere taal.
 // Bestaat er maar één taal (nu live), dan is de knop er niet.
@@ -44,6 +57,7 @@ export default function LanguageSwitcher() {
           <MenuItem key={m.lang}>
             <Link
               href={`${switchMarketPath(pathname, code, m.code)}${query ? `?${query}` : ""}`}
+              onClick={() => remember(m.code)}
               hrefLang={m.hreflang}
               lang={m.lang}
               aria-current={m.lang === lang ? "true" : undefined}

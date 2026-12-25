@@ -113,11 +113,11 @@ const de: CustomerMailTexts = {
   wholeOrder: "Die gesamte Bestellung",
   note: "Anmerkung",
   returnSubject: (order) => `Ihre Rücksendung zur Bestellung ${order} ist angemeldet`,
-  returnReceived: "Wir haben Ihre Rücksendeanfrage erhalten.",
+  returnReceived: "wir haben Ihre Rücksendeanfrage erhalten.",
   returnPrint: "Drucken Sie das Rücksendeformular aus Ihrem Konto aus und legen Sie es dem Paket bei. Kein Drucker? Notieren Sie Ihre Rücksendenummer auf einem Zettel.",
   returnSend: (address) => `Senden Sie das Paket an: ${address}.`,
   withdrawSubject: (order) => `Eingangsbestätigung: Widerruf der Bestellung ${order}`,
-  withdrawReceived: (when) => `Wir haben Ihren Widerruf des Vertrags am ${when} erhalten.`,
+  withdrawReceived: (when) => `wir haben Ihren Widerruf des Vertrags am ${when} erhalten.`,
   withdrawSend: (address) => `Senden Sie das Produkt innerhalb von 14 Tagen ab heute zurück an: ${address}. Geben Sie Ihre Bestellnummer im oder auf dem Paket an.`,
   withdrawCost: "Die Kosten der Rücksendung tragen Sie.",
   withdrawRefund:
