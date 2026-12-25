@@ -1,0 +1,47 @@
+name: Bewaking
+
+# Elke 15 minuten de live smoke voor NL en BE. Bij een fout opent scripts/bewaking.sh een issue (GitHub mailt dat);
+# is het weer goed, dan sluit het issue vanzelf. GitHub start geplande taken soms later dan de klok aangeeft.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      proefalarm:
+        description: "Proefalarm: controleert een adres dat niet bestaat en opent een issue"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: bewaking
+
+jobs:
+  smoke:
+    if: github.repository == 'renardcommerce/rc-storefront'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: dag
+        run: echo "dag=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      # Eén mandje per land per dag, anders komen er bijna 200 lege winkelwagens per dag bij in Medusa.
+      - uses: actions/cache@v4
+        with:
+          path: mandje
+          key: mandje-${{ steps.dag.outputs.dag }}-${{ inputs.proefalarm && 'proef' || 'live' }}
+      - run: bash scripts/bewaking.sh
+        env:
+          SHOP: ${{ inputs.proefalarm && 'https://rcchoice.nl/proefalarm' || 'https://rcchoice.nl' }}
+          WACHT: ${{ inputs.proefalarm && '1' || '60' }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EIGENAAR: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY }}

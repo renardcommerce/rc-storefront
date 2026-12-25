@@ -4,6 +4,8 @@
 //   node scripts/smoke.mjs
 //   node scripts/smoke.mjs --shop https://rcchoice.nl --api https://api.rcchoice.nl
 //   node scripts/smoke.mjs --index aan     (na livegang: indexering moet AAN staan)
+//   node scripts/smoke.mjs --mandje pad    (bewaking: hergebruikt de winkelwagen waarvan het id in dit bestand staat)
+//   node scripts/smoke.mjs --sleutel optioneel   (zonder publishable key: catalogus en checkout overslaan in plaats van falen)
 //
 // Publishable key: env NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY, anders uit .env.local.
 // Leest alleen, behalve één ding: er wordt één anonieme winkelwagen gemaakt
@@ -11,7 +13,7 @@
 // verzendmethode gekozen, betaalmethodes opgehaald. Geen betaalsessie,
 // geen bestelling, geen mail. Exitcode 1 als een stap faalt.
 
-import { readFileSync, existsSync } from "node:fs"
+import { readFileSync, existsSync, writeFileSync } from "node:fs"
 
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, all) => (a.startsWith("--") ? [...acc, [a.slice(2), all[i + 1]]] : acc), [])
@@ -20,6 +22,8 @@ const SHOP = (args.shop || "https://rcchoice.nl").replace(/\/$/, "")
 const API = (args.api || "https://api.rcchoice.nl").replace(/\/$/, "")
 const CC = args.country || "nl"
 const EXPECT_INDEX = (args.index || "uit").toLowerCase() === "aan"
+const MANDJE = args.mandje
+const SLEUTEL_OPTIONEEL = args.sleutel === "optioneel"
 const TIMEOUT = 20000
 
 function publishableKey() {
@@ -145,7 +149,8 @@ await step(`Google-feed ${CC.toUpperCase()} ${EXPECT_INDEX ? "gevuld, gelijk aan
 // 2. Catalogus
 
 let product, region
-const haveKey = await step("Publishable key gevonden", async () => { ok(PK, "zet NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY of draai vanuit rc-storefront (.env.local)") })
+if (!PK && SLEUTEL_OPTIONEEL) console.log("⚠️  Geen publishable key: catalogus, winkelwagen en checkout zijn NIET gecontroleerd")
+const haveKey = (PK || !SLEUTEL_OPTIONEEL) && await step("Publishable key gevonden", async () => { ok(PK, "zet NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY of draai vanuit rc-storefront (.env.local)") })
 if (haveKey) {
   await step(`Regio voor ${CC.toUpperCase()}`, async () => {
     const { regions } = await store("/store/regions")
@@ -200,13 +205,27 @@ if (haveKey) {
 
   // 3. Winkelwagen → checkout tot de betaalstap
   let cart
-  if (region && product) {
+  if (MANDJE && existsSync(MANDJE) && region && product) {
+    // Bestaat het mandje niet meer, is het besteld of is het product veranderd: dan gewoon een nieuw mandje.
+    const id = readFileSync(MANDJE, "utf8").trim()
+    const oud = /^cart_\w+$/.test(id) ? (await store(`/store/carts/${id}?fields=+completed_at`).catch(() => null))?.cart : null
+    if (oud && !oud.completed_at && oud.region_id === region.id && oud.items?.length === 1 && oud.items[0].variant_id === product.variants[0].id) cart = oud
+  }
+  if (cart) {
+    await step("Bestaande winkelwagen bijwerken", async () => {
+      ;({ cart } = await store(`/store/carts/${cart.id}/line-items/${cart.items[0].id}`, { method: "POST", body: { quantity: 1 } }))
+      ok(cart.items?.length === 1 && cart.total > 0, `totaal ${cart.total}`)
+      ok(cart.tax_total > 0, "geen btw berekend")
+      return `totaal ${cart.total} ${cart.currency_code}`
+    })
+  } else if (region && product) {
     await step("Winkelwagen maken + product toevoegen", async () => {
       // zoals de shop: winkelwagen meteen met verzendland (nodig voor btw)
       ;({ cart } = await store("/store/carts", { method: "POST", body: { region_id: region.id, shipping_address: { country_code: CC } } }))
       ;({ cart } = await store(`/store/carts/${cart.id}/line-items`, { method: "POST", body: { variant_id: product.variants[0].id, quantity: 1 } }))
       ok(cart.items?.length === 1 && cart.total > 0, `totaal ${cart.total}`)
       ok(cart.tax_total > 0, "geen btw berekend")
+      if (MANDJE) writeFileSync(MANDJE, cart.id)
       return `totaal ${cart.total} ${cart.currency_code}, btw ${Math.round(cart.tax_total * 100) / 100}`
     })
   }

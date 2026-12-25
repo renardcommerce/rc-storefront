@@ -8,8 +8,7 @@ Volgorde: 0 → A → B → C. Eén stap tegelijk; pas verder als de test groen 
 - **Startzin van R:** "start draaiboek". Lees dan `CLAUDE.md`, dit draaiboek en het blok OVERDRACHT, en begin bij stap 0.
 - **Stand 24-12-2026 (avond): 0, A, B en C zijn gedaan. Het draaiboek is klaar.** Zie "Uitkomst" hieronder.
 - R gaf op 24-12 toestemming om 0, A, B en C zelf uit te voeren. Voor nieuwe stappen in Coolify geldt weer: eerst "ja".
-- **Open PR, niet mergen zonder "ja":** rc-medusa #44 (tweestapsverificatie voor de admin en een vaste sessieduur).
-- **rc-medusa draait `85d7a07`** (#37, sinds 24-12 17:18 UTC). Terug kan via **Rollback** naar `5e85f34`.
+- **rc-medusa draait `affdbe3`** (#44, sinds 25-12 11:23 UTC). Terug kan via **Rollback** naar `85d7a07`; laat `AUTH_MFA_ENCRYPTION_KEY` dan staan.
 - Controles na elke stap: `node scripts/smoke.mjs --index aan`, hetzelfde met `--country be`, `node scripts/redirect-check.mjs`, `node scripts/feed-check.mjs`, `node scripts/seo-check.mjs`.
 
 ### Uitkomst (24-12-2026)
@@ -249,13 +248,17 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
   - **Cookies nagelopen:** de inlogcookies van admin en klant zijn HttpOnly en Secure; klant SameSite=Strict, admin Lax (wordt Strict met #44).
   - **2FA per dienst:** klikpaden in `docs/2fa-klikpaden.md`.
 
+- Tiende ronde 25-12 (beveiliging admin, opdracht van R):
+  - **Tweestapsverificatie admin live (rc-medusa #44, `affdbe3`).** Vooraf lokaal getest met Postgres 16 en Redis: koppelen, inloggen met code, herstelcode, sessie stopt na 10 uur. Zonder sleutel blijven shop, API en admin werken; alleen koppelen kan dan niet. Back-up vooraf: 25-12 11:20:22 UTC, 765 KB, ook op S3. Bij de wissel 471 verzoeken, 0 fouten. Daarna groen: health, admin-loginpagina, smoke NL en BE, feed, redirects, checkout in de browser tot de betaalstap.
+  - R heeft zijn telefoon gekoppeld en getest: de admin vraagt om een code. `AUTH_MFA_ENCRYPTION_KEY` in Coolify nooit wijzigen of weghalen: dan werken app-codes niet meer, alleen nog herstelcodes. Nieuwe admingebruikers koppelen zelf hun telefoon (Settings > Profile).
+  - **Bewaking:** `.github/workflows/bewaking.yml` draait elke 15 minuten de smoke voor NL en BE. Gaat het twee keer achter elkaar fout, dan opent GitHub een issue met label `bewaking` (R krijgt mail); is het weer goed, dan sluit het vanzelf. Eén winkelwagen per land per dag. Testen: Actions > Bewaking > Run workflow > Proefalarm. GitHub zet geplande taken uit na 60 dagen zonder activiteit in de repo. Winkelwagen en checkout worden pas bewaakt als het Actions-secret `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` bestaat (R zet dat).
+
 - Laatste merges op 21-12: #104 (proefpagina Netwerkkabels), #106 (categorieteksten ronde 2, kruimelpad drie niveaus, koopgids 1 t/m 3 als concept), #107 (structured data met verzending en retour, Organization, alt-teksten, feedkwaliteit). Controle na de deploy: smoke NL en BE groen (6 betaalmethodes), feed-check NL en BE groen, redirect-check 34 van 34, sitemap 64 URL's (9 categorieën per land), 7 categorieteksten live met FAQ en kruimelpad, de 3 conceptgidsen op noindex en niet in de sitemap. Rich Results Test op live: productpagina 3 geldige items en de verkopersvermelding zonder meldingen (was 2 optionele meldingen); homepage Organisatie en Retourbeleid geldig. Lighthouse mobiel vóór → na (prestaties, één meting per pagina): home 96 → 98, categorie 97 → 98, product 94 → 100 (LCP 2,7 s → 1,3 s); SEO, toegankelijkheid en best practices blijven 100.
 
 ### Open punten
 | Punt | Wie | Wanneer |
 |---|---|---|
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
-| rc-medusa #44: tweestapsverificatie voor de admin. Na "ja": back-up, R zet `AUTH_MFA_ENCRYPTION_KEY` in Coolify, merge, Redeploy, R koppelt de telefoon | R beslist | open |
 | 2FA aanzetten bij de diensten waar het nog uit staat (`docs/2fa-klikpaden.md`) | R, met telefoon | open, eerst Coolify |
 | Indexering van gids 7, 11 en 12 aanvragen in Search Console | R beslist | open |
 | Klantenservice per e-mail ook in het Engels beloven (Frans is al akkoord) | R beslist | open, vóór Engels live gaat |
