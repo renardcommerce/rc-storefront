@@ -21,6 +21,17 @@ const ErrorView = ({
 
   useEffect(() => {
     console.error(error)
+    // Melden bij onze eigen foutlogging (src/app/api/fout). Lukt dat niet, dan merkt de klant er niets van.
+    fetch("/api/fout", {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        pad: window.location.pathname,
+        code: error.digest,
+        tekst: `${error.name}: ${error.message}`.slice(0, 500),
+      }),
+    }).catch(() => {})
   }, [error])
 
   return (
