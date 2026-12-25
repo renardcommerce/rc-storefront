@@ -149,3 +149,28 @@ test("nieuwe paden blijven ongemoeid: /nl/products/... en /checkout geen 301", a
   assert.equal(checkout.status, 307)
   assert.equal(checkout.headers.get("location"), "https://shop.test/nl/checkout")
 })
+
+test("CSP: elke pagina krijgt een eigen nonce, zonder unsafe-inline voor scripts", async () => {
+  const env = process.env as Record<string, string | undefined>
+  const vorige = env.NODE_ENV
+  env.NODE_ENV = "production"
+  try {
+    const csp = async (cookie?: string) => {
+      const res = await middleware(req("/nl/store", cookie))
+      const waarde = res.headers.get("content-security-policy") ?? ""
+      // Next leest de nonce uit de CSP op het verzoek: die moet dezelfde zijn.
+      assert.equal(res.headers.get("x-middleware-request-content-security-policy"), waarde)
+      return waarde
+    }
+    const [a, b] = [await csp(), await csp("_medusa_cache_id=abc")]
+    for (const waarde of [a, b]) {
+      const script = waarde.split("; ").find((d) => d.startsWith("script-src ")) ?? ""
+      assert.match(script, /'nonce-[A-Za-z0-9+/]{22}=='/)
+      assert.match(script, /'sha256-[A-Za-z0-9+/]{43}='/)
+      assert.doesNotMatch(script, /unsafe/)
+    }
+    assert.notEqual(a, b)
+  } finally {
+    env.NODE_ENV = vorige
+  }
+})

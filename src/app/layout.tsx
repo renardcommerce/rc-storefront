@@ -1,8 +1,8 @@
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
-import { THEME_INIT_SCRIPT } from "@lib/util/theme"
+import { headScripts } from "@lib/util/inline-scripts"
 import ThemeSync from "@modules/layout/components/theme-sync"
-import { consentDefaultScript, gaMeasurementId } from "@lib/analytics/consent"
+import { gaMeasurementId } from "@lib/analytics/consent"
 import GoogleTag from "@modules/analytics/components/google-tag"
 import ConsentBanner from "@modules/analytics/components/consent-banner"
 import "styles/globals.css"
@@ -32,14 +32,13 @@ export default function RootLayout(props: { children: React.ReactNode }) {
   // Google-tag + cookiebanner alleen als NEXT_PUBLIC_GA_ID gezet is (build-time).
   const gaId = gaMeasurementId()
   return (
-    // data-mode wordt vóór de eerste paint gezet door THEME_INIT_SCRIPT;
+    // data-mode wordt vóór de eerste paint gezet door THEME_INIT_SCRIPT (headScripts);
     // daarom mag het attribuut afwijken van de server-HTML.
     <html lang="nl" data-mode="light" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
-        {gaId && (
-          <script dangerouslySetInnerHTML={{ __html: consentDefaultScript(gaId) }} />
-        )}
+        {headScripts().map((script, i) => (
+          <script key={i} dangerouslySetInnerHTML={{ __html: script }} />
+        ))}
       </head>
       <body className="bg-paper text-ink">
         <main className="relative">{props.children}</main>
