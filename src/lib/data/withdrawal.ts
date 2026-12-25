@@ -12,6 +12,7 @@
 import { headers } from "next/headers"
 
 import { COMPANY, RETURN_ADDRESS } from "@lib/content/pages"
+import { langOf } from "@lib/i18n/markets"
 import { sendMail } from "@lib/util/send-mail"
 import { clientIp, createLimiter } from "@lib/util/rate-limit"
 import {
@@ -74,12 +75,14 @@ export async function submitWithdrawal(
     }
   }
 
+  const lang = langOf(String(formData.get("market") ?? ""))
   const receivedAt = new Date()
   const shopTo = process.env.WITHDRAWAL_TO || COMPANY.email
   const { toShop, toCustomer, reference } = buildWithdrawalMails(
     input,
     receivedAt,
-    { brand: COMPANY.brand, email: COMPANY.email, returnAddress: RETURN_ADDRESS }
+    { brand: COMPANY.brand, email: COMPANY.email, returnAddress: RETURN_ADDRESS },
+    lang
   )
 
   const shopMailed = await sendMail("herroeping", shopTo, toShop, input.email)
@@ -100,7 +103,7 @@ export async function submitWithdrawal(
   return {
     status: "sent",
     reference,
-    receivedAt: formatReceivedAt(receivedAt),
+    receivedAt: formatReceivedAt(receivedAt, lang),
     summary: toCustomer.text,
     customerMailed,
   }

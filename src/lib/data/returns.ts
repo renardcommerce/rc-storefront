@@ -3,6 +3,7 @@
 import { sdk } from "@lib/config"
 import { FALLBACK_RETURN_REASONS } from "@lib/content/returns"
 import { COMPANY, RETURN_ADDRESS } from "@lib/content/pages"
+import { langOf } from "@lib/i18n/markets"
 import { createLimiter } from "@lib/util/rate-limit"
 import { buildReturnMails, returnNumber, returnStatus } from "@lib/util/returns"
 import { sendMail } from "@lib/util/send-mail"
@@ -175,7 +176,8 @@ export async function submitReturn(
         })),
         note,
       },
-      { brand: COMPANY.brand, email: COMPANY.email, returnAddress: RETURN_ADDRESS }
+      { brand: COMPANY.brand, email: COMPANY.email, returnAddress: RETURN_ADDRESS },
+      langOf(countryCode)
     )
     mailed = await sendMail("retour", process.env.WITHDRAWAL_TO || COMPANY.email, toShop, ro.order.email)
     if (mailed) await sendMail("retour", ro.order.email, toCustomer, COMPANY.email)

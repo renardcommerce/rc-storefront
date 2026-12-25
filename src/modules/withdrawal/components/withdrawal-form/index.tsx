@@ -1,5 +1,6 @@
 "use client"
 
+import MarketField from "@modules/i18n/market-field"
 import { Known } from "@modules/i18n/t"
 import { useT } from "@lib/i18n/use-t"
 import { CheckCircle2, Mail, Printer, TriangleAlert } from "lucide-react"
@@ -253,6 +254,7 @@ export default function WithdrawalForm({
         aria-labelledby="withdrawal-form-title"
         data-testid="withdrawal-form"
       >
+        <MarketField />
         <h2
           id="withdrawal-form-title"
           ref={formRef}

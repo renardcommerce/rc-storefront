@@ -1,6 +1,7 @@
 "use server"
 
 import { sdk } from "@lib/config"
+import { marketFor } from "@lib/i18n/markets"
 import { RESET_MESSAGES, isEmail, validateNewPassword } from "@lib/util/password-reset"
 
 type State = { ok: boolean; message: string } | null
@@ -13,7 +14,12 @@ export async function requestPasswordReset(_s: State, formData: FormData): Promi
     return { ok: false, message: RESET_MESSAGES.invalid_email }
   }
   try {
-    await sdk.auth.resetPassword("customer", "emailpass", { identifier: email })
+    // rc-medusa kiest hiermee de taal van de mail en het adres van de link.
+    const market = String(formData.get("market") ?? "")
+    await sdk.auth.resetPassword("customer", "emailpass", {
+      identifier: email,
+      ...(marketFor(market) ? { metadata: { market } } : {}),
+    })
   } catch (e: any) {
     console.error("[wachtwoord-vergeten] aanvraag mislukt:", e?.message ?? e)
   }

@@ -1,5 +1,6 @@
 "use client"
 
+import MarketField from "@modules/i18n/market-field"
 import { Known } from "@modules/i18n/t"
 import { useT } from "@lib/i18n/use-t"
 import { requestPasswordReset } from "@lib/data/password-reset"
@@ -26,6 +27,7 @@ export default function RequestResetForm() {
         </p>
       ) : (
         <form action={formAction} className="flex flex-col gap-y-2">
+          <MarketField />
           <Input label={t("field.email")} name="email" type="email" autoComplete="email" required data-testid="email-input" />
           <ErrorMessage error={state?.message} data-testid="password-forgot-error" />
           <SubmitButton className="w-full mt-4 min-h-[44px]" data-testid="password-forgot-submit">
