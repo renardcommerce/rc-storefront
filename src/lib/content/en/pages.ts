@@ -220,7 +220,7 @@ export const enPages: Record<string, ContentPage> = {
         "_medusa_jwt: keeps you logged in to your account (1 day, or until you log out)",
         "_medusa_cache_id: makes sure you see the correct, current version of pages (1 day)",
         "_medusa_locale: remembers your language choice, only if you change it",
-        "_rc_market: brings you back after payment to the language you ordered in, only if you check out in French or English (1 day)",
+        "_rc_market: brings you back after payment to the language you ordered in, only if you check out in French, English or German (1 day)",
         "rc-consent (in your browser, not a cookie): remembers your cookie choice (1 year)",
       ] },
       { type: "p", text: "Only with your consent:" },

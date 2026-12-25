@@ -174,3 +174,23 @@ test("CSP: elke pagina krijgt een eigen nonce, zonder unsafe-inline voor scripts
     env.NODE_ENV = vorige
   }
 })
+
+test("adres zonder taal: openen in de taal van het toestel, niet bewaren", async () => {
+  const naar = async (path: string, taal?: string) => {
+    const res = await middleware(new NextRequest(`https://shop.test${path}`, { headers: taal ? { "accept-language": taal } : {} }))
+    assert.equal(res.status, 307)
+    assert.equal(res.headers.get("vary"), "Accept-Language")
+    assert.match(res.headers.get("cache-control") ?? "", /no-store/)
+    return new URL(res.headers.get("location")!).pathname
+  }
+  assert.equal(await naar("/"), "/nl")
+  assert.equal(await naar("/", "de-DE,de;q=0.9,en;q=0.8"), "/de")
+  assert.equal(await naar("/", "fr-BE,fr;q=0.9"), "/fr")
+  assert.equal(await naar("/", "nl-BE,nl;q=0.9"), "/be")
+  assert.equal(await naar("/store", "en-GB"), "/en/store")
+})
+
+test("adres met taal blijft zoals het is, ook op een toestel in een andere taal", async () => {
+  const res = await middleware(new NextRequest("https://shop.test/nl/store", { headers: { "accept-language": "de" } }))
+  assert.equal(res.headers.get("location"), null)
+})

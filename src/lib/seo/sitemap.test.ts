@@ -42,14 +42,14 @@ test("sitemap: alleen bestelbare producten en categorieën met voorraad", () => 
   assert.ok(!u.some((x) => x.includes("usb-kabels")))
 })
 
-test("sitemap: elk pad voor NL, BE, FR en EN, met home, /store en servicepagina's", () => {
+test("sitemap: elk pad voor NL, BE, FR, EN en DE, met home, /store en servicepagina's", () => {
   const u = urls(sitemap())
-  for (const cc of ["nl", "be", "fr", "en"]) {
+  for (const cc of ["nl", "be", "fr", "en", "de"]) {
     for (const p of ["", "/store", "/content/faq", "/content/privacybeleid", "/categories/audio-video", "/products/dp-vga"]) {
       assert.ok(u.includes(`${base}/${cc}${p}`), `${cc}${p}`)
     }
   }
-  assert.equal(u.length, 24)
+  assert.equal(u.length, 30)
   assert.equal(new Set(u).size, u.length, "geen dubbele URL's")
   assert.ok(u.every((x) => x.startsWith(`${base}/`)), "alleen absolute URL's op de shop")
 })
@@ -61,6 +61,7 @@ test("sitemap: hreflang van elke markt en x-default op elke regel", () => {
     "nl-BE": `${base}/be/products/dp-vga`,
     "fr-BE": `${base}/fr/products/dp-vga`,
     en: `${base}/en/products/dp-vga`,
+    "de-BE": `${base}/de/products/dp-vga`,
     "x-default": `${base}/nl/products/dp-vga`,
   })
   assert.equal(e.lastModified?.toISOString(), "2026-12-10T10:00:00.000Z")
@@ -81,5 +82,5 @@ test("sitemap: product zonder handle of dubbel komt er één keer of niet in", (
       ],
     })
   )
-  assert.equal(u.filter((x) => x.endsWith("/products/dp-vga")).length, 4) // NL, BE, FR en EN
+  assert.equal(u.filter((x) => x.endsWith("/products/dp-vga")).length, 5) // NL, BE, FR, EN en DE
 })

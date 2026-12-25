@@ -253,7 +253,7 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
         "_medusa_jwt: houdt je ingelogd in je account (1 dag, of tot je uitlogt)",
         "_medusa_cache_id: zorgt dat je de juiste, actuele versie van pagina's ziet (1 dag)",
         "_medusa_locale: onthoudt je taalkeuze, alleen als je die wijzigt",
-        "_rc_market: brengt je na het betalen terug in de taal waarin je bestelde, alleen als je in het Frans of Engels afrekent (1 dag)",
+        "_rc_market: brengt je na het betalen terug in de taal waarin je bestelde, alleen als je in het Frans, Engels of Duits afrekent (1 dag)",
         "rc-consent (in je browser, geen cookie): onthoudt je cookiekeuze (1 jaar)",
       ] },
       { type: "p", text: "Alleen met je toestemming:" },

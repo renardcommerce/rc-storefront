@@ -54,10 +54,11 @@ test("hreflang: elke markt en x-default uit de canonical", async () => {
     "nl-BE": "/be/products/hdmi?page=2",
     "fr-BE": "/fr/products/hdmi?page=2",
     en: "/en/products/hdmi?page=2",
+    "de-BE": "/de/products/hdmi?page=2",
     "x-default": "/nl/products/hdmi?page=2",
   })
-  assert.deepEqual(languageAlternates("/nl"), { "nl-NL": "/nl", "nl-BE": "/be", "fr-BE": "/fr", en: "/en", "x-default": "/nl" })
-  assert.equal(languageAlternates("/de/store"), null)
+  assert.deepEqual(languageAlternates("/nl"), { "nl-NL": "/nl", "nl-BE": "/be", "fr-BE": "/fr", en: "/en", "de-BE": "/de", "x-default": "/nl" })
+  assert.equal(languageAlternates("/es/store"), null)
   assert.equal(languageAlternates("https://x/nl"), null)
   const m = withLanguageAlternates({ title: "t", alternates: { canonical: "/nl/store" } })
   assert.equal((m.alternates?.languages as any)["nl-BE"], "/be/store")
@@ -74,7 +75,7 @@ test("sitemap: absolute hreflang-URL's, andere hosts ongemoeid", async () => {
 
 test("isShopCountry: alleen nl en be, geen bestandsnamen of andere woorden", () => {
   for (const cc of ["nl", "be"]) assert.equal(isShopCountry(cc), true)
-  for (const x of ["bestaat-niet.txt", "nl.txt", "onlangs", "NL", "de", "", "constructor"]) {
+  for (const x of ["bestaat-niet.txt", "nl.txt", "onlangs", "NL", "es", "", "constructor"]) {
     assert.equal(isShopCountry(x), false, x)
   }
 })

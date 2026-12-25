@@ -5,7 +5,7 @@ set -uo pipefail
 SHOP="${SHOP:-https://rcchoice.nl}"
 WACHT="${WACHT:-60}"
 LABEL="${LABEL:-bewaking}"
-MARKTEN="${MARKTEN:-nl be fr en}"
+MARKTEN="${MARKTEN:-nl be fr en de}"
 mkdir -p mandje
 
 controle() { # $1 = land; schrijft uitslag-<land>.txt
