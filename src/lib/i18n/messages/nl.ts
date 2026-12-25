@@ -34,7 +34,8 @@ export const nl = {
   "footer.tagline": "Kabels en adapters voor thuis en kantoor.",
   "footer.service": "Klantenservice",
   "footer.about": "Over RC Choice",
-  "footer.legal": "RC Choice, een merk van {bedrijf}. Alle prijzen incl. btw.",
+  "footer.brandOf": "RC Choice is een merk van", // daarna de link naar Renard Commerce
+  "footer.prices": "Alle prijzen incl. btw.",
   "home.categories": "Categorieën",
   "home.shopByCategory": "Shop op categorie",
   "count.one": "{aantal} product",
