@@ -268,3 +268,12 @@ html[data-mode="dark"] .rc-logo-dark { display: block; }
 
 /* Duits heeft lange samenstellingen ("Geschäftsbedingungen"): in koppen afbreken op smal scherm. */
 [lang="de"] :is(h1, h2, h3) { hyphens: auto; overflow-wrap: break-word; }
+
+/* iPhone: Safari zoomt vanzelf in op een veld met letters kleiner dan 16 px. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}

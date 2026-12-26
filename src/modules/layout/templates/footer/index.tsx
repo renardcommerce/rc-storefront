@@ -45,7 +45,7 @@ const LinkColumn = ({
   extra?: React.ReactNode
 }) => (
   <div className="flex min-w-0 flex-col gap-y-2 small:gap-y-3">
-    <h2 className="eyebrow"><T k={title} /></h2>
+    <h2 className="eyebrow max-[359px]:tracking-[0.08em]"><T k={title} /></h2>
     <ul className="flex flex-col small:gap-y-1" data-testid={testId}>
       {links.map((l) => (
         <li key={l.href}>

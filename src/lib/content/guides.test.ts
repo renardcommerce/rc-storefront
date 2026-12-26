@@ -8,7 +8,7 @@ import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 
 test("koopgidsen: vorm en lengte", () => {
   const slugs = Object.keys(GUIDES)
-  assert.equal(slugs.length, 16)
+  assert.equal(slugs.length, 19)
   assert.equal(new Set(Object.values(GUIDES).map((g) => g.title)).size, slugs.length, "dubbele titel")
   assert.equal(new Set(Object.values(GUIDES).map((g) => g.keyword)).size, slugs.length, "dubbel zoekwoord")
   for (const slug of slugs) {
@@ -36,10 +36,10 @@ test("koopgidsen: vorm en lengte", () => {
 
 const GIDS_7 = "laptop-aansluiten-op-tv-of-monitor"
 
-test("koopgidsen: alle 16 gepubliceerd", () => {
-  // Akkoord R 22-12-2026 (gids 1 t/m 6 en 8 t/m 10), 24-12-2026 (gids 7) en 25-12-2026 (11 t/m 16).
+test("koopgidsen: alle 19 gepubliceerd", () => {
+  // Akkoord R 22-12-2026 (gids 1 t/m 6 en 8 t/m 10), 24-12-2026 (gids 7) 25-12-2026 (11 t/m 16) en 26-12-2026 (17 t/m 19, opdracht SEO-teksten).
   for (const g of Object.values(GUIDES)) assert.equal(g.concept, false, g.title)
-  assert.equal(publishedGuideSlugs().length, 16)
+  assert.equal(publishedGuideSlugs().length, 19)
   assert.ok(guidesForCategory("displayport-naar-hdmi").some((g) => g.slug === "displayport-naar-hdmi-geen-beeld"))
   assert.ok(guidesForCategory("displayport").some((g) => g.slug === GIDS_7))
 })
@@ -60,6 +60,8 @@ test("koopgidsen op de categorie: alleen gepubliceerd, alleen categorieën met t
     "platte-of-ronde-netwerkkabel",
     "wifi-of-kabel",
     "maximale-lengte-netwerkkabel",
+    "netwerkbekabeling-in-huis",
+    "internetkabel-werkt-niet",
   ])
   assert.deepEqual(guidesForCategory("mini-displayport").map((g) => g.slug), [GIDS_7, "mini-displayport-naar-hdmi-waar-op-letten"])
   assert.deepEqual(guidesForCategory("bestaat-niet"), [])
@@ -95,7 +97,7 @@ test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepublice
   // uitgangspunt voor deze test: alles op concept; daarna de echte stand terugzetten
   const was = Object.fromEntries(Object.entries(GUIDES).map(([s, g]) => [s, g.concept]))
   for (const g of Object.values(GUIDES)) g.concept = true
-  assert.equal(relatedGuides(first).length, 15)
+  assert.equal(relatedGuides(first).length, 18)
   assert.ok(!relatedGuides(first).some((g) => g.slug === first))
   assert.deepEqual(relatedGuides("bestaat-niet"), [])
   // gepubliceerde gids: geen links naar concepten
@@ -105,7 +107,7 @@ test("meer uit de kennisbank: concept toont alles, gepubliceerd alleen gepublice
     GUIDES[second].concept = false
     assert.deepEqual(relatedGuides(first).map((g) => g.slug), [second])
     // een concept blijft alles tonen, ook de gepubliceerde
-    assert.equal(relatedGuides(Object.keys(GUIDES)[2]).length, 15)
+    assert.equal(relatedGuides(Object.keys(GUIDES)[2]).length, 18)
   } finally {
     for (const [s, g] of Object.entries(GUIDES)) g.concept = was[s]
   }

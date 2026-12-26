@@ -15,7 +15,10 @@ import {
   SHOW_CONCEPT_LABEL,
 } from "@lib/content/pages"
 import { GUIDES, GUIDE_CONCEPT_LABEL, relatedGuides } from "@lib/content/guides"
-import { withSeo } from "@lib/seo"
+import { breadcrumbJsonLd, withSeo } from "@lib/seo"
+import { guideJsonLd } from "@lib/seo/guide-jsonld"
+import { getBaseURL } from "@lib/util/env"
+import JsonLd from "@modules/seo/json-ld"
 import GuideProducts from "@modules/content/components/guide-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import PrintButton from "@modules/common/components/print-button"
@@ -141,6 +144,15 @@ export default async function ContentPage(props: Props) {
       className="content-container py-8 small:py-16"
       data-testid="content-page"
     >
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: t("nav.home"), path: `/${countryCode}` },
+          { name: page.title, path: `/${countryCode}/content/${slug}` },
+        ])}
+      />
+      {guide && !guide.concept && (
+        <JsonLd data={guideJsonLd(slug, page, { url: `${getBaseURL()}/${countryCode}/content/${slug}`, lang })} />
+      )}
       <div
         className={clx(
           "mx-auto flex max-w-2xl flex-col gap-y-4 text-body text-ink/90",

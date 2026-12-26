@@ -91,6 +91,9 @@ export default function ProductActions({
   }, [product.variants, options])
 
   useEffect(() => {
+    // Eén variant: niets te kiezen, dus geen ?v_id= en niet vlak na het openen alles opnieuw laden.
+    if ((product.variants?.length ?? 0) < 2) return
+
     const params = new URLSearchParams(searchParams.toString())
     const value = isValidVariant ? selectedVariant?.id : null
 
@@ -208,7 +211,7 @@ export default function ProductActions({
 
         <TierDiscount />
 
-        <div className="flex items-stretch gap-x-3">
+        <div className="flex flex-wrap items-stretch gap-3">
           <div
             className="flex items-center rounded-full bg-paper ring-1 ring-inset ring-line"
             role="group"
@@ -262,7 +265,7 @@ export default function ProductActions({
               !isValidVariant
             }
             variant="primary"
-            className="h-[3.25rem] flex-1 !rounded-full text-body font-semibold"
+            className="h-[3.25rem] flex-auto whitespace-nowrap !rounded-full text-body font-semibold"
             isLoading={isAdding}
             data-testid="add-product-button"
           >

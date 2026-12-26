@@ -37,7 +37,7 @@ export default async function Nav() {
               className="-mx-1 block rounded-field px-1 focus-visible:outline-none focus-visible:shadow-focus"
               data-testid="nav-store-link"
             >
-              <RcLogo priority />
+              <RcLogo />
             </LocalizedClientLink>
           </div>
 

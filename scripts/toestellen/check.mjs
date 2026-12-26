@@ -23,8 +23,8 @@ const TOESTELLEN = {
   android: { "Galaxy S9+": devices["Galaxy S9+"], "Pixel 7": devices["Pixel 7"], "Pixel 7 liggend": devices["Pixel 7 landscape"] },
 }[DEEL]
 const GOOGLE = /google-analytics|googletagmanager|doubleclick|google\.[a-z.]+\/(ads|pagead|ccm)|googleadservices/
-// Meldingen van de testbrowser over de Google-verzoeken die we zelf tegenhouden, en de 404 die we zelf opvragen.
-const RUIS = /ERR_FAILED|Blocked by|access control|due to|status of 404/
+// Meldingen over verzoeken die we zelf tegenhouden of afbreken (Google, vooruit laden terwijl de test al verder klikt), en de 404 die we opvragen.
+const RUIS = /Failed to fetch RSC payload|^TypeError: Load failed$|ERR_FAILED|Blocked by|access control|due to|status of 404/
 
 fs.mkdirSync(UIT, { recursive: true })
 const browser = await (DEEL === "webkit" ? webkit.launch() : chromium.launch({ channel: args.kanaal })) // lokaal: --kanaal chrome
@@ -47,13 +47,13 @@ async function pagina(toestel, waar, { thema = "light", consent = true } = {}) {
   return t
 }
 
-async function meet(t, waar) {
+async function meet(t, waar, { onderaan = true } = {}) {
   await t.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += innerHeight * 0.8) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)) }
     scrollTo(0, document.body.scrollHeight)
     await Promise.race([Promise.all([...document.images].map((x) => x.complete || new Promise((r) => { x.onload = x.onerror = r }))), new Promise((r) => setTimeout(r, 2000))])
   })
-  const uit = await t.evaluate(dekFn)
+  const uit = onderaan ? await t.evaluate(dekFn) : []
   await t.evaluate(() => scrollTo(0, 0))
   uit.push(...(await t.evaluate(meetFn, true)))
   // iOS zoomt vanzelf in op een veld met letters kleiner dan 16 px.
@@ -114,7 +114,7 @@ for (const cc of LANDEN) {
     stap = "menu"
     await t.locator(id("nav-menu-button")).tap()
     await t.locator(id("nav-menu-popup")).waitFor()
-    await meet(t, waar())
+    await meet(t, waar(), { onderaan: false }) // het menu ligt over de pagina heen
     await foto("menu")
     await t.locator(id("close-menu-button")).tap()
     await t.locator(id("nav-menu-popup")).waitFor({ state: "hidden" })
@@ -177,14 +177,16 @@ for (const cc of LANDEN) {
 }
 await browser.close()
 
+// Bewust afgekapt: de naam op een kaart na drie regels, en in de vaste balk onderaan na één regel.
+const kort = (f) => /^TEKST/.test(f.soort) && /^(product|mobile)-title/.test(f.wat)
 const groepen = {}
-const namenKort = fouten.filter((f) => f.soort === "TEKSTHOOG" && /^product-title/.test(f.wat)).length // bewust: na drie regels
+const namenKort = fouten.filter(kort).length
 for (const f of fouten) {
-  if (f.soort === "TEKSTHOOG" && /^product-title/.test(f.wat)) continue
+  if (kort(f)) continue
   const k = `${f.soort} | ${f.wat}`
   ;(groepen[k] ??= []).push(f.waar)
 }
-const regels = [`${DEEL}: ${metingen} pagina's gemeten op ${namen.join(", ")}`, ...stappen, `Productnamen op een kaart afgekapt na drie regels (bewust): ${namenKort}`, ...Object.entries(groepen).sort((a, b) => b[1].length - a[1].length).map(([k, w]) => `${w.length}× ${k} | bv. ${w.slice(0, 3).join(" ; ")}`)]
+const regels = [`${DEEL}: ${metingen} pagina's gemeten op ${namen.join(", ")}`, ...stappen, `Productnamen bewust afgekapt: ${namenKort}`, ...Object.entries(groepen).sort((a, b) => b[1].length - a[1].length).map(([k, w]) => `${w.length}× ${k} | bv. ${w.slice(0, 3).join(" ; ")}`)]
 fs.writeFileSync(`${UIT}/uitslag.txt`, regels.join("\n") + "\n")
 console.log(regels.slice(0, 120).join("\n"))
 process.exit(Object.keys(groepen).length ? 1 : 0)

@@ -26,6 +26,15 @@ const nextConfig = {
     optimizePackageImports: ["@medusajs/ui", "lucide-react"],
   },
 
+  // Reparatie voor een zeldzame stille fout in React (#418). Zie src/lib/react-hydratie.js.
+  webpack(config) {
+    config.module.rules.push({
+      test: /next[\\/]dist[\\/]compiled[\\/]react-dom[\\/]cjs[\\/]react-dom-client\.(production|development)\.js$/,
+      use: [require.resolve("./src/lib/react-hydratie.js")],
+    })
+    return config
+  },
+
   // Security-headers (CSP, HSTS, …): zie src/lib/security-headers.js
   async headers() {
     return securityHeaders()

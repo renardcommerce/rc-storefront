@@ -42,8 +42,8 @@ Namen = afgekapte productnamen. Knoppen = knoppen of links kleiner dan 44 px. Le
 Toetsenbord, live: 40 keer een pagina doorlopen met Tab (vijf paginatypen, vier adressen, telefoon en desktop). Focus is overal zichtbaar en valt niet onder de vaste balk; de taalkiezer opent met Enter en sluit met Escape.
 
 ## Bekend, niet hersteld
-- **Stille React-melding (#418).** Komt onder zware belasting bij een paar procent van de keren voor op de winkelpagina, ook al vóór #194. De pagina is daarna compleet en de winkelwagenlink werkt. Oorzaak niet gevonden.
+- ~~Stille React-melding (#418)~~: oorzaak gevonden en hersteld in #201, zie `src/lib/react-hydratie.js`.
 - **Lange productnamen** worden op de productkaart na drie regels afgekapt. De lengte staat er apart bij; de productpagina en de winkelwagen tonen de hele naam.
 
 ## Niet getest
-Echte telefoons en Safari: alles is gemeten in Chrome met nagebootste schermen. De ingelogde pagina's zijn alleen lokaal gemeten, met testgegevens.
+Echte telefoons. Safari is sinds 26-12 getest met WebKit (hieronder), niet op een iPhone zelf. De ingelogde pagina's zijn alleen lokaal gemeten, met testgegevens.

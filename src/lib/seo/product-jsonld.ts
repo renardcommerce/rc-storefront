@@ -77,6 +77,9 @@ export function returnPolicyJsonLd(country: string | string[], returnUrl?: strin
     returnFees: RETOUR.kostenVoorKlant
       ? "https://schema.org/ReturnFeesCustomerResponsibility"
       : "https://schema.org/FreeReturn",
+    // De klant regelt en betaalt het label; retouren gaan altijd naar het adres in Nederland.
+    ...(RETOUR.kostenVoorKlant ? { returnLabelSource: "https://schema.org/ReturnLabelCustomerResponsibility" } : {}),
+    returnPolicyCountry: RETOUR.land,
     ...(returnUrl ? { merchantReturnLink: returnUrl } : {}),
   }
 }
@@ -88,6 +91,8 @@ export function productJsonLd(
     description: string
     /** Landcode van de pagina ("nl" of "be"): bepaalt verzending en retour. */
     countryCode?: string
+    /** Adres van de pagina ("fr", "en", …): de retourlink gaat naar dezelfde taal. Zonder: het land. */
+    market?: string
     /** Basis-URL zonder slash aan het eind, voor de link naar de retourpagina. */
     baseUrl?: string
   }
@@ -110,7 +115,7 @@ export function productJsonLd(
   const delivers = COUNTRIES.includes(country)
   const returnUrl =
     opts.baseUrl && delivers
-      ? `${opts.baseUrl.replace(/\/$/, "")}/${country.toLowerCase()}${RETOUR.pad}`
+      ? `${opts.baseUrl.replace(/\/$/, "")}/${opts.market ?? country.toLowerCase()}${RETOUR.pad}`
       : undefined
 
   return {

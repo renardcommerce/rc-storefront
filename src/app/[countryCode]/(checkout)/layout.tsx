@@ -31,7 +31,7 @@ export default async function CheckoutLayout({
             className="block rounded-field px-1 focus-visible:outline-none focus-visible:shadow-focus"
             data-testid="store-link"
           >
-            <RcLogo priority />
+            <RcLogo />
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>
