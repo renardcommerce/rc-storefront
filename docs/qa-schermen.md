@@ -23,7 +23,7 @@ Namen = afgekapte productnamen. Knoppen = knoppen of links kleiner dan 44 px. Le
 
 ## Duits en de nieuwe startpagina (#196 en #197)
 
-Duits staat sinds 26-12-2026 weer uit (besluit R); de metingen hieronder zijn van toen het live stond.
+Duits stond op 26-12-2026 kort uit en is weer live. De leveringsmelding op `/de` is gemeten op 320, 390, 768 en 1280 px en op een liggende telefoon, licht en donker: overal één regel, niets loopt over de rand.
 
 `/de` is na het live zetten op dezelfde schermen gemeten: geen zijwaarts scrollen, geen te kleine knoppen, geen wazige foto's en geen afgekapte tekst buiten de lange productnamen. Hersteld: de footer was op 1024 px te krap voor lange Duitse woorden. De startpagina op de telefoon is in alle vijf de talen gemeten, licht en donker.
 

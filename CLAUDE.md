@@ -1,6 +1,6 @@
 # rc-storefront
 
-Next.js-storefront van RC Choice (`https://rcchoice.nl`, NL en BE, plus Frans en Engels; Duits is een concept en staat uit) op een Medusa v2-backend (`rc-medusa`, `https://api.rcchoice.nl`).
+Next.js-storefront van RC Choice (`https://rcchoice.nl`, NL en BE, plus Frans, Engels en Duits) op een Medusa v2-backend (`rc-medusa`, `https://api.rcchoice.nl`).
 
 - Branch `main`; een merge deployt automatisch naar productie (Coolify).
 - Stand, livegang en draaiboeken: `docs/LIVEGANG.md`, begin bij "Eindoverdracht". SEO: `docs/seo/`.
@@ -30,6 +30,7 @@ Vaste werkwijze voor elke sessie in deze repo. Renard (R) is de eigenaar; R besl
 ### Alleen vragen bij
 - `rc-medusa` (mergen en redeploy), Coolify, DNS en server, juridisch, prijzen, voorraad en productdata, alles met kosten, nieuwe accounts. Verder zelf beslissen.
 - Een besluit van R ("nog niet live", "niets doen") geldt tot R het letterlijk intrekt. Lijkt een los bericht ertegenin te gaan, dan eerst één ja/nee-vraag en niets live zetten.
+- Duits (`/de`) is live sinds 26-12-2026 op letterlijk "Ja, Duits live" van R. Voorwaarden van R: hreflang de-BE (nooit de-DE), x-default blijft `/nl`, op `/de` altijd zichtbaar dat we alleen in Nederland en België leveren, geen Duitse feed in Merchant Center.
 
 ### Externe wijzigingen: AKKOORDLIJST
 - Wijzigingen buiten de code (Coolify, DNS, Mollie, Resend, ChannelDock, Merchant Center, Ads, Analytics, Search Console, Bing; iets verwijderen, uitzetten of een budget) voer je niet zelf uit.

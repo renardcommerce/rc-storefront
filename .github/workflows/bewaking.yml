@@ -1,6 +1,6 @@
 name: Bewaking
 
-# Elke 15 minuten de live smoke voor NL, BE, FR en EN. Bij een fout opent scripts/bewaking.sh een issue (GitHub mailt dat);
+# Elke 15 minuten de live smoke voor NL, BE, FR, EN en DE. Bij een fout opent scripts/bewaking.sh een issue (GitHub mailt dat);
 # is het weer goed, dan sluit het issue vanzelf. De klok staat in Coolify (docs/LIVEGANG.md, punt 6); het schema hieronder is alleen reserve.
 on:
   schedule:

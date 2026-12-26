@@ -39,7 +39,7 @@ Punt 18 is gebouwd, maar nog niet met een echte verzonden order bekeken.
 ## Klantreis
 | # | Punt | Stand | Bewijs of wat er nog moet |
 |---|---|---|---|
-| 15 | Winkelwagen en checkout tot de betaalstap, NL, BE, FR en EN | ✅ V | Smoke op alle vier groen na #181 en na de backend-redeploy |
+| 15 | Winkelwagen en checkout tot de betaalstap, NL, BE, FR, EN en DE | ✅ V | Smoke op alle vijf adressen groen (26-12) |
 | 16 | Betalen met Mollie | ✅ E | Echte iDEAL-betaling en terugbetaling, order #9 (16-12) |
 | 17 | Orderstatus in het account | ✅ V (code) | #177: kwam uit de cache en kon tot een dag oud zijn. Niet met een echte klant bekeken |
 | 18 | Track & trace in het account | ⏳ | **Sluit bij eerste echte order.** #177: gebouwd; controleren zodra de eerste klantorder is verzonden |

@@ -93,6 +93,8 @@ export const fr: Messages = {
   "product.related": "Produits similaires",
   "product.relatedText": "Ces produits pourraient aussi vous intéresser.",
   "delivery.cost": "En dessous : {kosten}. Vers les Pays-Bas et la Belgique.",
+  "delivery.onlyNlBe": "Livraison uniquement aux Pays-Bas et en Belgique.",
+  "delivery.onlyShort": "Livraison : Pays-Bas et Belgique uniquement",
   "delivery.time": "Délai de livraison : {tijd}",
   "delivery.notice": "Vous recevez un message dès que votre colis est en route.",
   "delivery.label": "Livraison et retours",
