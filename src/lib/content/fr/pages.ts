@@ -178,7 +178,8 @@ export const frPages: Record<string, ContentPage> = {
         "Données de compte si vous créez un compte : adresse e-mail, nom et votre mot de passe (enregistré sous forme chiffrée)",
         "Messages à notre service client, retours et demandes de rétractation",
         "Données techniques : votre adresse IP, uniquement pendant une courte durée, pour sécuriser la boutique en ligne et éviter l'utilisation abusive des formulaires",
-        "Uniquement avec votre consentement : des données sur votre visite (pages consultées, appareil et navigateur, votre région approximative) et sur votre commande (numéro de commande, produits et montant), via Google Analytics et Google Ads. Nous n'envoyons pas votre nom, votre adresse ni votre adresse e-mail à Google",
+        "Uniquement avec votre consentement : des données sur votre visite (pages consultées, appareil et navigateur, votre région approximative) et sur votre commande (numéro de commande, produits et montant), via Google Analytics et Google Ads. Pour ces mesures, nous n'envoyons pas votre nom, votre adresse ni votre adresse e-mail à Google",
+        "Uniquement si, après votre commande, vous cliquez vous-même sur le bouton Google Avis clients : votre adresse e-mail, votre numéro de commande, le pays de livraison et la date de livraison prévue",
       ] },
       { type: "h", text: "À quelles fins et sur quelle base juridique" },
       { type: "ul", items: [
@@ -188,6 +189,7 @@ export const frPages: Record<string, ContentPage> = {
         "Conserver les données de commande et de facturation pour l'administration fiscale – obligation légale",
         "Sécuriser la boutique en ligne et prévenir les abus – intérêt légitime",
         "Mesurer comment la boutique en ligne est utilisée et si nos annonces Google mènent à une commande – uniquement avec votre consentement",
+        "Permettre à Google de vous demander votre avis après la livraison (Google Avis clients) – uniquement avec votre consentement",
       ] },
       { type: "p", text: "Nous ne vous envoyons pas de newsletter ni de publicité par e-mail, nous ne vendons pas vos données et nous ne prenons pas de décisions automatisées à votre sujet. Ce n'est que si vous donnez votre consentement aux cookies marketing que Google peut utiliser votre visite pour mesurer et adapter nos annonces." },
       { type: "h", text: "Combien de temps nous conservons les données" },
@@ -208,10 +210,11 @@ export const frPages: Record<string, ContentPage> = {
         "Logistique : E-Freight Forwarding BV (stockage, emballage, expédition et traitement des retours), via la plateforme de commandes ChannelDock : nom, adresse, adresse e-mail, numéro de téléphone (si vous l'indiquez) et produits commandés",
         "Le transporteur qui livre votre colis : nom, adresse et, si nécessaire, adresse e-mail pour le suivi du colis",
         "Google Ireland Ltd. (Irlande) : Google Analytics et Google Ads, uniquement si vous donnez votre consentement : données sur votre visite et votre commande, sans nom, adresse ni adresse e-mail",
+        "Google Ireland Ltd. (Irlande), pour Google Avis clients : uniquement si vous cliquez vous-même sur le bouton après votre commande. Google est lui-même responsable de l'utilisation de ces données ; voir les règles de confidentialité de Google (policies.google.com/privacy)",
       ] },
       { type: "p", text: "Resend est établi aux États-Unis, et Google peut également traiter des données aux États-Unis. Les données qui y parviennent sont transférées uniquement avec des garanties appropriées conformément au RGPD, comme les clauses contractuelles types de la Commission européenne ou le cadre de protection des données UE-États-Unis (Data Privacy Framework)." },
       { type: "h", text: "Cookies" },
-      { type: "p", text: "Les cookies fonctionnels sont nécessaires au fonctionnement de la boutique en ligne ; nous les plaçons toujours. Nous plaçons les cookies d'analyse et de marketing uniquement avec votre consentement. Lors de votre première visite, nous vous le demandons au moyen d'une bannière de cookies ; sans consentement, nous ne chargeons aucun script de Google et rien n'est envoyé à Google. Vous pouvez toujours modifier ou retirer votre choix via « Paramètres des cookies » en bas de chaque page. Nous vous reposons la question après un an." },
+      { type: "p", text: "Les cookies fonctionnels sont nécessaires au fonctionnement de la boutique en ligne ; nous les plaçons toujours. Nous plaçons les cookies d'analyse et de marketing uniquement avec votre consentement. Lors de votre première visite, nous vous le demandons au moyen d'une bannière de cookies ; sans consentement, nous ne chargeons aucun script de Google et rien n'est envoyé à Google, sauf si vous cliquez vous-même sur le bouton Google Avis clients après votre commande. Vous pouvez toujours modifier ou retirer votre choix via « Paramètres des cookies » en bas de chaque page. Nous vous reposons la question après un an." },
       { type: "ul", items: [
         "_medusa_cart_id : mémorise votre panier (7 jours)",
         "_medusa_jwt : vous garde connecté à votre compte (1 jour, ou jusqu'à ce que vous vous déconnectiez)",
@@ -224,6 +227,7 @@ export const frPages: Record<string, ContentPage> = {
       { type: "ul", items: [
         "_ga et _ga_<ID> (Google Analytics, consentement pour l'analyse) : reconnaissent votre navigateur lors d'une prochaine visite, pour que nous puissions compter les visites et les commandes (2 ans)",
         "_gcl_au et cookies similaires de Google Ads (consentement pour le marketing) : associent un clic sur notre annonce à une commande (90 jours)",
+        "Cookies de Google dans la fenêtre Google Avis clients : uniquement si vous cliquez sur le bouton. Google peut les placer et les lire ; vous pouvez les gérer ou les supprimer dans votre navigateur",
       ] },
       { type: "h", text: "Sécurité" },
       { type: "p", text: "La boutique en ligne utilise une connexion chiffrée (https). Seules les personnes qui en ont besoin pour leur travail ont accès à vos données." },

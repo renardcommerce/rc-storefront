@@ -20,7 +20,6 @@ const nextConfig = {
   // in de bundel staan als de variabele ontbreekt. Zie src/lib/i18n/index.ts.
   env: {
     NEXT_PUBLIC_LANG_PREVIEW: process.env.NEXT_PUBLIC_LANG_PREVIEW ?? "",
-    NEXT_PUBLIC_REVIEWS_PREVIEW: process.env.NEXT_PUBLIC_REVIEWS_PREVIEW ?? "",
   },
 
   // Barrel-imports (bv. `import { clx } from "@medusajs/ui"`) trokken heel

@@ -27,7 +27,8 @@ export default async function OrderCompletedTemplate({
 
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
   const purchase = gaMeasurementId() ? purchaseParams(order) : null
-  const review = reviewsOn() ? reviewRequest(order) : null
+  const reviewLang = REVIEW_LANG[getLang()]
+  const review = reviewsOn() && reviewLang ? reviewRequest(order) : null
 
   return (
     <div className="py-6 min-h-[calc(100vh-64px)]">
@@ -43,7 +44,7 @@ export default async function OrderCompletedTemplate({
             <span>{t("order.placed")}</span>
           </h1>
           <OrderDetails order={order} />
-          {review && <ReviewOptIn request={review} lang={REVIEW_LANG[getLang()]} />}
+          {review && reviewLang && <ReviewOptIn request={review} lang={reviewLang} />}
           <h2 className="text-h2">
             {t("cart.summary")}
           </h2>

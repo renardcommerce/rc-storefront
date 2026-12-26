@@ -181,7 +181,8 @@ export const enPages: Record<string, ContentPage> = {
         "Account details if you create an account: email address, name and your password (stored in encrypted form)",
         "Messages to our customer service, returns and withdrawal requests",
         "Technical data: your IP address, only for a short time, to secure the webshop and prevent misuse of forms",
-        "Only with your consent: data about your visit (pages viewed, device and browser, your approximate region) and about your order (order number, products and amount), via Google Analytics and Google Ads. We do not send your name, address or email address to Google",
+        "Only with your consent: data about your visit (pages viewed, device and browser, your approximate region) and about your order (order number, products and amount), via Google Analytics and Google Ads. For these measurements we do not send your name, address or email address to Google",
+        "Only if you click the Google Customer Reviews button yourself after ordering: your email address, order number, delivery country and expected delivery date",
       ] },
       { type: "h", text: "Purposes and legal bases" },
       { type: "ul", items: [
@@ -191,6 +192,7 @@ export const enPages: Record<string, ContentPage> = {
         "Keeping order and invoice details for the tax authorities – legal obligation",
         "Securing the webshop and preventing misuse – legitimate interest",
         "Measuring how the webshop is used and whether our Google ads lead to an order – only with your consent",
+        "Letting Google ask about your experience after delivery (Google Customer Reviews) – only with your consent",
       ] },
       { type: "p", text: "We do not send you newsletters or advertising by email, we do not sell your data and we do not make automated decisions about you. Only if you consent to marketing cookies may Google use your visit to measure and tailor our ads." },
       { type: "h", text: "How long we keep data" },
@@ -211,10 +213,11 @@ export const enPages: Record<string, ContentPage> = {
         "Fulfilment: E-Freight Forwarding BV (storage, packing, dispatch and processing of returns), via the order platform ChannelDock: name, address, email address, telephone number (if you provide it) and products ordered",
         "The carrier that delivers your parcel: name, address and, where necessary, email address for tracking",
         "Google Ireland Ltd. (Ireland): Google Analytics and Google Ads, only if you consent to this: data about your visit and your order, without your name, address or email address",
+        "Google Ireland Ltd. (Ireland), for Google Customer Reviews: only if you click the button yourself after ordering. Google is itself responsible for what it does with this data; see Google's privacy policy (policies.google.com/privacy)",
       ] },
       { type: "p", text: "Resend is based in the United States, and Google may also process data in the United States. Data that ends up there is only transferred with appropriate safeguards in accordance with the GDPR, such as the European Commission's standard contractual clauses or the EU-US Data Privacy Framework." },
       { type: "h", text: "Cookies" },
-      { type: "p", text: "Functional cookies are needed to make the webshop work; we always place these. We only place analytics and marketing cookies with your consent. On your first visit we ask for this through a cookie banner; without consent we do not load any Google script and nothing is sent to Google. You can change or withdraw your choice at any time via \"Cookie settings\" at the bottom of every page. We will ask you again after one year." },
+      { type: "p", text: "Functional cookies are needed to make the webshop work; we always place these. We only place analytics and marketing cookies with your consent. On your first visit we ask for this through a cookie banner; without consent we do not load any Google script and nothing is sent to Google, unless you click the Google Customer Reviews button yourself after ordering. You can change or withdraw your choice at any time via \"Cookie settings\" at the bottom of every page. We will ask you again after one year." },
       { type: "ul", items: [
         "_medusa_cart_id: remembers your basket (7 days)",
         "_medusa_jwt: keeps you logged in to your account (1 day, or until you log out)",
@@ -227,6 +230,7 @@ export const enPages: Record<string, ContentPage> = {
       { type: "ul", items: [
         "_ga and _ga_<ID> (Google Analytics, consent for analytics): recognise your browser on your next visit, so that we can count visits and orders (2 years)",
         "_gcl_au and similar Google Ads cookies (consent for marketing): link a click on our ad to an order (90 days)",
+        "Google cookies in the Google Customer Reviews window: only if you click the button. Google can place and read them; you can manage or delete them in your browser",
       ] },
       { type: "h", text: "Security" },
       { type: "p", text: "The webshop uses an encrypted connection (https). Only people who need it for their work have access to your data." },
