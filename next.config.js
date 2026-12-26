@@ -18,7 +18,10 @@ const nextConfig = {
 
   // Altijd een vaste waarde in de build: anders blijft de code (en de tekst) van een concepttaal
   // in de bundel staan als de variabele ontbreekt. Zie src/lib/i18n/index.ts.
-  env: { NEXT_PUBLIC_LANG_PREVIEW: process.env.NEXT_PUBLIC_LANG_PREVIEW ?? "" },
+  env: {
+    NEXT_PUBLIC_LANG_PREVIEW: process.env.NEXT_PUBLIC_LANG_PREVIEW ?? "",
+    NEXT_PUBLIC_REVIEWS_PREVIEW: process.env.NEXT_PUBLIC_REVIEWS_PREVIEW ?? "",
+  },
 
   // Barrel-imports (bv. `import { clx } from "@medusajs/ui"`) trokken heel
   // @medusajs/ui (Radix) in de bundle: first-load JS home 341 -> 113 kB.

@@ -37,14 +37,18 @@ const STEKKERS = /\b(?:male|female|mâle|femelle)\b|-(?:Stecker|Buchse)\b/i
 const VERLENG = /verlengkabel|rallonge|extension|verlängerung/i
 const NYLON = /^(?:sterk en flexibel nylon(?: kabel)?|nylon solide et flexible|strong, flexible nylon|robustes, flexibles nylon)$/i
 
+/** Koppelstuk: twee keer dezelfde stekker hoeft er maar één keer te staan. */
+const ZELFDE = /^(\S+) (?:naar|vers|to|auf) \1$/
+const VULWOORD = /^verlengstuk$/i
+
 export function productPageTitle(product: { title?: string | null; handle?: string | null }, lang: Lang): string {
   const naam = product.title ?? ""
   const delen = naam.split(" - ")
   const kort =
     networkTitle(product.handle ?? "", lang) ??
     delen
-      .filter((d, i) => i === 0 || VERLENG.test(delen[0]) || !STEKKERS.test(d))
-      .map((d) => (NYLON.test(d) ? "Nylon" : d))
+      .filter((d, i) => i === 0 || VERLENG.test(delen[0]) || !(STEKKERS.test(d) || VULWOORD.test(d)))
+      .map((d) => (NYLON.test(d) ? "Nylon" : d.replace(ZELFDE, "$1")))
       .join(" - ")
   // De merknaam staat in Google al boven de titel; hij mag weg als hij niet past.
   return kort.length + BRAND.length <= MAX ? kort + BRAND : kort
