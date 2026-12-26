@@ -1,17 +1,13 @@
 name: Toestellen
 
 # Safari (WebKit) en Android: alle pagina's en een aankoop tot de betaalmethodes, op de live shop.
-# Met de hand starten, of vanzelf bij een wijziging van de test zelf. Niet op een klok: elke keer laat testwinkelwagens achter.
+# Alleen met de hand, na het live zetten: hij meet de live shop, niet een PR. Niet op een klok: elke keer laat testwinkelwagens achter.
 on:
   workflow_dispatch:
     inputs:
       systeem:
         description: "Waar WebKit draait: ubuntu-latest, of macos-latest (dichter bij een echte iPhone, soms lang wachten)"
         default: "ubuntu-latest"
-  pull_request:
-    paths:
-      - "scripts/toestellen/**"
-      - ".github/workflows/toestellen.yml"
 
 permissions:
   contents: read
