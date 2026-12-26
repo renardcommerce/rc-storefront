@@ -22,16 +22,19 @@ const ErrorView = ({
   useEffect(() => {
     console.error(error)
     // Melden bij onze eigen foutlogging (src/app/api/fout). Lukt dat niet, dan merkt de klant er niets van.
-    fetch("/api/fout", {
+    // Even wachten: verlaat je in Safari de pagina midden in een verzoek, dan komt deze component heel kort
+    // tot leven ("Load failed") zonder dat iemand hem ziet. De timer gaat dan met de pagina weg.
+    const pad = window.location.pathname
+    setTimeout(() => fetch("/api/fout", {
       method: "POST",
       keepalive: true,
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        pad: window.location.pathname,
+        pad,
         code: error.digest,
         tekst: `${error.name}: ${error.message}`.slice(0, 500),
       }),
-    }).catch(() => {})
+    }).catch(() => {}), 1500)
   }, [error])
 
   return (
