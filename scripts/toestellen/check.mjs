@@ -44,6 +44,8 @@ async function pagina(toestel, waar, { thema = "light", consent = true } = {}) {
   const t = await ctx.newPage()
   t.on("console", (x) => x.type() === "error" && !RUIS.test(x.text()) && meld("CONSOLE", waar, x.text()))
   t.on("pageerror", (x) => meld("JSFOUT", waar, x.message))
+  // De shop meldt een getoonde foutpagina hier. Zelf opvangen: dan staat hij in de uitslag en niet in de telling van de shop.
+  await ctx.route("**/api/fout", (r) => { meld("FOUTPAGINA", waar, r.request().postData()); return r.fulfill({ status: 204 }) })
   return t
 }
 

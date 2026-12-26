@@ -23,5 +23,6 @@ De shop houdt zijn eigen fouten bij. Er gaat niets naar een externe dienst (besl
 - Een fout in de middleware telt niet mee. De shop is dan onbereikbaar en dat ziet de smoke.
 - Iedereen kan met moeite een valse browsermelding sturen. Gevolg: hooguit een onterecht issue. Er zit een rem op van 20 per minuut.
 - Fouten in `rc-medusa` vallen hierbuiten.
+- Een browserfout wordt pas na 1,5 seconde gemeld. Issue 202 (26-12) was loos alarm: Safari breekt een lopend verzoek af als je de pagina verlaat, en meldde dat als fout. Nagebootst op live: 7 van de 10 keer bij direct weggaan, 0 van de 20 keer bij blijven of op de winkelwagen tikken, en nooit een zichtbare foutpagina.
 
 Proef van het alarm: Actions, Bewaking, "Run workflow", vinkje bij "Proefalarm". Sluit de twee proefissues daarna.
