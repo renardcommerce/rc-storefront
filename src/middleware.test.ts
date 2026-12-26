@@ -184,7 +184,11 @@ test("adres zonder taal: openen in de taal van het toestel, niet bewaren", async
     return new URL(res.headers.get("location")!).pathname
   }
   assert.equal(await naar("/"), "/nl")
-  assert.equal(await naar("/", "de-DE,de;q=0.9,en;q=0.8"), "/de")
+  assert.equal(await naar("/", "de-DE,de;q=0.9,en;q=0.8"), "/en")
+  // Duits staat niet live: zelfde pagina in een andere taal, nooit een dode link
+  assert.equal(await naar("/de"), "/nl")
+  assert.equal(await naar("/de/products/x"), "/nl/products/x")
+  assert.equal(await naar("/de/store", "de-DE,de;q=0.9"), "/en/store")
   assert.equal(await naar("/", "fr-BE,fr;q=0.9"), "/fr")
   assert.equal(await naar("/", "nl-BE,nl;q=0.9"), "/be")
   assert.equal(await naar("/store", "en-GB"), "/en/store")
@@ -204,8 +208,9 @@ test("eigen taalkeuze gaat voor de taal van het toestel; een onbekende waarde te
   }
   assert.equal(await naar("/", "fr"), "https://shop.test/fr")
   assert.equal(await naar("/store", "be"), "https://shop.test/be/store")
-  assert.equal(await naar("/", "xx"), "https://shop.test/de")
-  assert.equal(await naar("/", "//kwaad.test"), "https://shop.test/de")
+  assert.equal(await naar("/", "xx"), "https://shop.test/en")
+  assert.equal(await naar("/", "//kwaad.test"), "https://shop.test/en")
+  assert.equal(await naar("/", "de"), "https://shop.test/en")
   assert.equal(await naar("/nl/store", "fr"), null)
 })
 

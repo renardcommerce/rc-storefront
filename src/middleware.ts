@@ -5,6 +5,7 @@ import {
   CHOICE_MAX_AGE,
   MARKET_HEADER,
   marketFor,
+  isConceptCode,
   marketForVisitor,
 } from "@lib/i18n/markets"
 import { headersActive, pageCsp } from "@lib/security-headers"
@@ -246,8 +247,10 @@ export async function middleware(request: NextRequest) {
     return withRobotsHeader(NextResponse.next())
   }
 
-  const redirectPath =
-    request.nextUrl.pathname === "/" ? "" : request.nextUrl.pathname
+  // Een taal die niet live staat (/de): zelfde pagina in een taal die er wel is, tijdelijk (307).
+  const [, first, ...rest] = request.nextUrl.pathname.split("/")
+  const path = isConceptCode(first?.toLowerCase()) ? `/${rest.join("/")}` : request.nextUrl.pathname
+  const redirectPath = path === "/" ? "" : path
 
   const queryString = request.nextUrl.search ? request.nextUrl.search : ""
 

@@ -46,7 +46,7 @@ const PAGES: Partial<Record<Lang, Record<string, ContentPage>>> = {
  * Talen waarin de klantenservice- en juridische pagina's een concept zijn: vertaald, niet nagelezen.
  * Zolang een taal hier staat, staat er een label boven die pagina's en mag de taal niet live (zie local.test.ts).
  */
-export const LEGAL_CONCEPT: Lang[] = []
+export const LEGAL_CONCEPT: Lang[] = ["de"]
 
 export const isLegalConcept = (slug: string, lang: Lang): boolean => LEGAL_CONCEPT.includes(lang) && slug in CONTENT_PAGES
 
