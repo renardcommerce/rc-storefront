@@ -1,5 +1,7 @@
 # Eén echte testorder
 
+**Besluit R 26-12-2026: nu geen testorder.** C gebruikt de controles hieronder bij de eerste echte klantorder.
+
 Doel: bewijzen dat een bestelling van klik tot retour werkt, met echt geld en een echt pakket. Dit sluit punt 18 van de 100-puntenlijst (track & trace) en bevestigt punt 17, 20 en 22.
 
 **Alleen Renard bestelt en betaalt.** C kijkt mee en verandert niets in Mollie, ChannelDock of Medusa.

@@ -4,9 +4,19 @@ Stand 26-12-2026. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8,
 
 - ✅ bewezen goed, met bewijs. **V** = op 25-12 zelf gemeten, **E** = eerder vastgelegd in `LIVEGANG.md` en niet opnieuw gemeten.
 - 🔧 kan C zelf oplossen.
-- ⏳ wacht op R.
+- ⏳ wacht op R of op een echte order.
+- ☑️ afgerond of verplaatst door een besluit van R; telt niet meer mee.
 
-**Score: 40 van de 44 punten bewezen goed (91 van de 100). De andere 4 wachten op R, een echte order of een ander:** 5, 7, 18 en 32. C kan daar zelf niets meer aan doen. Elk punt telt even zwaar.
+**Stand: 100% binnen scope. Fase afgerond op 26-12-2026 (besluit R, Masterplanning).**
+
+| Wat | Aantal | Punten |
+|---|---|---|
+| Bewezen goed | 40 | alle andere punten |
+| Afgerond: bewust besluit Renard | 2 | 5 en 7 |
+| Verplaatst naar project RC DASHBOARD (Codex) | 1 | 32 |
+| Sluit bij eerste echte order | 1 | 18 |
+
+Punt 18 is gebouwd, maar nog niet met een echte verzonden order bekeken.
 
 ## Winkel en product
 | # | Punt | Stand | Bewijs of wat er nog moet |
@@ -15,9 +25,9 @@ Stand 26-12-2026. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8,
 | 2 | Foto's | ✅ V | 0 van 166 zonder foto. De Masterplanning noemt er nog 10; dat is achterhaald. Of elke foto inhoudelijk klopt is niet bekeken |
 | 3 | Teksten | ✅ V | 0 van 166 zonder omschrijving. Kwaliteit per product niet nagelezen |
 | 4 | Gewicht | ✅ V | 166 van 166 gevuld. Juistheid niet gecontroleerd |
-| 5 | Afmetingen | ⏳ | 0 van 166. Besluit R 25-12: niets doen. rc-medusa #11 blijft liggen als proef |
+| 5 | Afmetingen | ☑️ | **Afgerond: bewust besluit Renard** (niets doen). 0 van 166 gevuld; rc-medusa #11 blijft liggen als proef |
 | 6 | EAN | ✅ V | Barcode 166 van 166. Het losse EAN-veld is leeg, de shop en de feed gebruiken de barcode |
-| 7 | Bestelbare voorraad | ⏳ | 14 van 166 bestelbaar. Besluit R 25-12: niets doen |
+| 7 | Bestelbare voorraad | ☑️ | **Afgerond: bewust besluit Renard** (blijft 14 van 166 bestelbaar) |
 | 8 | Zoeken, ook op EAN | ✅ V | #176. "netwerkkabel" gaf 2 van de 58, nu 58; "cat8 2m" gaf niets, nu 2 |
 | 9 | Filters op categorie, lengte en aansluiting | ✅ V | Bestonden al; werken in de winkel en op categorieën |
 | 10 | Te hoog paginanummer | ✅ V | #176: gaat naar de laatste pagina, ook met filters |
@@ -32,7 +42,7 @@ Stand 26-12-2026. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8,
 | 15 | Winkelwagen en checkout tot de betaalstap, NL, BE, FR en EN | ✅ V | Smoke op alle vier groen na #181 en na de backend-redeploy |
 | 16 | Betalen met Mollie | ✅ E | Echte iDEAL-betaling en terugbetaling, order #9 (16-12) |
 | 17 | Orderstatus in het account | ✅ V (code) | #177: kwam uit de cache en kon tot een dag oud zijn. Niet met een echte klant bekeken |
-| 18 | Track & trace in het account | ⏳ | #177: gebouwd. Bekijken bij de eerste echte verzonden order |
+| 18 | Track & trace in het account | ⏳ | **Sluit bij eerste echte order.** #177: gebouwd; controleren zodra de eerste klantorder is verzonden |
 | 19 | Mijn gegevens | ✅ V (code) | #177: het e-mailformulier meldde succes maar wijzigde niets; vervangen door contact en een wachtwoordlink |
 | 20 | Retour aanmelden | ✅ V (proef) | #178 live. Knop, formulier en klantmail getest met een nagemaakte order; de mail kwam aan, met het juiste retouradres. Nog niet met een echte order op de live shop |
 | 21 | Herroepen | ✅ E | Pagina 200 (V); de mail is vannacht niet getest |
@@ -50,7 +60,7 @@ Stand 26-12-2026. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8,
 | 29 | Uitrol zonder fouten | ✅ V | #176: 337 verzoeken, 0 fout |
 | 30 | Bewaking start vanzelf | ✅ V | Sinds 26-12 elke 15 minuten via een geplande taak in Coolify: op 25-12 om 18:45:04 en 19:00:08 UTC vanzelf gestart en groen |
 | 31 | Foutlogging | ✅ V | #189: eigen telling zonder externe dienst, met een GitHub-issue als alarm. Vond op de eerste dag een echte fout. Zie `foutlogging.md` |
-| 32 | Dashboard en facturatie | ⏳ | Domein van Codex |
+| 32 | Dashboard en facturatie | ☑️ | **Verplaatst naar project RC DASHBOARD (Codex)** |
 
 ## SEO
 | # | Punt | Stand | Bewijs of wat er nog moet |

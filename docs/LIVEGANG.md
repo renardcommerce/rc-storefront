@@ -1,10 +1,12 @@
 # Livegang shop.rcchoice.nl: checklist
 
+> **Nieuwe chat? Ga direct naar "EINDOVERDRACHT 26-12-2026" verderop.** Het draaiboek hieronder is afgerond.
+
 ## DRAAIBOEK na terugkomst Renard (geschreven 24-12-2026)
 
 Volgorde: 0 → A → B → C. Eén stap tegelijk; pas verder als de test groen is. R klikt in Coolify, C meet en test. Kies een rustig moment, reken op ongeveer een uur. Nooit "Restart Proxy". Knopnamen komen uit de Coolify-docs en kunnen iets anders heten. Klopt een scherm niet: stoppen en melden.
 
-### Start hier (nieuwe chat)
+### Draaiboek starten (afgerond op 24-12-2026)
 - **Startzin van R:** "start draaiboek". Lees dan `CLAUDE.md`, dit draaiboek en het blok OVERDRACHT, en begin bij stap 0.
 - **Stand 24-12-2026 (avond): 0, A, B en C zijn gedaan. Het draaiboek is klaar.** Zie "Uitkomst" hieronder.
 - R gaf op 24-12 toestemming om 0, A, B en C zelf uit te voeren. Voor nieuwe stappen in Coolify geldt weer: eerst "ja".
@@ -116,12 +118,60 @@ Voor de proef in een losse database: alleen stap 2 t/m 4, in de tijdelijke datab
 
 Bronnen: Coolify-docs [back-ups](https://coolify.io/docs/databases/backups), [terugzetten](https://coolify.io/docs/databases/restore) en [rollbacks](https://coolify.io/docs/applications/deployments/rollbacks), gelezen op 24-12-2026.
 
-## OVERDRACHT 25-12-2026 (lees dit eerst)
+## EINDOVERDRACHT 26-12-2026 (lees dit eerst)
 
-Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account, LOG IN-stops, AKKOORDLIJST, wat zelfstandig mag, vorm van berichten) staan in `CLAUDE.md` in de root van deze repo en gelden voor elke sessie. De secties A t/m N hieronder zijn het logboek per fase.
+**De fase is afgerond: 100% binnen scope** (`docs/100-punten.md`, besluit R). Er loopt niets meer. Dit blok is de stand; alles eronder is logboek.
 
-### Start hier (stand 26-12-2026)
-1. **Wat draait er:** rc-storefront `main` met vier adressen: `/nl`, `/be`, `/fr` en `/en` (Duits staat uit, zie punt 19), en rc-medusa `675fc64` (alleen met de hand). Audit per punt: `docs/100-punten.md` (91 van de 100).
+### Nieuwe chat starten
+Open een nieuwe chat in de map `rc-storefront` en plak:
+
+> Lees CLAUDE.md en "Eindoverdracht" in docs/LIVEGANG.md. Draai de vaste controles op live en meld de stand. Daarna: [wat je wilt].
+
+### Wat staat live
+| Onderdeel | Stand |
+|---|---|
+| Shop | `https://rcchoice.nl`: `/nl`, `/be`, `/fr` en `/en`. Elke merge naar `main` gaat vanzelf live |
+| Backend | `https://api.rcchoice.nl`, rc-medusa `675fc64`, Medusa 2.25.4. Uitrollen alleen met de hand in Coolify, na "ja" van R en een verse back-up |
+| Betalen en verzenden | Mollie live; ChannelDock en E-Freight aan |
+| Assortiment | 166 producten, 14 bestelbaar (besluit R) |
+| Mails | Bestelling, verzending, wachtwoord, retour en herroeping in NL, FR en EN |
+| Google | Drie eigen feeds (NL, BE en BE-Frans) met elk 14 producten; Klantreviews aan; sitemap met 204 adressen. De automatische productbron is uitgezet op 26-12 na ja van R |
+| Uit | **Duits** (`/de`): alleen live na een letterlijk "ja, Duits live". Sentry en betaald adverteren: besluit R, niets aan doen |
+
+### Vaste controles (na elke uitrol, alleen lezen)
+1. `node scripts/smoke.mjs --index aan --country nl`, en hetzelfde met `be`, `fr` en `en`. Gaat tot de betaalstap; er wordt niets betaald.
+2. `node scripts/feed-check.mjs`
+3. `node scripts/redirect-check.mjs`
+4. `node scripts/seo-check.mjs`
+
+Meten tijdens een uitrol: `node scripts/deploy-watch.mjs --sec 420 --wissel`. Iets terugdraaien: de pull request terugdraaien (shop) of Rollback in Coolify (backend; `AUTH_MFA_ENCRYPTION_KEY` laten staan).
+
+### Bewaking
+- Draait elke 15 minuten vanzelf op vier adressen. Gaat er iets mis, dan komt er een GitHub-issue en stuurt GitHub een mail. Is het weer goed, dan sluit het issue vanzelf.
+- Meldt ook fouten in de shop (`docs/foutlogging.md`) en ontbrekende vertalingen van nieuwe producten (`docs/vertalingen.md`).
+- Nakijken: `gh run list --repo renardcommerce/rc-storefront --workflow bewaking.yml`.
+- **De GitHub-token verloopt op 26-12-2027.** Daarna stopt de bewaking zonder melding. R maakt vóór die datum een nieuwe token en plaatst hem in Coolify bij `rc-assets` als `GH_BEWAKING_TOKEN` (Runtime, Lock, Redeploy). C typt of leest hem nooit.
+
+### Open bij de eerste echte klantorder
+R meldt dat er een order is; C kijkt alleen mee. Een testorder doen we nu niet (besluit R 26-12); de controlelijst staat in `docs/testorder.md`.
+1. Betaling in Mollie en de bestelmail in de juiste taal.
+2. Eén order in ChannelDock en E-Freight.
+3. **Track & trace in de mail en in het account: daarmee sluit punt 18.**
+4. Na verzending de knop "Retour aanmelden".
+5. De vraag voor Google Klantreviews op de bevestigingspagina.
+
+### Later nakijken
+- **Vanaf 29-12:** Search Console. De sitemap hoort 204 pagina's te tonen, en `/de` hoort niet geïndexeerd te zijn.
+- **CAT8 "UTP":** R zoekt dit zelf uit; niets wijzigen.
+- **Nalezen** van Frans en Engels door een moedertaalspreker en van de juridische teksten door een jurist: niet gedaan, R beslist.
+- **Categorietitel "Netwerkkabels"** blijft gelijk tot 18-01-2027.
+
+## OVERDRACHT 25-12-2026 (logboek)
+
+De actuele stand staat in "Eindoverdracht" hierboven. De werkafspraken van Renard (account, LOG IN-stops, AKKOORDLIJST, wat zelfstandig mag, vorm van berichten) staan in `CLAUDE.md` in de root van deze repo en gelden voor elke sessie. De secties A t/m N hieronder zijn het logboek per fase.
+
+### Logboek per punt (tot 26-12-2026)
+1. **Wat draait er:** rc-storefront `main` met vier adressen: `/nl`, `/be`, `/fr` en `/en` (Duits staat uit, zie punt 19), en rc-medusa `675fc64` (alleen met de hand). Audit per punt: `docs/100-punten.md`.
 2. **Talen: Frans en Engels live sinds 25-12-2026 16:48 UTC** (#180 en #181). Gecontroleerd: smoke `nl`, `be`, `fr` en `en`, feeds NL en BE byte-voor-byte gelijk aan ervoor, SEO 192 sitemap- en 540 interne adressen, hreflang en canonical op alle 192 adressen met teruglink, 0 fouten. **Terug: `status` van `fr` en `en` in `src/lib/i18n/markets.ts` op `concept` en deployen.** Nulmeting Search Console vlak ervoor: 56 geïndexeerd, 82 niet (17 omleiding, 15 × 404, 24 gevonden, 13 gecrawld, 11 + 1 dubbel, 1 alternatief).
 3. **rc-medusa #49 en #50: live sinds 25-12-2026 16:55 UTC** (`e6a61d1`), door C uitgevoerd in Coolify na "ja" en inloggen van R. Back-up vooraf: 16:47:07 UTC, 792 KB, ook op S3. Tijdens de wissel 238 verzoeken, 0 fout. Winkel-API (166 producten, prijzen, voorraad, 18 categorieën) en feeds exact gelijk aan ervoor; smoke op vier adressen, feed, redirects en SEO groen. Eén Franse wachtwoordmail naar R: bezorgd, tekst en link naar `/fr` kloppen. **Terug:** Rollback naar `66065a8`; `AUTH_MFA_ENCRYPTION_KEY` laten staan.
 4. **renardcommerce.nl:** klaar. Geverifieerd in Search Console en geïmporteerd in Bing; de sitemap (1 pagina) is in beide ingediend, in Bing met status Success.
@@ -146,8 +196,8 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 23. **#201 live sinds 26-12 13:36 UTC.** 602 verzoeken tijdens de wissel, 0 fout; vaste controles groen op vijf adressen, 255 adressen in de sitemap, feeds gelijk.
 24. **Google Klantreviews:** live op NL, BE, FR en EN na akkoord R op de privacytekst (26-12). Overeenkomst was al ondertekend (23-10-2024). `/de` uit tot R de Duitse tekst goedkeurt. Zie `docs/klantreviews.md`.
 25. **Besluiten R uit het marketinggesprek (26-12):** kortere Google-titels bij netwerkkabels (gedaan), Klantreviews voorbereiden (24), voorraad blijft 14 producten, betaald adverteren pas later.
-26. **Merchant Center toont 62 producten:** 42 uit onze drie feeds en 20 uit de automatische productherkenning van Google (bron `rcchoice.nl`, type "Online winkel", 15 NL en 5 BE, alleen gratis vermeldingen). Het zijn 19 verschillende producten, allemaal niet op voorraad; geen overlap met onze feeds. Voorstel van C: uitzetten. R beslist; niets gewijzigd. Uitzetten: Gegevensbronnen → bron `rcchoice.nl` → menu → "Stoppen met producten beheren" (terug te draaien met "Start"). Niet kiezen: "Alle automatisch gevonden producten verbergen". Gevolg volgens [Google](https://support.google.com/merchants/answer/7538732): mogelijk iets minder verkeer; gewone zoekresultaten blijven. Klantenservicegegevens: door R zelf ingevuld op 26-12 (voorkeur e-mail).
-27. **Eén echte testorder:** `docs/testorder.md` (R bestelt, € 18,90; C controleert, alleen lezen).
+26. **Merchant Center toonde 62 producten:** 42 uit onze drie feeds en 20 uit de automatische productherkenning van Google (bron `rcchoice.nl`, type "Online winkel", 15 NL en 5 BE, alleen gratis vermeldingen). Het zijn 19 verschillende producten, allemaal niet op voorraad; geen overlap met onze feeds. **Uitgezet op 26-12 na ja van R** (Gegevensbronnen → bron `rcchoice.nl` → menu → "Stoppen met producten beheren"); onze drie feeds met elk 14 producten zijn niet aangeraakt. **Terug:** Gegevensbronnen → "Alle gevonden producten toevoegen". Niet kiezen: "Alle automatisch gevonden producten verbergen". Gevolg volgens [Google](https://support.google.com/merchants/answer/7538732): mogelijk iets minder verkeer; gewone zoekresultaten blijven. Klantenservicegegevens: door R zelf ingevuld op 26-12 (voorkeur e-mail).
+27. **Testorder: niet nu (besluit R 26-12).** De controles uit `docs/testorder.md` doen we bij de eerste echte klantorder.
 
 **Taal in de mails (25-12, in #181 en rc-medusa #50):** de shop zet bij het opslaan van het adres `metadata.market` (`nl`, `be`, `fr` of `en`) op de winkelwagen; Medusa kopieert dat naar de bestelling. De wachtwoordaanvraag stuurt hetzelfde veld mee. Retour- en herroepingsmail stuurt de shop zelf, teksten in `src/lib/content/mail-texts.ts`; de andere drie in rc-medusa, `src/modules/resend/mail-texts.ts`. Getest: Nederlandse mails gelijk aan de vorige versie, adresstap in `/fr` en `/nl` zet de juiste waarde. Niet getest: een echte Franse of Engelse mail in een inbox.
 
@@ -346,7 +396,7 @@ Voor een nieuwe chat: dit blok is de stand. De werkafspraken van Renard (account
 | Franse en Engelse bestel- en verzendmail in een echte inbox bekijken (de wachtwoordmail is gedaan) | bij de eerste order in die taal | open |
 | Eerste echte bestelling op Medusa 2.25 volgen: Mollie, bevestigingsmail, ChannelDock | C kijkt mee | bij de eerste order |
 | 2FA nalopen bij alle diensten (`docs/2fa-klikpaden.md`) | R, met telefoon | open |
-| ~~Bewaking start niet vanzelf~~ Opgelost 26-12, zie "Start hier", punt 6. Einddatum van de token in de agenda zetten | R | bij verlopen |
+| ~~Bewaking start niet vanzelf~~ Opgelost 26-12, zie "Eindoverdracht". De token verloopt op 26-12-2027 | R | bij verlopen |
 | `docs/rc-web-handoff.md` in de chat RC WEB CODE plakken; daarna de 301's, het schema en de sitemap van buitenaf controleren | R plakt, C controleert | open |
 | Server herstarten (kernel); afstemmen met Codex | R | later |
 | CAT8-kabels heten "UTP"; CAT8 hoort volgens de standaard afgeschermd te zijn. Niets wijzigen, geen contact met de leverancier | R controleert zelf | open |
@@ -415,7 +465,7 @@ Een akkoord geldt alleen voor dat punt. Nieuwe externe wijzigingen gaan opnieuw 
 - ChannelDock: alleen lezen. Mollie, Resend en DNS (Namecheap): niet aanraken zonder akkoord. Geen keys of wachtwoorden in chat, commits of PR's.
 
 ### Zo begin je een nieuwe sessie
-1. Lees `CLAUDE.md` en dit blok, te beginnen bij "Start hier"; bekijk `git log --oneline -10` van beide repo's.
+1. Lees `CLAUDE.md` en dit blok, te beginnen bij "Eindoverdracht"; bekijk `git log --oneline -10` van beide repo's.
 2. Nulmeting: `node scripts/smoke.mjs --index aan`, `node scripts/smoke.mjs --country be --index aan`, `node scripts/feed-check.mjs`, `node scripts/redirect-check.mjs`, `node scripts/seo-check.mjs`.
 3. Tests lokaal op Windows: `shopt -s globstar && npx tsx --test src/lib/**/*.test.ts src/modules/**/*.test.ts` (het npm-script vindt daar geen tests) en `npx tsc --noEmit`.
 4. Preview: `.claude/launch.json` in `C:\TECH\rc-webshop` heeft de configuratie `rc-storefront` (poort 8000). Lokaal staan SEO en indexering uit; voor een preview met JSON-LD, sitemap en feed tijdelijk `.env.development.local` met `NEXT_PUBLIC_SEO_ENABLED=true`, `NEXT_PUBLIC_SITE_INDEXABLE=true` en `NEXT_PUBLIC_BASE_URL=https://rcchoice.nl`, en dat bestand daarna weer verwijderen.

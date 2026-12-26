@@ -3,7 +3,7 @@
 Next.js-storefront van RC Choice (`https://rcchoice.nl`, NL en BE, plus Frans en Engels; Duits is een concept en staat uit) op een Medusa v2-backend (`rc-medusa`, `https://api.rcchoice.nl`).
 
 - Branch `main`; een merge deployt automatisch naar productie (Coolify).
-- Stand, livegang en draaiboeken: `docs/LIVEGANG.md`. SEO: `docs/seo/`.
+- Stand, livegang en draaiboeken: `docs/LIVEGANG.md`, begin bij "Eindoverdracht". SEO: `docs/seo/`.
 - Controles: `npx tsc --noEmit`, `npx tsx --test "src/lib/**/*.test.ts" "src/modules/**/*.test.ts"`, `yarn test:middleware`, `node scripts/smoke.mjs --index aan` (NL) en `--country be`, `fr`, `en` en `de`.
 - Nieuwe of gewijzigde producten vertalen: `docs/vertalingen.md` (`npx tsx scripts/vertaal-check.mjs`).
 - Altijd `gh --repo renardcommerce/rc-storefront`.
