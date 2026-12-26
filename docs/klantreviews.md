@@ -1,6 +1,6 @@
 # Google Klantreviews
 
-**Stand 26-12-2026: live op `/nl`, `/be`, `/fr` en `/en`.** Renard gaf akkoord op de privacytekst in NL, FR en EN. De overeenkomst in Merchant Center was al ondertekend op 23-10-2024. Op `/de` staat de vraag uit: de Duitse tekst is nog niet goedgekeurd.
+**Stand 26-12-2026: live op `/nl`, `/be`, `/fr`, `/en` en `/de`.** Renard gaf akkoord op de privacytekst in NL, FR en EN, en later die dag ook in het Duits. De overeenkomst in Merchant Center was al ondertekend op 23-10-2024.
 
 ## Uitkomst van het onderzoek
 | Vraag | Antwoord | Bron |
@@ -25,7 +25,7 @@ Google krijgt alleen de vijf verplichte velden: accountnummer, ordernummer, e-ma
 Code: `src/lib/reviews.ts`, `src/modules/order/components/review-opt-in`, `src/lib/security-headers.js` (Google mag alleen op de bevestigingspagina een venster laden).
 
 ## Privacytekst (akkoord Renard 26-12-2026)
-Zes plekken in `src/lib/content/pages.ts`, `fr/pages.ts` en `en/pages.ts`.
+Zes plekken in `src/lib/content/pages.ts`, `fr/pages.ts`, `en/pages.ts` en `de/pages.ts`.
 
 ### Nederlands
 | Plek | Nieuw |
@@ -57,8 +57,19 @@ Zes plekken in `src/lib/content/pages.ts`, `fr/pages.ts` en `en/pages.ts`.
 | Cookies, first paragraph | … without consent we do not load any Google script and nothing is sent to Google, **unless you click the Google Customer Reviews button yourself after ordering** |
 | Cookies, added line | Google cookies in the Google Customer Reviews window: only if you click the button. Google can place and read them; you can manage or delete them in your browser |
 
+### Duits
+Google noemt het programma in het Duits "Google Kundenrezensionen".
+
+| Plek | Nieuw |
+|---|---|
+| Welche Daten, Google Analytics | … übermitteln wir **für diese Messungen** nicht an Google |
+| Welche Daten, neue Zeile | Nur wenn Sie nach Ihrer Bestellung selbst auf die Schaltfläche für Google Kundenrezensionen klicken: Ihre E-Mail-Adresse, Bestellnummer, das Lieferland und das voraussichtliche Lieferdatum |
+| Zwecke, neue Zeile | Google nach der Lieferung nach Ihren Erfahrungen fragen lassen (Google Kundenrezensionen) – nur mit Ihrer Einwilligung |
+| An wen, neue Zeile | Google Ireland Ltd. (Irland), für Google Kundenrezensionen: nur wenn Sie nach Ihrer Bestellung selbst auf die Schaltfläche klicken. Google ist selbst dafür verantwortlich, was es mit diesen Daten macht; siehe die Datenschutzerklärung von Google (policies.google.com/privacy) |
+| Cookies, erster Absatz | … wird nichts an Google übermittelt, **es sei denn, Sie klicken nach Ihrer Bestellung selbst auf die Schaltfläche für Google Kundenrezensionen** |
+| Cookies, neue Zeile | Cookies von Google im Fenster von Google Kundenrezensionen: nur wenn Sie auf die Schaltfläche klicken. Google kann sie setzen und auslesen; Sie können sie in Ihrem Browser verwalten oder löschen |
+
 ## Nog te doen
 - **R en C:** bij de testorder (`testorder.md`) kijken of het venster van Google opent en in de goede taal staat.
-- **Duits:** pas na akkoord op een Duitse privacytekst: tekst in `de/pages.ts`, `de` in `REVIEW_LANG` en in `isReviewPage`, en de uitzondering in `local.test.ts` weg.
 
 **Terug:** `REVIEWS_LIVE` op `false` en de privacytekst terugzetten, samen.
