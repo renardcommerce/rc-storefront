@@ -1,11 +1,18 @@
 import { frSpaces } from "./spaces"
 import { langOf, Lang } from "./markets"
 import { en } from "./messages/en"
-import { de } from "./messages/de"
+import type { de } from "./messages/de"
 import { fr } from "./messages/fr"
 import { MessageKey, Messages, nl } from "./messages/nl"
 
-const DICTS: Record<Lang, Partial<Messages>> = { nl, fr, en, de }
+// Duits staat niet live. In een productiebuild zonder NEXT_PUBLIC_LANG_PREVIEW valt deze regel weg, zodat
+// bezoekers de Duitse teksten niet meeladen. Gaat Duits live: gewoon importeren zoals fr en en (test in i18n.test.ts).
+const DE: Partial<Messages> =
+  process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_LANG_PREVIEW
+    ? (require("./messages/de") as { de: typeof de }).de
+    : {}
+
+const DICTS: Record<Lang, Partial<Messages>> = { nl, fr, en, de: DE }
 
 export type Translate = (key: MessageKey, vars?: Record<string, string | number>) => string
 

@@ -1,4 +1,4 @@
-// Duitse klantenservice- en juridische teksten. Live sinds 26-12-2026 op verzoek van R; niet nagelezen door een jurist of moedertaalspreker. De Nederlandse tekst is leidend.
+// CONCEPT: Duitse klantenservice- en juridische teksten. Niet juridisch gecontroleerd en niet nagelezen door een moedertaalspreker: niet publiceren zonder controle.
 // Zelfde slugs, volgorde en blokken als CONTENT_PAGES in ../pages.ts. Wijzigt daar een tekst, wijzig hem dan ook hier.
 // Herroepingsteksten volgen de Duitse tekst van bijlage I bij Richtlijn 2011/83/EU waar de Nederlandse bron dat ook doet.
 import { levertijdTekst } from "../../util/levering"
