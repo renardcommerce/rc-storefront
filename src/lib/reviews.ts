@@ -4,7 +4,7 @@ import type { Lang } from "./i18n/markets"
 /**
  * Google Klantreviews (beschikbaar in NL en BE, 26-12-2026): vraag op de bevestigingspagina of Google later een beoordeling mag vragen.
  *
- * Live sinds 26-12-2026, na akkoord van Renard op de privacytekst (NL, FR, EN). Zie docs/klantreviews.md.
+ * Live sinds 26-12-2026, na akkoord van Renard op de privacytekst (NL, FR, EN en DE). Zie docs/klantreviews.md.
  * Uitzetten: REVIEWS_LIVE op false, samen met de privacytekst terugzetten.
  */
 const REVIEWS_LIVE = true
@@ -14,12 +14,12 @@ export const reviewsOn = () => REVIEWS_LIVE
 /** Accountnummer in Merchant Center. Niet geheim: het staat straks op de pagina. */
 export const REVIEWS_MERCHANT_ID = 767180961
 
-/** Alleen de bevestigingspagina mag het script en het venster van Google laden. Niet /de: zie REVIEW_LANG. */
-export const isReviewPage = (pathname: string) => /^\/(?:nl|be|fr|en)\/order\/[^/]+\/confirmed\/?$/.test(pathname)
+/** Alleen de bevestigingspagina mag het script en het venster van Google laden. */
+export const isReviewPage = (pathname: string) => /^\/(?:nl|be|fr|en|de)\/order\/[^/]+\/confirmed\/?$/.test(pathname)
 
 /** De tabel van Google noemt "ml" voor Nederlands; getest op 26-12-2026: "nl" geeft Nederlands, "ml" Engels.
- * Duits staat er niet in: de Duitse privacytekst is nog niet goedgekeurd. Zonder taal geen vraag. */
-export const REVIEW_LANG: Partial<Record<Lang, string>> = { nl: "nl", fr: "fr", en: "en" }
+ * Zonder taal geen vraag. */
+export const REVIEW_LANG: Partial<Record<Lang, string>> = { nl: "nl", fr: "fr", en: "en", de: "de" }
 
 /** Uiterste verwachte leverdag (JJJJ-MM-DD), in werkdagen vanaf de besteldag in Nederland. */
 export function expectedDelivery(createdAt: string | Date, days = levertijdDagen(LEVERING).max): string {

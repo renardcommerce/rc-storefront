@@ -5,20 +5,22 @@ import { expectedDelivery, isReviewPage, REVIEW_LANG, reviewRequest, reviewsOn }
 import { CONTENT_PAGES } from "./content/pages"
 import { frPages } from "./content/fr/pages"
 import { enPages } from "./content/en/pages"
+import { dePages } from "./content/de/pages"
 
 const { pageCsp } = createRequire(import.meta.url)("./security-headers.js")
 
-test("de vraag staat alleen aan met de goedgekeurde privacytekst, en niet in het Duits", () => {
+test("de vraag staat alleen aan met de goedgekeurde privacytekst, in elke taal", () => {
   const genoemd = [
     [CONTENT_PAGES, /Google Klantreviews/g],
     [frPages, /Google Avis clients/g],
     [enPages, /Google Customer Reviews/g],
+    [dePages, /Google Kundenrezensionen/g],
   ] as const
   for (const [pages, naam] of genoemd) {
     const n = JSON.stringify(pages.privacybeleid).match(naam)?.length ?? 0
     assert.equal(n >= 5, reviewsOn())
   }
-  assert.equal("de" in REVIEW_LANG, false)
+  assert.deepEqual(Object.keys(REVIEW_LANG).sort(), ["de", "en", "fr", "nl"])
 })
 
 test("verwachte leverdag telt werkdagen, in Nederlandse tijd", () => {
@@ -43,7 +45,8 @@ test("alleen de verplichte velden gaan mee, geen naam of adres", () => {
 
 test("CSP: Google mag alleen op de bevestigingspagina een venster laden", () => {
   assert.ok(isReviewPage("/fr/order/order_01ABC/confirmed"))
-  assert.equal(isReviewPage("/de/order/order_01ABC/confirmed"), false)
+  assert.ok(isReviewPage("/de/order/order_01ABC/confirmed"))
+  assert.equal(isReviewPage("/es/order/order_01ABC/confirmed"), false)
   for (const p of ["/nl", "/nl/checkout", "/nl/order/x", "/nl/account/orders/details/x"]) assert.equal(isReviewPage(p), false)
   assert.match(pageCsp("n"), /frame-src 'none'/)
   assert.doesNotMatch(pageCsp("n"), /apis\.google\.com/)

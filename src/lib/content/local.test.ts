@@ -73,9 +73,7 @@ const zelfdeBlokken = (slug: string, lang: Lang) => {
   x.blocks.forEach((b, i) => {
     const n = nl.blocks[i]
     if (b.type === "link" && n.type === "link") assert.equal(b.href, n.href, slug)
-    // Het Duits noemt Klantreviews nog niet: die tekst is niet goedgekeurd en de vraag staat daar uit (src/lib/reviews.ts).
-    const telt = (item: string) => lang !== "de" || slug !== "privacybeleid" || !item.includes("Google Klantreviews")
-    if (b.type === "ul" && n.type === "ul") assert.equal(b.items.length, n.items.filter(telt).length, `${slug}, lijst ${i + 1}`)
+    if (b.type === "ul" && n.type === "ul") assert.equal(b.items.length, n.items.length, `${slug}, lijst ${i + 1}`)
     assert.deepEqual(getallen(JSON.stringify(b)), getallen(JSON.stringify(n)), `${lang}/${slug}, blok ${i + 1}`)
   })
 }
