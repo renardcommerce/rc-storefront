@@ -1,6 +1,6 @@
 # Google Klantreviews
 
-**Stand 26-12-2026: gebouwd, staat UIT.** Wacht op Renard: akkoord op de privacytekst (juridisch) en zelf de voorwaarden accepteren in Merchant Center.
+**Stand 26-12-2026: live op `/nl`, `/be`, `/fr` en `/en`.** Renard gaf akkoord op de privacytekst in NL, FR en EN. De overeenkomst in Merchant Center was al ondertekend op 23-10-2024. Op `/de` staat de vraag uit: de Duitse tekst is nog niet goedgekeurd.
 
 ## Uitkomst van het onderzoek
 | Vraag | Antwoord | Bron |
@@ -22,10 +22,10 @@ Google krijgt alleen de vijf verplichte velden: accountnummer, ordernummer, e-ma
 
 **Onzeker:** Google schrijft dat de vraag aan alle klanten getoond moet worden. Wij tonen ons blok aan iedereen, maar het venster van Google pas na een klik. Google zegt nergens of dat mag. Zonder die klik zou er bij elke bestelling iets naar Google gaan, ook als de klant cookies heeft geweigerd. Daarom is dit de voorzichtige keuze.
 
-Code: `src/lib/reviews.ts`, `src/modules/order/components/review-opt-in`, `src/lib/security-headers.js` (Google mag alleen op de bevestigingspagina een venster laden). Bekijken in een lokale proefbouw: `NEXT_PUBLIC_REVIEWS_PREVIEW=aan`.
+Code: `src/lib/reviews.ts`, `src/modules/order/components/review-opt-in`, `src/lib/security-headers.js` (Google mag alleen op de bevestigingspagina een venster laden).
 
-## Voorstel privacytekst (juridisch: eerst akkoord van Renard)
-Zes plekken in `src/lib/content/pages.ts`, `fr/pages.ts` en `en/pages.ts`. Bij een "ja" komt dezelfde wijziging ook in het Duits, omdat `/de` live is.
+## Privacytekst (akkoord Renard 26-12-2026)
+Zes plekken in `src/lib/content/pages.ts`, `fr/pages.ts` en `en/pages.ts`.
 
 ### Nederlands
 | Plek | Nieuw |
@@ -57,10 +57,8 @@ Zes plekken in `src/lib/content/pages.ts`, `fr/pages.ts` en `en/pages.ts`. Bij e
 | Cookies, first paragraph | … without consent we do not load any Google script and nothing is sent to Google, **unless you click the Google Customer Reviews button yourself after ordering** |
 | Cookies, added line | Google cookies in the Google Customer Reviews window: only if you click the button. Google can place and read them; you can manage or delete them in your browser |
 
-## Aanzetten, in deze volgorde
-1. **R:** "ja" op de privacytekst.
-2. **R:** Merchant Center → tandwiel → **Add-ons** → **Discover** → **Google Klantreviews** → overeenkomst lezen en zelf accepteren.
-3. **C:** privacytekst in vier talen en `REVIEWS_LIVE` op `true`, in één PR, met de vaste controles.
-4. **R en C:** bekijken bij de testorder (`testorder.md`): opent het venster van Google, in de goede taal?
+## Nog te doen
+- **R en C:** bij de testorder (`testorder.md`) kijken of het venster van Google opent en in de goede taal staat.
+- **Duits:** pas na akkoord op een Duitse privacytekst: tekst in `de/pages.ts`, `de` in `REVIEW_LANG` en in `isReviewPage`, en de uitzondering in `local.test.ts` weg.
 
 **Terug:** `REVIEWS_LIVE` op `false` en de privacytekst terugzetten, samen.

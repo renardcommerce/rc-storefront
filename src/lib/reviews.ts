@@ -4,22 +4,22 @@ import type { Lang } from "./i18n/markets"
 /**
  * Google Klantreviews (beschikbaar in NL en BE, 26-12-2026): vraag op de bevestigingspagina of Google later een beoordeling mag vragen.
  *
- * Staat UIT tot Renard de privacytekst goedkeurt en de voorwaarden in Merchant Center accepteert.
- * Zie docs/klantreviews.md. Aanzetten: REVIEWS_LIVE op true, samen met de nieuwe privacytekst.
+ * Live sinds 26-12-2026, na akkoord van Renard op de privacytekst (NL, FR, EN). Zie docs/klantreviews.md.
+ * Uitzetten: REVIEWS_LIVE op false, samen met de privacytekst terugzetten.
  */
-const REVIEWS_LIVE = false
+const REVIEWS_LIVE = true
 
-/** Alleen in een lokale proefbouw zichtbaar: NEXT_PUBLIC_REVIEWS_PREVIEW=aan. */
-export const reviewsOn = () => REVIEWS_LIVE || process.env.NEXT_PUBLIC_REVIEWS_PREVIEW === "aan"
+export const reviewsOn = () => REVIEWS_LIVE
 
 /** Accountnummer in Merchant Center. Niet geheim: het staat straks op de pagina. */
 export const REVIEWS_MERCHANT_ID = 767180961
 
-/** Alleen de bevestigingspagina mag het script en het venster van Google laden. */
-export const isReviewPage = (pathname: string) => /^\/[a-z]{2}\/order\/[^/]+\/confirmed\/?$/.test(pathname)
+/** Alleen de bevestigingspagina mag het script en het venster van Google laden. Niet /de: zie REVIEW_LANG. */
+export const isReviewPage = (pathname: string) => /^\/(?:nl|be|fr|en)\/order\/[^/]+\/confirmed\/?$/.test(pathname)
 
-/** De tabel van Google noemt "ml" voor Nederlands; getest op 26-12-2026: "nl" geeft Nederlands, "ml" Engels. */
-export const REVIEW_LANG: Record<Lang, string> = { nl: "nl", fr: "fr", en: "en", de: "de" }
+/** De tabel van Google noemt "ml" voor Nederlands; getest op 26-12-2026: "nl" geeft Nederlands, "ml" Engels.
+ * Duits staat er niet in: de Duitse privacytekst is nog niet goedgekeurd. Zonder taal geen vraag. */
+export const REVIEW_LANG: Partial<Record<Lang, string>> = { nl: "nl", fr: "fr", en: "en" }
 
 /** Uiterste verwachte leverdag (JJJJ-MM-DD), in werkdagen vanaf de besteldag in Nederland. */
 export function expectedDelivery(createdAt: string | Date, days = levertijdDagen(LEVERING).max): string {

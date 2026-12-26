@@ -214,7 +214,8 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
         "Accountgegevens als je een account aanmaakt: e-mailadres, naam en je (versleuteld opgeslagen) wachtwoord",
         "Berichten aan onze klantenservice, retouren en herroepingsverzoeken",
         "Technische gegevens: je IP-adres, alleen kortstondig om de webshop te beveiligen en misbruik van formulieren te voorkomen",
-        "Alleen met je toestemming: gegevens over je bezoek (bekeken pagina's, apparaat en browser, ongeveer je regio) en over je bestelling (ordernummer, producten en bedrag), via Google Analytics en Google Ads. Je naam, adres en e-mailadres sturen we niet naar Google",
+        "Alleen met je toestemming: gegevens over je bezoek (bekeken pagina's, apparaat en browser, ongeveer je regio) en over je bestelling (ordernummer, producten en bedrag), via Google Analytics en Google Ads. Je naam, adres en e-mailadres sturen we voor deze metingen niet naar Google",
+        "Alleen als je na je bestelling zelf op de knop voor Google Klantreviews klikt: je e-mailadres, ordernummer, bezorgland en verwachte leverdatum",
       ] },
       { type: "h", text: "Waarvoor en op welke grondslag" },
       { type: "ul", items: [
@@ -224,6 +225,7 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
         "Bestel- en factuurgegevens bewaren voor de belastingdienst – wettelijke verplichting",
         "De webshop beveiligen en misbruik voorkomen – gerechtvaardigd belang",
         "Meten hoe de webshop wordt gebruikt en of onze advertenties bij Google tot een bestelling leiden – alleen met je toestemming",
+        "Google na de bezorging naar je ervaring laten vragen (Google Klantreviews) – alleen met je toestemming",
       ] },
       { type: "p", text: "We sturen je geen nieuwsbrief of reclame per e-mail, we verkopen je gegevens niet en we nemen geen geautomatiseerde besluiten over je. Alleen als je toestemming geeft voor marketingcookies, mag Google je bezoek gebruiken om onze advertenties te meten en af te stemmen." },
       { type: "h", text: "Hoe lang we gegevens bewaren" },
@@ -244,10 +246,11 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
         "Fulfilment: E-Freight Forwarding BV (opslag, inpakken, verzenden en verwerking van retouren), via het orderplatform ChannelDock: naam, adres, e-mailadres, telefoonnummer (als je dat invult) en bestelde producten",
         "De vervoerder die je pakket bezorgt: naam, adres en zo nodig e-mailadres voor track & trace",
         "Google Ireland Ltd. (Ierland): Google Analytics en Google Ads, alleen als je daar toestemming voor geeft: gegevens over je bezoek en je bestelling, zonder naam, adres of e-mailadres",
+        "Google Ireland Ltd. (Ierland), voor Google Klantreviews: alleen als je na je bestelling zelf op de knop klikt. Google is zelf verantwoordelijk voor wat het met deze gegevens doet; zie het privacybeleid van Google (policies.google.com/privacy)",
       ] },
       { type: "p", text: "Resend is gevestigd in de Verenigde Staten, en ook Google kan gegevens in de Verenigde Staten verwerken. Gegevens die daar terechtkomen, worden alleen doorgegeven met passende waarborgen volgens de AVG, zoals de standaardcontractbepalingen van de Europese Commissie of het EU-VS Data Privacy Framework." },
       { type: "h", text: "Cookies" },
-      { type: "p", text: "Functionele cookies zijn nodig om de webshop te laten werken; die plaatsen we altijd. Analyse- en marketingcookies plaatsen we alleen met je toestemming. Bij je eerste bezoek vragen we die via een cookiebanner; zonder toestemming laden we geen Google-script en gaat er niets naar Google. Je kunt je keuze altijd wijzigen of intrekken via \"Cookie-instellingen\" onderaan elke pagina. We vragen het na een jaar opnieuw." },
+      { type: "p", text: "Functionele cookies zijn nodig om de webshop te laten werken; die plaatsen we altijd. Analyse- en marketingcookies plaatsen we alleen met je toestemming. Bij je eerste bezoek vragen we die via een cookiebanner; zonder toestemming laden we geen Google-script en gaat er niets naar Google, behalve als je na je bestelling zelf op de knop voor Google Klantreviews klikt. Je kunt je keuze altijd wijzigen of intrekken via \"Cookie-instellingen\" onderaan elke pagina. We vragen het na een jaar opnieuw." },
       { type: "ul", items: [
         "_medusa_cart_id: onthoudt je winkelwagen (7 dagen)",
         "_medusa_jwt: houdt je ingelogd in je account (1 dag, of tot je uitlogt)",
@@ -260,6 +263,7 @@ export const CONTENT_PAGES: Record<string, ContentPage> = {
       { type: "ul", items: [
         "_ga en _ga_<ID> (Google Analytics, toestemming voor analyse): herkennen je browser bij een volgend bezoek, zodat we bezoeken en bestellingen kunnen tellen (2 jaar)",
         "_gcl_au en vergelijkbare cookies van Google Ads (toestemming voor marketing): koppelen een klik op onze advertentie aan een bestelling (90 dagen)",
+        "Cookies van Google in het venster van Google Klantreviews: alleen als je op de knop klikt. Google kan ze plaatsen en uitlezen; je beheert of verwijdert ze in je browser",
       ] },
       { type: "h", text: "Beveiliging" },
       { type: "p", text: "De webshop gebruikt een versleutelde verbinding (https). Alleen mensen die het voor hun werk nodig hebben, hebben toegang tot je gegevens." },
