@@ -93,6 +93,8 @@ export const en: Messages = {
   "product.related": "Related products",
   "product.relatedText": "You may also be interested in these.",
   "delivery.cost": "Below that, {kosten}. To the Netherlands and Belgium.",
+  "delivery.onlyNlBe": "We only deliver to the Netherlands and Belgium.",
+  "delivery.onlyShort": "Delivery only: Netherlands and Belgium",
   "delivery.time": "Delivery time {tijd}",
   "delivery.notice": "We'll let you know as soon as your parcel is on its way.",
   "delivery.label": "Delivery and returns",

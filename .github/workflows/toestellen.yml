@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         deel: [webkit, android]
-        land: [nl, be, fr, en]
+        land: [nl, be, fr, en, de]
     runs-on: ${{ matrix.deel == 'webkit' && inputs.systeem || 'ubuntu-latest' }}
     timeout-minutes: 20
     steps:

@@ -1,4 +1,4 @@
-// CONCEPT: Duitse klantenservice- en juridische teksten. Niet juridisch gecontroleerd en niet nagelezen door een moedertaalspreker: niet publiceren zonder controle.
+// Duitse klantenservice- en juridische teksten. Live sinds 26-12-2026 na letterlijk ja van R; niet nagelezen door een jurist of moedertaalspreker. De Nederlandse tekst is leidend (melding boven elke juridische pagina).
 // Zelfde slugs, volgorde en blokken als CONTENT_PAGES in ../pages.ts. Wijzigt daar een tekst, wijzig hem dan ook hier.
 // Herroepingsteksten volgen de Duitse tekst van bijlage I bij Richtlijn 2011/83/EU waar de Nederlandse bron dat ook doet.
 import { levertijdTekst } from "../../util/levering"
@@ -62,7 +62,7 @@ export const dePages: Record<string, ContentPage> = {
     title: "Kontakt",
     description: `Nehmen Sie Kontakt mit ${COMPANY.brand} auf.`,
     blocks: [
-      { type: "p", text: "Haben Sie eine Frage zu einem Produkt oder zu Ihrer Bestellung? Schreiben Sie uns eine E-Mail. Geben Sie bei Fragen zu einer Bestellung bitte immer Ihre Bestellnummer an." },
+      { type: "p", text: "Haben Sie eine Frage zu einem Produkt oder zu Ihrer Bestellung? Schreiben Sie uns eine E-Mail, wir antworten Ihnen auf Deutsch. Geben Sie bei Fragen zu einer Bestellung bitte immer Ihre Bestellnummer an." },
       { type: "h", text: "Unsere Angaben" },
       companyBlock,
       { type: "h", text: "Haben Sie es sich anders überlegt?" },

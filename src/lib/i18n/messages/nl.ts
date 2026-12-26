@@ -91,6 +91,8 @@ export const nl = {
   "product.related": "Gerelateerde producten",
   "product.relatedText": "Misschien ook interessant voor jou.",
   "delivery.cost": "Daaronder {kosten}. Naar Nederland en België.",
+  "delivery.onlyNlBe": "We leveren alleen in Nederland en België.",
+  "delivery.onlyShort": "Levering alleen: Nederland en België",
   "delivery.time": "Levertijd {tijd}",
   "delivery.notice": "Je krijgt bericht zodra je pakket onderweg is.",
   "delivery.label": "Levering en retour",

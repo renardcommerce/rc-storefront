@@ -2,6 +2,7 @@ import { getT, setMarket } from "@lib/i18n/server"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
 import RcLogo from "@modules/common/components/rc-logo"
+import DeliveryNotice from "@modules/layout/components/delivery-notice"
 import { FREE_SHIPPING_THRESHOLD } from "@lib/util/shipping"
 
 export default async function CheckoutLayout({
@@ -36,6 +37,7 @@ export default async function CheckoutLayout({
           <div className="flex-1 basis-0" />
         </nav>
       </div>
+      <DeliveryNotice />
       <div className="relative" data-testid="checkout-container">
         {children}
       </div>

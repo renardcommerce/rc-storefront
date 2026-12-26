@@ -1,4 +1,5 @@
 import { langOf } from "@lib/i18n/markets"
+import DeliveryNotice from "@modules/layout/components/delivery-notice"
 import { isLegalConcept, localPage, localTitles } from "@lib/content/local"
 import { getLang, getT, setMarket } from "@lib/i18n/server"
 import { Metadata } from "next"
@@ -178,6 +179,7 @@ export default async function ContentPage(props: Props) {
             </p>
           )}
         </div>
+        {slug === "verzending" && <DeliveryNotice variant="box" />}
         {faq ? (
           <>
             {faq.intro.map((b, i) => (

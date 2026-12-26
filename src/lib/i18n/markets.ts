@@ -23,9 +23,8 @@ export const MARKETS: Market[] = [
   { code: "be", lang: "nl", country: "be", hreflang: "nl-BE", status: "live" },
   { code: "fr", lang: "fr", country: "be", hreflang: "fr-BE", status: "live" },
   { code: "en", lang: "en", country: "nl", hreflang: "en", status: "live" },
-  // Duits: concept, besluit R 26-12-2026. Alleen live na een letterlijk "ja, Duits live" van R.
-  // Voor Duitstalig België: we leveren niet in Duitsland. Komt dat er wel, dan land "de" en hreflang "de".
-  { code: "de", lang: "de", country: "be", hreflang: "de-BE", status: "concept" },
+  // Duits: live sinds 26-12-2026 na letterlijk ja van R. Voor Duitstalig België: we leveren niet in Duitsland. Komt dat er wel, dan land "de" en hreflang "de".
+  { code: "de", lang: "de", country: "be", hreflang: "de-BE", status: "live" },
 ]
 
 export const DEFAULT_MARKET = MARKETS[0]
@@ -36,10 +35,6 @@ export const LANG_NAMES: Record<Lang, string> = { nl: "Nederlands", fr: "França
 export function previewCodes(raw: string | undefined): string[] {
   return (raw ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean)
 }
-
-/** Adres van een taal die (nog) niet live staat, zoals /de. De middleware stuurt zo'n adres door naar een taal die er wel is. */
-export const isConceptCode = (code: string | undefined, active = ACTIVE): boolean =>
-  MARKETS.some((m) => m.code === code) && !active.some((m) => m.code === code)
 
 export function activeMarkets(preview: string[], all: Market[] = MARKETS): Market[] {
   return all.filter((m) => m.status === "live" || preview.includes(m.code))

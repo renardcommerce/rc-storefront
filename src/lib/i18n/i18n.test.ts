@@ -29,8 +29,8 @@ const alles = activeMarkets([])
 // Zo stond het vóór de livegang van Frans en Engels; terugzetten moet blijven werken.
 const concept = MARKETS.map((m) => (m.lang === "nl" ? m : { ...m, status: "concept" as const }))
 
-test("live: /nl, /be, /fr en /en; Duits niet zonder letterlijk ja van R", () => {
-  assert.deepEqual(alles.map((m) => m.code), ["nl", "be", "fr", "en"])
+test("live: /nl, /be, /fr, /en en /de", () => {
+  assert.deepEqual(alles.map((m) => m.code), ["nl", "be", "fr", "en", "de"])
 })
 
 test("een taal in concept bestaat alleen als de preview hem noemt", () => {
@@ -54,18 +54,17 @@ test("taaladres hoort bij een land; onbekend blijft zichzelf", () => {
   assert.equal(countryOf("fr", alles), "be")
   assert.equal(countryOf("en", alles), "nl")
   assert.equal(countryOf("be", alles), "be")
-  assert.equal(countryOf("de", activeMarkets(["de"])), "be")
+  assert.equal(countryOf("de", alles), "be")
   assert.equal(countryOf("es", alles), "es")
   assert.equal(langOf("fr", alles), "fr")
-  assert.equal(langOf("de", activeMarkets(["de"])), "de")
-  assert.equal(langOf("de", alles), "nl")
+  assert.equal(langOf("de", alles), "de")
   assert.equal(langOf("es", alles), "nl")
 })
 
 test("taalkeuze: één per taal, Nederlands gaat vanaf /fr terug naar /be", () => {
-  assert.deepEqual(languageChoices("nl", alles).map((m) => m.code), ["nl", "fr", "en"])
-  assert.deepEqual(languageChoices("be", alles).map((m) => m.code), ["be", "fr", "en"])
-  assert.deepEqual(languageChoices("fr", alles).map((m) => m.code), ["be", "fr", "en"])
+  assert.deepEqual(languageChoices("nl", alles).map((m) => m.code), ["nl", "fr", "en", "de"])
+  assert.deepEqual(languageChoices("be", alles).map((m) => m.code), ["be", "fr", "en", "de"])
+  assert.deepEqual(languageChoices("fr", alles).map((m) => m.code), ["be", "fr", "en", "de"])
 })
 
 test("taal wisselen houdt de pagina vast", () => {
@@ -143,15 +142,13 @@ test("taal van het toestel bepaalt het adres bij een eerste bezoek", () => {
   assert.equal(kies("nl-NL,nl;q=0.9,en;q=0.8"), "nl")
   assert.equal(kies("nl-BE"), "be")
   assert.equal(kies("fr-FR,fr;q=0.9,en;q=0.8"), "fr")
-  assert.equal(kies("de-AT"), "en") // Duits staat niet live
-  assert.equal(marketForLanguages("de-AT", activeMarkets(["de"])).code, "de")
+  assert.equal(kies("de-AT"), "de")
   assert.equal(kies("en-US,en;q=0.9"), "en")
   // Engels toestel van een Nederlander
   assert.equal(kies("en-US,en;q=0.9,nl;q=0.8"), "nl")
   assert.equal(kies("en,nl-BE;q=0.5"), "be")
   // volgorde volgt q, niet de plek; q=0 betekent: niet
-  assert.equal(kies("fr;q=0.2,en;q=0.9"), "en")
-  assert.equal(kies("de,fr;q=0.2"), "fr")
+  assert.equal(kies("fr;q=0.2,de;q=0.9"), "de")
   assert.equal(kies("de;q=0,fr"), "fr")
   assert.equal(kies("pl-PL,pl;q=0.9"), "en")
 })
