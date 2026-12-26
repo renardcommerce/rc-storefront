@@ -59,7 +59,7 @@ Stand 26-12-2026. Bron: Masterplanning RC CHOICE WEBSHOP (§4, Spoor A1-A9, §8,
 | 34 | Redirects van oude domeinen | ✅ V | 34 van 34 |
 | 35 | Structured data en feed | ✅ V | Feed, site en JSON-LD gelijk |
 | 36 | Categorieteksten en koopgidsen | ✅ E | 9 categorieën, 19 gidsen in vier talen (#201) |
-| 37 | Snelheid op mobiel | ✅ V | Lighthouse 12, live: product 99, winkelwagen 97, home 95, categorie 95, checkout 94 en 95. LCP 1,7 tot 3,0 s, CLS 0. Het grootste element is bijna overal de tekst van de cookiebalk |
+| 37 | Snelheid op mobiel | ✅ V | Core Web Vitals op 9 paginasoorten groen in het lab (26-12, `seo/structured-data.md`). Lighthouse 12, live: product 99, winkelwagen 97, home 95, categorie 95, checkout 94 en 95. LCP 1,7 tot 3,0 s, CLS 0. Het grootste element is bijna overal de tekst van de cookiebalk |
 | 38 | Toegankelijkheid | ✅ V | axe op 12 paginasoorten, licht en donker, één voor één: 0 fouten. Alleen het grote decoratieve cijfer op de 404-pagina heeft weinig contrast; de titel eronder zegt hetzelfde |
 | 39 | renardcommerce.nl in Search Console en Bing | ✅ V | In beide geverifieerd en sitemap ingediend; Bing: Success, 1 pagina |
 

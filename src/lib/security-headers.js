@@ -37,16 +37,20 @@ const GOOGLE_IMG = [
   "https://www.google.be",
 ]
 
-const buildCsp = (inlineScripts) => [
+// Google Klantreviews: alleen op de bevestigingspagina, en alleen als de functie aanstaat (src/lib/reviews.ts).
+const REVIEW_SCRIPT = " https://apis.google.com/js/platform.js https://apis.google.com/_/scs/"
+const REVIEW_FRAME = "https://www.google.com/shopping/customerreviews/"
+
+const buildCsp = (inlineScripts, { reviews = false } = {}) => [
   "default-src 'self'",
-  `script-src 'self' ${inlineScripts} ${GOOGLE_SCRIPT.join(" ")}`,
+  `script-src 'self' ${inlineScripts} ${GOOGLE_SCRIPT.join(" ")}${reviews ? REVIEW_SCRIPT : ""}`,
   // Geen onclick="…" en dergelijke; React gebruikt die nooit.
   "script-src-attr 'none'",
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${[...IMG_HOSTS, ...GOOGLE_IMG].join(" ")}`,
   "font-src 'self' data:",
   `connect-src 'self' https://api.rcchoice.nl ${GOOGLE_CONNECT.join(" ")}`,
-  "frame-src 'none'",
+  `frame-src ${reviews ? REVIEW_FRAME : "'none'"}`,
   "frame-ancestors 'none'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -58,8 +62,8 @@ const CSP = buildCsp("'unsafe-inline'")
 
 // CSP voor een pagina: nonce voor de scripts van Next, hashes voor onze eigen
 // vaste scripts in <head> (thema en toestemming).
-function pageCsp(nonce, hashes = []) {
-  return buildCsp([`'nonce-${nonce}'`, ...hashes.map((h) => `'sha256-${h}'`)].join(" "))
+function pageCsp(nonce, hashes = [], opts = {}) {
+  return buildCsp([`'nonce-${nonce}'`, ...hashes.map((h) => `'sha256-${h}'`)].join(" "), opts)
 }
 
 function headersActive(env = process.env) {

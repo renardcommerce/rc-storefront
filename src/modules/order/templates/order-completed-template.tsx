@@ -1,10 +1,12 @@
-import { getT } from "@lib/i18n/server"
+import { getLang, getT } from "@lib/i18n/server"
+import { REVIEW_LANG, reviewRequest, reviewsOn } from "@lib/reviews"
 import { cookies as nextCookies } from "next/headers"
 
 import CartTotals from "@modules/common/components/cart-totals"
 import Help from "@modules/order/components/help"
 import Items from "@modules/order/components/items"
 import OnboardingCta from "@modules/order/components/onboarding-cta"
+import ReviewOptIn from "@modules/order/components/review-opt-in"
 import OrderDetails from "@modules/order/components/order-details"
 import ShippingDetails from "@modules/order/components/shipping-details"
 import PaymentDetails from "@modules/order/components/payment-details"
@@ -25,6 +27,7 @@ export default async function OrderCompletedTemplate({
 
   const isOnboarding = cookies.get("_medusa_onboarding")?.value === "true"
   const purchase = gaMeasurementId() ? purchaseParams(order) : null
+  const review = reviewsOn() ? reviewRequest(order) : null
 
   return (
     <div className="py-6 min-h-[calc(100vh-64px)]">
@@ -40,6 +43,7 @@ export default async function OrderCompletedTemplate({
             <span>{t("order.placed")}</span>
           </h1>
           <OrderDetails order={order} />
+          {review && <ReviewOptIn request={review} lang={REVIEW_LANG[getLang()]} />}
           <h2 className="text-h2">
             {t("cart.summary")}
           </h2>

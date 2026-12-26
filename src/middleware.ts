@@ -8,6 +8,7 @@ import {
   marketForVisitor,
 } from "@lib/i18n/markets"
 import { headersActive, pageCsp } from "@lib/security-headers"
+import { isReviewPage, reviewsOn } from "@lib/reviews"
 import { headScriptHashes, newNonce } from "@lib/util/inline-scripts"
 import {
   currentProductPath,
@@ -41,7 +42,9 @@ async function renderPage(request: NextRequest) {
   if (!headersActive()) {
     return withRobotsHeader(NextResponse.next({ request: { headers } }))
   }
-  const csp = pageCsp(newNonce(), await headScriptHashes())
+  const csp = pageCsp(newNonce(), await headScriptHashes(), {
+    reviews: reviewsOn() && isReviewPage(request.nextUrl.pathname),
+  })
   headers.set("Content-Security-Policy", csp)
   const res = NextResponse.next({ request: { headers } })
   res.headers.set("Content-Security-Policy", csp)

@@ -36,3 +36,11 @@ test("paginatitel: vertaalde titels zijn kort en allemaal verschillend", () => {
     for (const x of titels) assert.ok(x.length <= 65, `${lang}: ${x.length} ${x}`)
   }
 })
+
+test("koppelstuk: past in 60 tekens en houdt 1 naar 2 en het aantal", () => {
+  const h = "internet-kabel-koppelstuk"
+  const nl = productPageTitle({ handle: h, title: "Internet Kabel Koppelstuk - 1 naar 2 - RJ45 naar RJ45 - Verlengstuk - 2 Stuks" }, "nl")
+  assert.equal(nl, "Internet Kabel Koppelstuk - 1 naar 2 - RJ45 - 2 Stuks")
+  const fr = productPageTitle({ handle: h, title: "Coupleur pour câble réseau - 1 vers 2 - RJ45 vers RJ45 - 2 pièces" }, "fr")
+  assert.equal(fr, "Coupleur pour câble réseau - 1 vers 2 - RJ45 - 2 pièces")
+})

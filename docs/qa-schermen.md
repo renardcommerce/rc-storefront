@@ -25,6 +25,20 @@ Namen = afgekapte productnamen. Knoppen = knoppen of links kleiner dan 44 px. Le
 
 `/de` is na het live zetten op dezelfde schermen gemeten: geen zijwaarts scrollen, geen te kleine knoppen, geen wazige foto's en geen afgekapte tekst buiten de lange productnamen. Hersteld: de footer was op 1024 px te krap voor lange Duitse woorden. De startpagina op de telefoon is in alle vijf de talen gemeten, licht en donker.
 
+## iPhone (Safari) en Android (#201)
+
+Gemeten op live, na de uitrol, met WebKit (de motor van Safari: iPhone SE, 15, 15 Pro Max liggend, iPad Mini) en Chromium (Android). Alle sitemap-pagina's en een aankoop tot en met de betaalmethodes, op vijf adressen. Workflow `toestellen`, run 51955328475.
+
+| Adres | Safari-motor | Android | Tot de betaalmethodes |
+|---|---|---|---|
+| `/nl` | OK | OK | OK |
+| `/be` | OK | OK | OK |
+| `/fr` | OK | OK | OK |
+| `/en` | OK | OK | OK |
+| `/de` | OK | OK | OK |
+
+Hersteld: invulvelden waren 14 en 15 px, waardoor een iPhone inzoomt; de winkelwagenknop en enkele lange woorden braken af op 320 px; de stille React-fout (1 tot 9 keer per run) kwam na de reparatie 0 keer voor.
+
 ## Lighthouse mobiel, live
 
 | Pagina | Prestaties | Toegankelijkheid | Best practices | SEO |

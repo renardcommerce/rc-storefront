@@ -42,6 +42,28 @@ Na de merge opnieuw testen op de live-URL: <https://search.google.com/test/rich-
 - Productkaarten (categorie, home) houden bewust een lege alt: de titel staat als tekst in dezelfde link. Een alt met dezelfde titel laat een schermlezer alles twee keer voorlezen.
 - Hero op de homepage: alt = producttitel.
 
+## 4a. Core Web Vitals mobiel per paginatype (26-12-2026, live, na #201)
+
+Nagebootste telefoon met 4x tragere processor en traag 4G, 3 keer per pagina, middelste waarde (CLS: slechtste). Grens van Google voor groen: LCP 2,5 s, CLS 0,1, INP 200 ms. Dit is een laboratoriummeting; er zijn nog te weinig bezoekers voor echte cijfers van Google.
+
+| Pagina | LCP | CLS | Tik (INP) |
+|---|---|---|---|
+| Home | 1,6 s | 0,004 | 152 ms |
+| Winkel | 2,1 s | 0,001 | 184 ms |
+| Categorie | 1,6 s | 0,019 | 96 ms |
+| Product | 1,6 s | 0,004 | 40 ms |
+| Koopgids | 1,5 s | 0,043 | 112 ms |
+| Contact | 1,5 s | 0,016 | 192 ms |
+| Winkelwagen | 1,9 s | 0,025 | 120 ms |
+| Afrekenen | 1,5 s | 0,002 | 88 ms |
+| Account | 1,7 s | 0,003 | 80 ms |
+
+Tik: de traagste van drie. Bij Contact en Winkelwagen was de eerste meting 504 en 264 ms; bij drie herhalingen kwam dat niet terug (88 tot 192 ms).
+
+**Meetvalkuil:** op een stilstaande pagina wacht de browser met meten tot het volgende beeld. De plusknop leek daardoor 1,7 s te duren, terwijl het nieuwe aantal na 24 tot 34 ms zichtbaar was.
+
+**Afbeeldingen:** 3.835 afbeeldingen op 240 pagina's nagekeken: geen zonder alt, geen kapot, geen boven 250 KB; alles WebP, behalve het logo (PNG).
+
 ## 4. Snelheid (Lighthouse 12, mobiel, lokaal gedraaid tegen productie)
 
 Vóór, 21-12-2026:
