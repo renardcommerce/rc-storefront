@@ -1,0 +1,46 @@
+name: Toestellen
+
+# Safari (WebKit) en Android: alle pagina's en een aankoop tot de betaalmethodes, op de live shop.
+# Alleen met de hand, na het live zetten: hij meet de live shop, niet een PR. Niet op een klok: elke keer laat testwinkelwagens achter.
+on:
+  workflow_dispatch:
+    inputs:
+      systeem:
+        description: "Waar WebKit draait: ubuntu-latest, of macos-latest (dichter bij een echte iPhone, soms lang wachten)"
+        default: "ubuntu-latest"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toestellen
+
+jobs:
+  meten:
+    if: github.repository == 'renardcommerce/rc-storefront'
+    strategy:
+      fail-fast: false
+      matrix:
+        deel: [webkit, android]
+        land: [nl, be, fr, en, de]
+    runs-on: ${{ matrix.deel == 'webkit' && inputs.systeem || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Los van de shop installeren: Playwright hoort niet in de lockfile van de winkel.
+      - run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y > /dev/null
+          npm i --ignore-scripts playwright@1.66.1
+          npx playwright install --with-deps ${{ matrix.deel == 'webkit' && 'webkit' || 'chromium' }}
+          cp -R "$GITHUB_WORKSPACE/scripts/toestellen" .
+      - run: node toestellen/check.mjs --deel ${{ matrix.deel }} --landen ${{ matrix.land }} --uit uitslag
+        working-directory: ${{ runner.temp }}/pw
+      - if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: toestellen-${{ matrix.deel }}-${{ matrix.land }}
+          path: ${{ runner.temp }}/pw/uitslag
+          retention-days: 14

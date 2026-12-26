@@ -94,6 +94,9 @@ test("retourbeleid: 14 dagen, per post, kosten voor de klant; gelijk aan de site
   assert.match(JSON.stringify(CONTENT_PAGES.retourneren.blocks), /betalen we alle betalingen .* terug/)
   assert.equal(r.returnFees, "https://schema.org/ReturnFeesCustomerResponsibility")
   assert.equal(r.merchantReturnLink, "https://rcchoice.nl/nl/content/retourneren")
+  assert.equal(r.returnLabelSource, "https://schema.org/ReturnLabelCustomerResponsibility")
+  assert.equal(r.returnPolicyCountry, "NL")
+  assert.match(JSON.stringify(CONTENT_PAGES.retourneren.blocks), /3812 PX Amersfoort/)
   // de retourpagina bestaat en noemt dezelfde termijn
   const page = CONTENT_PAGES[RETOUR.pad.replace("/content/", "")]
   assert.ok(page, "retourpagina ontbreekt")
@@ -109,6 +112,10 @@ test("Product-schema: verzending en retour per land (NL en BE), niet voor andere
   const be = productJsonLd(product(5), opts("be")).offers as any
   assert.equal(be.shippingDetails.shippingDestination.addressCountry, "BE")
   assert.equal(be.hasMerchantReturnPolicy.merchantReturnLink, "https://rcchoice.nl/be/content/retourneren")
+  // Franse pagina, levering in België: de link gaat naar de Franse retourpagina
+  const fr = productJsonLd(product(5), { ...opts("be"), market: "fr" }).offers as any
+  assert.equal(fr.hasMerchantReturnPolicy.applicableCountry, "BE")
+  assert.equal(fr.hasMerchantReturnPolicy.merchantReturnLink, "https://rcchoice.nl/fr/content/retourneren")
   const p = product(5); p.variants[0].calculated_price.calculated_amount = 21.45
   assert.equal((productJsonLd(p, opts("nl")).offers as any).shippingDetails.shippingRate.value, 0)
   for (const cc of [undefined, "de"]) {

@@ -27,10 +27,13 @@ De lagere positie komt waarschijnlijk doordat er meer pagina's meedoen; per pagi
 | 6 | Koppelstuk of splitter: een koppelstuk 1 naar 2 geeft geen twee verbindingen | Search Console: koppelstuk internetkabel; veel verwarring op forums | Midden | Staat al op de productpagina; in gids 3 duidelijker | Klaar: eigen gids "Netwerkkabel splitsen" (#167) |
 | 7 | "Internetkabel" naast "netwerkkabel" in titel of intro van de categorie | Twee zoekopdrachten met "internet kabel"; onze categorietitel zegt alleen "Netwerkkabels" | Midden | C, tekst na ja van R | Deels: de intro begint met "Internetkabels". De titel blijft tot 18-01-2027 (besluit R) |
 | 8 | Voorraad: 14 van de 166 producten zijn bestelbaar | Eigen productdata | Hoog | R | Open |
-| 9 | Kortere paginatitels bij netwerkkabels: nu 101 tot 104 tekens, Google toont er ongeveer 60 | Eigen meting | Midden | R (productdata) of C (alleen de paginatitel) | Voorstel |
+| 9 | Kortere paginatitels bij netwerkkabels: nu 101 tot 104 tekens, Google toont er ongeveer 60 | Eigen meting | Midden | C (alleen de paginatitel, geen productdata) | Klaar (#201): alle titels passen in ongeveer 65 tekens |
 | 10 | Vermeldingen van buiten (Google Bedrijfsprofiel, reviews) | Nieuwe site zonder bekende verwijzingen | Hoog | R | Open |
 | 11 | Tekst en vragen op Audio & Video, de laatste categorie met bestelbare producten zonder uitleg | Eigen meting | Midden | C | Klaar (#167) |
 | 12 | Gidsen "Netwerkkabel netjes wegwerken" en "DisplayPort naar HDMI: geen geluid?" | Kans 3 en de niches uit `zichtbaarheid-plan.md` | Midden | C | Klaar (#167) |
+
+| 13 | Gidsen "Netwerkbekabeling in huis", "Internetkabel werkt niet" en "DisplayPort of HDMI" | Search Console: netwerkbekabeling (1 vertoning); terugkerende hulpvragen | Midden | C | Klaar (#201), in NL, FR, EN en DE |
+| 14 | Google laten zien dat een gids een artikel is, met datum en kruimelpad | Eisen van Google, gelezen 26-12-2026 | Laag | C | Klaar (#201) |
 
 ## Wat we niet doen
 

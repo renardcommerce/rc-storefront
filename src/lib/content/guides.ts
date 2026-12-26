@@ -8,7 +8,7 @@
 //   maar staat niet in de sitemap, is noindex en wordt nergens gelinkt.
 //   Publiceren = concept op false zetten (akkoord R). De gids staat dan in de
 //   sitemap en onder "Koopgidsen" op de categorieën in `categories`.
-// - Stand 25-12-2026: alle 12 gidsen gepubliceerd (akkoord R; 11 en 12 in #159).
+// - Stand 26-12-2026: alle 19 gidsen gepubliceerd (17 t/m 19: netwerkbekabeling, kabel werkt niet, DisplayPort of HDMI).
 import { CAT6_10G_ONZE_KABELS, CAT6_10G_STANDAARD } from "./category-texts"
 import { EXTRA_GUIDES } from "./guide-texts"
 import type { ContentPage } from "./pages"
@@ -327,6 +327,9 @@ export const GUIDE_PRODUCTS: Record<string, string[]> = {
   "netwerkkabel-splitsen": ["internet-kabel-koppelstuk-1-naar-2-rj45-naar-rj45-verlengstuk-2-stuks", CAT6_PLAT_2],
   "cat6-snelheid": [CAT6_PLAT_2, `${CAT8_PLAT}-2-meter`],
   "netwerkkabel-wegwerken": [CAT6_PLAT_2, `${CAT8_PLAT}-3-meter`],
+  "netwerkbekabeling-in-huis": [CAT6_PLAT_2, `${CAT8_PLAT}-3-meter`],
+  "internetkabel-werkt-niet": [CAT6_PLAT_2, `${CAT8_PLAT}-1-meter`],
+  "displayport-of-hdmi": [`${DP_HDMI}-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male`, DP_HDMI_COMPACT_60, DP_VGA],
   "displayport-naar-hdmi-geen-geluid": [`${DP_HDMI}-kabel-4k-60hz-1-8-meter-dp-male-naar-hdmi-male`, DP_HDMI_COMPACT_60],
 }
 

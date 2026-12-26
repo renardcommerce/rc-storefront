@@ -1070,4 +1070,193 @@ export const frGuides: Record<string, ContentPage> = {
       { type: "link", text: "Voir tous les câbles DisplayPort", href: "/categories/displayport", variant: "secondary" },
     ],
   },
+  "netwerkbekabeling-in-huis": {
+    title: "Câblage réseau à la maison : que vous faut-il ?",
+    description:
+      "Planifiez votre câblage réseau : quels appareils raccorder, où passer le câble, quelle catégorie et quelle longueur choisir, et quand ajouter un switch.",
+    blocks: [
+      {
+        type: "p",
+        text: "Avec quelques câbles réseau, vous donnez aux appareils fixes leur propre connexion, stable. Pas besoin d'ouvrir les murs : avec un bon plan et des câbles munis de connecteurs, on va déjà loin dans la plupart des maisons.",
+      },
+      { type: "h", text: "1. Faites la liste de vos appareils" },
+      {
+        type: "p",
+        text: "Parcourez la maison et notez les appareils qui restent en place et qui ont un port réseau (RJ45). Par exemple :",
+      },
+      {
+        type: "ul",
+        items: [
+          "Téléviseur connecté, lecteur multimédia et console de jeux.",
+          "PC fixe, station d'accueil et imprimante réseau.",
+          "Un point d'accès Wi-Fi supplémentaire à un autre étage.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Laissez les téléphones et les tablettes en Wi-Fi : ils n'ont généralement pas de port réseau.",
+      },
+      { type: "h", text: "2. Comptez les ports de votre routeur" },
+      {
+        type: "p",
+        text: "Chaque appareil a besoin de son propre port. Si vous avez plus d'appareils que de ports libres, ajoutez un switch réseau. C'est aussi pratique au salon : un seul câble du routeur au switch, puis des câbles courts vers le téléviseur et la console. Nous ne vendons pas de switchs.",
+      },
+      { type: "h", text: "3. Choisissez le trajet" },
+      {
+        type: "ul",
+        items: [
+          "Le long de la plinthe ou derrière les meubles : un câble plat y est le plus discret.",
+          "Vers un autre étage : c'est souvent possible par l'armoire électrique, une gaine existante ou une goulotte le long de l'escalier.",
+          "Évitez les plis serrés et les endroits où l'on marche sur le câble.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Nos câbles réseau ont un connecteur RJ45 fixe à chaque extrémité et sont prévus pour l'intérieur. Vérifiez donc aussi que le connecteur passe par l'ouverture prévue.",
+      },
+      { type: "h", text: "4. Mesurez la longueur" },
+      {
+        type: "p",
+        text: `Mesurez le trajet réel du câble, y compris les montées et les angles. Prenez ensuite la longueur supérieure la plus proche. Nos câbles existent en ${LONGUEURS}.`,
+      },
+      { type: "h", text: "5. Choisissez la catégorie" },
+      {
+        type: "ul",
+        items: [
+          "CAT6 : jusqu'à 1000 Mbps. Suffisant pour Internet, le streaming, le jeu et le télétravail dans la plupart des maisons.",
+          "CAT8 : jusqu'à 40 Gbps. Utile seulement si votre routeur, votre switch et vos appareils dépassent aussi 1 Gbps, ou si vous voulez garder de la marge pour plus tard.",
+        ],
+      },
+      {
+        type: "p",
+        text: "La connexion fonctionne toujours à la vitesse de l'élément le plus lent. Un câble rapide derrière un switch lent n'apporte donc rien.",
+      },
+      { type: "h", text: "6. Testez avant de tout fixer" },
+      {
+        type: "p",
+        text: "Posez d'abord le câble sans le fixer, branchez les deux extrémités et vérifiez que l'appareil est connecté. Fixez-le ensuite seulement. Une étiquette à chaque extrémité vous aidera plus tard à retrouver le bon câble.",
+      },
+      { type: "link", text: "Voir tous les câbles réseau", href: "/categories/netwerkkabels" },
+      { type: "link", text: "Voir les coupleurs", href: "/categories/rj45-koppelstukken", variant: "secondary" },
+    ],
+  },
+  "internetkabel-werkt-niet": {
+    title: "Câble Internet qui ne fonctionne pas : 7 points à vérifier",
+    description:
+      "Pas d'Internet par câble, ou une connexion lente ? Ces sept points vous aident à savoir si cela vient du câble, du port, du routeur ou des réglages.",
+    blocks: [
+      {
+        type: "p",
+        text: "Vous avez branché un câble Internet, mais votre PC, votre téléviseur ou votre console ne trouve pas de connexion. Vérifiez les points ci-dessous dans cet ordre. La plupart des causes se trouvent en quelques minutes.",
+      },
+      { type: "h", text: "1. Les deux connecteurs sont-ils bien enclenchés ?" },
+      {
+        type: "p",
+        text: "Un connecteur RJ45 doit s'enclencher avec un clic. Débranchez les deux extrémités, puis rebranchez-les. Si le connecteur ressort tout seul, son ergot est probablement cassé.",
+      },
+      { type: "h", text: "2. Un voyant s'allume-t-il près du port ?" },
+      {
+        type: "p",
+        text: "Beaucoup de routeurs, de switchs et d'ordinateurs ont un voyant près du port réseau. S'il est allumé ou clignote, les deux appareils se voient. S'il reste éteint, le problème vient du câble, du port ou de l'appareil à l'autre bout.",
+      },
+      { type: "h", text: "3. Le câble est-il dans le bon port ?" },
+      {
+        type: "p",
+        text: "Raccordez votre appareil à un port réseau normal du routeur, souvent marqué LAN. Le port marqué WAN ou Internet sert à la liaison avec votre modem ou votre fournisseur.",
+      },
+      { type: "h", text: "4. Essayez un autre port et un autre câble" },
+      {
+        type: "p",
+        text: "Vous saurez vite quel élément est en cause. Si cela fonctionne avec un autre câble, le premier câble est le problème. Si aucun câble ne fonctionne sur ce port, le problème vient du port ou de l'appareil.",
+      },
+      { type: "h", text: "5. L'appareil est-il réglé sur filaire ?" },
+      {
+        type: "ul",
+        items: [
+          "Téléviseur ou console : dans les réglages réseau, choisissez filaire ou LAN au lieu du Wi-Fi.",
+          "Windows : ouvrez les paramètres, choisissez Réseau et Internet, puis Ethernet. Vous y voyez si la connexion est établie.",
+          "Ordinateur portable sans port réseau : il vous faut un adaptateur, par exemple USB vers Ethernet.",
+        ],
+      },
+      { type: "h", text: "6. Redémarrez le routeur et l'appareil" },
+      {
+        type: "p",
+        text: "Débranchez le routeur pendant une demi-minute, puis attendez que tous les voyants soient revenus à la normale. Si le Wi-Fi n'a pas Internet non plus, votre câble n'est pas en cause. Vérifiez alors si votre fournisseur signale une panne.",
+      },
+      { type: "h", text: "7. Utilisez-vous un coupleur ou un répartiteur ?" },
+      {
+        type: "p",
+        text: "Pour le test, branchez l'appareil directement, sans pièce intermédiaire. Un coupleur 1 vers 2 ne crée pas deux connexions : si vous y utilisez deux appareils en même temps, ils se gênent.",
+      },
+      { type: "h", text: "Connecté, mais lent ?" },
+      {
+        type: "p",
+        text: "Si la connexion reste bloquée à 100 Mbps, l'un des huit fils du câble a souvent un mauvais contact. Vérifiez les connecteurs et essayez un autre câble. Vérifiez aussi que les ports des deux côtés dépassent 100 Mbps.",
+      },
+      {
+        type: "p",
+        text: "Le problème vient d'un câble acheté chez nous ? Contactez-nous.",
+      },
+      { type: "link", text: "Voir tous les câbles réseau", href: "/categories/netwerkkabels" },
+      { type: "link", text: "Voir les câbles CAT6", href: "/categories/cat6", variant: "secondary" },
+    ],
+  },
+  "displayport-of-hdmi": {
+    title: "DisplayPort ou HDMI : quelle connexion choisir ?",
+    description:
+      "DisplayPort et HDMI transmettent tous deux l'image et le son. La différence, le bon choix pour un moniteur ou un téléviseur, et la solution s'ils diffèrent.",
+    blocks: [
+      {
+        type: "p",
+        text: "Votre PC ou votre moniteur a souvent deux connexions qui se ressemblent : DisplayPort et HDMI. À la base, elles font la même chose : transmettre une image et un son numériques. Le choix dépend surtout de votre écran.",
+      },
+      { type: "h", text: "Comment les reconnaître ?" },
+      {
+        type: "ul",
+        items: [
+          "HDMI : plat, avec les deux côtés biseautés vers le bas.",
+          "DisplayPort : presque rectangulaire, avec un seul coin biseauté.",
+          "Mini DisplayPort : une version plus petite de DisplayPort, presque carrée.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Ces connecteurs n'entrent pas dans le port de l'autre. Un port USB-C est encore autre chose, même s'il peut transmettre une image.",
+      },
+      { type: "h", text: "Quand choisir HDMI ?" },
+      {
+        type: "p",
+        text: "Pour un téléviseur, HDMI est le choix logique : presque tous en ont. Les consoles de jeux, les lecteurs multimédias et beaucoup de projecteurs utilisent aussi HDMI. Il permet également, via le téléviseur, de renvoyer le son vers une barre de son, si les deux appareils le prennent en charge.",
+      },
+      { type: "h", text: "Quand choisir DisplayPort ?" },
+      {
+        type: "p",
+        text: "Pour un PC avec un moniteur, DisplayPort est souvent un bon choix. Beaucoup de cartes graphiques ont plus de sorties DisplayPort que HDMI. Avec certains moniteurs, DisplayPort permet de chaîner un deuxième moniteur, si le moniteur et la carte graphique le prennent en charge.",
+      },
+      { type: "h", text: "L'un est-il meilleur que l'autre ?" },
+      {
+        type: "p",
+        text: "Pas en général. Tout dépend de la version des ports, de votre écran et du câble. Regardez dans le manuel quelle résolution et combien de hertz votre écran accepte sur chaque entrée. Si les deux entrées offrent la même chose, vous ne verrez aucune différence.",
+      },
+      { type: "h", text: "Votre PC a DisplayPort et votre écran HDMI" },
+      {
+        type: "p",
+        text: "Utilisez alors un câble DisplayPort vers HDMI, ou un adaptateur avec votre propre câble HDMI. Faites attention à deux points :",
+      },
+      {
+        type: "ul",
+        items: [
+          "Le sens : ces câbles et adaptateurs fonctionnent uniquement d'une source DisplayPort vers un écran HDMI.",
+          "L'image : le maximum est indiqué pour chaque produit, par exemple 4K 30Hz ou 4K 60Hz. Votre PC et votre écran doivent aussi le prendre en charge.",
+        ],
+      },
+      { type: "h", text: "Votre écran n'a que VGA" },
+      {
+        type: "p",
+        text: "Pour un ancien moniteur ou projecteur, il existe un câble adaptateur DisplayPort vers VGA, pour du Full HD à 60Hz. VGA transmet uniquement l'image, pas le son.",
+      },
+      { type: "link", text: "Voir DisplayPort vers HDMI", href: "/categories/displayport-naar-hdmi" },
+      { type: "link", text: "Voir tout avec DisplayPort", href: "/categories/displayport", variant: "secondary" },
+    ],
+  },
 }

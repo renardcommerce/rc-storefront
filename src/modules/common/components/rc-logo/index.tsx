@@ -13,7 +13,8 @@ const WIDTH = 167
 const HEIGHT = 175
 const CLASS = "h-11 w-auto max-w-none shrink-0 object-contain small:h-14"
 
-export default function RcLogo({ priority = false }: { priority?: boolean }) {
+// Bewust lui laden: de browser haalt dan alleen het zichtbare logo op (het andere staat op display: none).
+export default function RcLogo() {
   return (
     <>
       <Image
@@ -21,7 +22,7 @@ export default function RcLogo({ priority = false }: { priority?: boolean }) {
         alt="RC Choice"
         width={WIDTH}
         height={HEIGHT}
-        priority={priority}
+        loading="lazy"
         unoptimized
         className={`rc-logo-light ${CLASS}`}
         data-testid="logo-light"
@@ -31,7 +32,7 @@ export default function RcLogo({ priority = false }: { priority?: boolean }) {
         alt="RC Choice"
         width={WIDTH}
         height={HEIGHT}
-        priority={priority}
+        loading="lazy"
         unoptimized
         className={`rc-logo-dark ${CLASS}`}
         data-testid="logo-dark"

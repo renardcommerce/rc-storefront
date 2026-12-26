@@ -1,6 +1,6 @@
 # Structured data, alt-teksten, snelheid en feedkwaliteit
 
-Stand 21-12-2026. Hoort bij de fase "Gratis zichtbaarheid" (`docs/seo/zichtbaarheid-plan.md`).
+Stand 26-12-2026. Hoort bij de fase "Gratis zichtbaarheid" (`docs/seo/zichtbaarheid-plan.md`).
 
 ## 1. Structured data per paginatype
 
@@ -9,12 +9,16 @@ Stand 21-12-2026. Hoort bij de fase "Gratis zichtbaarheid" (`docs/seo/zichtbaarh
 | Home | `Organization` (naam, logo, klantenservice, retourbeleid) en `WebSite` | `src/lib/seo/organization-jsonld.ts` |
 | Product | `Product` met `Offer`, `gtin13`, `brand`, `shippingDetails`, `hasMerchantReturnPolicy`; `BreadcrumbList` | `src/lib/seo/product-jsonld.ts` |
 | Categorie | `BreadcrumbList`; `FAQPage` als de categorie tekst heeft | `src/lib/content/categories.ts` |
+| Koopgids | `Article` (titel, datum van publicatie, Renard Commerce als schrijver) en `BreadcrumbList` | `src/lib/seo/guide-jsonld.ts` |
 | Winkel, collectie | `BreadcrumbList` | `src/lib/seo/index.ts` |
 
 Regels:
 - Verzendkosten, levertijd en retour komen uit één plek: `src/lib/util/shipping.ts`, `levering.ts` en `retour.ts`. De site, de Google-feed en de structured data lezen daar allemaal uit. Tests bewaken dat ze gelijk blijven.
 - `shippingDetails`: het tarief als je alleen dit product bestelt (gratis vanaf de drempel), per land van de pagina (`/nl` = NL, `/be` = BE).
 - `hasMerchantReturnPolicy`: 14 dagen, per post, kosten voor de klant, volledige terugbetaling. Gelijk aan de retourpagina.
+- Sinds 26-12 staat er ook in het retourbeleid: het land waar retouren heen gaan (`returnPolicyCountry`: NL) en dat de klant zelf voor het label zorgt (`returnLabelSource`). Beide zijn door Google aanbevolen.
+- `FAQPage`: Google toont deze vragen sinds mei 2026 niet meer in de zoekresultaten. De opmaak is juist en doet geen kwaad, maar levert daar niets op.
+- Nieuwe gids: zet de datum in `GUIDE_PUBLISHED`; een test bewaakt dat.
 - Geen `review` of `aggregateRating`: we hebben geen beoordelingen en verzinnen ze niet.
 - `Organization` bevat geen adres en geen telefoonnummer; die staan op de contactpagina.
 - JSON-LD staat alleen aan als `NEXT_PUBLIC_SITE_INDEXABLE` of `NEXT_PUBLIC_SEO_ENABLED` aan staat.

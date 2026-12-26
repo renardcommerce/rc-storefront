@@ -1070,4 +1070,193 @@ export const enGuides: Record<string, ContentPage> = {
       { type: "link", text: "View all DisplayPort cables", href: "/categories/displayport", variant: "secondary" },
     ],
   },
+  "netwerkbekabeling-in-huis": {
+    title: "Network cabling at home: what do you need?",
+    description:
+      "How to plan network cables at home: which devices to connect, where to run the cable, which category and length to choose, and when you need a switch.",
+    blocks: [
+      {
+        type: "p",
+        text: "With a few network cables you give the devices that stay in one place their own stable connection. You do not have to open up walls. With a good plan and cables that already have plugs, you can get a long way in most homes.",
+      },
+      { type: "h", text: "1. List your devices" },
+      {
+        type: "p",
+        text: "Walk through your home and note which devices stay in one place and have a network port (RJ45). For example:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Smart TV, media player and games console.",
+          "Desktop PC, docking station and network printer.",
+          "An extra Wi-Fi access point on another floor.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Leave phones and tablets on Wi-Fi: they usually have no network port.",
+      },
+      { type: "h", text: "2. Count the ports on your router" },
+      {
+        type: "p",
+        text: "Every device needs its own port. If you have more devices than free ports, add a network switch. That is also handy in the living room: one cable from the router to the switch, and short cables from there to the TV and the console. We do not sell switches.",
+      },
+      { type: "h", text: "3. Choose the route" },
+      {
+        type: "ul",
+        items: [
+          "Along the skirting board or behind furniture: a flat cable is least noticeable there.",
+          "To another floor: this is often possible through the meter cupboard, an existing conduit or cable trunking along the stairs.",
+          "Avoid sharp bends and places where people walk on the cable.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Our network cables have a fixed RJ45 plug at both ends and are meant for indoor use. So also check that the plug fits through the opening the cable has to go through.",
+      },
+      { type: "h", text: "4. Measure the length" },
+      {
+        type: "p",
+        text: `Measure the route the cable really takes, including going up and around corners. Then choose the next length up. Our cables come in ${LENGTHS}.`,
+      },
+      { type: "h", text: "5. Choose the category" },
+      {
+        type: "ul",
+        items: [
+          "CAT6: up to 1000 Mbps. Enough for internet, streaming, gaming and working from home in most homes.",
+          "CAT8: up to 40 Gbps. Only useful if your router, switch and devices are also faster than 1 Gbps, or if you want room for later.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The connection always runs at the speed of the slowest part. So a fast cable behind a slow switch gains you nothing.",
+      },
+      { type: "h", text: "6. Test before you fix everything in place" },
+      {
+        type: "p",
+        text: "Lay the cable loosely first, connect both ends and check that the device is online. Only then tuck it away. A label at both ends helps you find the right cable later.",
+      },
+      { type: "link", text: "View all network cables", href: "/categories/netwerkkabels" },
+      { type: "link", text: "View the couplers", href: "/categories/rj45-koppelstukken", variant: "secondary" },
+    ],
+  },
+  "internetkabel-werkt-niet": {
+    title: "Internet cable not working? Check these 7 points",
+    description:
+      "No internet over the cable, or a slow connection? These seven points show you whether it is the cable, the port, your router or the settings.",
+    blocks: [
+      {
+        type: "p",
+        text: "You have connected an internet cable, but your PC, TV or console cannot find a connection. Go through the points below in this order. You will find most causes within a few minutes.",
+      },
+      { type: "h", text: "1. Are both plugs firmly in place?" },
+      {
+        type: "p",
+        text: "An RJ45 plug should click into place. Unplug both ends and plug them in again. If the plug slides straight out, its clip has probably broken off.",
+      },
+      { type: "h", text: "2. Is there a light on at the port?" },
+      {
+        type: "p",
+        text: "Many routers, switches and computers have a light next to the network port. If it is on or flashing, the two devices can see each other. If it stays off, the problem is in the cable, the port or the device at the other end.",
+      },
+      { type: "h", text: "3. Is the cable in the right port?" },
+      {
+        type: "p",
+        text: "Connect your device to a normal network port on your router, often marked LAN. The port marked WAN or internet is for the link to your modem or provider.",
+      },
+      { type: "h", text: "4. Try another port and another cable" },
+      {
+        type: "p",
+        text: "This quickly shows you which part it is. If it works with another cable, the first cable is the problem. If no cable works in that port, it is the port or the device.",
+      },
+      { type: "h", text: "5. Is the device set to wired?" },
+      {
+        type: "ul",
+        items: [
+          "TV or console: choose wired or LAN instead of Wi-Fi in the network settings.",
+          "Windows: open Settings, choose Network & internet and then Ethernet. There you can see whether you are connected.",
+          "Laptop without a network port: you need an adapter, for example USB to Ethernet.",
+        ],
+      },
+      { type: "h", text: "6. Restart your router and your device" },
+      {
+        type: "p",
+        text: "Unplug the router for half a minute and then wait until all the lights are back to normal. If Wi-Fi has no internet either, your cable is not the cause. Check whether your provider reports a fault.",
+      },
+      { type: "h", text: "7. Are you using a coupler or splitter?" },
+      {
+        type: "p",
+        text: "For the test, connect the device directly, without anything in between. A 1 to 2 coupler does not give you two connections: if you use two devices on it at the same time, they get in each other's way.",
+      },
+      { type: "h", text: "Connected, but slow?" },
+      {
+        type: "p",
+        text: "If the connection is stuck at 100 Mbps, one of the eight wires in the cable often has poor contact. Check the plugs and try another cable. Also check that the ports at both ends are faster than 100 Mbps.",
+      },
+      {
+        type: "p",
+        text: "Is a cable you bought from us the problem? Please contact us.",
+      },
+      { type: "link", text: "View all network cables", href: "/categories/netwerkkabels" },
+      { type: "link", text: "View CAT6 cables", href: "/categories/cat6", variant: "secondary" },
+    ],
+  },
+  "displayport-of-hdmi": {
+    title: "DisplayPort or HDMI: which connection should you use?",
+    description:
+      "DisplayPort and HDMI both carry picture and sound. Read what the difference is, which to choose for a monitor or TV, and what to do if they do not match.",
+    blocks: [
+      {
+        type: "p",
+        text: "Your PC or monitor often has two connections that look alike: DisplayPort and HDMI. They basically do the same thing: carry digital picture and sound. Which one you use mainly depends on your screen.",
+      },
+      { type: "h", text: "How do you recognise them?" },
+      {
+        type: "ul",
+        items: [
+          "HDMI: flat, with both sides sloping in towards the bottom.",
+          "DisplayPort: almost rectangular, with one slanted corner.",
+          "Mini DisplayPort: a smaller, almost square version of DisplayPort.",
+        ],
+      },
+      {
+        type: "p",
+        text: "The plugs do not fit in each other's port. A USB-C port is something else again, even if it can carry a picture.",
+      },
+      { type: "h", text: "When do you choose HDMI?" },
+      {
+        type: "p",
+        text: "For a TV, HDMI is the logical choice: almost every TV has it. Games consoles, media players and many projectors also use HDMI. Through your TV you can also use features such as sending sound back to a soundbar, if both devices support it.",
+      },
+      { type: "h", text: "When do you choose DisplayPort?" },
+      {
+        type: "p",
+        text: "For a PC with a monitor, DisplayPort is often a good choice. Many graphics cards have more DisplayPort than HDMI outputs. With some monitors you can use DisplayPort to daisy-chain a second monitor, if the monitor and the graphics card support it.",
+      },
+      { type: "h", text: "Is one better than the other?" },
+      {
+        type: "p",
+        text: "Not in general. It comes down to the version of the ports, your screen and the cable. Check which resolution and how many hertz your screen accepts on each input: the manual tells you. If both inputs can do the same, you will not see a difference.",
+      },
+      { type: "h", text: "Your PC has DisplayPort and your screen has HDMI" },
+      {
+        type: "p",
+        text: "Then use a DisplayPort to HDMI cable, or an adapter with your own HDMI cable. Watch two things:",
+      },
+      {
+        type: "ul",
+        items: [
+          "The direction: these cables and adapters only work from a DisplayPort source to an HDMI screen.",
+          "The picture: each product states its maximum, for example 4K 30Hz or 4K 60Hz. Your PC and your screen must support it too.",
+        ],
+      },
+      { type: "h", text: "Your screen only has VGA" },
+      {
+        type: "p",
+        text: "For an older monitor or projector there is a DisplayPort to VGA adapter cable, for Full HD at 60Hz. VGA only carries picture, no sound.",
+      },
+      { type: "link", text: "View DisplayPort to HDMI", href: "/categories/displayport-naar-hdmi" },
+      { type: "link", text: "View everything with DisplayPort", href: "/categories/displayport", variant: "secondary" },
+    ],
+  },
 }

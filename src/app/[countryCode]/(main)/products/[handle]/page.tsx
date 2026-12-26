@@ -9,6 +9,7 @@ import { getBaseURL } from "@lib/util/env"
 import { countryOf } from "@lib/i18n/markets"
 import { breadcrumbJsonLd, Crumb, withSeo } from "@lib/seo"
 import { productJsonLd } from "@lib/seo/product-jsonld"
+import { productPageTitle } from "@lib/seo/product-title"
 import { faqJsonLd } from "@lib/content/categories"
 import { localProductText } from "@lib/content/local"
 import JsonLd from "@modules/seo/json-ld"
@@ -100,7 +101,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   // met SEO aan komen hreflang-varianten (nl-NL/nl-BE) mee via withSeo
   return withSeo({
-    title: `${product.title} | RC Choice`,
+    title: productPageTitle(product, getLang()),
     description,
     alternates: {
       canonical: `/${params.countryCode}/products/${handle}`,
@@ -181,6 +182,7 @@ export default async function ProductPage(props: Props) {
               url: `${getBaseURL()}/${params.countryCode}/products/${pricedProduct.handle}`,
               description: metaDescription(pricedProduct),
               countryCode: countryOf(params.countryCode),
+              market: params.countryCode,
               baseUrl: getBaseURL(),
             })
           ).replace(/</g, "\\u003c"),

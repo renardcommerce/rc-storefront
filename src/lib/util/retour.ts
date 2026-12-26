@@ -9,6 +9,8 @@ export const RETOUR = {
   dagen: 14,
   /** De klant betaalt de kosten van het terugsturen. */
   kostenVoorKlant: true,
+  /** Land van het retouradres (RETURN_ADDRESS in lib/content/pages.ts). */
+  land: "NL",
   /** Pad van de retourpagina, relatief aan de landcode. */
   pad: "/content/retourneren",
 } as const

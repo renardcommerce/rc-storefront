@@ -905,4 +905,202 @@ export const EXTRA_GUIDES: Record<string, Guide> = {
       { type: "link", text: "Alle DisplayPort-kabels bekijken", href: "/categories/displayport", variant: "secondary" },
     ],
   },
+  "netwerkbekabeling-in-huis": {
+    concept: false,
+    categories: ["netwerkkabels", "rj45-koppelstukken"],
+    keyword: "netwerkbekabeling",
+    title: "Netwerkbekabeling in huis: wat heb je nodig?",
+    description:
+      "Zo plan je netwerkkabels in huis: welke apparaten sluit je aan, waar loopt de kabel, welke categorie en lengte kies je en wanneer heb je een switch nodig?",
+    blocks: [
+      {
+        type: "p",
+        text: "Met een paar netwerkkabels geef je de apparaten die vaststaan een eigen, stabiele verbinding. Je hoeft daarvoor geen muren open te breken. Met een goed plan en kabels met vaste stekkers kom je in de meeste huizen al ver.",
+      },
+      { type: "h", text: "1. Maak een lijst van apparaten" },
+      {
+        type: "p",
+        text: "Loop door je huis en schrijf op welke apparaten op een vaste plek staan en een netwerkpoort (RJ45) hebben. Denk aan:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Smart-tv, mediaspeler en spelcomputer.",
+          "Vaste pc, docking station en netwerkprinter.",
+          "Een extra wifi-punt (access point) op een andere verdieping.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Telefoons en tablets laat je op wifi: die hebben meestal geen netwerkpoort.",
+      },
+      { type: "h", text: "2. Tel de poorten op je router" },
+      {
+        type: "p",
+        text: "Elk apparaat heeft een eigen poort nodig. Heb je meer apparaten dan vrije poorten, zet er dan een netwerkswitch bij. Dat is ook handig in de woonkamer: één kabel van de router naar de switch, en vanaf daar korte kabels naar de tv en de spelcomputer. Een switch zit niet in ons assortiment.",
+      },
+      { type: "h", text: "3. Kies de route" },
+      {
+        type: "ul",
+        items: [
+          "Langs de plint of achter meubels: daar valt een platte kabel het minst op.",
+          "Naar een andere verdieping: vaak kan dat via de meterkast, een bestaande buis of een kabelgoot langs de trap.",
+          "Vermijd scherpe knikken en plekken waar je over de kabel loopt.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Onze netwerkkabels hebben aan beide kanten een vaste RJ45-stekker en zijn bedoeld voor gebruik binnen. Meet dus ook of de stekker door de opening past waar de kabel doorheen moet.",
+      },
+      { type: "h", text: "4. Meet de lengte" },
+      {
+        type: "p",
+        text: `Meet de weg die de kabel echt aflegt, ook omhoog en om de hoeken. Neem daarna de eerstvolgende lengte die langer is. Onze kabels zijn er in ${LENGTES}.`,
+      },
+      { type: "h", text: "5. Kies de categorie" },
+      {
+        type: "ul",
+        items: [
+          "CAT6: tot 1000 Mbps. Genoeg voor internet, streamen, gamen en thuiswerken in de meeste huizen.",
+          "CAT8: tot 40 Gbps. Alleen zinvol als je router, switch en apparaten ook sneller zijn dan 1 Gbps, of als je alvast ruimte wilt voor later.",
+        ],
+      },
+      {
+        type: "p",
+        text: "De verbinding werkt altijd op de snelheid van het langzaamste onderdeel. Een snelle kabel achter een langzame switch levert dus niets op.",
+      },
+      { type: "h", text: "6. Test voordat je alles vastzet" },
+      {
+        type: "p",
+        text: "Leg de kabel eerst los neer, sluit beide kanten aan en controleer of het apparaat verbinding heeft. Werk hem daarna pas weg. Een label aan beide uiteinden helpt je later om de juiste kabel terug te vinden.",
+      },
+      { type: "link", text: "Bekijk alle netwerkkabels", href: "/categories/netwerkkabels" },
+      { type: "link", text: "Bekijk de koppelstukken", href: "/categories/rj45-koppelstukken", variant: "secondary" },
+    ],
+  },
+  "internetkabel-werkt-niet": {
+    concept: false,
+    categories: ["netwerkkabels", "cat6", "rj45-koppelstukken"],
+    keyword: "internetkabel werkt niet",
+    title: "Internetkabel werkt niet? Loop deze 7 punten na",
+    description:
+      "Geen internet via de kabel, of een trage verbinding? Met deze zeven punten vind je snel of het aan de kabel, de poort, je router of de instellingen ligt.",
+    blocks: [
+      {
+        type: "p",
+        text: "Je hebt een internetkabel aangesloten, maar je pc, tv of spelcomputer vindt geen verbinding. Loop de punten hieronder in deze volgorde na. De meeste oorzaken heb je binnen een paar minuten gevonden.",
+      },
+      { type: "h", text: "1. Zitten beide stekkers goed vast?" },
+      {
+        type: "p",
+        text: "Een RJ45-stekker hoort hoorbaar vast te klikken. Haal beide kanten los en steek ze opnieuw in. Schiet de stekker er zo weer uit, dan is het lipje waarschijnlijk afgebroken.",
+      },
+      { type: "h", text: "2. Brandt er een lampje bij de poort?" },
+      {
+        type: "p",
+        text: "Veel routers, switches en computers hebben een lampje bij de netwerkpoort. Brandt of knippert het, dan zien de twee apparaten elkaar. Blijft het uit, dan zit het probleem in de kabel, de poort of het apparaat aan de andere kant.",
+      },
+      { type: "h", text: "3. Zit de kabel in de goede poort?" },
+      {
+        type: "p",
+        text: "Sluit je apparaat aan op een gewone netwerkpoort van je router, vaak aangeduid met LAN. De poort met WAN of internet is bedoeld voor de verbinding met je modem of provider.",
+      },
+      { type: "h", text: "4. Probeer een andere poort en een andere kabel" },
+      {
+        type: "p",
+        text: "Zo weet je snel welk onderdeel het is. Werkt het met een andere kabel wel, dan is de eerste kabel het probleem. Werkt geen enkele kabel in die poort, dan ligt het aan de poort of het apparaat.",
+      },
+      { type: "h", text: "5. Staat het apparaat op bekabeld?" },
+      {
+        type: "ul",
+        items: [
+          "Tv of spelcomputer: kies in de netwerkinstellingen voor bekabeld of LAN in plaats van wifi.",
+          "Windows: open de instellingen, kies netwerk en internet en daarna ethernet. Daar zie je of er verbinding is.",
+          "Laptop zonder netwerkpoort: dan heb je een adapter nodig, bijvoorbeeld van USB naar ethernet.",
+        ],
+      },
+      { type: "h", text: "6. Start je router en je apparaat opnieuw op" },
+      {
+        type: "p",
+        text: "Haal de router een halve minuut van de stroom en wacht daarna tot alle lampjes weer normaal branden. Heeft ook wifi geen internet, dan ligt het niet aan je kabel. Kijk dan of je provider een storing meldt.",
+      },
+      { type: "h", text: "7. Gebruik je een koppelstuk of splitter?" },
+      {
+        type: "p",
+        text: "Sluit het apparaat voor de test rechtstreeks aan, zonder tussenstuk. Een koppelstuk 1 naar 2 geeft geen twee verbindingen: gebruik je er twee apparaten tegelijk op, dan storen ze elkaar.",
+      },
+      { type: "h", text: "Wel verbinding, maar traag?" },
+      {
+        type: "p",
+        text: "Blijft de verbinding steken op 100 Mbps, dan maakt vaak één van de acht aders in de kabel geen goed contact. Controleer de stekkers en probeer een andere kabel. Kijk ook of de poorten aan beide kanten sneller zijn dan 100 Mbps.",
+      },
+      {
+        type: "p",
+        text: "Is een kabel die je bij ons hebt gekocht het probleem? Neem dan contact met ons op.",
+      },
+      { type: "link", text: "Bekijk alle netwerkkabels", href: "/categories/netwerkkabels" },
+      { type: "link", text: "CAT6-kabels bekijken", href: "/categories/cat6", variant: "secondary" },
+    ],
+  },
+  "displayport-of-hdmi": {
+    concept: false,
+    categories: ["displayport", "displayport-naar-hdmi", "audio-video"],
+    keyword: "displayport of hdmi",
+    title: "DisplayPort of HDMI: welke aansluiting gebruik je?",
+    description:
+      "DisplayPort en HDMI geven allebei beeld en geluid door. Lees wat het verschil is, welke je kiest voor een monitor of tv en wat je doet als ze niet passen.",
+    blocks: [
+      {
+        type: "p",
+        text: "Op je pc of monitor zitten vaak twee aansluitingen die op elkaar lijken: DisplayPort en HDMI. Ze doen in de basis hetzelfde: digitaal beeld en geluid doorgeven. Welke je gebruikt, hangt vooral af van je scherm.",
+      },
+      { type: "h", text: "Hoe herken je ze?" },
+      {
+        type: "ul",
+        items: [
+          "HDMI: plat, aan de onderkant aan beide zijden schuin toelopend.",
+          "DisplayPort: bijna rechthoekig, met één schuine hoek.",
+          "Mini DisplayPort: een kleinere, bijna vierkante uitvoering van DisplayPort.",
+        ],
+      },
+      {
+        type: "p",
+        text: "De stekkers passen niet in elkaars poort. Een USB-C-poort is weer iets anders, ook als er beeld uit kan komen.",
+      },
+      { type: "h", text: "Wanneer kies je HDMI?" },
+      {
+        type: "p",
+        text: "Voor een tv is HDMI de logische keuze: vrijwel elke tv heeft het. Ook spelcomputers, mediaspelers en veel beamers gebruiken HDMI. Je kunt er via je tv ook functies mee gebruiken zoals het geluid terugsturen naar een soundbar, als beide apparaten dat ondersteunen.",
+      },
+      { type: "h", text: "Wanneer kies je DisplayPort?" },
+      {
+        type: "p",
+        text: "Voor een pc met een monitor is DisplayPort vaak een goede keuze. Veel videokaarten hebben meer DisplayPort- dan HDMI-uitgangen. Bij sommige monitoren kun je via DisplayPort een tweede monitor doorkoppelen, als de monitor en de videokaart dat ondersteunen.",
+      },
+      { type: "h", text: "Is de ene beter dan de andere?" },
+      {
+        type: "p",
+        text: "Niet in het algemeen. Het gaat om de versie van de poorten, je scherm en de kabel. Kijk welke resolutie en hoeveel hertz je scherm via elke ingang aankan: dat staat in de handleiding. Kunnen beide ingangen hetzelfde, dan zie je geen verschil.",
+      },
+      { type: "h", text: "Je pc heeft DisplayPort en je scherm HDMI" },
+      {
+        type: "p",
+        text: "Dan gebruik je een DisplayPort naar HDMI-kabel, of een adapter met je eigen HDMI-kabel. Let op twee dingen:",
+      },
+      {
+        type: "ul",
+        items: [
+          "De richting: deze kabels en adapters werken alleen van een DisplayPort-bron naar een HDMI-scherm.",
+          "Het beeld: bij elk product staat het maximum, bijvoorbeeld 4K 30Hz of 4K 60Hz. Je pc en je scherm moeten dat ook aankunnen.",
+        ],
+      },
+      { type: "h", text: "Je scherm heeft alleen VGA" },
+      {
+        type: "p",
+        text: "Voor een oudere monitor of beamer is er een DisplayPort naar VGA-adapterkabel, voor Full HD bij 60Hz. VGA geeft alleen beeld door, geen geluid.",
+      },
+      { type: "link", text: "Bekijk DisplayPort naar HDMI", href: "/categories/displayport-naar-hdmi" },
+      { type: "link", text: "Bekijk alles met DisplayPort", href: "/categories/displayport", variant: "secondary" },
+    ],
+  },
 }

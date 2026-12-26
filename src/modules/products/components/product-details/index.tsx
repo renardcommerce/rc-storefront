@@ -54,7 +54,7 @@ export default function ProductDetails({
             key={label}
             className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] gap-x-4 px-4 py-3 text-small small:px-5"
           >
-            <dt className="text-muted">{label}</dt>
+            <dt className="hyphens-auto break-words text-muted">{label}</dt>
             <dd className="break-words font-semibold text-ink">{value}</dd>
           </div>
         ))}
