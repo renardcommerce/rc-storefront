@@ -162,6 +162,7 @@ R meldt dat er een order is; C kijkt alleen mee. Een testorder doen we nu niet (
 5. De vraag voor Google Klantreviews op de bevestigingspagina.
 
 ### Later nakijken
+- **GitHub Actions ligt stil sinds 27-12-2026 19:00 UTC:** GitHub meldt een betalingsprobleem op het account. Bewaking en CI starten niet; de shop werkt gewoon. R lost dit op bij GitHub, Billing. Daarna: CI van #211 opnieuw starten, mergen, vaste controles en kijken of de bewaking weer vanzelf groen draait.
 - **Vanaf 29-12:** Search Console. De sitemap hoort 255 pagina's te tonen, met `/de` erbij.
 - **Productfoto's:** audit en proefset klaar (29-12), 36 van de 65 fotosets hebben een fout. Wacht op ja van R; niets vervangen. Zie `docs/productfotos.md`.
 - **CAT8 "UTP":** R zoekt dit zelf uit; niets wijzigen.
