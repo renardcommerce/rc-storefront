@@ -163,6 +163,7 @@ R meldt dat er een order is; C kijkt alleen mee. Een testorder doen we nu niet (
 
 ### Later nakijken
 - **Vanaf 29-12:** Search Console. De sitemap hoort 255 pagina's te tonen, met `/de` erbij.
+- **Productfoto's:** audit en proefset klaar (29-12), 36 van de 65 fotosets hebben een fout. Wacht op ja van R; niets vervangen. Zie `docs/productfotos.md`.
 - **CAT8 "UTP":** R zoekt dit zelf uit; niets wijzigen.
 - **Nalezen** van Frans, Engels en Duits door een moedertaalspreker en van de juridische teksten door een jurist: niet gedaan, R beslist.
 - **Categorietitel "Netwerkkabels"** blijft gelijk tot 18-01-2027.

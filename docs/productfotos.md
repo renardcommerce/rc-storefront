@@ -1,0 +1,110 @@
+# Productfoto's: audit en voorstel
+
+**Stand 29-12-2026.** Alleen gekeken. Er is niets vervangen in Medusa, op `cdn.rcchoice.nl` of bij bol; dat mag pas na een ja van R (productdata).
+
+## Uitkomst
+- 166 producten delen samen 65 fotosets, met 516 unieke foto's. Alle foto's zijn 2000 x 2000.
+- **36 van de 65 sets hebben minstens één fout.** Dat raakt 122 van de 166 producten, en 11 van de 14 bestelbare. Het gaat om 83 van de 516 foto's.
+- **De webshop snijdt niets bij.** Live gemeten op 390, 768 en 1440 pixels breed: 566 foto's in beeld, 0 bijgesneden, 0 onscherp geladen. Er was geen fix nodig.
+- De fouten zitten in de foto's zelf en komen uit het sjabloon. Product Studio v3 snijdt voor foto 2, 3 en 7 alleen de bovenste 46% uit de productfoto, waardoor stekkers doormidden gaan. Het oudere sjabloon zet het product op een vaste plek, ook als de tekst daar staat.
+- Kabels die midden in beeld recht ophouden, tellen we niet als fout. Ze komen veel voor.
+
+Beoordeeld door AI: de 10 bestelbare sets door C zelf, de andere 55 door drie hulpjes; de opvallendste vondsten heeft C nagekeken.
+
+## Tekst op de foto past niet bij de titel (nu niet bestelbaar)
+R beslist wat klopt: de titel of de foto.
+
+| Set | Wat |
+|---|---|
+| 8721042980984 | Titel: DP Male naar HDMI Female. Foto: HDMI-stekker en DisplayPort-poort |
+| 8721042980557 | Titel: 16K 120Hz. Foto 8: 16K @ 30Hz, en 120Hz alleen bij 8K |
+| 8721042981059 | Titel: 16K 60Hz. Foto 8: 16K@30Hz en ook "Tot 16K 60Hz" |
+| 8721042980588 | Titel: verlengkabel. Foto's 7 en 8: male-naar-male aansluitkabel. Foto 4 staat in spiegelbeeld |
+| 8721042980878 | Titel: HDMI Male. Foto 2: "Via een aparte HDMI-kabel" |
+| 8720648987861 | Titel: 5Gbps. Foto 2: 4800 Mbps |
+| 8721042980168, 8721042980175, 8721042980892 | Titel: USB 2.0, maar de stekker op de foto is blauw (meestal USB 3.0) |
+
+## Product Studio
+- **Gevonden:** v3 staat op Google Drive in `07 TECH/CLAUDE - PIPELINE - RC CHOICE` (Python). Bewerkbare bestanden van de huidige sets zijn er niet, op vijf voorbeelden na.
+- **Kan hij opnieuw renderen in vier talen?** Zo niet: vaste Nederlandse koppen, product op vaste plekken, en Python staat niet op de laptop.
+- **Nieuw: v4**, lokaal in `C:\TECH\rc-webshop\product-studio` (niet in GitHub). Zelfde lettertype, iconen en merkkleuren. Eén productbestand geeft 8 foto's per taal: `node render.mjs dp-hdmi-4k30`.
+- Fotovak en tekstvak staan los van elkaar. Daarna meet een controle elk vak na: product over tekst, afgesneden product, tekst buiten beeld, te kleine tekst. Getest met vier opzettelijke fouten: alle vier gevonden.
+
+## Proefset
+DisplayPort naar HDMI Kabel 4K 30Hz, 32 foto's (8 x NL, FR, EN en DE), 0 fouten. Bekijken: `product-studio/voorbeeld.html`. De teksten komen uit de productgegevens, de vertaalde producttekst van de shop en de huidige foto's. "24K" is weggelaten: dat staat niet in de productgegevens.
+
+## Voorstel, in stappen
+1. R keurt de proefset goed (stijl en teksten).
+2. C maakt de 10 bestelbare sets in vier talen en laat ze zien.
+3. Na ja van R: foto's op `cdn.rcchoice.nl` in nieuwe mappen, de oude blijven staan. De shop toont per taal de juiste set. Terug kan met één wijziging.
+4. Daarna de feeds van Google en de overige 55 sets. Voor sommige sets is een betere bronfoto nodig.
+5. Bol valt buiten deze stappen en vraagt een apart besluit.
+
+## Alle sets
+| Set (EAN) | Producten | Titel | Oordeel | Fout |
+|---|---|---|---|---|
+| 8720648987403 (bestelbaar) | 11 | Internetkabel - CAT6 Ethernet Netwerk tot 1000Mbps - RJ45 Platte UTP Kabel - Zwart | Fout | foto 2, 3: tekst of label afgesneden; foto 3, 4, 6, 7: stekker afgesneden |
+| 8721042980441 (bestelbaar) | 11 | Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Platte UTP Kabel - Zwart | Fout | foto 2, 3: tekst of label afgesneden; foto 3: stekker afgesneden; foto 4: kaartje of lijn over product |
+| 8721042980045 (bestelbaar) | 11 | Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Ronde UTP Kabel - Zwart | Fout | foto 3: tekst of label afgesneden; foto 7: kaartje of lijn over product |
+| 8720648987120 (bestelbaar) | 2 | DisplayPort naar HDMI Kabel - 4K 30Hz - DP Male naar HDMI Male | Fout | foto 2: product of pictogram over tekst; foto 3: kaartje of lijn over product |
+| 8720648987823 (bestelbaar) | 2 | DisplayPort naar HDMI Kabel - 4K 60Hz - DP Male naar HDMI Male | Fout | foto 2: product of pictogram over tekst; foto 3: kaartje of lijn over product |
+| 8720648987014 (bestelbaar) | 1 | DisplayPort naar HDMI Adapter Kabel - 4K 30Hz - DP Male naar HDMI Female | Fout | foto 7: product of pictogram over tekst; foto 7: kaartje of lijn over product |
+| 8720648987946 (bestelbaar) | 1 | DisplayPort naar HDMI Adapter - 4K 60Hz - DP Male naar HDMI Female - Compact | Fout | foto 3: kaartje of lijn over product |
+| 8720648987786 (bestelbaar) | 1 | Mini DisplayPort naar HDMI Adapter Kabel - 4K 30Hz - Mini DP Male naar HDMI Female | OK | - |
+| 8720648987281 (bestelbaar) | 1 | Internet Kabel Koppelstuk - 1 naar 2 - RJ45 naar RJ45 - Verlengstuk - 2 Stuks | OK | - |
+| 8720648987908 (bestelbaar) | 1 | DisplayPort naar VGA Adapter Kabel - Full HD 60Hz - DP Male naar VGA Female | OK | - |
+| 8721042980649 | 11 | Internetkabel - CAT6 Ethernet Netwerk tot 1000Mbps - RJ45 Platte UTP Kabel - Wit | Fout | foto 2, 3: tekst of label afgesneden; foto 3, 4, 6, 7: stekker afgesneden; foto 7: kaartje of lijn over product |
+| 8721042980557 | 3 | DisplayPort naar DisplayPort Kabel - 16K 120Hz - Sterk en Flexibel Nylon | Fout | foto 1: kaartje of lijn over product; foto 2, 3: stekker afgesneden; foto 4: product of pictogram over tekst; foto 8: tekst klopt niet |
+| 8721042980984 | 1 | HDMI naar DisplayPort Adapter - 4K 60Hz - DP Male naar HDMI Female - Aluminium | Fout | foto 3, 8: tekst klopt niet; foto 4: product of pictogram over tekst; foto 4, 6: logo korrelig |
+| 8720648987960 | 11 | Internetkabel - CAT7 Ethernet Netwerk tot 10Gbps - RJ45 Platte UTP Kabel - Zwart | Fout | foto 2, 3: tekst of label afgesneden; foto 4, 6: stekker afgesneden |
+| 8721042980588 | 6 | USB 3.0 Verlengkabel - 5Gbps - USB Male naar USB Male | Fout | foto 4, 7, 8: tekst klopt niet; foto 4: stekker afgesneden |
+| 8721042980878 | 2 | USB 3.0 naar HDMI Kabel - Full HD 60Hz - USB Male naar HDMI Male | Fout | foto 2, 3, 7: stekker afgesneden; foto 2: tekst klopt niet |
+| 8721042980755 | 3 | USB C naar DisplayPort Kabel - 16K 60Hz - Sterk en Flexibel Nylon | Fout | foto 2: product of pictogram over tekst; foto 2, 3, 7: stekker afgesneden |
+| 8721042981059 | 3 | Mini DisplayPort naar DisplayPort Kabel - 16K 60Hz - Sterk en Flexibel Nylon | Fout | foto 2, 3, 7: stekker afgesneden; foto 8: tekst klopt niet |
+| 8721042981042 | 1 | Mini DisplayPort naar DisplayPort Adapter - 4K 60Hz - Aluminium | Fout | foto 2, 3, 7: stekker afgesneden; foto 4: logo korrelig |
+| 8721042981332 | 3 | Mini HDMI naar HDMI Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Fout | foto 2, 3, 7: stekker afgesneden; foto 3: tekst of label afgesneden |
+| 8721042981301 | 3 | Micro HDMI naar HDMI Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Fout | foto 2, 3, 7: stekker afgesneden; foto 3: tekst of label afgesneden |
+| 8721042980960 | 1 | DisplayPort naar HDMI Adapter Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Fout | foto 2: tekst of label afgesneden; foto 3: kaartje of lijn over product; foto 7: product of pictogram over tekst |
+| 8721042981264 | 4 | USB-C en USB A naar USB B Printerkabel - USB 2.0 - Sterk en Flexibel Nylon | Fout | foto 2, 3, 7: stekker afgesneden |
+| 8721042980335 | 3 | DisplayPort naar HDMI Kabel - 8K 60Hz - Sterk en Flexibel Nylon | Fout | foto 2, 3: kaartje of lijn over product |
+| 8721042980397 | 6 | USB 3.0 Verlengkabel - 5Gbps - Sterk en Flexibel Nylon Kabel | Fout | foto 3, 7: stekker afgesneden |
+| 8720648987007 | 1 | DisplayPort naar HDMI Adapter - 4K 30Hz - DP Male naar HDMI Female - Compact | Fout | foto 3: kaartje of lijn over product; foto 4: product of pictogram over tekst |
+| 8720648987953 | 1 | DisplayPort naar HDMI Adapter Kabel - 4K 60Hz - DP Male naar HDMI Female | Fout | foto 7: product of pictogram over tekst; foto 7: kaartje of lijn over product |
+| 8721042980953 | 1 | DisplayPort naar HDMI Adapter - 4K 60Hz - DP Male naar HDMI Female - Aluminium | Fout | foto 3: stekker afgesneden; foto 3: kaartje of lijn over product |
+| 8721042980977 | 1 | DisplayPort naar HDMI Adapter Kabel - 8K 60Hz - Sterk en Flexibel Nylon | Fout | foto 3: kaartje of lijn over product; foto 7: product of pictogram over tekst |
+| 8721042980168 | 1 | USB 2.0 naar HDMI Adapter Kabel - Full HD 60Hz - USB Male naar HDMI Female - Compact | Fout | foto 1: stekkerkleur past niet bij titel |
+| 8720648987861 | 6 | USB 3.0 Verlengkabel - 5Gbps - USB Male naar USB Female | Fout | foto 2: tekst klopt niet |
+| 8721042980175 | 2 | USB 2.0 naar HDMI Kabel - Full HD 60Hz - USB Male naar HDMI Male | Fout | foto 4: tekst of label afgesneden |
+| 8720648987274 | 1 | Internet Kabel Koppelstuk - 1 naar 1 - RJ45 naar RJ45 - Verlengstuk - 2 Stuks | Fout | foto 3: tekst klopt niet |
+| 8721042981080 | 1 | Mini DisplayPort naar HDMI Adapter Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Fout | foto 4: logo korrelig |
+| 8721042981097 | 1 | USB 3.0 naar Ethernet Adapter Kabel - Gigabit LAN 1000 Mbps - Sterk en Flexibel Nylon | Fout | foto 4: tekst of label afgesneden |
+| 8721042981004 | 1 | USB C naar HDMI Adapter - 4K 60 Hz - USB-C Female naar HDMI Male - Aluminium | Fout | foto 4: logo korrelig |
+| 8721042981011 | 1 | DisplayPort naar Mini DisplayPort Adapter - 4K 60Hz - Aluminium | Fout | foto 4: logo korrelig |
+| 8721042981110 | 1 | USB C naar DisplayPort Adapter - 4K 60Hz - Aluminium - USB-C Female naar DP Male | Fout | foto 4: tekst klopt niet |
+| 8721042981134 | 3 | USB C naar DisplayPort Kabel - 8K 60Hz - Sterk en Flexibel Nylon | Fout | foto 4: logo korrelig |
+| 8721042980366 | 3 | DisplayPort naar HDMI Kabel - 4K 120Hz - Sterk en Flexibel Nylon | OK | - |
+| 8720648987793 | 2 | Mini DisplayPort naar HDMI Kabel - 4K 30Hz - Mini DP Male naar HDMI Male | OK | - |
+| 8720648987717 | 2 | USB C naar DisplayPort Kabel - 4K 60Hz - USB-C Male naar DP Male | OK | - |
+| 8720648987885 | 1 | USB 3.0 naar HDMI Adapter Kabel - Full HD 60Hz - USB Male naar HDMI Female | OK | - |
+| 8720648987700 | 1 | USB C naar DisplayPort Adapter Kabel - 4K 60Hz - USB-C Male naar DP Female | OK | - |
+| 8720648987731 | 2 | USB C naar HDMI Kabel - 4K 30Hz - USB-C Male naar HDMI Male | OK | - |
+| 8720648987854 | 1 | HDMI naar DisplayPort Kabel - 4K 60Hz - USB Voeding - Actieve Kabel | OK | - |
+| 8720648987847 | 1 | HDMI naar DisplayPort Adapter Kabel - 4K 60Hz - USB Voeding - Actieve Adapter | OK | - |
+| 8720648987915 | 1 | HDMI naar VGA Adapter Kabel - Full HD 60Hz - HDMI Male naar VGA Female | OK | - |
+| 8720648987724 | 1 | USB C naar HDMI Adapter Kabel - 4K 30Hz - USB-C Male naar HDMI Female | OK | - |
+| 8721042980892 | 1 | USB 2.0 naar HDMI Adapter Kabel - Full HD 60Hz - USB Male naar HDMI Female | OK | - |
+| 8721042980823 | 1 | USB C naar HDMI Adapter Kabel - 4K 60Hz - Sterk en Flexibel Nylon | OK | - |
+| 8721042980885 | 1 | USB 3.0 naar HDMI Adapter Kabel - Full HD 60Hz - USB Male naar HDMI Female - Compact | OK | - |
+| 8721042980793 | 3 | USB C naar HDMI Kabel - 4K 60Hz - Sterk en Flexibel Nylon | OK | - |
+| 8721042980786 | 1 | USB C naar DisplayPort Adapter Kabel - 16K 60Hz - Sterk en Flexibel Nylon | OK | - |
+| 8721042980861 | 1 | USB C naar HDMI Adapter Kabel - 8K 60Hz - Sterk en Flexibel Nylon | OK | - |
+| 8721042980830 | 3 | USB C naar HDMI Kabel - 8K 60Hz - Sterk en Flexibel Nylon | OK | - |
+| 8721042980915 | 4 | HDMI naar HDMI Kabel - 8K 60Hz - Sterk en Flexibel Nylon | OK | - |
+| 8721042981103 | 1 | USB 3.0 naar HDMI Adapter Kabel - Full HD 60Hz - Sterk en Flexibel Nylon | OK | - |
+| 8721042981028 | 1 | DisplayPort naar VGA Adapter Kabel - Full HD 60Hz - Sterk en Flexibel Nylon | OK | - |
+| 8721042981127 | 1 | USB C naar HDMI Adapter - 4K 60 Hz - Aluminium - USB-C Female naar HDMI Male | OK | - |
+| 8721042980991 | 1 | HDMI naar USB C Adapter - 4K 60Hz - HDMI Male naar USB-C Female - Aluminium | OK | - |
+| 8721042981035 | 1 | HDMI naar DisplayPort Kabel - 4K 60Hz - USB Voeding - Actieve Nylon Kabel | OK | - |
+| 8721042981196 | 2 | USB C naar HDMI Kabel - 4K 60Hz - USB-C Male naar HDMI Male | OK | - |
+| 8721042981226 | 2 | Mini DisplayPort naar HDMI Kabel - 4K 60Hz - Mini DP Male naar HDMI Male | OK | - |
+| 8721042981240 | 2 | USB C naar DisplayPort Kabel - 4K 30Hz - USB-C Male naar DP Male | OK | - |
