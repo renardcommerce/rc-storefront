@@ -31,10 +31,84 @@ R beslist wat klopt: de titel of de foto.
 - Fotovak en tekstvak staan los van elkaar. Daarna meet een controle elk vak na: product over tekst, afgesneden product, tekst buiten beeld, te kleine tekst. Getest met vier opzettelijke fouten: alle vier gevonden.
 
 ## Voorstel: 55 nieuwe sets (29-12-2026)
-R keurde de stijl goed. Gemaakt: **de 10 bestelbare sets en 45 overige sets, elk 8 foto's in NL, FR, EN en DE: 1760 foto's.** De controle op overlap en afsnijden geeft 0 fouten, en C heeft van elke set een taal zelf bekeken. Bekijken: `product-studio/voorbeeld.html`.
+R keurde de stijl goed. Gemaakt: **de 10 bestelbare sets en 45 overige sets, elk 8 foto's in NL, FR, EN en DE: 1760 foto's.** De controle op overlap en afsnijden geeft 0 fouten, en C heeft van elke set een taal zelf bekeken. Alle sets zijn op 29-12 opnieuw gemaakt, zie "Zelfde product op elke foto". Bekijken: `product-studio/voorbeeld.html`.
 - **Bron van de teksten:** alleen de titel en omschrijving in Medusa. Weggelaten zolang R het niet bevestigt: "verguld" en "24K" (staat maar bij één set in Medusa, 8721042980557), MHz bij netwerkkabels en "UTP" bij CAT8.
 - **Niet gemaakt:** de 9 sets hierboven waar foto en titel niet kloppen, en 8721042980991 (HDMI naar USB-C adapter). De leveranciersfoto daarvan zegt dat hij stroom via USB nodig heeft; onze producttekst noemt dat niet.
-- **8720648987953:** de foto's zeggen 4K 60Hz, net als de titel. Bol vroeg op 24-12 bewijs voor die claim; R regelt dat zelf.
+
+## Zelfde product op elke foto (29-12-2026)
+R zag dat sommige voorstelsets foto's van een ander product bevatten. Dat klopte: C had tweede foto's goedgekeurd omdat de stekker hetzelfde was, zonder op logo, opdruk en behuizing te letten.
+- **Regel van R:** per set alleen foto's van exact dit product. Twijfel = niet gebruiken. Het product nooit bewerken of verzinnen; draaien en een andere uitsnede mag, spiegelen niet.
+- **Maatstaf:** foto 1 uit de webshop. Een tweede foto mag alleen als hij met reden in `TWEEDE` staat (`producten.mjs`).
+- **Controle:** `render.mjs` weigert een set met een niet goedgekeurde foto (getest met twee opzettelijk foute foto's). `node gelijk.mjs alles` vergelijkt daarna het product op elke gemaakte foto met de goedgekeurde foto. Daarna altijd zelf kijken.
+- **Grens:** of foto 1 echt het geleverde product is, kan C niet zien. Acht keer gebruikt de webshop één foto voor twee producten; die sets staan op twijfel.
+
+| Set (EAN) | Titel | Oordeel | Reden |
+|---|---|---|---|
+| 8721042980441 (bestelbaar) | Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Platte UTP Kabel - Zwart | OK | Alleen dit product. Twee echte foto's. |
+| 8721042980045 (bestelbaar) | Internetkabel - CAT8 Ethernet Netwerk tot 40Gbps - RJ45 Ronde UTP Kabel - Zwart | OK | Alleen dit product. Twee echte foto's. |
+| 8720648987403 (bestelbaar) | Internetkabel - CAT6 Ethernet Netwerk tot 1000Mbps - RJ45 Platte UTP Kabel - Zwart | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987120 (bestelbaar) | DisplayPort naar HDMI Kabel - 4K 30Hz - DP Male naar HDMI Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987823. Andere hoofdfoto: nu dezelfde als foto 1 in de webshop. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987823 (bestelbaar) | DisplayPort naar HDMI Kabel - 4K 60Hz - DP Male naar HDMI Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987120. Foto van de opgerolde kabel eruit: niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987786 (bestelbaar) | Mini DisplayPort naar HDMI Adapter Kabel - 4K 30Hz - Mini DP Male naar HDMI Female | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987281 (bestelbaar) | Internet Kabel Koppelstuk - 1 naar 2 - RJ45 naar RJ45 - Verlengstuk - 2 Stuks | Aangepast | Detailfoto met maten eruit: geen logo op het blokje. Ook de maten 42 × 35 × 21 mm zijn weg, want die staan niet in de productgegevens. Twee echte foto's. |
+| 8720648987946 (bestelbaar) | DisplayPort naar HDMI Adapter - 4K 60Hz - DP Male naar HDMI Female - Compact | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987007. Tweede foto eruit: andere opdruk (4K Ultra HD) en een klem op de stekker. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987014 (bestelbaar) | DisplayPort naar HDMI Adapter Kabel - 4K 30Hz - DP Male naar HDMI Female | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987953. Twee andere foto's eruit: niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987908 (bestelbaar) | DisplayPort naar VGA Adapter Kabel - Full HD 60Hz - DP Male naar VGA Female | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980557 | DisplayPort naar DisplayPort Kabel - 16K 120Hz - Sterk en Flexibel Nylon | Twijfel | Titel: 16K 120Hz. Foto 8: 16K op 30Hz. Niet gemaakt. |
+| 8721042980335 | DisplayPort naar HDMI Kabel - 8K 60Hz - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: wel hetzelfde product, maar er bleef oude tekst in beeld. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980366 | DisplayPort naar HDMI Kabel - 4K 120Hz - Sterk en Flexibel Nylon | OK | Alleen dit product. Twee echte foto's. |
+| 8721042980168 | USB 2.0 naar HDMI Adapter Kabel - Full HD 60Hz - USB Male naar HDMI Female - Compact | Twijfel | Titel: USB 2.0. Foto: blauwe stekker, meestal USB 3.0. Niet gemaakt. Zelfde foto als 8721042980885. |
+| 8720648987960 | Internetkabel - CAT7 Ethernet Netwerk tot 10Gbps - RJ45 Platte UTP Kabel - Zwart | Aangepast | Andere hoofdfoto: nu dezelfde als foto 1 in de webshop. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987861 | USB 3.0 Verlengkabel - 5Gbps - USB Male naar USB Female | Twijfel | Titel: 5 Gbps. Foto 2: 4800 Mbps. Foto 4 staat in spiegelbeeld. Niet gemaakt. |
+| 8721042980397 | USB 3.0 Verlengkabel - 5Gbps - Sterk en Flexibel Nylon Kabel | Aangepast | Andere hoofdfoto: nu dezelfde als foto 1 in de webshop. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987793 | Mini DisplayPort naar HDMI Kabel - 4K 30Hz - Mini DP Male naar HDMI Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8721042981226. Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987717 | USB C naar DisplayPort Kabel - 4K 60Hz - USB-C Male naar DP Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8721042981240. Tweede foto eruit: andere DisplayPort-stekker. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987885 | USB 3.0 naar HDMI Adapter Kabel - Full HD 60Hz - USB Male naar HDMI Female | Twijfel | De webshop gebruikt dezelfde foto ook voor 8721042980892. Andere hoofdfoto: nu dezelfde als foto 1 in de webshop. De oude foto toonde een ander model. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987700 | USB C naar DisplayPort Adapter Kabel - 4K 60Hz - USB-C Male naar DP Female | Aangepast | Andere hoofdfoto: nu dezelfde als foto 1 in de webshop. De oude foto toonde een ander model. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980175 | USB 2.0 naar HDMI Kabel - Full HD 60Hz - USB Male naar HDMI Male | Twijfel | Titel: USB 2.0. Foto: blauwe stekker, meestal USB 3.0. Niet gemaakt. |
+| 8720648987007 | DisplayPort naar HDMI Adapter - 4K 30Hz - DP Male naar HDMI Female - Compact | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987946. Tweede foto eruit: ander model. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987731 | USB C naar HDMI Kabel - 4K 30Hz - USB-C Male naar HDMI Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8721042981196. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987274 | Internet Kabel Koppelstuk - 1 naar 1 - RJ45 naar RJ45 - Verlengstuk - 2 Stuks | Aangepast | Tweede foto eruit: getekend blokje met een andere vorm. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987854 | HDMI naar DisplayPort Kabel - 4K 60Hz - USB Voeding - Actieve Kabel | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980649 | Internetkabel - CAT6 Ethernet Netwerk tot 1000Mbps - RJ45 Platte UTP Kabel - Wit | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987953 | DisplayPort naar HDMI Adapter Kabel - 4K 60Hz - DP Male naar HDMI Female | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987014. Hier staat nu de foto uit de eigen map. Tweede foto eruit: niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980588 | USB 3.0 Verlengkabel - 5Gbps - USB Male naar USB Male | Twijfel | Titel: verlengkabel. Foto 7 en 8: aansluitkabel. Foto 4 staat in spiegelbeeld. Niet gemaakt. |
+| 8720648987847 | HDMI naar DisplayPort Adapter Kabel - 4K 60Hz - USB Voeding - Actieve Adapter | Aangepast | Andere hoofdfoto: nu dezelfde als foto 1 in de webshop. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987915 | HDMI naar VGA Adapter Kabel - Full HD 60Hz - HDMI Male naar VGA Female | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8720648987724 | USB C naar HDMI Adapter Kabel - 4K 30Hz - USB-C Male naar HDMI Female | Aangepast | Andere hoofdfoto: nu dezelfde als foto 1 in de webshop. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980892 | USB 2.0 naar HDMI Adapter Kabel - Full HD 60Hz - USB Male naar HDMI Female | Twijfel | Titel: USB 2.0. Foto: blauwe stekker, meestal USB 3.0. Niet gemaakt. Zelfde foto als 8720648987885. |
+| 8721042980823 | USB C naar HDMI Adapter Kabel - 4K 60Hz - Sterk en Flexibel Nylon | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980885 | USB 3.0 naar HDMI Adapter Kabel - Full HD 60Hz - USB Male naar HDMI Female - Compact | Twijfel | De webshop gebruikt dezelfde foto ook voor 8721042980168. Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980878 | USB 3.0 naar HDMI Kabel - Full HD 60Hz - USB Male naar HDMI Male | Twijfel | Titel: kabel met HDMI-stekker. Foto 2: losse HDMI-kabel nodig. Niet gemaakt. |
+| 8721042980793 | USB C naar HDMI Kabel - 4K 60Hz - Sterk en Flexibel Nylon | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980786 | USB C naar DisplayPort Adapter Kabel - 16K 60Hz - Sterk en Flexibel Nylon | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980953 | DisplayPort naar HDMI Adapter - 4K 60Hz - DP Male naar HDMI Female - Aluminium | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980861 | USB C naar HDMI Adapter Kabel - 8K 60Hz - Sterk en Flexibel Nylon | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980755 | USB C naar DisplayPort Kabel - 16K 60Hz - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: DP-logo in plaats van het RC Choice-logo. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980830 | USB C naar HDMI Kabel - 8K 60Hz - Sterk en Flexibel Nylon | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980915 | HDMI naar HDMI Kabel - 8K 60Hz - Sterk en Flexibel Nylon | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981080 | Mini DisplayPort naar HDMI Adapter Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980977 | DisplayPort naar HDMI Adapter Kabel - 8K 60Hz - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981059 | Mini DisplayPort naar DisplayPort Kabel - 16K 60Hz - Sterk en Flexibel Nylon | Twijfel | Titel: 16K 60Hz. Foto 8: 16K op 30Hz. Niet gemaakt. |
+| 8721042981042 | Mini DisplayPort naar DisplayPort Adapter - 4K 60Hz - Aluminium | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981103 | USB 3.0 naar HDMI Adapter Kabel - Full HD 60Hz - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981097 | USB 3.0 naar Ethernet Adapter Kabel - Gigabit LAN 1000 Mbps - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981004 | USB C naar HDMI Adapter - 4K 60 Hz - USB-C Female naar HDMI Male - Aluminium | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981011 | DisplayPort naar Mini DisplayPort Adapter - 4K 60Hz - Aluminium | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981028 | DisplayPort naar VGA Adapter Kabel - Full HD 60Hz - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981127 | USB C naar HDMI Adapter - 4K 60 Hz - Aluminium - USB-C Female naar HDMI Male | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980991 | HDMI naar USB C Adapter - 4K 60Hz - HDMI Male naar USB-C Female - Aluminium | Twijfel | Foto: voeding via USB (5V/1A). Dat staat niet in de productgegevens. Niet gemaakt. |
+| 8721042980960 | DisplayPort naar HDMI Adapter Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042980984 | HDMI naar DisplayPort Adapter - 4K 60Hz - DP Male naar HDMI Female - Aluminium | Twijfel | Titel: DP Male naar HDMI Female. Foto: HDMI-stekker en DisplayPort-poort. Niet gemaakt. |
+| 8721042981035 | HDMI naar DisplayPort Kabel - 4K 60Hz - USB Voeding - Actieve Nylon Kabel | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981110 | USB C naar DisplayPort Adapter - 4K 60Hz - Aluminium - USB-C Female naar DP Male | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981134 | USB C naar DisplayPort Kabel - 8K 60Hz - Sterk en Flexibel Nylon | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981196 | USB C naar HDMI Kabel - 4K 60Hz - USB-C Male naar HDMI Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987731. Bewerkte kopie van de foto eruit; nu de echte foto zelf gedraaid. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981226 | Mini DisplayPort naar HDMI Kabel - 4K 60Hz - Mini DP Male naar HDMI Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987793. Bewerkte kopie van de foto eruit; nu de echte foto zelf gedraaid. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981264 | USB-C en USB A naar USB B Printerkabel - USB 2.0 - Sterk en Flexibel Nylon | OK | Alleen dit product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981332 | Mini HDMI naar HDMI Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Aangepast | Tweede foto eruit: geen RC Choice-logo, dus niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981301 | Micro HDMI naar HDMI Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Aangepast | Foto van de opgerolde kabel eruit: niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
+| 8721042981240 | USB C naar DisplayPort Kabel - 4K 30Hz - USB-C Male naar DP Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987717. Bewerkte kopie van de foto eruit; nu de echte foto zelf gedraaid. Eén echte foto, op foto 3 in een andere hoek. |
 
 ## Opslag
 - **Bron:** laptop, `C:\TECH\rc-webshop\product-studio` (handleiding: `LEES-MIJ.md`).
@@ -42,7 +116,7 @@ R keurde de stijl goed. Gemaakt: **de 10 bestelbare sets en 45 overige sets, elk
 - **Live:** `rc-assets`, alleen na een ja van R.
 
 ## Volgende stappen
-1. R keurt de sets goed en beslist over de 10 niet gemaakte sets.
+1. R beslist over de twijfelsets (tabel hierboven) en keurt de rest goed.
 2. Na ja van R: foto's in nieuwe mappen op `cdn.rcchoice.nl`, de oude blijven staan. De shop toont per taal de juiste set. Terug kan met één wijziging.
 3. Daarna de feeds van Google. Bol valt hierbuiten en vraagt een apart besluit.
 
