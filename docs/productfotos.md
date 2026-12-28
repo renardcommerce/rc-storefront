@@ -27,18 +27,24 @@ R beslist wat klopt: de titel of de foto.
 ## Product Studio
 - **Gevonden:** v3 staat op Google Drive in `07 TECH/CLAUDE - PIPELINE - RC CHOICE` (Python). Bewerkbare bestanden van de huidige sets zijn er niet, op vijf voorbeelden na.
 - **Kan hij opnieuw renderen in vier talen?** Zo niet: vaste Nederlandse koppen, product op vaste plekken, en Python staat niet op de laptop.
-- **Nieuw: v4**, lokaal in `C:\TECH\rc-webshop\product-studio` (niet in GitHub). Zelfde lettertype, iconen en merkkleuren. Eén productbestand geeft 8 foto's per taal: `node render.mjs dp-hdmi-4k30`.
+- **Nieuw: v4**, lokaal in `C:\TECH\rc-webshop\product-studio` (niet in GitHub). Zelfde lettertype, iconen en merkkleuren. Eén regel feiten per set geeft 8 foto's per taal: `node render.mjs <EAN>`.
 - Fotovak en tekstvak staan los van elkaar. Daarna meet een controle elk vak na: product over tekst, afgesneden product, tekst buiten beeld, te kleine tekst. Getest met vier opzettelijke fouten: alle vier gevonden.
 
-## Proefset
-DisplayPort naar HDMI Kabel 4K 30Hz, 32 foto's (8 x NL, FR, EN en DE), 0 fouten. Bekijken: `product-studio/voorbeeld.html`. De teksten komen uit de productgegevens, de vertaalde producttekst van de shop en de huidige foto's. "24K" is weggelaten: dat staat niet in de productgegevens.
+## Voorstel: 55 nieuwe sets (29-12-2026)
+R keurde de stijl goed. Gemaakt: **de 10 bestelbare sets en 45 overige sets, elk 8 foto's in NL, FR, EN en DE: 1760 foto's.** De controle op overlap en afsnijden geeft 0 fouten, en C heeft van elke set een taal zelf bekeken. Bekijken: `product-studio/voorbeeld.html`.
+- **Bron van de teksten:** alleen de titel en omschrijving in Medusa. Weggelaten zolang R het niet bevestigt: "verguld" en "24K" (staat maar bij één set in Medusa, 8721042980557), MHz bij netwerkkabels en "UTP" bij CAT8.
+- **Niet gemaakt:** de 9 sets hierboven waar foto en titel niet kloppen, en 8721042980991 (HDMI naar USB-C adapter). De leveranciersfoto daarvan zegt dat hij stroom via USB nodig heeft; onze producttekst noemt dat niet.
+- **8720648987953:** de foto's zeggen 4K 60Hz, net als de titel. Bol vroeg op 24-12 bewijs voor die claim; R regelt dat zelf.
 
-## Voorstel, in stappen
-1. R keurt de proefset goed (stijl en teksten).
-2. C maakt de 10 bestelbare sets in vier talen en laat ze zien.
-3. Na ja van R: foto's op `cdn.rcchoice.nl` in nieuwe mappen, de oude blijven staan. De shop toont per taal de juiste set. Terug kan met één wijziging.
-4. Daarna de feeds van Google en de overige 55 sets. Voor sommige sets is een betere bronfoto nodig.
-5. Bol valt buiten deze stappen en vraagt een apart besluit.
+## Opslag
+- **Bron:** laptop, `C:\TECH\rc-webshop\product-studio` (handleiding: `LEES-MIJ.md`).
+- **Archief:** Drive `RC CHOICE/Productafbeeldingen/<EAN van de set>/<NL|FR|EN|DE>`.
+- **Live:** `rc-assets`, alleen na een ja van R.
+
+## Volgende stappen
+1. R keurt de sets goed en beslist over de 10 niet gemaakte sets.
+2. Na ja van R: foto's in nieuwe mappen op `cdn.rcchoice.nl`, de oude blijven staan. De shop toont per taal de juiste set. Terug kan met één wijziging.
+3. Daarna de feeds van Google. Bol valt hierbuiten en vraagt een apart besluit.
 
 ## Alle sets
 | Set (EAN) | Producten | Titel | Oordeel | Fout |

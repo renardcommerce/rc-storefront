@@ -162,9 +162,14 @@ R meldt dat er een order is; C kijkt alleen mee. Een testorder doen we nu niet (
 5. De vraag voor Google Klantreviews op de bevestigingspagina.
 
 ### Later nakijken
-- **GitHub Actions ligt stil sinds 27-12-2026 19:00 UTC:** GitHub meldt een betalingsprobleem op het account. Bewaking en CI starten niet; de shop werkt gewoon. R lost dit op bij GitHub, Billing. Daarna: CI van #211 opnieuw starten, mergen, vaste controles en kijken of de bewaking weer vanzelf groen draait.
+- **GitHub Actions ligt stil sinds 27-12-2026 19:00 UTC:** GitHub meldt een betalingsprobleem op het account. Bewaking en CI starten niet; de shop werkt gewoon (vaste controles 29-12 met de hand: 0 fouten). R betaalt zelf en zet het budget op 0. Er wordt niets gemerged tot R "GitHub werkt" typt. Dan in deze volgorde:
+  1. CI van #211 opnieuw starten, mergen, vaste controles.
+  2. Tak `claude/bewaking-server` (alleen lokaal op de laptop, commit 5e3dfb0) pushen als PR, mergen, vaste controles. Inhoud: bewaking als eigen kleine app op de server (`bewaking/`, uitleg in `docs/bewaking.md`), geen klok meer in GitHub, artifacts 1 dag, dubbele typecheck weg uit CI.
+  3. Na een apart ja van R: app `rc-bewaking` in Coolify aanmaken; R plakt zelf een nieuwe token (alleen `rc-storefront`, alleen Issues read/write). Na twee groene rondes de taak `bewaking-start` op `rc-assets` uitzetten.
+  4. Na een ja van R: 35 oude artifacts van 26-12 verwijderen (53 MB).
+  - De rekening komt waarschijnlijk niet van de shop: `rc-storefront` en `rc-medusa` zijn openbaar en daar is GitHub Actions gratis. Van de privérepo's die C mag bekijken gebruikt alleen `rc-cashflow-widget` echt minuten en opslag (84 runs, 204 MB).
 - **Vanaf 29-12:** Search Console. De sitemap hoort 255 pagina's te tonen, met `/de` erbij.
-- **Productfoto's:** audit en proefset klaar (29-12), 36 van de 65 fotosets hebben een fout. Wacht op ja van R; niets vervangen. Zie `docs/productfotos.md`.
+- **Productfoto's:** voorstel klaar (29-12): 55 van de 65 sets, 1760 foto's in vier talen, ook in het Drive-archief. Niets vervangen; wacht op ja van R. 10 sets niet gemaakt omdat foto en producttekst elkaar tegenspreken; R beslist. Zie `docs/productfotos.md`.
 - **CAT8 "UTP":** R zoekt dit zelf uit; niets wijzigen.
 - **Nalezen** van Frans, Engels en Duits door een moedertaalspreker en van de juridische teksten door een jurist: niet gedaan, R beslist.
 - **Categorietitel "Netwerkkabels"** blijft gelijk tot 18-01-2027.
