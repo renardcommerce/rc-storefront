@@ -112,7 +112,8 @@ R zag dat sommige voorstelsets foto's van een ander product bevatten. Dat klopte
 
 ## Scherm op foto 4 (29-12-2026)
 R keurde de stijl goed en wilde een gevuld scherm. De 45 sets met beeld (HDMI, DisplayPort, VGA, USB naar HDMI) tonen op foto 4 nu een monitor zonder merk.
-- **Beeld:** zelf berekend (`scherm.mjs`), dus geen film-, merk- of stockbeeld. Full HD: golven. 4K: bergen. 8K en 16K: duinen.
+- **Beeld:** zelf berekend (`scherm.mjs`), dus geen film-, merk- of stockbeeld. Op verzoek van R overal hetzelfde scherm (bergen), even groot en op dezelfde plek.
+- **Product:** los op de achtergrondkleur, zonder wit vlak. Kabels lopen door tot de rand van de foto of achter het onderste kaartje; bij 7 kabelsets is de foto daarvoor gedraaid.
 - **Label:** gelijk aan de resolutie en Hz in de titel in Medusa (`titels.json`). Wijkt het af, dan weigert `render.mjs` de set (getest: 4K op een Full HD-adapter werd geweigerd).
 - **16K:** twee sets (8721042980786 en 8721042980755) heten 16K 60Hz, dus dat staat ook op het scherm. C heeft die claim niet nagemeten.
 - Het product zelf is niet gewijzigd. Netwerkkabels, koppelstukken, USB-verlengkabel, printerkabel en netwerkadapter hebben geen scherm.
