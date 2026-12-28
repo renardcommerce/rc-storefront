@@ -110,6 +110,13 @@ R zag dat sommige voorstelsets foto's van een ander product bevatten. Dat klopte
 | 8721042981301 | Micro HDMI naar HDMI Kabel - 4K 60Hz - Sterk en Flexibel Nylon | Aangepast | Foto van de opgerolde kabel eruit: niet zeker hetzelfde product. Eén echte foto, op foto 3 in een andere hoek. |
 | 8721042981240 | USB C naar DisplayPort Kabel - 4K 30Hz - USB-C Male naar DP Male | Twijfel | De webshop gebruikt dezelfde foto ook voor 8720648987717. Bewerkte kopie van de foto eruit; nu de echte foto zelf gedraaid. Eén echte foto, op foto 3 in een andere hoek. |
 
+## Scherm op foto 4 (29-12-2026)
+R keurde de stijl goed en wilde een gevuld scherm. De 45 sets met beeld (HDMI, DisplayPort, VGA, USB naar HDMI) tonen op foto 4 nu een monitor zonder merk.
+- **Beeld:** zelf berekend (`scherm.mjs`), dus geen film-, merk- of stockbeeld. Full HD: golven. 4K: bergen. 8K en 16K: duinen.
+- **Label:** gelijk aan de resolutie en Hz in de titel in Medusa (`titels.json`). Wijkt het af, dan weigert `render.mjs` de set (getest: 4K op een Full HD-adapter werd geweigerd).
+- **16K:** twee sets (8721042980786 en 8721042980755) heten 16K 60Hz, dus dat staat ook op het scherm. C heeft die claim niet nagemeten.
+- Het product zelf is niet gewijzigd. Netwerkkabels, koppelstukken, USB-verlengkabel, printerkabel en netwerkadapter hebben geen scherm.
+
 ## Opslag
 - **Bron:** laptop, `C:\TECH\rc-webshop\product-studio` (handleiding: `LEES-MIJ.md`).
 - **Archief:** Drive `RC CHOICE/Productafbeeldingen/<EAN van de set>/<NL|FR|EN|DE>`.
